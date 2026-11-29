@@ -20,6 +20,7 @@ permalink: /github/
     - [Use `pkgdown` to Auto-Build GitHub Website](pkgdown.md)
     - [Deploy a Serverless Interactive Website](serverless.md)
   - [Version GitHub Docs](version.md)
+  - [Access Data](../datasci/access.md)
   - [Prompt Examples](../prompts/)
     - [Create Developer Guides (Blueprint)](../prompts/devel_guide.md)
       - [Create Developer Guide to `qtl2shiny` (Reference Case Study)](../prompts/devel_guide_qtl2shiny.md)
