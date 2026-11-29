@@ -1,5 +1,5 @@
 ---
-title: "Serverless Dynamic Drought Module (DDM)"
+title: "Deploy Serverless Dynamic Drought Module (DDM)"
 subtitle: "Interactive Web Mapping, npm Tooling, and GitHub Pages Deployment"
 author: "ATNI Climate / DDM Engineering"
 format:
@@ -13,7 +13,7 @@ format:
     width: 1280
     height: 720
     margin: 0.04
-    footer: "Serverless Dynamic Drought Module (DDM)"
+    footer: "Deploy Serverless Dynamic Drought Module (DDM)"
     highlight-style: github
 mermaid:
   theme: default
