@@ -301,7 +301,7 @@ This executes the exact checks that the GitHub Actions `deploy.yml` workflow wil
 I looked at several other projects by Patrick Freeland
 as to how they deployed a serverless website.
 For details, see
-[byandell/pfGuides/deploy](https://github.com/byandell/pfGuides/tree/main/deploy).
+[byandell/pfGuides](https://github.com/byandell/pfGuides).
 Below are the prompts for an individual repo and for comparison
 across repos, which led to this section.
 

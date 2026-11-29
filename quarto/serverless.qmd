@@ -453,8 +453,8 @@ flowchart LR
 
 ::: {.column width="50%"}
 ### Further Reading
-- [Deploy a Serverless Interactive Website](https://byandell.github.io/DocumentTools/github/serverless.html): Full narrative guide & matrix.
-- [byandell/pfGuides/deploy](https://github.com/byandell/pfGuides/tree/main/deploy): Per-repository deployment walkthroughs.
+- [Deploy a Serverless Interactive Website](https://byandell.github.io/DocumentTools/github/serverless.html): Full guide & matrix.
+- [byandell/pfGuides](https://github.com/byandell/pfGuides): Per-repository deployment walkthroughs.
 - `README.md`, `DEVELOPER.md`, `ROADMAP.md`, `EXPLAIN_NPM.md`: Core DDM documentation.
 :::
 :::

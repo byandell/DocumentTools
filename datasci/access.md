@@ -12,7 +12,7 @@ This section resulted from a conversation with Patrick Freeland
 [Liken Knowledge](https://www.likenknowledge.org/likeneers/patrick-freeland))
 about the many projects he has been developing using Claude.
 
-Sharing interactive data science tools on the web does not require maintaining a 24/7 database or server. Across seven real-world projects from [ATNI Climate](https://github.com/atniclimate) — summarized in [pfGuides/access](https://github.com/byandell/pfGuides/tree/main/access) and paired with [Deploy a Serverless Interactive Website](../github/serverless.md) — data access follows a practical spectrum from **strictly offline** to **live agency feeds**.
+Sharing interactive data science tools on the web does not require maintaining a 24/7 database or server. Across seven real-world projects from [ATNI Climate](https://github.com/atniclimate) — summarized in [pfGuides](https://github.com/byandell/pfGuides) and paired with [Deploy a Serverless Interactive Website](../github/serverless.md) — data access follows a practical spectrum from **strictly offline** to **live agency feeds**.
 
 Which pattern fits a project depends on three questions: *How often does the data change? Who governs or owns it? And does it require a private API key?*
 
@@ -91,4 +91,4 @@ flowchart LR
 3. **Never put API keys in browser code**: Keep keys on a local workstation for build-time pulls, or behind a small read-only cloud relay for live queries.
 4. **Separate gathering from publishing**: Even without a traditional backend server, pairing Python/scripted data collection with static web hosting supports a wide range of interactive data science workflows.
 
-*See [Deploy a Serverless Interactive Website](../github/serverless.md) for the deployment pipelines behind these projects, and [byandell/pfGuides/access](https://github.com/byandell/pfGuides/tree/main/access) for individual repository details.*
+*See [Deploy a Serverless Interactive Website](../github/serverless.md) for the deployment pipelines, and [byandell/pfGuides](https://github.com/byandell/pfGuides) for additional project details.*

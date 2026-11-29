@@ -6,7 +6,7 @@ nav_order: 5
 
 # Data Sovereignty in Practice
 
-Data sovereignty is the inherent right of Peoples and Tribal Nations to govern how data about their communities, lands, and resources are collected, shared, and used. Rather than treating sovereignty as a policy afterthought, projects across [ATNI Climate](https://github.com/atniclimate) — summarized in [pfGuides/sovereign](https://github.com/byandell/pfGuides/tree/main/sovereign) — build sovereignty directly into software architecture using the [Tiered Sovereign Data Framework (TSDF)](https://atniclimate.github.io/TieredSovereignDataFramework/) (endorsed by ATNI Resolution #2026-034; currently pre-release v0.9.8 as a target design standard rather than a formal compliance claim).
+Data sovereignty is the inherent right of Peoples and Tribal Nations to govern how data about their communities, lands, and resources are collected, shared, and used. Rather than treating sovereignty as a policy afterthought, projects across [ATNI Climate](https://github.com/atniclimate) — summarized in [pfGuides](https://github.com/byandell/pfGuides) — build sovereignty directly into software architecture using the [Tiered Sovereign Data Framework (TSDF)](https://atniclimate.github.io/TieredSovereignDataFramework/) (endorsed by ATNI Resolution #2026-034; currently pre-release v0.9.8 as a target design standard rather than a formal compliance claim).
 
 ## References
 
@@ -102,4 +102,4 @@ Three governing rules protect these boundaries:
 4. **Never infer identity or authority**: Record explicit provenance and `unknown`/`withheld` states rather than using code or AI to guess Tribal affiliation or governance rights.
 5. **Enforce boundaries in code, not just policy**: Pair governance agreements with technical guardrails — `.gitignore` allowlists, automated leak scanners, offline no-egress tests, and human-logged AI/release gates.
 
-*See [Data Access](access.md) for how these projects move data on the web, [Deploy a Serverless Interactive Website](../github/serverless.md) for their deployment pipelines, and [byandell/pfGuides/sovereign](https://github.com/byandell/pfGuides/tree/main/sovereign) for detailed repository notes.*
+*See [Data Access](access.md) for how these projects move data on the web, [Deploy a Serverless Interactive Website](../github/serverless.md) for their deployment pipelines, and [byandell/pfGuides](https://github.com/byandell/pfGuides) for detailed notes.*
