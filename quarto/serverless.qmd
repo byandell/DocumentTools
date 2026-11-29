@@ -74,42 +74,38 @@ Why can a complex mapping application run on **GitHub Pages** without a server?
 %%{init: {
   'theme': 'default',
   'themeVariables': {
-    'fontSize': '14px',
+    'fontSize': '16px',
     'fontFamily': 'Inter, system-ui, sans-serif'
   },
   'flowchart': {
-    'rankSpacing': 16,
-    'nodeSpacing': 36,
+    'rankSpacing': 36,
+    'nodeSpacing': 20,
     'padding': 12,
     'curve': 'basis'
   }
 }}%%
-flowchart TB
-    %% Apex Top
+flowchart LR
+    %% Left: Source
     Dev(["💻 <b>TypeScript & Map Source</b><ul><li>MapLibre UI & signals<li>Layer styles & configs</ul>"])
 
-    %% Left Column: Build & Edge CDN (Vertical)
+    %% Top Track: Build & Edge CDN
     subgraph ColBuild ["Build & Edge CDN"]
-        direction TB
-        SpacerB["<div style='height:1px;line-height:1px;font-size:1px'></div>"]
+        direction LR
         Build(["⚙️ <b>Vite + npm Engine</b><ul><li>Strict tsc typecheck<li>Minifies & chunks assets</ul>"])
         CDN{{"🌐 <b>GitHub Pages Edge</b><ul><li>Global HTTPS CDN<li>HTTP Range-request support</ul>"}}
-        SpacerB ~~~ Build
         Build ==>|compiles| CDN
     end
 
-    %% Right Column: Community & Telemetry (Vertical)
+    %% Bottom Track: Community & Telemetry
     subgraph ColData ["Community & Telemetry"]
-        direction TB
-        SpacerD["<div style='height:1px;line-height:1px;font-size:1px'></div>"]
+        direction LR
         Tribal(["🌲 <b>Tribal Climate Partners</b><ul><li>Co-design requirements<li>Hazard indicator zones</ul>"])
         Feeds[("📡 <b>Live Remote Feeds</b><ul><li>USGS streamflow telemetry<li>NIFC wildfire<li>NOAA drought</ul>")]
-        SpacerD ~~~ Tribal
         Tribal ==>|metrics & zones| Feeds
     end
 
-    %% Bottom Subgraph: Client WebGL Execution
-    Browser(["🖥️ <b>Visitor Browser (Client GPU)</b><ul><li>MapLibre GL JS (WebGL GPU)<li>Streams vector tiles on demand<li>serverless, zero upkeep</ul>"])
+    %% Right: Client WebGL Execution
+    Browser(["🖥️ <b>Visitor Browser (Client GPU)</b><ul><li>MapLibre GL JS (WebGL GPU)<li>Streams vector tiles on demand<li>Serverless, zero upkeep</ul>"])
 
     %% Connections from Dev
     Dev ==>|npm run build| Build
@@ -119,7 +115,7 @@ flowchart TB
     CDN ==>|streams bundle & tiles| Browser
     Feeds ==>|direct browser queries| Browser
 
-    %% Closed loop feedback (preserves top-down DAG ranking)
+    %% Closed loop feedback
     Browser -.->|field insights & telemetry| Dev
 
     %% Subgraph Styling
@@ -133,10 +129,6 @@ flowchart TB
     style Browser fill:#0d3326,stroke:#34d399,stroke-width:2px,color:#f8fafc
     style Feeds fill:#382414,stroke:#fb923c,stroke-width:2px,color:#f8fafc
     style Tribal fill:#27272a,stroke:#a1a1aa,stroke-width:2px,color:#f8fafc
-
-    %% Spacers
-    style SpacerB fill:none,stroke:none,color:transparent
-    style SpacerD fill:none,stroke:none,color:transparent
 ```
 
 ## Tooling Rosetta Stone: Runtime & Package Management {.compact-slide}

@@ -72,7 +72,7 @@ $presentation-subtitle-font-size: 1.4em;
   }
 
   // Smooth borders & shadows for code blocks (light mode)
-  pre {
+  pre:not(.mermaid) {
     border: 1px solid #cbd5e1;
     border-radius: 12px;
     box-shadow: 0 10px 30px -10px rgba(0, 0, 0, 0.1);
@@ -270,10 +270,17 @@ $presentation-subtitle-font-size: 1.4em;
     width: 100%;
   }
 
+  pre.mermaid,
   .mermaid {
     text-align: center;
-    width: 100%;
-    margin: 0.2em auto;
+    width: 100% !important;
+    max-width: 100% !important;
+    margin: 0.15em auto !important;
+    padding: 0 !important;
+    background: transparent !important;
+    border: none !important;
+    box-shadow: none !important;
+    overflow: visible !important;
 
     svg {
       display: block !important;
@@ -281,7 +288,7 @@ $presentation-subtitle-font-size: 1.4em;
       width: 100% !important;
       max-width: 100% !important;
       height: auto !important;
-      max-height: 590px !important;
+      max-height: 610px !important;
     }
 
     // Left-justify text within each node block
