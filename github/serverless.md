@@ -16,9 +16,11 @@ See
 [ATNI Climate](https://github.com/atniclimate)
 and the specific project
 [ATNI Climate Dynamic Drought Module](https://atniclimate.github.io/dynamic-drought-module/),
-as well as
-[high-level system architecture of that project](https://byandell.github.io/DocumentTools/quarto/serverless.html#/high-level-system-architecture).
-Brian Yandell framed the prompt below.
+which has the following high-level system architecture:
+
+<iframe src="https://byandell.github.io/DocumentTools/quarto/serverless.html#/high-level-system-architecture"
+ title="High-Level System Architecture — Serverless Dynamic Drought Module"
+ width="100%" height="600px"></iframe>
 
 - [1. High-level architecture how it works without a backend](#1-high-level-architecture-how-it-works-without-a-backend)
 - [2. Fundamentals: Tooling Explained for Non-Node Developers](#2-fundamentals-tooling-explained-for-non-node-developers)
@@ -32,7 +34,7 @@ Brian Yandell framed the prompt below.
 
 Explain how this repo uses `npm` or other tools to launch an interactive website via GitHub Pages. Likely there is useful information in `DEVELOPER.md`, `.nvmrc` and `.github/`. Include information on what is `npm` and other tools for a developer unfamiliar with this approach. Save in `EXPLAIN_NPM.md` in this directory.
 
-**Model Answer:**
+**Response:**
 
 This guide explains how this repository uses **Node.js**, **npm**, **Vite**, and **GitHub Actions** to build, verify, and host a interactive, high-performance web mapping application on **GitHub Pages**,
 which acts as a "serverless"
