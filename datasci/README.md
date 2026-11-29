@@ -49,12 +49,12 @@ I feel honored to be engaged in some of these conversations.
 
 - [What is Data Science?](#what-is-data-science)
 - [Making Sense of Data](#making-sense-of-data)
-- [Data Sovereignty](#data-sovereignty)
 - [Open Data & Open Science](#open-data--open-science)
 - Additional Pages
   - [Significance and Importance](signif.md)
     - [Scatter Plots to Relate Measurements](signif.md#scatter-plots-to-relate-measurements)
   - [Access Data](access.md)
+  - [Data Sovereignty in Practice](sovereign.md)
   - [Data Repositories](repositories.md)
   - [Big Data](bigdata.md)
 
@@ -109,16 +109,6 @@ Cumulative measures are much better behaved for a variety of reasons.
   - [Curate R Data](/R/curate/)
   - [Visualize Data with R](/R/visualize/)
   - [Analyze Data with R](/R/analyze/)
-
-## Data Sovereignty
-
-- [Data Sovereignty](https://byandell.github.io/Data-Sovereignty/)
-- [Indigenous Data Science & Data Sovereignty](https://byandell.github.io/pages/indigenous/)
-- [US Indigenous Data Network (USIDN)](https://usindigenousdatanetwork.org/)
-- [Indigenous Data Alliance](https://indigenousdata.org/)
-- [CARE Data Maturity Model (Indigenous DataLab)](https://indigenousdatalab.org/care-data-maturity-model/)
-- [Tiered Sovereign Data Framework (Patrick Freeland)](https://atniclimate.github.io/TieredSovereignDataFramework/)
-([source](https://github.com/atniclimate/TieredSovereignDataFramework))
 
 ## Open Data & Open Science
 
