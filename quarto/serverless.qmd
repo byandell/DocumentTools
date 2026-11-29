@@ -86,7 +86,7 @@ Why can a complex mapping application run on **GitHub Pages** without a server?
 }}%%
 flowchart LR
     %% Left: Source
-    Dev(["💻 <b>TypeScript & Map Source</b><ul><li>MapLibre UI & signals<li>Layer styles & configs</ul>"])
+    Dev(["💻 <b>Map Source</b><ul><li>MapLibre UI & signals<li>Layer styles & configs</ul>"])
 
     %% Top Track: Build & Edge CDN
     subgraph ColBuild ["Build & Edge CDN"]
@@ -105,7 +105,7 @@ flowchart LR
     end
 
     %% Right: Client WebGL Execution
-    Browser(["🖥️ <b>Visitor Browser (Client GPU)</b><ul><li>MapLibre GL JS (WebGL GPU)<li>Streams vector tiles on demand<li>Serverless, zero upkeep</ul>"])
+    Browser(["🖥️ <b>Visitor Browser</b><ul><li>MapLibre GL JS (WebGL GPU)<li>Streams vector tiles on demand<li>Serverless, zero upkeep</ul>"])
 
     %% Connections from Dev
     Dev ==>|npm run build| Build

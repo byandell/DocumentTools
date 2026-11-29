@@ -18,10 +18,28 @@ and the specific project
 [ATNI Climate Dynamic Drought Module](https://atniclimate.github.io/dynamic-drought-module/),
 which has the following high-level system architecture:
 
-<iframe src="https://byandell.github.io/DocumentTools/quarto/serverless.html#/high-level-system-architecture"
- title="High-Level System Architecture — Serverless Dynamic Drought Module"
- style="width: 100%; aspect-ratio: 16 / 9; border: 1px solid #e2e8f0; border-radius: 6px;"
- allowfullscreen></iframe>
+```mermaid
+flowchart LR
+    Dev(["💻 <b>Map Source</b><br/>Map design & layer settings"])
+
+    BuildHost["⚙️ <b>Build & Web Hosting</b><br/>Packages app & publishes<br/>via GitHub Pages"]
+    CommunityData["🌲 <b>Community & Live Data</b><br/>Tribal partner needs & live<br/>drought, wildfire & stream feeds"]
+
+    Browser(["🖥️ <b>Visitor Browser</b><br/>Interactive map on demand<br/>No server maintenance"])
+
+    Dev ==>|builds & publishes| BuildHost
+    Dev ==>|co-designs with| CommunityData
+    BuildHost ==>|delivers web app| Browser
+    CommunityData ==>|streams live data| Browser
+    Browser -.->|field feedback| Dev
+
+    style Dev fill:#e0f2fe,stroke:#0284c7,stroke-width:2px,color:#0f172a
+    style BuildHost fill:#eef2ff,stroke:#6366f1,stroke-width:2px,color:#0f172a
+    style CommunityData fill:#fef3c7,stroke:#d97706,stroke-width:2px,color:#0f172a
+    style Browser fill:#d1fae5,stroke:#059669,stroke-width:2px,color:#0f172a
+```
+
+See the [detailed architecture slides](https://byandell.github.io/DocumentTools/quarto/serverless.html#/high-level-system-architecture) for the full technical breakdown.
 
 - [1. High-level architecture how it works without a backend](#1-high-level-architecture-how-it-works-without-a-backend)
 - [2. Fundamentals: Tooling Explained for Non-Node Developers](#2-fundamentals-tooling-explained-for-non-node-developers)

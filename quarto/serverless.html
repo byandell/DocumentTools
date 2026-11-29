@@ -3626,7 +3626,7 @@ display:block!important;
 }}%%
 flowchart LR
     %% Left: Source
-    Dev([&quot;💻 &lt;b&gt;TypeScript &amp; Map Source&lt;/b&gt;&lt;ul&gt;&lt;li&gt;MapLibre UI &amp; signals&lt;li&gt;Layer styles &amp; configs&lt;/ul&gt;&quot;])
+    Dev([&quot;💻 &lt;b&gt;Map Source&lt;/b&gt;&lt;ul&gt;&lt;li&gt;MapLibre UI &amp; signals&lt;li&gt;Layer styles &amp; configs&lt;/ul&gt;&quot;])
 
     %% Top Track: Build &amp; Edge CDN
     subgraph ColBuild [&quot;Build &amp; Edge CDN&quot;]
@@ -3645,7 +3645,7 @@ flowchart LR
     end
 
     %% Right: Client WebGL Execution
-    Browser([&quot;🖥️ &lt;b&gt;Visitor Browser (Client GPU)&lt;/b&gt;&lt;ul&gt;&lt;li&gt;MapLibre GL JS (WebGL GPU)&lt;li&gt;Streams vector tiles on demand&lt;li&gt;Serverless, zero upkeep&lt;/ul&gt;&quot;])
+    Browser([&quot;🖥️ &lt;b&gt;Visitor Browser&lt;/b&gt;&lt;ul&gt;&lt;li&gt;MapLibre GL JS (WebGL GPU)&lt;li&gt;Streams vector tiles on demand&lt;li&gt;Serverless, zero upkeep&lt;/ul&gt;&quot;])
 
     %% Connections from Dev
     Dev ==&gt;|npm run build| Build
