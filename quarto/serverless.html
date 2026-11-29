@@ -3640,12 +3640,12 @@ flowchart LR
     subgraph ColData [&quot;Community &amp; Telemetry&quot;]
         direction LR
         Tribal([&quot;🌲 &lt;b&gt;Tribal Climate Partners&lt;/b&gt;&lt;ul&gt;&lt;li&gt;Co-design requirements&lt;li&gt;Hazard indicator zones&lt;/ul&gt;&quot;])
-        Feeds[(&quot;📡 &lt;b&gt;Live Remote Feeds&lt;/b&gt;&lt;ul&gt;&lt;li&gt;USGS streamflow telemetry&lt;li&gt;NIFC wildfire&lt;li&gt;NOAA drought&lt;/ul&gt;&quot;)]
+        Feeds[(&quot;📡 &lt;b&gt;Live Remote Feeds&lt;/b&gt;&lt;ul&gt;&lt;li&gt;USGS streamflow telemetry&lt;li&gt;NIFC wildfire &amp; BCWS&lt;li&gt;NOAA drought&lt;/ul&gt;&quot;)]
         Tribal ==&gt;|metrics &amp; zones| Feeds
     end
 
     %% Right: Client WebGL Execution
-    Browser([&quot;🖥️ &lt;b&gt;Visitor Browser&lt;/b&gt;&lt;ul&gt;&lt;li&gt;MapLibre GL JS (WebGL GPU)&lt;li&gt;Streams vector tiles on demand&lt;li&gt;Serverless, zero upkeep&lt;/ul&gt;&quot;])
+    Browser([&quot;🖥️ &lt;b&gt;Visitor Browser&lt;/b&gt;&lt;ul&gt;&lt;li&gt;MapLibre GL JS (WebGL GPU)&lt;li&gt;Streams .pmtiles &amp; remote COGs&lt;li&gt;Serverless, zero upkeep&lt;/ul&gt;&quot;])
 
     %% Connections from Dev
     Dev ==&gt;|npm run build| Build
@@ -3924,7 +3924,7 @@ flowchart LR
         subgraph BuildJob[&quot;Job: build (Gate &amp; Build)&quot;]
             direction TB
             Setup[&quot;Set up Node 24.20.0&lt;br/&gt;&amp; npm ci&quot;]
-            Gate[&quot;npm run gate&lt;br/&gt;• tsc typecheck&lt;br/&gt;• vite build (dist/)&lt;br/&gt;• Budgets &amp; tests&quot;]
+            Gate[&quot;npm run gate&lt;br/&gt;• tsc typecheck&lt;br/&gt;• vite build (dist/)&lt;br/&gt;• Budgets, tests &amp; strip:sourcemaps&quot;]
             UploadArtifact[&quot;actions/upload-pages-artifact&lt;br/&gt;(Publish package)&quot;]
             Setup --&gt; Gate --&gt; UploadArtifact
         end
@@ -3991,6 +3991,189 @@ flowchart LR
 </ul></li>
 </ul>
 </div></div>
+</section></section>
+<section>
+<section id="architectural-variations-across-projects" class="title-slide slide level1 center" data-background-color="#e0f2fe">
+<h1>Architectural Variations Across Projects</h1>
+
+</section>
+<section id="choosing-a-serverless-deployment-pattern" class="slide level2 centered-flowchart">
+<h2>Choosing a Serverless Deployment Pattern</h2>
+<div class="cell" data-reveal="true" data-layout-align="default">
+<div class="cell-output-display">
+<div>
+<p></p><figure class><p></p>
+<div>
+<pre class="mermaid mermaid-js">%%{init: {
+  &#39;theme&#39;: &#39;default&#39;,
+  &#39;themeVariables&#39;: {
+    &#39;fontSize&#39;: &#39;15px&#39;,
+    &#39;fontFamily&#39;: &#39;Inter, system-ui, sans-serif&#39;
+  },
+  &#39;flowchart&#39;: {
+    &#39;rankSpacing&#39;: 32,
+    &#39;nodeSpacing&#39;: 16,
+    &#39;padding&#39;: 10,
+    &#39;curve&#39;: &#39;basis&#39;
+  }
+}}%%
+flowchart LR
+    Start[&quot;Delivery Goal&quot;] --&gt; Q0{&quot;Web&lt;br/&gt;Deploy?&quot;}
+    Q0 --&gt;|No| Contrast[&quot;&lt;b&gt;Local Native CLI&lt;/b&gt;&lt;br/&gt;ocr-engine-next&lt;br/&gt;Rust + read-only CI guard&quot;]
+    Q0 --&gt;|Yes| Q1{&quot;Build&lt;br/&gt;Step?&quot;}
+
+    Q1 --&gt;|No| ZeroA[&quot;&lt;b&gt;Pattern A: Direct /docs&lt;/b&gt;&lt;br/&gt;TieredSovereignDataFramework&lt;br/&gt;main:/docs&quot;]
+    Q1 --&gt;|No + Isolated| ZeroB[&quot;&lt;b&gt;Pattern A+: Isolated site/&lt;/b&gt;&lt;br/&gt;TERRA&lt;br/&gt;Actions deploy site/&quot;]
+
+    Q1 --&gt;|Python| PyB[&quot;&lt;b&gt;Pattern B: Local Python&lt;/b&gt;&lt;br/&gt;climate-curriculum&lt;br/&gt;build.py -&gt; main:/docs&quot;]
+    Q1 --&gt;|Python + CI Gate| PyC[&quot;&lt;b&gt;Pattern C: Gated site/&lt;/b&gt;&lt;br/&gt;atni-task-force&lt;br/&gt;validate_public.py -&gt; site/&quot;]
+
+    Q1 --&gt;|Node / Vite| NodeBase[&quot;&lt;b&gt;Baseline: Cloud CI/CD&lt;/b&gt;&lt;br/&gt;dynamic-drought-module&lt;br/&gt;Actions -&gt; dist/ + verify-live&quot;]
+    Q1 --&gt;|Node + API Keys| NodeD[&quot;&lt;b&gt;Pattern D: Edge Proxy&lt;/b&gt;&lt;br/&gt;policy-sentinel&lt;br/&gt;docs/ + Cloudflare Worker&quot;]
+
+    style Contrast fill:#f1f5f9,stroke:#64748b,stroke-width:2px,color:#0f172a
+    style ZeroA fill:#e0f2fe,stroke:#0284c7,stroke-width:2px,color:#0f172a
+    style ZeroB fill:#e0f2fe,stroke:#0369a1,stroke-width:2px,color:#0f172a
+    style PyB fill:#fef3c7,stroke:#d97706,stroke-width:2px,color:#0f172a
+    style PyC fill:#fef3c7,stroke:#b45309,stroke-width:2px,color:#0f172a
+    style NodeBase fill:#d1fae5,stroke:#059669,stroke-width:2px,color:#0f172a
+    style NodeD fill:#eef2ff,stroke:#6366f1,stroke-width:2px,color:#0f172a
+</pre>
+</div>
+<p></p></figure><p></p>
+</div>
+</div>
+</div>
+</section>
+<section id="zero-build-patterns-direct-vs.-isolated-root" class="slide level2 compact-slide">
+<h2>Zero-Build Patterns: Direct vs. Isolated Root</h2>
+<div class="columns">
+<div class="column" style="width:50%;">
+<h3 id="pattern-a-zero-build-direct">Pattern A: Zero-Build Direct</h3>
+<p><strong><a href="https://atniclimate.github.io/TieredSovereignDataFramework/"><code>TieredSovereignDataFramework</code></a></strong></p>
+<ul>
+<li><strong>Source</strong>: Vanilla HTML5, CSS3, and ES6 JS authored directly in <code>docs/</code>.</li>
+<li><strong>Deployment</strong>: Native GitHub Pages (<code>main:/docs</code>) — no GitHub Actions, no npm, no build runner.</li>
+<li><strong>Dependencies</strong>: Zero JS build dependencies (Google Fonts loaded externally).</li>
+<li><strong>Best For</strong>: Lightweight guides, decision trees, and instant zero-latency publishing.</li>
+</ul>
+</div><div class="column" style="width:50%;">
+<h3 id="pattern-a-zero-build-isolated-root">Pattern A+: Zero-Build Isolated Root</h3>
+<p><strong><a href="https://atniclimate.github.io/TERRA/"><code>TERRA</code></a></strong></p>
+<ul>
+<li><strong>Source</strong>: Pure HTML/JS, self-hosted fonts, photography, and offline gzipped CesiumJS 3D terrain inside <code>site/</code>.</li>
+<li><strong>Isolation</strong>: Root <code>.gitignore</code> allowlist keeps planning docs, agent configs, and raw photos out of Git.</li>
+<li><strong>Deployment</strong>: <code>.github/workflows/pages.yml</code> deploys only <code>path: site</code> with <code>site/.nojekyll</code> (preserving <code>site/iter/_kernel/</code>).</li>
+<li><strong>External Embeds</strong>: Opt-in lazy <code>&lt;iframe data-load=&quot;...&quot;&gt;</code> loads Policy Sentinel only on explicit click.</li>
+</ul>
+</div></div>
+</section>
+<section id="local-python-generators-native-vs.-ci-gated" class="slide level2 compact-slide">
+<h2>Local Python Generators: Native vs. CI-Gated</h2>
+<div class="columns">
+<div class="column" style="width:50%;">
+<h3 id="pattern-b-local-python-generator">Pattern B: Local Python Generator</h3>
+<p><strong><a href="https://atniclimate.github.io/climate-curriculum/"><code>climate-curriculum</code></a></strong></p>
+<ul>
+<li><strong>Build</strong>: <code>python source/build.py</code> injects SVG geometry into <code>docs/index.html</code>; <code>tools/print_pdf.py</code> &amp; <code>handout.py</code> generate PDFs/HTML drafts in <code>docs/downloads/</code> (unapproved drafts stay in git-ignored <code>private/</code>).</li>
+<li><strong>Local Gates</strong>: <code>tools/check.py</code> (zero external network calls, editorial style) + Playwright <code>tools/probe.js</code> (layout &amp; a11y).</li>
+<li><strong>Deployment</strong>: Native GitHub Pages (<code>main:/docs</code> + <code>docs/.nojekyll</code>).</li>
+<li><strong>Benefit</strong>: 100% offline-capable for classrooms using browser <code>localStorage</code>.</li>
+</ul>
+</div><div class="column" style="width:50%;">
+<h3 id="pattern-c-gated-isolated-root">Pattern C: Gated Isolated Root</h3>
+<p><strong><a href="https://atniclimate.github.io/atni-task-force/"><code>atni-task-force</code></a></strong></p>
+<ul>
+<li><strong>Build</strong>: <code>scripts/rebuild_all.py</code> compiles open Tier 0 claims, data plates, explorers, and briefing PDFs into <code>site/</code>.</li>
+<li><strong>Leak &amp; Unit Gates</strong>: Local <code>scripts/check_t1_leak.py</code> scans <code>site/</code> against git-ignored Tier 1 folders; <code>.github/workflows/check.yml</code> runs read-only <code>pytest</code> on PRs.</li>
+<li><strong>Deployment</strong>: <code>.github/workflows/pages.yml</code> runs <code>scripts/validate_public.py</code> (Python 3.12 + <code>pymupdf</code>) before <code>actions/deploy-pages</code> publishes <code>path: site</code> (<code>site/.nojekyll</code>).</li>
+<li><strong>Benefit</strong>: Enforces strict sovereign data boundaries before anything reaches public Pages.</li>
+</ul>
+</div></div>
+</section>
+<section id="hybrid-edge-proxy-local-only-contrast" class="slide level2 compact-slide">
+<h2>Hybrid Edge Proxy &amp; Local-Only Contrast</h2>
+<div class="columns">
+<div class="column" style="width:50%;">
+<h3 id="pattern-d-static-spa-edge-proxy">Pattern D: Static SPA + Edge Proxy</h3>
+<p><strong><a href="https://atniclimate.github.io/policy-sentinel/"><code>policy-sentinel</code></a></strong></p>
+<ul>
+<li><strong>Frontend &amp; Allowlist</strong>: <code>npm run demo:build</code> runs Vite (<code>emptyOutDir: false</code>) into <code>docs/</code>, preserving SHA-256 static shards (<code>docs/demo-data/</code>). <code>finish-demo-build.mjs</code> + <code>check-pages-files.mjs</code> enforce licenses, hashes, <code>.nojekyll</code>, and an exact file allowlist.</li>
+<li><strong>Cloudflare Worker (<code>worker/wrangler.toml</code>)</strong>: Proxies keyed <code>api.data.gov</code> and unkeyed official endpoints via <code>POST /api/search</code>, injects <code>DATA_GOV_API_KEY</code>, enforces dual rate limits (<code>RATE</code> + <code>KEY_RATE</code>), and refuses HTTP redirects.</li>
+<li><strong>Audit</strong>: <code>verify-demo-browser.mjs</code> checks request budgets, axe WCAG, and PDF export.</li>
+</ul>
+</div><div class="column" style="width:50%;">
+<h3 id="contrast-when-not-to-deploy-to-web">Contrast: When Not to Deploy to Web</h3>
+<p><strong><code>ocr-engine-next</code></strong> <em>(private native Rust engine)</em></p>
+<ul>
+<li><strong>No GitHub Pages</strong>: Source documents never leave the user’s workstation — “deployment” is a local <code>cargo build --workspace</code> with SHA-256-verified <code>pdfium.dll</code> and Tesseract 5.</li>
+<li><strong>Read-Only CI (<code>ci.yml</code>)</strong>: Uses <code>permissions: contents: read</code> — publishes nothing. Runs a <strong>sovereignty guard</strong> (verifying tracked files match synthetic fixture digests) + Cargo/<code>cargo-deny</code> gates.</li>
+<li><strong>Local Verification</strong>: <code>ocr-cli doctor</code> &amp; <code>ocr-cli preflight</code> replace live web probes.</li>
+</ul>
+</div></div>
+</section>
+<section id="comparative-architecture-matrix" class="slide level2 compact-slide">
+<h2>Comparative Architecture Matrix</h2>
+<table class="caption-top">
+<colgroup>
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Repository / Pattern</th>
+<th style="text-align: left;">Build Toolchain</th>
+<th style="text-align: left;">Publish Target &amp; Method</th>
+<th style="text-align: left;">Key Gates &amp; Data Model</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;"><strong>DDM</strong> <em>(Baseline)</em></td>
+<td style="text-align: left;">Node 24, <code>npm</code>, Vite, <code>tsc</code> (Cloud CI)</td>
+<td style="text-align: left;">Ephemeral <code>dist/</code> via <code>deploy.yml</code> (OIDC)</td>
+<td style="text-align: left;"><code>npm run gate</code>, <code>strip:sourcemaps</code>, <code>verify-live.yml</code>; PMTiles, COGs, public APIs</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><strong>TSDF</strong> <em>(Pattern A)</em></td>
+<td style="text-align: left;">None (Zero-build vanilla HTML/JS)</td>
+<td style="text-align: left;">Tracked <code>docs/</code> via native <code>main:/docs</code></td>
+<td style="text-align: left;">Zero JS build deps; embedded static JSON &amp; client-side DOM</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><strong>TERRA</strong> <em>(Pattern A+)</em></td>
+<td style="text-align: left;">None (Zero-build + offline CesiumJS)</td>
+<td style="text-align: left;">Tracked <code>site/</code> via <code>pages.yml</code> (<code>site/.nojekyll</code>)</td>
+<td style="text-align: left;">Root <code>.gitignore</code> allowlist; gzipped 3D terrain &amp; lazy <code>&lt;iframe&gt;</code></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><strong>Curriculum</strong> <em>(Pattern B)</em></td>
+<td style="text-align: left;">Python (<code>build.py</code>, <code>print_pdf.py</code>, <code>handout.py</code>)</td>
+<td style="text-align: left;">Tracked <code>docs/</code> via native <code>main:/docs</code> (<code>.nojekyll</code>)</td>
+<td style="text-align: left;">Local <code>check.py</code> &amp; Playwright <code>probe.js</code>; 100% offline (<code>localStorage</code>)</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><strong>Task Force</strong> <em>(Pattern C)</em></td>
+<td style="text-align: left;">Python (<code>rebuild_all.py</code>)</td>
+<td style="text-align: left;">Tracked <code>site/</code> via <code>pages.yml</code> (<code>site/.nojekyll</code>)</td>
+<td style="text-align: left;"><code>validate_public.py</code>, <code>check_t1_leak.py</code>, <code>check.yml</code> (<code>pytest</code>); T0/T1 boundary</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><strong>Policy Sentinel</strong> <em>(Pattern D)</em></td>
+<td style="text-align: left;">Vite (<code>demo:build</code>) + Wrangler</td>
+<td style="text-align: left;">Tracked <code>docs/</code> (<code>main:/docs</code>) + Cloudflare Worker</td>
+<td style="text-align: left;"><code>finish-demo-build.mjs</code>, <code>check-pages-files.mjs</code>, <code>verify-demo-browser.mjs</code>; SHA-256 shards + edge proxy</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><strong>OCR Engine</strong> <em>(Contrast)</em></td>
+<td style="text-align: left;">Rust (<code>cargo</code>, <code>clippy</code>, <code>cargo-deny</code>)</td>
+<td style="text-align: left;"><strong>None</strong> — local native CLI binary</td>
+<td style="text-align: left;">Read-only CI sovereignty guard; <code>ocr-cli doctor</code>/<code>preflight</code>; zero network crates</td>
+</tr>
+</tbody>
+</table>
 </section>
 <section id="summary-next-steps" class="slide level2">
 <h2>Summary &amp; Next Steps</h2>
@@ -3998,18 +4181,17 @@ flowchart LR
 <div class="column" style="width:50%;">
 <h3 id="summary-of-principles">Summary of Principles</h3>
 <ul>
-<li><strong>Serverless &amp; Embeddable</strong>: Pure static files running on standard CDNs.</li>
-<li><strong>Local-First Verification</strong>: Fast feedback loops before code ever hits Git.</li>
-<li><strong>Sovereign Stewardship</strong>: Real-time sovereign boundaries fetched live in browser sessions, never stored or redistributed.</li>
-<li><strong>Empirical Release Evidence</strong>: Automated verification of live CDN bytes.</li>
+<li><strong>Right-Size the Pipeline</strong>: Match complexity to need — from zero-build <code>/docs</code> to CI-gated <code>site/</code>, edge workers, or local-only native binaries.</li>
+<li><strong>Local-First &amp; CI Verification</strong>: Fast local feedback loops backed by automated pre-deploy and live release checks.</li>
+<li><strong>Sovereign Stewardship</strong>: Enforce T0/T1 data boundaries, <code>.nojekyll</code> hygiene, and allowlists so sensitive drafts never leak to public CDNs.</li>
+<li><strong>Empirical Release Evidence</strong>: Automated verification of live CDN bytes, request budgets, and accessibility.</li>
 </ul>
 </div><div class="column" style="width:50%;">
 <h3 id="further-reading">Further Reading</h3>
 <ul>
-<li><code>README.md</code>: Product scope &amp; embed instructions.</li>
-<li><code>DEVELOPER.md</code>: Comprehensive developer guidelines.</li>
-<li><code>ROADMAP.md</code>: Project roadmap &amp; delivery posture.</li>
-<li><code>EXPLAIN_NPM.md</code>: Full narrative walkthrough of npm &amp; GitHub Pages.</li>
+<li><a href="https://byandell.github.io/DocumentTools/github/serverless.html">Deploy a Serverless Interactive Website</a>: Full narrative guide &amp; matrix.</li>
+<li><a href="https://github.com/byandell/pfGuides/tree/main/deploy">byandell/pfGuides/deploy</a>: Per-repository deployment walkthroughs.</li>
+<li><code>README.md</code>, <code>DEVELOPER.md</code>, <code>ROADMAP.md</code>, <code>EXPLAIN_NPM.md</code>: Core DDM documentation.</li>
 </ul>
 </div></div>
 
