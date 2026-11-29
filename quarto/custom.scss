@@ -273,14 +273,15 @@ $presentation-subtitle-font-size: 1.4em;
   .mermaid {
     text-align: center;
     width: 100%;
-    margin: 0.5em auto;
+    margin: 0.2em auto;
 
     svg {
-      display: inline-block !important;
+      display: block !important;
       margin: 0 auto !important;
-      max-width: 95% !important;
-      max-height: 540px !important;
+      width: 100% !important;
+      max-width: 100% !important;
       height: auto !important;
+      max-height: 590px !important;
     }
 
     // Left-justify text within each node block

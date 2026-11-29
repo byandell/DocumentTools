@@ -12,6 +12,7 @@ format:
     scrollable: true
     width: 1280
     height: 720
+    margin: 0.04
     footer: "Serverless Dynamic Drought Module (DDM)"
     highlight-style: github
 mermaid:

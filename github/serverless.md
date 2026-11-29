@@ -20,7 +20,8 @@ which has the following high-level system architecture:
 
 <iframe src="https://byandell.github.io/DocumentTools/quarto/serverless.html#/high-level-system-architecture"
  title="High-Level System Architecture — Serverless Dynamic Drought Module"
- width="100%" height="600px"></iframe>
+ style="width: 100%; aspect-ratio: 16 / 9; border: 1px solid #e2e8f0; border-radius: 6px;"
+ allowfullscreen></iframe>
 
 - [1. High-level architecture how it works without a backend](#1-high-level-architecture-how-it-works-without-a-backend)
 - [2. Fundamentals: Tooling Explained for Non-Node Developers](#2-fundamentals-tooling-explained-for-non-node-developers)
