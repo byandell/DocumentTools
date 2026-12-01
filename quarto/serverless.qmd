@@ -325,34 +325,41 @@ In DDM, **a merged commit is not proof of a successful release**.
 %%{init: {
   'theme': 'default',
   'themeVariables': {
-    'fontSize': '14px',
+    'fontSize': '13px',
     'fontFamily': 'Inter, system-ui, sans-serif'
   },
   'flowchart': {
-    'rankSpacing': 34,
-    'nodeSpacing': 14,
-    'padding': 8,
+    'rankSpacing': 38,
+    'nodeSpacing': 28,
+    'padding': 16,
     'curve': 'basis'
   }
 }}%%
 flowchart TD
-    Q0{"Publish to<br/>the Web?"}
+    Q0(["&nbsp;&nbsp;<b>Publish to the Web?</b>&nbsp;&nbsp;"])
 
-    Q0 -->|No| Contrast["<b>Local Native CLI</b><br/>ocr-engine-next<br/>Rust + read-only CI"]
-    Q0 -->|Yes| Q1{"Build<br/>Toolchain?"}
+    Q0 -->|No| Contrast["&nbsp;<b>Local Native CLI (ocr-engine-next)</b>&nbsp;<br/>&nbsp;Rust binary · read-only CI guard&nbsp;"]
+    Q0 -->|Yes| Q1(["&nbsp;&nbsp;<b>Build Toolchain?</b>&nbsp;&nbsp;"])
 
-    Q1 -->|Zero-Build| GZero{"Publish<br/>Root?"}
-    GZero -->|main:/docs| ZeroA["<b>Pattern A</b><br/>TSDF<br/>Direct /docs"]
-    GZero -->|site/ Actions| ZeroB["<b>Pattern A+</b><br/>TERRA<br/>Isolated site/"]
+    Q1 -->|Zero-Build| GZero(["&nbsp;<b>Zero-Build: Publish Root?</b>&nbsp;"])
+    Q1 -->|Python| GPy(["&nbsp;<b>Python: Deploy Target?</b>&nbsp;"])
+    Q1 -->|Node / Vite| GNode(["&nbsp;<b>Node / Vite: Private Keys?</b>&nbsp;"])
 
-    Q1 -->|Python| GPy{"Deploy<br/>Target?"}
-    GPy -->|main:/docs| PyB["<b>Pattern B</b><br/>Curriculum<br/>Local Python"]
-    GPy -->|gh-pages| PyBPlus["<b>Pattern B+</b><br/>ResIST<br/>SQLite-WASM"]
-    GPy -->|site/ Actions| PyC["<b>Pattern C</b><br/>Task Force / CATF<br/>Gated site/"]
+    GZero -->|main:/docs| ZeroA["<b>Pattern A · TSDF</b><br/>Direct /docs"]
+    GZero --->|site/ Actions| ZeroB["<b>Pattern A+ · TERRA</b><br/>Isolated site/"]
 
-    Q1 -->|Node / Vite| GNode{"Private<br/>API Keys?"}
-    GNode -->|No| NodeBase["<b>Baseline</b><br/>DDM<br/>Cloud CI -> dist/"]
-    GNode -->|Yes| NodeD["<b>Pattern D</b><br/>Policy Sentinel<br/>Edge Proxy"]
+    GPy -->|main:/docs| PyB["<b>Pattern B · Curriculum</b><br/>Local Python -> /docs"]
+    GPy --->|gh-pages| PyBPlus["<b>Pattern B+ · ResIST</b><br/>gh-pages + SQLite-WASM"]
+    GPy -->|site/ Actions| PyC["<b>Pattern C · Task Force / CATF</b><br/>Gated site/"]
+
+    GNode -->|No| NodeBase["<b>Baseline · DDM</b><br/>Cloud CI -> dist/"]
+    GNode --->|Yes| NodeD["<b>Pattern D · Policy Sentinel</b><br/>Cloudflare Edge Proxy"]
+
+    style Q0 fill:#f8fafc,stroke:#475569,stroke-width:2px,color:#0f172a
+    style Q1 fill:#f8fafc,stroke:#475569,stroke-width:2px,color:#0f172a
+    style GZero fill:#f8fafc,stroke:#0284c7,stroke-width:1.5px,color:#0f172a
+    style GPy fill:#f8fafc,stroke:#d97706,stroke-width:1.5px,color:#0f172a
+    style GNode fill:#f8fafc,stroke:#059669,stroke-width:1.5px,color:#0f172a
 
     style Contrast fill:#f1f5f9,stroke:#64748b,stroke-width:2px,color:#0f172a
     style ZeroA fill:#e0f2fe,stroke:#0284c7,stroke-width:2px,color:#0f172a

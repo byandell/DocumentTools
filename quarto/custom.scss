@@ -294,6 +294,7 @@ $presentation-subtitle-font-size: 1.4em;
     // Left-justify text within each node block
     .node foreignObject div {
       text-align: left !important;
+      line-height: 1.25 !important;
     }
 
     .node foreignObject span.nodeLabel,
