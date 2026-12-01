@@ -330,8 +330,9 @@ flowchart TD
     Q1 -->|Yes| Q2{"Build engine & toolchain?"}
 
     Q2 -->|Python Tooling| Q3{"Deploy mechanism?"}
-    Q3 -->|Native GitHub Pages| PatternB["Pattern B: Local Python Generator<br/>(climate-curriculum)<br/>• build.py, print_pdf.py, handout.py -> docs/<br/>• Deploy via main:/docs with .nojekyll"]
-    Q3 -->|GitHub Actions CI Gate| PatternC["Pattern C: Gated Isolated Root<br/>(atni-task-force)<br/>• Local rebuild_all.py -> site/<br/>• CI runs validate_public.py + check.yml<br/>• Actions deploys path: site"]
+    Q3 -->|Native main:/docs| PatternB["Pattern B: Local Python Generator<br/>(climate-curriculum)<br/>• build.py, print_pdf.py, handout.py -> docs/<br/>• Deploy via main:/docs with .nojekyll"]
+    Q3 -->|Manual gh-pages + SQLite-WASM| PatternBPlus["Pattern B+: Local Export -> gh-pages<br/>(ResIST)<br/>• Offline build_pages.py -> gh-pages<br/>• In-browser SQLite-WASM + opt-in Worker"]
+    Q3 -->|GitHub Actions site/| PatternC["Pattern C: Isolated Root (site/)<br/>(atni-task-force, climate-action-taskforce)<br/>• Local Python -> site/<br/>• CI or local validate_public.py<br/>• Actions deploys path: site"]
 
     Q2 -->|Node / TypeScript / Bundler| Q4{"External API secrets or CORS required?"}
     Q4 -->|No: Public APIs / Static Tiles| PatternBase["Baseline: Full Cloud CI/CD<br/>(dynamic-drought-module)<br/>• CI runs gate + strip:sourcemaps -> dist/<br/>• actions/deploy-pages + verify-live"]
@@ -368,15 +369,27 @@ flowchart TD
 - **Deployment**: Published via native GitHub Pages (`main:/docs`). The presence of `docs/.nojekyll` ensures GitHub Pages serves raw SVG, font, download, and image directories directly without Jekyll interference.
 - **Benefits**: Self-contained delivery that operates 100% offline (e.g., in tribal school classrooms or low-connectivity environments) with user state saved in browser `localStorage`.
 
-### Pattern C: Isolated Subdirectory with CI Boundary Gates (`atni-task-force`)
+### Pattern B+: Local Python Export to `gh-pages` with SQLite-WASM (`ResIST`)
 
-- **Reference**: [ATNI Task Force](https://atniclimate.github.io/atni-task-force/)
+- **Reference**: [ResIST](https://atniclimate.github.io/ResIST/)
+- **Use Case**: Searchable public document archives requiring full-text search and client-side drafting without running a database server or committing corpus bytes to `main`.
+- **Workflow**:
+  1. `main` tracks only Python code and the zero-build frontend (`pages/` with vendored `@sqlite.org/sqlite-wasm`); raw data stays in git-ignored `datapool/` (enforced by a `pre-commit` hook blocking `.db`/`.sqlite*` files and contact details).
+  2. `scripts/build_pages.py` runs offline (`netguard`), verifies T0-only and ATNI manifest compliance, builds a fresh allow-listed `resolutions.db` with FTS5 search and masked contact details, and writes `build.json` (`db_sha256`), `capabilities.json`, and `.nojekyll` into a staged `exchange/pages/` export.
+  3. The same `pages/` UI previews locally either as a static site (`scripts/serve_pages.py`) or mounted in FastAPI (`face: "local"`).
+- **Deployment**: No GitHub Actions; an operator deliberately pushes `exchange/pages/` to the `gh-pages` branch. On load, `pages/db.js` verifies `db_sha256` via Web Crypto and runs FTS5 search and `.docx` drafting in memory, querying Policy Sentinel's Cloudflare Worker only on explicit user click (citation terms only; drafts never leave the browser).
+- **Benefits**: Keeps raw data and published corpus off `main`, enables SQLite full-text search entirely in the browser, and requires zero CI runners.
+
+### Pattern C: Isolated Subdirectory with Boundary Gates (`atni-task-force`, `climate-action-taskforce`)
+
+- **Reference**: [ATNI Task Force](https://atniclimate.github.io/atni-task-force/) (CI-gated) and [Climate Action Task Force](https://atniclimate.github.io/climate-action-taskforce/) (local-gated variant)
 - **Use Case**: Multi-tier data projects where sensitive notes, planning documents, or raw registries must remain strictly segregated from public deliverables.
 - **Workflow**:
   1. Maintainers compile open claims locally using a Python script orchestrator (`scripts/rebuild_all.py`), generating static HTML, data plates, explorer blocks, and briefing PDFs into an isolated `site/` folder.
   2. Before pushing, `scripts/check_t1_leak.py` scans `site/` against local git-ignored Tier 1 documents (`planning-T1/`, `work/`, `files-unsorted/`) to block verbatim text leakage, while `.github/workflows/check.yml` runs read-only `pytest` unit tests on branches and PRs.
   3. Commits pushed to `main` trigger `.github/workflows/pages.yml`, which runs `scripts/validate_public.py` (Python 3.12 + `pymupdf`) to enforce schema compliance, link safety, and public-boundary rules.
   4. If all validation checks pass, `actions/upload-pages-artifact` packages only `path: site` (with `include-hidden-files: true` to preserve `site/.nojekyll`), and `actions/deploy-pages` publishes the bundle.
+- **Local-Gated Variant (`climate-action-taskforce`)**: Uses local Python data/ReportLab PDF scripts (`prepare_*.py`, `build_reports.py`) to build a vanilla ES-module `site/` (with participant & `?mode=presenter` views, frozen JSON, and PDF/CSV reports). Validation (`scripts/validate_public.py`, Python/Node tests, and `tests/presenter-fit.mjs`) runs locally rather than in CI, leaving `pages.yml` as a thin publisher for `path: site`.
 - **Benefits**: Internal working files, planning drafts, build scripts, and tests remain segregated from the public web server with automated leak prevention.
 
 ### Pattern D: Hybrid Static SPA with Serverless Edge Proxy (`policy-sentinel`)
@@ -402,36 +415,37 @@ flowchart TD
 
 ### Comparative Architecture Matrix
 
-| Dimension | Baseline ([`dynamic-drought-module`](https://atniclimate.github.io/dynamic-drought-module/)) | Zero-Build ([`Tiered Sovereign Data Framework`](https://atniclimate.github.io/TieredSovereignDataFramework/)) | Zero-Build Isolated ([`TERRA`](https://atniclimate.github.io/TERRA/)) | Local Python ([`climate-curriculum`](https://atniclimate.github.io/climate-curriculum/)) | Gated Isolated Root ([`atni-task-force`](https://atniclimate.github.io/atni-task-force/)) | Hybrid Edge Proxy ([`policy-sentinel`](https://atniclimate.github.io/policy-sentinel/)) | Local-Only Contrast (`ocr-engine-next`) |
-| :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
-| **Primary Purpose** | High-performance interactive geospatial mapping | Sovereign data framework guide & decision tool | Static portfolio command deck & 3D terrain showcase | Offline-capable climate education module & PDF handouts | Regional energy & tech policy coordination library | Federal policy intelligence & document analysis | Private native document OCR engine |
-| **Source Directory** | `src/` (TypeScript, SCSS) | `docs/` (Vanilla JS, CSS) | `site/` (Vanilla HTML/JS, offline CesiumJS) | `source/` (`template.html`, JSON), `curriculum/*.md` | `scripts/` & open data files | `demo/` (Preact, TypeScript) & `worker/` | `crates/` (Rust workspace) |
-| **Build Toolchain** | Node.js, `npm`, Vite, `tsc` | None (Zero build step) | None (Zero build step) | Python 3 (`build.py`, `print_pdf.py`, `handout.py`) | Python 3 (`rebuild_all.py`) | Vite (`vite.demo.config.ts`) + Wrangler | Rust (`cargo`, `clippy`, `cargo-deny`) + PowerShell 7 |
-| **Build Environment** | Cloud CI (GitHub Actions runner) | None | None | Local workstation | Local workstation | Local workstation | Local workstation only |
-| **Publishing Target** | Ephemeral `dist/` | Tracked `docs/` | Tracked `site/` | Tracked `docs/` (`index.html`, `downloads/`, assets) | Tracked `site/` | Tracked `docs/` (`index.html`, `demo-assets/`, `demo-data/`) | **None** (local native CLI binary) |
-| **Deployment Method** | GitHub Actions (`deploy.yml` + OIDC) | Native Pages (`main:/docs`) | GitHub Actions (`pages.yml` with `path: site`) | Native Pages (`main:/docs`) | GitHub Actions (`pages.yml` with `path: site`) | Native Pages (`main:/docs`) + Cloudflare Worker | Local source build (no web host) |
-| **Jekyll Bypass** | Handled by Actions artifact | Handled automatically | Required (`site/.nojekyll`) | Required (`docs/.nojekyll`) | Required (`site/.nojekyll`) | Required (`docs/.nojekyll`) | N/A |
-| **Quality & Security Gates** | CI: `npm run gate` + `strip:sourcemaps` | None | Root `.gitignore` allowlist | Local: `check.py` & Playwright `probe.js` | CI: `validate_public.py` + `check.yml`; Local: `check_t1_leak.py` | Local: `finish-demo-build.mjs` & `check-pages-files.mjs` allowlist | CI (read-only): sovereignty guard + Cargo/`cargo-deny` gates |
-| **Data & API Architecture** | Direct public APIs (USGS, NOAA, NIFC, BCWS), PMTiles & remote COGs | Embedded static JSON & client-side DOM rendering | Embedded JSON registry, gzipped 3D terrain & opt-in lazy `<iframe>` | Inlined SVG geometry, static PDFs & browser `localStorage` | Embedded JSON registry & static briefing PDFs | SHA-256 static shards + Cloudflare Worker (`POST /api/search`, dual rate limits) | 100% local files (banned network crates) |
-| **Post-Deploy Audit** | `verify-live.yml` (DOM SHA & HTTP Range tests) | Manual browser inspection | Manual browser inspection | Local Playwright probe suite | Local preview server inspection | `verify-demo-browser.mjs` (budgets, axe WCAG, PDF export) | Local `ocr-cli doctor` & `ocr-cli preflight` |
+| Pattern & Repository | Build Toolchain & Env | Publish Target & Method | Gates & Hygiene | Data & Client Runtime |
+| :--- | :--- | :--- | :--- | :--- |
+| **Baseline**: [`dynamic-drought-module`](https://atniclimate.github.io/dynamic-drought-module/) | Node 24, `npm`, Vite, `tsc` (Cloud CI) | Ephemeral `dist/` via `deploy.yml` (OIDC) | CI `npm run gate`, `strip:sourcemaps`, `verify-live.yml` (SHA + Range) | Direct public APIs (USGS, NOAA, NIFC, BCWS), PMTiles & remote COGs |
+| **Pattern A**: [`TieredSovereignDataFramework`](https://atniclimate.github.io/TieredSovereignDataFramework/) | None (zero-build vanilla HTML/JS in `docs/`) | Tracked `docs/` via native `main:/docs` | Zero JS build deps | Embedded static JSON & client-side DOM rendering |
+| **Pattern A+**: [`TERRA`](https://atniclimate.github.io/TERRA/) | None (zero-build HTML/JS + offline CesiumJS in `site/`) | Tracked `site/` via `pages.yml` (`site/.nojekyll`) | Root `.gitignore` allowlist | Embedded JSON registry, gzipped 3D terrain & opt-in lazy `<iframe>` |
+| **Pattern B**: [`climate-curriculum`](https://atniclimate.github.io/climate-curriculum/) | Python 3 (`build.py`, `print_pdf.py`, `handout.py`, local) | Tracked `docs/` (`index.html`, `downloads/`) via `main:/docs` (`.nojekyll`) | Local `check.py` & Playwright `probe.js` | Inlined SVG geometry, static PDFs & browser `localStorage` (100% offline) |
+| **Pattern B+**: [`ResIST`](https://atniclimate.github.io/ResIST/) | Python 3.11 (`build_pages.py`, offline via `netguard`, local) | Staged `exchange/pages/` → manual push to `gh-pages` (`.nojekyll`) | T0/manifest/allow-list/contact-mask gates, `pre-commit` hook, `db_sha256` check | In-browser SQLite-WASM (`resolutions.db` + FTS5), local `.docx` drafting, opt-in Policy Sentinel Worker |
+| **Pattern C (CI-Gated)**: [`atni-task-force`](https://atniclimate.github.io/atni-task-force/) | Python 3 (`rebuild_all.py`, local) | Tracked `site/` via `pages.yml` (`site/.nojekyll`) | CI `validate_public.py` + `check.yml` (`pytest`); local `check_t1_leak.py` | Embedded JSON registry & static briefing PDFs (T0/T1 boundary) |
+| **Pattern C (Local-Gated)**: [`climate-action-taskforce`](https://atniclimate.github.io/climate-action-taskforce/) | Python 3 (`prepare_*.py`, `build_reports.py`, local) | Tracked `site/` via `pages.yml` (`site/.nojekyll`) | Local `validate_public.py`, `.gitignore`, Python/Node/`presenter-fit.mjs` tests | Frozen JSON, PDF/HTML/CSV reports, participant & `?mode=presenter` views |
+| **Pattern D**: [`policy-sentinel`](https://atniclimate.github.io/policy-sentinel/) | Vite (`demo:build`) + Wrangler (local) | Tracked `docs/` (`main:/docs`, `.nojekyll`) + Cloudflare Worker | Local `finish-demo-build.mjs`, `check-pages-files.mjs` allowlist, `verify-demo-browser.mjs` | SHA-256 static shards (`docs/demo-data/`) + Cloudflare Worker (`POST /api/search`, dual rate limits) |
+| **Contrast**: `ocr-engine-next` | Rust (`cargo`, `clippy`, `cargo-deny`) + PowerShell 7 (local) | **None** — local native CLI binary | Read-only CI sovereignty guard + Cargo/`cargo-deny`; local `doctor`/`preflight` | 100% local files (banned network crates; no web deployment) |
 
 ---
 
 ### Key Takeaways for Serverless Publishing
 
-1. **Choosing Between Native `/docs` and GitHub Actions (`actions/deploy-pages`)**:
-   - **Use Native `/docs`** if you prefer committing built static assets or zero-dependency files directly to Git. It provides instant deployments with zero CI runner minutes.
+1. **Choosing Between Native `/docs`, `gh-pages`, and GitHub Actions (`actions/deploy-pages`)**:
+   - **Use Native `/docs`** if you prefer committing built static assets or zero-dependency files directly to `main`. It provides instant deployments with zero CI runner minutes.
+   - **Use a separate `gh-pages` branch** (as in `ResIST`) when you want zero CI runners while keeping published data archives completely off `main`.
    - **Use GitHub Actions (`actions/deploy-pages`)** if you want to keep compiled artifacts out of Git history (e.g., ephemeral `dist/`), build on the cloud runner, isolate publishing to a custom folder (e.g., `site/`), or enforce automated quality/governance gates before publishing.
 
 2. **Jekyll Bypass (`.nojekyll`) Hygiene**:
-   - GitHub Pages enables Jekyll processing by default, which ignores folders or filenames beginning with underscores (e.g., `_assets/`, `_kernel/`) or periods. Adding an empty `.nojekyll` file to the root of the published directory (`docs/.nojekyll` or `site/.nojekyll`) ensures that all assets serve as intended.
+   - GitHub Pages enables Jekyll processing by default, which ignores folders or filenames beginning with underscores (e.g., `_assets/`, `_kernel/`) or periods. Adding an empty `.nojekyll` file to the root of the published directory (`docs/.nojekyll`, `site/.nojekyll`, or `gh-pages` root) ensures that all assets serve as intended.
 
 3. **Managing Secrets in Serverless Frontends**:
    - A static frontend hosted on GitHub Pages cannot securely hold confidential API keys; any key included in client JavaScript is visible to visitors.
    - When private APIs or strict CORS endpoints are necessary, pair the static frontend with a serverless edge worker (such as Cloudflare Workers or AWS Lambda@Edge) that injects credentials, enforces origin/rate limits, and manages caching before forwarding data to the browser.
 
 4. **Data Governance & Boundary Enforcement**:
-   - In open repositories containing multiple tiers of sensitivity (such as the Tiered Sovereign Data Framework), use isolated publishing directories (`site/`) or root `.gitignore` allowlists coupled with automated pre-deploy boundary scripts (`validate_public.py`, `check_t1_leak.py`, `check-pages-files.mjs`) to ensure internal drafts, community notes, or unredacted files are never deployed to public CDNs.
+   - In open repositories containing multiple tiers of sensitivity (such as the Tiered Sovereign Data Framework), use isolated publishing directories (`site/`), separate publish branches (`gh-pages`), or root `.gitignore` allowlists coupled with automated boundary scripts (`validate_public.py`, `check_t1_leak.py`, `check-pages-files.mjs`, `build_pages.py`) to ensure internal drafts, community notes, or unredacted files are never deployed to public CDNs.
 
-5. **Knowing When Not to Publish to the Web**:
-   - For private or high-sensitivity local workflows (like `ocr-engine-next`), keep execution strictly local as a native binary and restrict GitHub Actions to read-only CI (`permissions: contents: read`) with automated sovereignty guards.
+5. **In-Browser Databases & Knowing When Not to Publish**:
+   - For searchable public archives without a database server, vendored **SQLite-WASM** (`ResIST`) verifies a static database checksum (`db_sha256`) and runs full-text search entirely in client memory.
+   - For private or high-sensitivity local workflows (`ocr-engine-next`), keep execution strictly local as a native binary and restrict GitHub Actions to read-only CI (`permissions: contents: read`) with automated sovereignty guards.

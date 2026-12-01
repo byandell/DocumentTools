@@ -4007,35 +4007,41 @@ flowchart LR
 <pre class="mermaid mermaid-js">%%{init: {
   &#39;theme&#39;: &#39;default&#39;,
   &#39;themeVariables&#39;: {
-    &#39;fontSize&#39;: &#39;15px&#39;,
+    &#39;fontSize&#39;: &#39;14px&#39;,
     &#39;fontFamily&#39;: &#39;Inter, system-ui, sans-serif&#39;
   },
   &#39;flowchart&#39;: {
-    &#39;rankSpacing&#39;: 32,
-    &#39;nodeSpacing&#39;: 16,
-    &#39;padding&#39;: 10,
+    &#39;rankSpacing&#39;: 34,
+    &#39;nodeSpacing&#39;: 14,
+    &#39;padding&#39;: 8,
     &#39;curve&#39;: &#39;basis&#39;
   }
 }}%%
-flowchart LR
-    Start[&quot;Delivery Goal&quot;] --&gt; Q0{&quot;Web&lt;br/&gt;Deploy?&quot;}
-    Q0 --&gt;|No| Contrast[&quot;&lt;b&gt;Local Native CLI&lt;/b&gt;&lt;br/&gt;ocr-engine-next&lt;br/&gt;Rust + read-only CI guard&quot;]
-    Q0 --&gt;|Yes| Q1{&quot;Build&lt;br/&gt;Step?&quot;}
+flowchart TD
+    Q0{&quot;Publish to&lt;br/&gt;the Web?&quot;}
 
-    Q1 --&gt;|No| ZeroA[&quot;&lt;b&gt;Pattern A: Direct /docs&lt;/b&gt;&lt;br/&gt;TieredSovereignDataFramework&lt;br/&gt;main:/docs&quot;]
-    Q1 --&gt;|No + Isolated| ZeroB[&quot;&lt;b&gt;Pattern A+: Isolated site/&lt;/b&gt;&lt;br/&gt;TERRA&lt;br/&gt;Actions deploy site/&quot;]
+    Q0 --&gt;|No| Contrast[&quot;&lt;b&gt;Local Native CLI&lt;/b&gt;&lt;br/&gt;ocr-engine-next&lt;br/&gt;Rust + read-only CI&quot;]
+    Q0 --&gt;|Yes| Q1{&quot;Build&lt;br/&gt;Toolchain?&quot;}
 
-    Q1 --&gt;|Python| PyB[&quot;&lt;b&gt;Pattern B: Local Python&lt;/b&gt;&lt;br/&gt;climate-curriculum&lt;br/&gt;build.py -&gt; main:/docs&quot;]
-    Q1 --&gt;|Python + CI Gate| PyC[&quot;&lt;b&gt;Pattern C: Gated site/&lt;/b&gt;&lt;br/&gt;atni-task-force&lt;br/&gt;validate_public.py -&gt; site/&quot;]
+    Q1 --&gt;|Zero-Build| GZero{&quot;Publish&lt;br/&gt;Root?&quot;}
+    GZero --&gt;|main:/docs| ZeroA[&quot;&lt;b&gt;Pattern A&lt;/b&gt;&lt;br/&gt;TSDF&lt;br/&gt;Direct /docs&quot;]
+    GZero --&gt;|site/ Actions| ZeroB[&quot;&lt;b&gt;Pattern A+&lt;/b&gt;&lt;br/&gt;TERRA&lt;br/&gt;Isolated site/&quot;]
 
-    Q1 --&gt;|Node / Vite| NodeBase[&quot;&lt;b&gt;Baseline: Cloud CI/CD&lt;/b&gt;&lt;br/&gt;dynamic-drought-module&lt;br/&gt;Actions -&gt; dist/ + verify-live&quot;]
-    Q1 --&gt;|Node + API Keys| NodeD[&quot;&lt;b&gt;Pattern D: Edge Proxy&lt;/b&gt;&lt;br/&gt;policy-sentinel&lt;br/&gt;docs/ + Cloudflare Worker&quot;]
+    Q1 --&gt;|Python| GPy{&quot;Deploy&lt;br/&gt;Target?&quot;}
+    GPy --&gt;|main:/docs| PyB[&quot;&lt;b&gt;Pattern B&lt;/b&gt;&lt;br/&gt;Curriculum&lt;br/&gt;Local Python&quot;]
+    GPy --&gt;|gh-pages| PyBPlus[&quot;&lt;b&gt;Pattern B+&lt;/b&gt;&lt;br/&gt;ResIST&lt;br/&gt;SQLite-WASM&quot;]
+    GPy --&gt;|site/ Actions| PyC[&quot;&lt;b&gt;Pattern C&lt;/b&gt;&lt;br/&gt;Task Force / CATF&lt;br/&gt;Gated site/&quot;]
+
+    Q1 --&gt;|Node / Vite| GNode{&quot;Private&lt;br/&gt;API Keys?&quot;}
+    GNode --&gt;|No| NodeBase[&quot;&lt;b&gt;Baseline&lt;/b&gt;&lt;br/&gt;DDM&lt;br/&gt;Cloud CI -&gt; dist/&quot;]
+    GNode --&gt;|Yes| NodeD[&quot;&lt;b&gt;Pattern D&lt;/b&gt;&lt;br/&gt;Policy Sentinel&lt;br/&gt;Edge Proxy&quot;]
 
     style Contrast fill:#f1f5f9,stroke:#64748b,stroke-width:2px,color:#0f172a
     style ZeroA fill:#e0f2fe,stroke:#0284c7,stroke-width:2px,color:#0f172a
     style ZeroB fill:#e0f2fe,stroke:#0369a1,stroke-width:2px,color:#0f172a
     style PyB fill:#fef3c7,stroke:#d97706,stroke-width:2px,color:#0f172a
-    style PyC fill:#fef3c7,stroke:#b45309,stroke-width:2px,color:#0f172a
+    style PyBPlus fill:#fde68a,stroke:#b45309,stroke-width:2px,color:#0f172a
+    style PyC fill:#fef3c7,stroke:#92400e,stroke-width:2px,color:#0f172a
     style NodeBase fill:#d1fae5,stroke:#059669,stroke-width:2px,color:#0f172a
     style NodeD fill:#eef2ff,stroke:#6366f1,stroke-width:2px,color:#0f172a
 </pre>
@@ -4068,11 +4074,11 @@ flowchart LR
 </ul>
 </div></div>
 </section>
-<section id="local-python-generators-native-vs.-ci-gated" class="slide level2 compact-slide">
-<h2>Local Python Generators: Native vs. CI-Gated</h2>
+<section id="local-python-generators-docs-vs.-gh-pages-sqlite-wasm" class="slide level2 compact-slide">
+<h2>Local Python Generators: <code>/docs</code> vs. <code>gh-pages</code> SQLite-WASM</h2>
 <div class="columns">
 <div class="column" style="width:50%;">
-<h3 id="pattern-b-local-python-generator">Pattern B: Local Python Generator</h3>
+<h3 id="pattern-b-local-python-docs">Pattern B: Local Python → <code>/docs</code></h3>
 <p><strong><a href="https://atniclimate.github.io/climate-curriculum/"><code>climate-curriculum</code></a></strong></p>
 <ul>
 <li><strong>Build</strong>: <code>python source/build.py</code> injects SVG geometry into <code>docs/index.html</code>; <code>tools/print_pdf.py</code> &amp; <code>handout.py</code> generate PDFs/HTML drafts in <code>docs/downloads/</code> (unapproved drafts stay in git-ignored <code>private/</code>).</li>
@@ -4081,13 +4087,34 @@ flowchart LR
 <li><strong>Benefit</strong>: 100% offline-capable for classrooms using browser <code>localStorage</code>.</li>
 </ul>
 </div><div class="column" style="width:50%;">
-<h3 id="pattern-c-gated-isolated-root">Pattern C: Gated Isolated Root</h3>
+<h3 id="pattern-b-local-export-gh-pages">Pattern B+: Local Export → <code>gh-pages</code></h3>
+<p><strong><a href="https://atniclimate.github.io/ResIST/"><code>ResIST</code></a></strong></p>
+<ul>
+<li><strong>Branch Separation</strong>: <code>main</code> holds only Python code &amp; zero-build <code>pages/</code>; raw data stays in git-ignored <code>datapool/</code> (<code>pre-commit</code> hook blocks <code>.db</code> &amp; contacts).</li>
+<li><strong>Offline Build</strong>: <code>build_pages.py</code> (<code>netguard</code>) builds a fresh allow-listed T0 <code>resolutions.db</code> (FTS5 + <code>db_sha256</code> + <code>.nojekyll</code>) into <code>exchange/pages/</code>.</li>
+<li><strong>In-Browser Runtime</strong>: Manual push to <code>gh-pages</code> (no CI); vendored <code>@sqlite.org/sqlite-wasm</code> verifies <code>db_sha256</code> via Web Crypto and runs search &amp; <code>.docx</code> drafting in memory, with opt-in Policy Sentinel Worker lookup.</li>
+</ul>
+</div></div>
+</section>
+<section id="isolated-root-site-ci-gated-vs.-local-gated" class="slide level2 compact-slide">
+<h2>Isolated Root (<code>site/</code>): CI-Gated vs. Local-Gated</h2>
+<div class="columns">
+<div class="column" style="width:50%;">
+<h3 id="pattern-c-ci-gated-isolated-root">Pattern C: CI-Gated Isolated Root</h3>
 <p><strong><a href="https://atniclimate.github.io/atni-task-force/"><code>atni-task-force</code></a></strong></p>
 <ul>
 <li><strong>Build</strong>: <code>scripts/rebuild_all.py</code> compiles open Tier 0 claims, data plates, explorers, and briefing PDFs into <code>site/</code>.</li>
 <li><strong>Leak &amp; Unit Gates</strong>: Local <code>scripts/check_t1_leak.py</code> scans <code>site/</code> against git-ignored Tier 1 folders; <code>.github/workflows/check.yml</code> runs read-only <code>pytest</code> on PRs.</li>
 <li><strong>Deployment</strong>: <code>.github/workflows/pages.yml</code> runs <code>scripts/validate_public.py</code> (Python 3.12 + <code>pymupdf</code>) before <code>actions/deploy-pages</code> publishes <code>path: site</code> (<code>site/.nojekyll</code>).</li>
-<li><strong>Benefit</strong>: Enforces strict sovereign data boundaries before anything reaches public Pages.</li>
+<li><strong>Benefit</strong>: Enforces strict sovereign data boundaries in CI before publication.</li>
+</ul>
+</div><div class="column" style="width:50%;">
+<h3 id="pattern-c-variant-local-gated-site">Pattern C (Variant): Local-Gated <code>site/</code></h3>
+<p><strong><a href="https://atniclimate.github.io/climate-action-taskforce/"><code>climate-action-taskforce</code></a></strong></p>
+<ul>
+<li><strong>Build</strong>: Local Python scripts (<code>prepare_*.py</code>, <code>build_reports.py</code>) generate frozen JSON and PDF/HTML/CSV reports into a buildless ES-module <code>site/</code> (participant &amp; <code>?mode=presenter</code> views).</li>
+<li><strong>Local Gates</strong>: <code>.gitignore</code> excludes <code>work/</code> and raw sources; <code>scripts/validate_public.py</code>, Python/Node tests, and <code>tests/presenter-fit.mjs</code> run locally.</li>
+<li><strong>Deployment</strong>: Thin <code>.github/workflows/pages.yml</code> publishes only <code>path: site</code> (<code>site/.nojekyll</code>) via OIDC; root workspace files return <code>404</code>.</li>
 </ul>
 </div></div>
 </section>
@@ -4155,10 +4182,22 @@ flowchart LR
 <td style="text-align: left;">Local <code>check.py</code> &amp; Playwright <code>probe.js</code>; 100% offline (<code>localStorage</code>)</td>
 </tr>
 <tr class="odd">
-<td style="text-align: left;"><strong>Task Force</strong> <em>(Pattern C)</em></td>
+<td style="text-align: left;"><strong>ResIST</strong> <em>(Pattern B+)</em></td>
+<td style="text-align: left;">Python (<code>build_pages.py</code>, offline <code>netguard</code>)</td>
+<td style="text-align: left;">Staged export → manual <code>gh-pages</code> (<code>.nojekyll</code>)</td>
+<td style="text-align: left;"><code>pre-commit</code> + T0 allow-list + <code>db_sha256</code>; in-browser SQLite-WASM + opt-in Worker</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><strong>Task Force</strong> <em>(Pattern C, CI)</em></td>
 <td style="text-align: left;">Python (<code>rebuild_all.py</code>)</td>
 <td style="text-align: left;">Tracked <code>site/</code> via <code>pages.yml</code> (<code>site/.nojekyll</code>)</td>
-<td style="text-align: left;"><code>validate_public.py</code>, <code>check_t1_leak.py</code>, <code>check.yml</code> (<code>pytest</code>); T0/T1 boundary</td>
+<td style="text-align: left;">CI <code>validate_public.py</code> + <code>check.yml</code>; local <code>check_t1_leak.py</code>; T0/T1 boundary</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><strong>CATF</strong> <em>(Pattern C, Local)</em></td>
+<td style="text-align: left;">Python (<code>prepare_*.py</code>, <code>build_reports.py</code>)</td>
+<td style="text-align: left;">Tracked <code>site/</code> via thin <code>pages.yml</code> (<code>site/.nojekyll</code>)</td>
+<td style="text-align: left;">Local <code>validate_public.py</code> + <code>presenter-fit.mjs</code>; frozen JSON, PDFs &amp; presenter view</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;"><strong>Policy Sentinel</strong> <em>(Pattern D)</em></td>
@@ -4181,10 +4220,10 @@ flowchart LR
 <div class="column" style="width:50%;">
 <h3 id="summary-of-principles">Summary of Principles</h3>
 <ul>
-<li><strong>Right-Size the Pipeline</strong>: Match complexity to need — from zero-build <code>/docs</code> to CI-gated <code>site/</code>, edge workers, or local-only native binaries.</li>
+<li><strong>Right-Size the Pipeline</strong>: Match complexity to need — from zero-build <code>/docs</code>, <code>gh-pages</code> + SQLite-WASM, or <code>site/</code> Actions to edge workers or local-only binaries.</li>
 <li><strong>Local-First &amp; CI Verification</strong>: Fast local feedback loops backed by automated pre-deploy and live release checks.</li>
 <li><strong>Sovereign Stewardship</strong>: Enforce T0/T1 data boundaries, <code>.nojekyll</code> hygiene, and allowlists so sensitive drafts never leak to public CDNs.</li>
-<li><strong>Empirical Release Evidence</strong>: Automated verification of live CDN bytes, request budgets, and accessibility.</li>
+<li><strong>Empirical Release Evidence</strong>: Automated verification of live CDN bytes, checksums, request budgets, and accessibility.</li>
 </ul>
 </div><div class="column" style="width:50%;">
 <h3 id="further-reading">Further Reading</h3>

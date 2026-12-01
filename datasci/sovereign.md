@@ -45,9 +45,11 @@ Three governing rules protect these boundaries:
 2. **Authorized outward movement**: Moving data outward to a more open tier requires a documented decision by the Nation's authorized representatives.
 3. **Most-restrictive inheritance**: Any derived analysis, summary, or export inherits the tier of its most restrictive input.
 
+Across projects, Indigenous Data Sovereignty serves as the overarching theme across four domains — **Data** (CARE, OCAP®, tiers), **Network** (transmission), **Digital** (service jurisdiction), and **Computational** (models and AI/ML) — guided by the principle that *sharing opens a window, not the whole house* and that **public availability does not authorize AI/ML training**.
+
 ---
 
-## How Five Projects Put Sovereignty into Code
+## How Seven Projects Put Sovereignty into Code
 
 ### 1. Dynamic Drought Module (`dynamic-drought-module`) — Live-Fetch & Self-Hosted Slots
 
@@ -80,6 +82,18 @@ Three governing rules protect these boundaries:
 - **Synthetic-only repository**: Only generated synthetic test PDFs are committed to Git, verified by an automated CI sovereignty guard on every change.
 - **Non-inference & local provenance**: Maintains an optional local, hash-chained provenance log (following IEEE 2890-2025) with explicit `known`, `unknown`, `withheld`, or `not_applicable` states — never guessing Indigenous affiliation, Nation relationships, or governance authority from document text.
 
+### 6. ResIST (`ResIST`) — Derived Tiers, Pool Ceilings & Verbatim Integrity
+
+- **Derived, never asserted**: Ignores filenames and strips caller-supplied tier labels; derives tier and quarantine status strictly from SHA-256 manifest membership (failing closed on malformed manifests and defaulting unclassified or convention material to **T3**).
+- **Monotonic propagation & pool ceilings**: Tiers can only rise across linked records (`max_tier`), never silently downgrade, and each local data pool enforces a maximum admissible tier (`pool_max_tier`, defaulting to **T0**) before opening or exporting.
+- **No generative alteration & no corpus leaks**: Data models reject AI-generated text, quote published resolutions verbatim (preserving Tribal spellings), mask contact details, and ensure error messages never quote corpus text.
+
+### 7. Climate Action Task Force (`climate-action-taskforce`) — T0 Governance Guide & Honest Limits
+
+- **Strict T0 scope & governance guide**: Publishes only public-source metadata and derived summaries (zero TEK, sealed records, or private Nation files) while presenting TSDF's four domains and voluntary Tribal adoption directly inside the presentation.
+- **Honest qualification & non-fabrication**: Retains missingness rather than fabricating values — explicitly stating that a public "no-match" never implies a Tribe lacks a plan and that county totals are not Tribal loss estimates.
+- **Zero surveillance**: Generates QR codes locally, avoids analytics or shared submissions, and keeps discussion notes strictly in browser storage or user-downloaded text.
+
 ---
 
 ## Comparison at a Glance
@@ -91,15 +105,17 @@ Three governing rules protect these boundaries:
 | **[`policy-sentinel`](https://atniclimate.github.io/policy-sentinel/)** | T0 public demo + local private boundary | Structural Nation-name masking, zero search logs, browser-local notes | Provenance back to official sources; no false claims |
 | **[`TERRA`](https://atniclimate.github.io/TERRA/)** | T0 public showcase | Root `.gitignore` allowlist, metadata-stripped photos, opt-in embeds | Honest architecture status; zero telemetry |
 | **`ocr-engine-next`** | Local-only (offline native) | Banned network crates, no-egress tests, synthetic-only CI guard, local ledger | Air-gapped custody & non-inference provenance |
+| **[`ResIST`](https://atniclimate.github.io/ResIST/)** | Derived T0–T3 local pool; publish T0 only | SHA-256 manifest derivation, monotonic `max_tier`, `pool_max_tier`, offline `netguard` | Verbatim fidelity; no generative alteration |
+| **[`climate-action-taskforce`](https://atniclimate.github.io/climate-action-taskforce/)** | T0 public presentation | Local `validate_public.py`, `.gitignore` isolation, local QR codes, browser-only notes | Operational TSDF guide & honest data limits |
 
 ---
 
 ## Five Takeaways for Data Scientists
 
-1. **Default closed, open by explicit decision**: Treat unclassified data as restricted until authorized representatives approve release, and carry the strictest tier forward to derived outputs.
+1. **Default closed, open by explicit decision**: Treat unclassified data as restricted until authorized representatives approve release, carry the strictest tier forward to derived outputs, and remember that public availability does not authorize AI/ML training.
 2. **Bring your own data — don't centralize custody**: Build analytical engines and baseline layers that communities can self-host or run locally instead of pooling sovereign data in one central repository.
 3. **Zero tracking is stewardship**: Avoid analytics, cookies, search logs, and map-view logs — *what* a community looks up can be as sensitive as the data itself.
-4. **Never infer identity or authority**: Record explicit provenance and `unknown`/`withheld` states rather than using code or AI to guess Tribal affiliation or governance rights.
-5. **Enforce boundaries in code, not just policy**: Pair governance agreements with technical guardrails — `.gitignore` allowlists, automated leak scanners, offline no-egress tests, and human-logged AI/release gates.
+4. **Never infer identity or fabricate completeness**: Record explicit provenance, missingness, and `unknown`/`withheld` states rather than using code or AI to guess Tribal affiliation or fill data gaps.
+5. **Enforce boundaries in code, not just policy**: Derive tiers from verified manifests rather than filenames, and pair governance agreements with technical guardrails — `.gitignore` allowlists, automated leak scanners, offline no-egress tests, and human-logged AI/release gates.
 
 *See [Data Access](access.md) for how these projects move data on the web, [Deploy a Serverless Interactive Website](../github/serverless.md) for their deployment pipelines, and [byandell/pfGuides](https://github.com/byandell/pfGuides) for detailed notes.*
