@@ -9,7 +9,6 @@ format:
     slide-number: true
     show-slide-number: all
     embed-resources: true
-    scrollable: true
     width: 1280
     height: 720
     margin: 0.04
