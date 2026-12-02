@@ -10,7 +10,8 @@ format:
     slide-number: true
     show-slide-number: all
     embed-resources: true
-    footer: "Share Projects with GitHub"
+    history: false
+    footer: "[← Share Projects with GitHub](../github/) | Document Tools"
     highlight-style: github
 ---
 

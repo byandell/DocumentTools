@@ -9,10 +9,11 @@ format:
     slide-number: true
     show-slide-number: all
     embed-resources: true
+    history: false
     width: 1280
     height: 720
     margin: 0.04
-    footer: "Deploy Serverless Dynamic Drought Module (DDM)"
+    footer: "[← Serverless Guide](../github/serverless.html) | Deploy Serverless Dynamic Drought Module (DDM)"
     highlight-style: github
 mermaid:
   theme: default

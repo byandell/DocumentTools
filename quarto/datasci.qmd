@@ -10,7 +10,8 @@ format:
     slide-number: true
     show-slide-number: all
     embed-resources: true
-    footer: "Data Sciences | Documenting Digital Tools"
+    history: false
+    footer: "[← Data Sciences](../datasci/) | Document Tools"
     highlight-style: github
 resources:
   - "images/trajectories.html"

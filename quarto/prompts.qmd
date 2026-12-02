@@ -10,7 +10,8 @@ format:
     slide-number: true
     show-slide-number: all
     embed-resources: true
-    footer: "Prompt Examples | Documenting and Sharing Workflows"
+    history: false
+    footer: "[← Prompt Examples](../prompts/) | Documenting and Sharing Workflows"
     highlight-style: github
 ---
 
