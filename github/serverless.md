@@ -2,7 +2,7 @@
 title: "Deploy a Serverless Interactive Website"
 parent: "Publish GitHub Pages"
 grand_parent: "Share Projects with GitHub"
-nav_order: 4
+nav_order: 5
 ---
 
 # Deploy a Serverless Interactive Website
@@ -67,29 +67,43 @@ It is written for developers, data scientists, and researchers who may be more f
 A common point of confusion for data scientists and developers coming from R (Shiny) or Python (Streamlit, Flask, Django) is: **how can a complex, interactive mapping tool run on GitHub Pages without a backend server?**
 
 ```mermaid
+%%{init: {'themeVariables': {'fontSize': '13px'}, 'flowchart': {'nodeSpacing': 18, 'rankSpacing': 26, 'padding': 8}}}%%
 flowchart TD
     subgraph Dev["1. Development & Build (Local or CI)"]
-        direction TB
-        Src["Source Code<br/>• TypeScript (src/main.ts, src/layers/, etc.)<br/>• Styles (src/styles/)<br/>• Static Assets (public/data/)"]
-        BuildEngine["Node.js + npm + Vite Bundler<br/>• tsc verifies static types<br/>• Vite bundles & minifies code<br/>• Splits MapLibre & PMTiles chunks"]
-        Dist["Production Bundle (dist/)<br/>• index.html (with SHA stamp)<br/>• Optimized JS & CSS<br/>• Vector tiles & GeoJSON"]
+        direction LR
+        Src["<b>Source Code</b><ul style='margin:3px 0 0;padding-left:14px;text-align:left;white-space:nowrap;'><li>TypeScript (src/)</li><li>Styles &amp; assets (public/)</li></ul>"]
+        BuildEngine["<b>Node.js + npm + Vite</b><ul style='margin:3px 0 0;padding-left:14px;text-align:left;white-space:nowrap;'><li>tsc typecheck &amp; minify</li><li>Split map &amp; tile chunks</li></ul>"]
+        Dist["<b>Production Bundle (dist/)</b><ul style='margin:3px 0 0;padding-left:14px;text-align:left;white-space:nowrap;'><li>Stamped index.html</li><li>JS, CSS, tiles &amp; GeoJSON</li></ul>"]
         Src --> BuildEngine --> Dist
     end
 
     subgraph Hosting["2. GitHub Pages Deployment"]
-        direction TB
-        GHA["GitHub Actions (deploy.yml)<br/>• Checks out commit & runs gate<br/>• Uploads dist/ artifact<br/>• Publishes via actions/deploy-pages"]
-        CDN["GitHub Pages CDN<br/>• Global HTTPS static hosting<br/>• HTTP Range-request support for tiles"]
+        direction LR
+        GHA["<b>GitHub Actions (deploy.yml)</b><ul style='margin:3px 0 0;padding-left:14px;text-align:left;white-space:nowrap;'><li>Run gate &amp; strip sourcemaps</li><li>Publish dist/ to Pages</li></ul>"]
+        CDN["<b>GitHub Pages CDN</b><ul style='margin:3px 0 0;padding-left:14px;text-align:left;white-space:nowrap;'><li>Global HTTPS static host</li><li>HTTP Range tile streaming</li></ul>"]
         GHA --> CDN
     end
 
     subgraph Client["3. Client's Web Browser"]
-        direction TB
-        Browser["Visitor's Web Browser<br/>• Loads HTML, JS, CSS from Pages CDN<br/>• Executes MapLibre GL JS (WebGL / GPU)<br/>• Streams .pmtiles & remote COGs on demand<br/>• Directly queries public APIs (USGS, NIFC, NOAA, BCWS)"]
+        direction LR
+        Render(["<b>Map Rendering (Client GPU)</b><ul style='margin:3px 0 0;padding-left:14px;text-align:left;white-space:nowrap;'><li>Loads static HTML, JS, CSS</li><li>Runs MapLibre GL JS (WebGL)</li></ul>"])
+        Feeds(["<b>Live &amp; Streamed Data</b><ul style='margin:3px 0 0;padding-left:14px;text-align:left;white-space:nowrap;'><li>Streams .pmtiles &amp; remote COGs</li><li>Queries USGS, NIFC, NOAA, BCWS</li></ul>"])
+        Render <--> Feeds
     end
 
-    Dist --> GHA
-    CDN --> Browser
+    Dev ==> Hosting ==> Client
+
+    style Dev fill:#f0f9ff,stroke:#0284c7,stroke-width:1.5px,rx:10,ry:10
+    style Hosting fill:#eef2ff,stroke:#6366f1,stroke-width:1.5px,rx:10,ry:10
+    style Client fill:#ecfdf5,stroke:#059669,stroke-width:1.5px,rx:10,ry:10
+
+    style Src fill:#e0f2fe,stroke:#0284c7,stroke-width:1.5px,color:#0f172a
+    style BuildEngine fill:#e0f2fe,stroke:#0284c7,stroke-width:1.5px,color:#0f172a
+    style Dist fill:#e0f2fe,stroke:#0284c7,stroke-width:1.5px,color:#0f172a
+    style GHA fill:#e0e7ff,stroke:#6366f1,stroke-width:1.5px,color:#0f172a
+    style CDN fill:#e0e7ff,stroke:#6366f1,stroke-width:1.5px,color:#0f172a
+    style Render fill:#d1fae5,stroke:#059669,stroke-width:1.5px,color:#0f172a
+    style Feeds fill:#d1fae5,stroke:#059669,stroke-width:1.5px,color:#0f172a
 ```
 
 ### Key Differences from Server-Driven Apps
@@ -164,43 +178,63 @@ The configuration file for the Vite build tool. Key decisions implemented here:
 The automated deployment pipeline is governed by files in `.github/workflows/`:
 
 ```mermaid
+%%{init: {'themeVariables': {'fontSize': '13px'}, 'flowchart': {'nodeSpacing': 18, 'rankSpacing': 26, 'padding': 8}}}%%
 flowchart TD
-    Push["Push to 'main' Branch<br/>(paths-ignore filters docs-only commits)"] --> Concurrency["Concurrency Gate<br/>group: pages, cancel-in-progress: true"]
-
-    subgraph DeployWorkflow["deploy.yml (GitHub Actions)"]
-        direction TB
-        subgraph BuildJob["Job: build (Gate & Build)"]
-            direction TB
-            Setup["Set up Node.js 24.20.0 (.nvmrc) & npm ci"]
-            Gate["Run 'npm run gate'<br/>• tsc --noEmit (typecheck)<br/>• vite build (outputs dist/)<br/>• Bundle size & activation budget checks<br/>• Contract & unit tests"]
-            Strip["Run 'npm run strip:sourcemaps'<br/>Removes debug source maps"]
-            UploadArtifact["actions/upload-pages-artifact<br/>Packages dist/ for Pages"]
-            Setup --> Gate --> Strip --> UploadArtifact
-        end
-
-        subgraph BrowserJob["Job: browser (Advisory)"]
-            direction TB
-            Playwright["Playwright Browser Suite<br/>• 8 parallel shards<br/>• Non-blocking (advisory on main)<br/>• Reports failures to GitHub Issue"]
-        end
-
-        subgraph DeployJob["Job: deploy (Publish to Pages)"]
-            direction TB
-            HeadCheck["Confirm commit is still HEAD of main"]
-            DeployPages["actions/deploy-pages<br/>• Writes to GitHub Pages CDN<br/>• Automatic 30s retry on transient error"]
-            HeadCheck --> DeployPages
-        end
-
-        BuildJob -->|needs: build| DeployJob
-        BuildJob -.->|parallel advisory| BrowserJob
+    subgraph Trigger["1. Trigger (deploy.yml)"]
+        direction LR
+        Push(["<b>Push to main</b><ul style='margin:3px 0 0;padding-left:14px;text-align:left;white-space:nowrap;'><li>paths-ignore skips docs-only commits</li></ul>"])
+        Concurrency["<b>Concurrency Gate</b><ul style='margin:3px 0 0;padding-left:14px;text-align:left;white-space:nowrap;'><li>group: pages (cancel-in-progress)</li></ul>"]
+        Push --> Concurrency
     end
 
-    subgraph VerifyWorkflow["verify-live.yml (Post-Deploy Proof)"]
-        direction TB
-        LiveProof["Probe Live Site<br/>• Verify live SHA & nonce match commit<br/>• Validate PMTiles byte-range requests<br/>• Run live browser smoke tests<br/>• File divergence issue if checks fail"]
+    subgraph BuildJob["2. Build Job (deploy.yml)"]
+        direction LR
+        Setup["<b>Node 24.20.0 + npm ci</b><ul style='margin:3px 0 0;padding-left:14px;text-align:left;white-space:nowrap;'><li>Pinned via .nvmrc</li><li>Clean lockfile install</li></ul>"]
+        Gate["<b>npm run gate</b><ul style='margin:3px 0 0;padding-left:14px;text-align:left;white-space:nowrap;'><li>tsc &amp; vite build (dist/)</li><li>Budgets &amp; contract tests</li></ul>"]
+        Package["<b>Strip &amp; Upload</b><ul style='margin:3px 0 0;padding-left:14px;text-align:left;white-space:nowrap;'><li>npm run strip:sourcemaps</li><li>upload-pages-artifact</li></ul>"]
+        Setup --> Gate --> Package
     end
 
-    Concurrency --> BuildJob
-    DeployJob -->|workflow_run on success| VerifyWorkflow
+    subgraph BrowserJob["3b. Advisory Tests"]
+        direction LR
+        Playwright["<b>Playwright Suite</b><ul style='margin:3px 0 0;padding-left:14px;text-align:left;white-space:nowrap;'><li>8 parallel shards (non-blocking)</li><li>Reports failures to GitHub Issue</li></ul>"]
+    end
+
+    subgraph DeployJob["3a. Deploy Job"]
+        direction LR
+        HeadCheck["<b>HEAD Check</b><ul style='margin:3px 0 0;padding-left:14px;text-align:left;white-space:nowrap;'><li>Confirms latest main</li></ul>"]
+        DeployPages["<b>actions/deploy-pages</b><ul style='margin:3px 0 0;padding-left:14px;text-align:left;white-space:nowrap;'><li>Writes dist/ to Pages CDN</li><li>30s retry on transient error</li></ul>"]
+        HeadCheck --> DeployPages
+    end
+
+    subgraph VerifyWorkflow["4. Live Proof (verify-live.yml)"]
+        direction LR
+        Probe(["<b>Live Site Probe</b><ul style='margin:3px 0 0;padding-left:14px;text-align:left;white-space:nowrap;'><li>Matches live SHA &amp; nonce</li><li>Checks PMTiles HTTP Range</li></ul>"])
+        Smoke(["<b>Live Smoke &amp; Triage</b><ul style='margin:3px 0 0;padding-left:14px;text-align:left;white-space:nowrap;'><li>Headless browser smoke tests</li><li>Files issue on divergence</li></ul>"])
+        Probe --> Smoke
+    end
+
+    Trigger ==> BuildJob
+    BuildJob -.->|parallel advisory| BrowserJob
+    BuildJob ==>|needs: build| DeployJob
+    DeployJob ==>|workflow_run on success| VerifyWorkflow
+
+    style Trigger fill:#f8fafc,stroke:#64748b,stroke-width:1.5px,rx:10,ry:10
+    style BuildJob fill:#f0f9ff,stroke:#0284c7,stroke-width:1.5px,rx:10,ry:10
+    style DeployJob fill:#eef2ff,stroke:#6366f1,stroke-width:1.5px,rx:10,ry:10
+    style BrowserJob fill:#fffbeb,stroke:#d97706,stroke-width:1.5px,rx:10,ry:10
+    style VerifyWorkflow fill:#ecfdf5,stroke:#059669,stroke-width:1.5px,rx:10,ry:10
+
+    style Push fill:#f1f5f9,stroke:#64748b,stroke-width:1.5px,color:#0f172a
+    style Concurrency fill:#f1f5f9,stroke:#64748b,stroke-width:1.5px,color:#0f172a
+    style Setup fill:#e0f2fe,stroke:#0284c7,stroke-width:1.5px,color:#0f172a
+    style Gate fill:#e0f2fe,stroke:#0284c7,stroke-width:1.5px,color:#0f172a
+    style Package fill:#e0f2fe,stroke:#0284c7,stroke-width:1.5px,color:#0f172a
+    style HeadCheck fill:#e0e7ff,stroke:#6366f1,stroke-width:1.5px,color:#0f172a
+    style DeployPages fill:#e0e7ff,stroke:#6366f1,stroke-width:1.5px,color:#0f172a
+    style Playwright fill:#fef3c7,stroke:#d97706,stroke-width:1.5px,color:#0f172a
+    style Probe fill:#d1fae5,stroke:#059669,stroke-width:1.5px,color:#0f172a
+    style Smoke fill:#d1fae5,stroke:#059669,stroke-width:1.5px,color:#0f172a
 ```
 
 ### Detailed Breakdown of Workflow Files

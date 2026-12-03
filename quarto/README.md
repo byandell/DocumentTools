@@ -8,6 +8,12 @@ permalink: /quarto/
 
 # Quarto Slides & References
 
+- [Slides](#slides)
+- [Quarto RealJS Slide Navigation](#quarto-realjs-slide-navigation)
+- [Quarto References](#quarto-references)
+- Additional Pages
+  - [Draw Mermaid Diagrams](./github/mermaid.md)
+
 ## Slides
 
 - [R Language](./R.html) ([source](https://github.com/byandell/DocumentTools/blob/main/quarto/R.qmd))

@@ -18,6 +18,7 @@ permalink: /github/
     - [Deploy with GitHub Actions](actions.md)
     - [Shinylive Performance Tradeoffs](shinylive.md)
     - [Use `pkgdown` to Auto-Build GitHub Website](pkgdown.md)
+    - [Draw Mermaid Diagrams](mermaid.md)
     - [Deploy a Serverless Interactive Website](serverless.md)
   - [Version GitHub Docs](version.md)
   - [Access Data](../datasci/access.md)
