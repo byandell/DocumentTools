@@ -339,6 +339,8 @@ flowchart TD
     Q4 -->|Yes: Gated Federal APIs| PatternD["Pattern D: Hybrid Edge Proxy<br/>(policy-sentinel)<br/>• Vite bundles into docs/ + SHA-256 shards<br/>• Cloudflare Worker proxies APIs"]
 ```
 
+See the [detailed architecture slides](https://byandell.github.io/DocumentTools/quarto/serverless.html#/choosing-a-serverless-deployment-pattern) for another flowchart of these decisions.
+
 ### Pattern A: Zero-Build Direct Static Authoring (`TieredSovereignDataFramework`)
 
 - **Reference**: [TieredSovereignDataFramework](https://atniclimate.github.io/TieredSovereignDataFramework/)
