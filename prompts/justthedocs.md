@@ -142,3 +142,5 @@ graph TD
     C --> D[SVG Diagram Output]
 ```
 
+For local previewing, styling tips, and Quarto/`pkgdown` setup, see [Draw Mermaid Diagrams](../github/mermaid.md).
+

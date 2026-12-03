@@ -3,12 +3,91 @@ title: "Draw Mermaid Diagrams"
 parent: "Publish GitHub Pages"
 grand_parent: "Share Projects with GitHub"
 nav_order: 6
----  
+---
 
 # Draw Mermaid Diagrams
 
-Mermaid diagrams are an easy way to embed diagrams in markdown,
-Quarto presentations and web pages.
+Mermaid diagrams let you embed flowcharts, sequence diagrams, and architecture trees directly in Markdown, Quarto presentations, and R `pkgdown` websites as text that versions cleanly in Git.
+
+- [Enabling Mermaid by Platform](#enabling-mermaid-by-platform)
+- [Layout, Styling & Troubleshooting Hints](#layout-styling--troubleshooting-hints)
+- [Preview Mermaid](#preview-mermaid)
+- [Mermaid Diagrams in This Repository](#mermaid-diagrams-in-this-repository)
+- [References](#references)
+
+---
+
+## Enabling Mermaid by Platform
+
+### Jekyll / Just-the-Docs (GitHub Pages)
+
+Enable Mermaid in the root [`_config.yml`](../_config.yml) (see [Configure Just-the-Docs](../prompts/justthedocs.md#4-enabling-mermaid-diagrams)):
+
+```yaml
+mermaid:
+  version: "10.9.1"
+```
+
+Once enabled, standard Markdown ```` ```mermaid ```` code blocks render automatically as responsive SVG diagrams.
+
+### Quarto & RevealJS Presentations
+
+Quarto supports Mermaid natively via `{mermaid}` executable chunks (```` ```{mermaid} ````) and frontmatter theme control (e.g., `mermaid: theme: default` in [quarto/serverless.qmd](../quarto/serverless.qmd)).
+
+When using a custom RevealJS SCSS theme like [`quarto/custom.scss`](../quarto/custom.scss), add four targeted rules so RevealJS code-block styles do not shrink or clip Mermaid diagrams:
+
+1. **Exclude Mermaid from `<pre>` code-block styling**: Scope code-block borders/backgrounds to `pre:not(.mermaid)` and reset `pre.mermaid` to `width: 100%; background: transparent; border: none; box-shadow: none; padding: 0;`.
+2. **Scale SVGs to the slide canvas**: Set `.mermaid svg { width: 100% !important; max-width: 100% !important; height: auto !important; max-height: 610px !important; }`.
+3. **Prevent vertical text clipping**: Set `line-height: 1.25 !important; text-align: left !important;` on `.mermaid .node foreignObject div` so RevealJS's taller default line height does not push multi-line text out of Mermaid boxes.
+4. **Keep subgraph titles visible**: Set `overflow: visible !important;` on `.mermaid .cluster foreignObject` and `.cluster-label foreignObject`.
+
+### `pkgdown` R Package Sites
+
+Because `pkgdown` builds static HTML into `docs/` and disables Jekyll (`docs/.nojekyll`), Jekyll `_config.yml` Mermaid settings have **no effect**. `pkgdown` compiles ```` ```mermaid ```` blocks in `.Rmd` vignettes into `<pre class="mermaid"><code>...</code></pre>`, which appear as plain text unless Mermaid.js is injected via `_pkgdown.yml` (see [Use `pkgdown` to Auto-Build GitHub Website](pkgdown.md#c-mermaid-diagram-rendering-in-vignettes--articles)):
+
+```yaml
+template:
+  bootstrap: 5
+  includes:
+    in_header: |
+      <script src="https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.min.js"></script>
+      <style>
+        pre.mermaid {
+          background: transparent !important;
+          border: none !important;
+          box-shadow: none !important;
+          text-align: center;
+        }
+      </style>
+      <script>
+        document.addEventListener("DOMContentLoaded", function() {
+          document.querySelectorAll("pre.mermaid").forEach(function(el) {
+            var code = el.querySelector("code");
+            if (code) {
+              el.textContent = code.textContent;
+            }
+          });
+          mermaid.initialize({ startOnLoad: true });
+        });
+      </script>
+```
+
+---
+
+## Layout, Styling & Troubleshooting Hints
+
+- **Horizontal subblocks inside vertical flows**: To stack horizontal stages vertically in a `flowchart TD`, put `direction LR` inside each `subgraph` and connect **subgraph-to-subgraph** (`Dev ==> Hosting ==> Client`) rather than inner-node-to-inner-node (direct inner-node edges can cause Mermaid's dagre layout engine to collapse horizontal subgraphs back to vertical).
+- **Tight bullet lists & zero line wrapping**: Browser defaults give `<ul>` a 40px left indent and tall margins. Use compact inline styling and a `%%{init}%%` block:
+  ```text
+  %%{init: {'themeVariables': {'fontSize': '13px'}, 'flowchart': {'nodeSpacing': 18, 'rankSpacing': 26, 'padding': 8}}}%%
+  ```
+  and on lists inside nodes:
+  `<ul style='margin:3px 0 0;padding-left:14px;text-align:left;white-space:nowrap;'><li>...</li></ul>`
+- **Match diagram shape to 16:9 slides**: Use `flowchart LR` for linear pipelines on widescreen RevealJS slides, or `flowchart TD` with wide stadium-pill decision nodes (`(["..."])`) and staggered `-->` / `--->` leaf ranks so wide decision trees do not crowd a single row.
+- **When not to use Mermaid on slides**: For complex conceptual overviews or multi-part hypotheses in RevealJS, prefer responsive 2×2 callout grids (`::: {.columns}`) or `.stat-card` layouts over tall Mermaid flowcharts to prevent browser clipping and hidden-slide SVG rendering collisions (see [Quarto & Presentation Prompts](../prompts/presentation_prompts.md#prompts-and-refinements)).
+- **Light-mode palette & syntax safety**: Use soft pastel fills (e.g., `#e0f2fe`, `#eef2ff`, `#fef3c7`, `#d1fae5`) with matching strokes and dark slate text (`#0f172a`). Always quote node labels containing parentheses, brackets, or colons (e.g., `id["Label (Extra Info)"]`).
+
+---
 
 ## Preview Mermaid
 
@@ -16,10 +95,10 @@ The three easiest ways to preview Mermaid diagrams locally:
 
 1. **Right in your editor (fastest for `.md` files)**
    - Install the **Markdown Preview Mermaid Support** extension (`bierner.markdown-mermaid`) in VS Code / Antigravity.
-   - Open [github/serverless.md](file:///Users/brianyandell/Documents/GitHub/DocumentTools/github/serverless.md) and press `Cmd + K V` (side-by-side preview) or `Cmd + Shift + V` — Mermaid blocks render live as you edit.
+   - Open a Markdown file (such as [github/serverless.md](serverless.md)) and press `Cmd + K V` (side-by-side preview) or `Cmd + Shift + V` — Mermaid blocks render live as you edit.
 
 2. **Exact GitHub Pages / Quarto preview (best for checking final width & styling)**
-   - **Jekyll `.md` pages** (uses Mermaid v10.9.1 from [_config.yml](file:///Users/brianyandell/Documents/GitHub/DocumentTools/_config.yml)):
+   - **Jekyll `.md` pages** (uses Mermaid v10.9.1 from [`_config.yml`](../_config.yml)):
 
      ```bash
      bundle exec jekyll serve
@@ -36,6 +115,39 @@ The three easiest ways to preview Mermaid diagrams locally:
 
 3. **Zero-install web sandbox**
    - Paste any Mermaid block into [mermaid.live](https://mermaid.live) for instant rendering, zoom/pan, and SVG/PNG export.
+
+---
+
+## Mermaid Diagrams in This Repository
+
+All 22 Mermaid diagrams currently in this repository, organized by main folder:
+
+| Section | Document | Diagram / Section |
+| :--- | :--- | :--- |
+| **Root** | [`DEVELOPER.md`](../DEVELOPER.md) | [Architecture & Rendering Pipeline](../DEVELOPER.html#architecture--rendering-pipeline) |
+| **`datasci/`** | [`datasci/access.md`](../datasci/access.md) | [Five-Pattern Data Access Spectrum](../datasci/access.html#access-data) |
+| **`datasci/`** | [`datasci/sovereign.md`](../datasci/sovereign.md) | [The Tiered Sovereign Data Framework (TSDF)](../datasci/sovereign.html#the-tiered-sovereign-data-framework-tsdf) |
+| **`github/`** | [`github/actions.md`](actions.md) | [Workflow Architecture](actions.html#workflow-architecture) |
+| **`github/`** | [`github/pkgdown.md`](pkgdown.md) | [Usage in R Markdown Vignettes (`vignettes/*.Rmd`)](pkgdown.html#usage-in-r-markdown-vignettes-vignettesrmd) |
+| **`github/`** | [`github/serverless.md`](serverless.md) | [Simplified Serverless Architecture Overview](serverless.html#deploy-a-serverless-interactive-website) |
+| **`github/`** | [`github/serverless.md`](serverless.md) | [1. High-Level Architecture: How It Works Without a Backend](serverless.html#1-high-level-architecture-how-it-works-without-a-backend) |
+| **`github/`** | [`github/serverless.md`](serverless.md) | [4. How the GitHub Actions Pipeline Deploys to GitHub Pages](serverless.html#4-how-the-github-actions-pipeline-deploys-to-github-pages) |
+| **`github/`** | [`github/serverless.md`](serverless.md) | [7. Architectural Variations Across Projects](serverless.html#7-architectural-variations-across-projects) |
+| **`prompts/`** | [`prompts/debouncer.md`](../prompts/debouncer.md) | [The Problem: Anatomy of the Plotly Legend Race Condition](../prompts/debouncer.html#the-problem-anatomy-of-the-plotly-legend-race-condition) |
+| **`prompts/`** | [`prompts/debouncer.md`](../prompts/debouncer.md) | [What Actually Happened (Plotly Event Stream)](../prompts/debouncer.html#what-actually-happened-plotly-event-stream) |
+| **`prompts/`** | [`prompts/debouncer.md`](../prompts/debouncer.md) | [The Complete Solution Architecture](../prompts/debouncer.html#the-complete-solution-architecture) |
+| **`prompts/`** | [`prompts/justthedocs.md`](../prompts/justthedocs.md) | [4. Enabling Mermaid Diagrams](../prompts/justthedocs.html#4-enabling-mermaid-diagrams) |
+| **`prompts/`** | [`prompts/move_repo.md`](../prompts/move_repo.md) | [2. Core Architecture: The Single Source of Truth](../prompts/move_repo.html#2-core-architecture-the-single-source-of-truth) |
+| **`prompts/`** | [`prompts/move_repo.md`](../prompts/move_repo.md) | [7. Preserving Legacy URLs: The Redirect Stub Repository Pattern](../prompts/move_repo.html#7-preserving-legacy-urls-the-redirect-stub-repository-pattern) |
+| **`prompts/`** | [`prompts/refactor.md`](../prompts/refactor.md) | [3. Phased Implementation Architecture](../prompts/refactor.html#3-phased-implementation-architecture) |
+| **`quarto/`** | [`quarto/serverless.qmd`](../quarto/serverless.qmd) | [High-Level System Architecture](../quarto/serverless.html#/high-level-system-architecture) |
+| **`quarto/`** | [`quarto/serverless.qmd`](../quarto/serverless.qmd) | [GitHub Actions Deployment Pipeline](../quarto/serverless.html#/github-actions-deployment-pipeline) |
+| **`quarto/`** | [`quarto/serverless.qmd`](../quarto/serverless.qmd) | [Choosing a Serverless Deployment Pattern](../quarto/serverless.html#/choosing-a-serverless-deployment-pattern) |
+| **`shiny/`** | [`shiny/foundrShiny.md`](../shiny/foundrShiny.md) | [High-Level Architecture & Reactivity Flow](../shiny/foundrShiny.html#high-level-architecture--reactivity-flow) |
+| **`shiny/`** | [`shiny/geyser.md`](../shiny/geyser.md) | [Progressive Modularization Flow](../shiny/geyser.html#progressive-modularization-flow) |
+| **`shiny/`** | [`shiny/qtl2shiny.md`](../shiny/qtl2shiny.md) | [Module Communication & Data Flow](../shiny/qtl2shiny.html#module-communication--data-flow) |
+
+---
 
 ## References
 

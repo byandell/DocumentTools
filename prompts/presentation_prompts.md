@@ -23,7 +23,7 @@ This workflow transforms existing documentation, PDF publications, or markdown n
 **Production-Grade Refinement Directives:**
 - **Typography & Back-Quoted Strings**: Calibrate inline monospace elements (`code:not(pre code)`) to `0.88em` with baseline alignment and inherited line height across paragraphs, list items, tables, and spans to match adjacent sans-serif font size without distorting vertical rhythm.
 - **Figure Asset Sourcing**: Link directly to official CDN or publication URLs for high-resolution figures when available; Quarto dynamically base64-encodes them into the self-contained deck, avoiding large local binary files in version control.
-- **Layout Architecture & Collision Prevention**: For complex conceptual overviews or multi-part hypotheses, use responsive 2×2 callout grids (`::: {.columns}`) or statistical cards (`.stat-card`) rather than tall SVG/Mermaid flowcharts to prevent browser clipping and hidden slide rendering collisions.
+- **Layout Architecture & Collision Prevention**: For complex conceptual overviews or multi-part hypotheses, use responsive 2×2 callout grids (`::: {.columns}`) or statistical cards (`.stat-card`) rather than tall SVG/Mermaid flowcharts to prevent browser clipping and hidden slide rendering collisions (see [Draw Mermaid Diagrams](../github/mermaid.md) for RevealJS Mermaid sizing and styling hints).
 - **Slide Navigation & Overview**: Configure 16:9 widescreen slides with progress bars, slide numbers, and matrix overview mode (`O` key).
 
 ### Key Configurations & Structure

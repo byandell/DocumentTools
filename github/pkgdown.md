@@ -128,36 +128,7 @@ To connect `pkgdown` and Quarto Shinylive galleries seamlessly:
 
 ### C. Mermaid Diagram Rendering in Vignettes & Articles
 
-`pkgdown` compiles ````mermaid` code blocks in `.Rmd` vignettes into `<pre class="mermaid"><code>...</code></pre>`. Because`pkgdown` does not natively load Mermaid.js, browser visitors will see plain text code blocks unless the library is explicitly injected into the HTML template.
-
-To enable automatic Mermaid rendering across all articles, add `in_header` script and CSS overrides to `_pkgdown.yml`:
-
-```yaml
-template:
-  bootstrap: 5
-  includes:
-    in_header: |
-      <script src="https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.min.js"></script>
-      <style>
-        pre.mermaid {
-          background: transparent !important;
-          border: none !important;
-          box-shadow: none !important;
-          text-align: center;
-        }
-      </style>
-      <script>
-        document.addEventListener("DOMContentLoaded", function() {
-          document.querySelectorAll("pre.mermaid").forEach(function(el) {
-            var code = el.querySelector("code");
-            if (code) {
-              el.textContent = code.textContent;
-            }
-          });
-          mermaid.initialize({ startOnLoad: true });
-        });
-      </script>
-```
+`pkgdown` compiles ````mermaid` code blocks in `.Rmd` vignettes into `<pre class="mermaid"><code>...</code></pre>` without loading Mermaid.js automatically. See [Draw Mermaid Diagrams (`pkgdown` R Package Sites)](mermaid.md#pkgdown-r-package-sites) for the full `_pkgdown.yml` `template: includes: in_header:` script and CSS snippet.
 
 #### Usage in R Markdown Vignettes (`vignettes/*.Rmd`)
 
@@ -272,7 +243,7 @@ In source `.Rmd` or `.qmd` files within subdirectories, format relative links to
 
 ### Mermaid Diagrams Not Displaying in `vignettes/`
 
-Because `pkgdown` builds static HTML into `docs/` and disables Jekyll (`touch docs/.nojekyll`), Jekyll `_config.yml` settings (such as `mermaid: version: "..."`) have **no effect**. Mermaid JS must be loaded via `template: includes: in_header:` in `_pkgdown.yml`.
+Because `pkgdown` builds static HTML into `docs/` and disables Jekyll (`touch docs/.nojekyll`), Jekyll `_config.yml` settings (such as `mermaid: version: "..."`) have **no effect**. Mermaid JS must be loaded via `template: includes: in_header:` in `_pkgdown.yml` (see [Draw Mermaid Diagrams](mermaid.md#pkgdown-r-package-sites)).
 
 ---
 
