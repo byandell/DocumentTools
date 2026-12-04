@@ -23,6 +23,9 @@ and [Deploy with GitHub Actions](actions.md) to automate tasks.
 - [Public Preview a GitHub Profile](#public-preview-a-github-profile)
 - [GitHub References](#github-references)
 - Additional Pages
+  - [Collaborate with GitHub Organizations](org.md)
+  - [Use Codespaces within GitHub](codespace.md)
+  - [Publish GitHub Pages](pages.md)
   - [Version GitHub Docs](version.md)
   - [Prompt Examples](../prompts/)
     - [Create Developer Guides (Blueprint)](../prompts/devel_guide.md)

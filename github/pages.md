@@ -30,10 +30,10 @@ more detailed guides and tutorials.
 - Additional Pages
   - [Embed Objects in GitHub Pages](embed.md)
   - [Deploy with GitHub Actions](actions.md)
+  - [Publish Quarto Dashboard](quartolive.md)
   - [Use `pkgdown` to Auto-Build GitHub Website](pkgdown.md)
-  - [Draw Mermaid Diagrams](mermaid.md)
   - [Deploy a Serverless Interactive Website](serverless.md)
-  - [Shinylive Performance Tradeoffs](shinylive.md)
+  - [Draw Mermaid Diagrams](mermaid.md)
 
 ## My GitHub Pages
 
