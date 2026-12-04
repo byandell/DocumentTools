@@ -8,33 +8,27 @@ permalink: /github/
 
 # Share Projects with GitHub
 
+[GitHub](https://github.com/) is a great tool to organize and share digital projects stored as repositories (repos).
+While [Git](https://git-scm.com/) and GitHub were originally focused on code, they have now expanded to a variety of uses
+and capabilities.
+[Publish GitHub Pages](pages.md) to share projects as websites,
+[Access Data](../datasci/access.md),
+[Draw Mermaid Diagrams](mermaid.md),
+and [Deploy with GitHub Actions](actions.md) to automate tasks.
+[Collaborate with GitHub Organizations](org.md) to coordinate sharing across a collective.
+[Use Codespaces within GitHub](codespace.md) to create and share cloud based development environments.
+
 - [View GitHub Slides](https://byandell.github.io/DocumentTools/quarto/github.html)
-- [General GitHub and Git Information](#general-github-and-git-information)
 - [Connect with GitHub](#connect-with-github)
+- [Public Preview a GitHub Profile](#public-preview-a-github-profile)
+- [GitHub References](#github-references)
 - Additional Pages
-  - [Collaborate with GitHub Organizations](org.md)
-  - [Use CodeSpaces within GitHub](codespace.md)
-  - [Publish GitHub Pages](pages.md)
-    - [Deploy with GitHub Actions](actions.md)
-    - [Shinylive Performance Tradeoffs](shinylive.md)
-    - [Use `pkgdown` to Auto-Build GitHub Website](pkgdown.md)
-    - [Draw Mermaid Diagrams](mermaid.md)
-    - [Deploy a Serverless Interactive Website](serverless.md)
   - [Version GitHub Docs](version.md)
-  - [Access Data](../datasci/access.md)
   - [Prompt Examples](../prompts/)
     - [Create Developer Guides (Blueprint)](../prompts/devel_guide.md)
       - [Create Developer Guide to `qtl2shiny` (Reference Case Study)](../prompts/devel_guide_qtl2shiny.md)
     - [Create Shiny App Gallery](../prompts/gallery.md)
     - [Version GitHub Docs Prompt](../prompts/github.md)
-
-## General GitHub and Git Information
-
-- [GitHub Links (UW-Madison-DataScience)](https://github.com/UW-Madison-DataScience/R_for_data_sciences/blob/master/organize/github.md)
-- [Get started with GitHub (Happy Git with R)](https://happygitwithr.com/usage-intro#usage-intro)
-- [Git and GitHub Troubleshooting](https://happygitwithr.com/troubleshooting)
-- [Install Git for Windows (Git-SCM)](https://git-scm.com/install/windows)
-- [Install Git (Git Guides)](https://github.com/git-guides/install-git)
 
 ## Connect with GitHub
 
@@ -68,3 +62,33 @@ renv::record("github_user/package_name")
 - [Manage dependencies with renv](https://www.r-bloggers.com/2021/03/new-on-techguides-manage-dependencies-with-renv/)
 - [Using renv with Posit Connect](https://pkgs.rstudio.com/renv/articles/rsconnect.html)
 - [R Package Management](https://docs.posit.co/connect/admin/r/package-management/)
+
+## Public Preview a GitHub Profile
+
+To preview how others see your GitHub profile, open your profile URL in an incognito/private browser window (since GitHub does not have a built-in "View as Public" toggle for personal accounts, unlike organization pages).
+If your profile is currently hidden and you want to make it visible to everyone.
+
+- Preview Your Profile as a Visitor
+  - Open an Incognito/Private Window. Open a private tab in your browser (`New Incognito Window`) or log out of your GitHub account.
+  - Go to Your Profile URL. Navigate to `https://github.com/[YOUR_USER_NAME]`.
+  - Check visible details. Everything displayed on this page—-such as your bio, pinned repositories, profile README, and contribution graph (unless your profile is set to private)--is what the public sees.
+- Change Your Profile from Private to Public (if desired)
+  - Open `Settings`. Click your profile picture in the top-right corner of GitHub and select `Settings`.
+  - Go to `Public Profile`. In the left sidebar, click `Public profile` (this is usually the default tab).
+  - Uncheck `Private Profile`. Scroll down to the `Contributions & Activity` section and uncheck `Make profile private and hide activity`.
+  - Save Changes. Click `Update preferences`.
+
+(Note: Making your profile public only reveals your activity feed, contribution graph, and follower counts. Any private repositories you own will remain completely hidden unless you manually change their individual visibility to public.)
+
+## GitHub References
+
+- [What is GitHub? (Coursera)](https://www.coursera.org/articles/what-is-github)
+- [Get started with GitHub (Happy Git with R)](https://happygitwithr.com/usage-intro#usage-intro)
+- [Git and GitHub Troubleshooting](https://happygitwithr.com/troubleshooting)
+- [Install Git for Windows (Git-SCM)](https://git-scm.com/install/windows)
+- [Install Git (Git Guides)](https://github.com/git-guides/install-git)
+- GitHub Profile
+  - [About Your Profile](https://docs.github.com/articles/about-your-profile)
+  - [Setting Your Profile to Private](https://docs.github.com/en/account-and-profile/how-tos/profile-customization/setting-your-profile-to-private)
+  - [Sharing Your Activity Publicly](https://docs.github.com/articles/sharing-your-activity-publicly)
+  - [Making your profile private](https://docs.github.com/en/account-and-profile/how-tos/profile-customization/setting-your-profile-to-private)

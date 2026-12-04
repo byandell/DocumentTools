@@ -29,8 +29,11 @@ more detailed guides and tutorials.
 - [GitHub Pages References](#github-pages-references)
 - Additional Pages
   - [Embed Objects in GitHub Pages](embed.md)
-  - [Automate with GitHub Actions](actions.md)
-  - [Build and Launch a Serverless Interactive Website](serverless.md)
+  - [Deploy with GitHub Actions](actions.md)
+  - [Use `pkgdown` to Auto-Build GitHub Website](pkgdown.md)
+  - [Draw Mermaid Diagrams](mermaid.md)
+  - [Deploy a Serverless Interactive Website](serverless.md)
+  - [Shinylive Performance Tradeoffs](shinylive.md)
 
 ## My GitHub Pages
 

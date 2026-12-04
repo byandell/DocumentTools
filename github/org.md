@@ -6,11 +6,6 @@ nav_order: 1
 
 # Collaborate with GitHub Organizations
 
-- [References](#references)
-- [My GitHub Organizations](#my-github-organizations)
-- [Organization Profile README](#organization-profile-readme)
-- [Organization Authorization (OAuth)](#organization-authorization-oauth)
-
 A GitHub organization allows a team (or an individual like me)
 to collaborate on related repositories.
 The organization `owner`(s) manage `member`(s) and repositories (repos).
@@ -18,13 +13,15 @@ Each repo can be `public` or `private`, and members can have one of 5 `permissio
 with increasing level of control/danger: read, triage, write, maintain or admin.
 Organization and repo membership are managed, respectively,
 with the `Settings` menu in the upper right-hand corner.
+The [GitHub Organizations References](#github-organizations-references) on GitHub are quite good;
+here I include some things that I have encountered as well as a history of
+[My GitHub Organizations](#my-github-organizations).
 
-## References
-
-- [How to Create a GitHub Organization From Scratch (GeeksforGeeks)](https://www.geeksforgeeks.org/git/how-to-create-github-organization-from-scratch/)
-- [What Are GitHub Organizations and Should You Use One? (How-To Geek)](https://www.howtogeek.com/devops/what-are-github-organizations-and-should-you-use-one/)
-- [GitHub Organizations and Teams Documentation (GitHub)](https://docs.github.com/organizations)
-- [Managing an organization (git-scm.com)](https://git-scm.com/book/en/v2/GitHub-Managing-an-organization.html)
+- [My GitHub Organizations](#my-github-organizations)
+- [Organization Profile README](#organization-profile-readme)
+- [Move a GitHub User Account to an Organization](#move-a-github-user-account-to-an-organization)
+- [Organization Authorization (OAuth)](#organization-authorization-oauth)
+- [GitHub Organizations References](#github-organizations-references)
 
 ## My GitHub Organizations
 
@@ -117,3 +114,43 @@ Switching `origin` to SSH `git@github.com:byandell-sysgen/qtlnet.git` bypasses O
 1. Click your **profile avatar** (top-right corner of GitHub) → **Settings**.
 2. In the left sidebar under **Integrations**, click **Applications** → open the **Authorized OAuth Apps** tab.
 3. Click your IDE's OAuth app (e.g., **Visual Studio Code** / **GitHub for VS Code**) → under **Organization access**, click **Grant** next to `byandell-sysgen`.
+
+## Move a GitHub User Account to an Organization
+
+GitHub deprecated the direct conversion of personal user accounts into organizations on January 12, 2026. Instead, you must keep your personal account and use GitHub's Move work flow to migrate your repositories into a new or existing organization.
+
+### 1. Keep Your Original Username (Optional)
+
+If you want your new organization to have your current personal username, free up the handle first:
+
+- Go to your **Settings > Account**.
+- Change your personal account username to something else. (Your old username will then become available for the organization.)
+
+### 2. Move Your Work to an Organization
+
+Use the built-in migration tool on GitHub.com to create the organization and transfer your repositories in one step:
+
+1. Click your profile picture in the upper-right corner and select **Settings**.
+2. In the left sidebar under **Access**, click **Organizations** (or **SSO and organizations**).
+3. Under the **Move to an organization** section, click **Move work to an organization**.
+4. Select the repositories and projects you want to transfer.
+5. Choose an existing organization or follow the prompts to create a new organization (entering your desired organization name, contact email, and plan).
+6. Click **Move to an organization** to complete the transfer.
+
+### Important Caveats
+
+- **GitHub Enterprise Server (GHES) Users**: If you are on a self-hosted Enterprise Server (such as GHES 3.20), the "Move work" feature is unavailable. You can still use the legacy **Turn USERNAME into an organization** option under **Settings > Organizations** after creating a separate secondary personal account to act as the organization owner.
+- **Issue Assignees**: If you are migrating team repositories, invite your collaborators to the new organization before transferring the repositories, or their issue assignments will be cleared.
+
+## GitHub Organization References
+
+- [How to Create a GitHub Organization From Scratch (GeeksforGeeks)](https://www.geeksforgeeks.org/git/how-to-create-github-organization-from-scratch/)
+- [What Are GitHub Organizations and Should You Use One? (How-To Geek)](https://www.howtogeek.com/devops/what-are-github-organizations-and-should-you-use-one/)
+- [GitHub Organizations and Teams Documentation (GitHub)](https://docs.github.com/organizations)
+- [Managing an organization (git-scm.com)](https://git-scm.com/book/en/v2/GitHub-Managing-an-organization.html)
+- Moving or Transferring a GitHub Organization
+  - [GitHub Docs: Moving Your Work to an Organization](https://docs.github.com/en/account-and-profile/how-tos/account-management/moving-your-work-to-an-organization)
+  - [GitHub Changelog: Deprecation of User-to-Organization Account Transformation (Jan 12, 2026)](https://github.blog/changelog/2026-01-12-deprecation-of-user-to-organization-account-transformation/)
+  - [GitHub Enterprise Server 3.20 Docs: Converting a User into an Organization](https://docs.github.com/en/enterprise-server@3.20/account-and-profile/how-tos/account-management/converting-a-user-into-an-organization)
+  - [GitHub Community Discussion: Issue Assignees During Repository Transfer](https://github.com/orgs/community/discussions/188479)
+  - [YouTube Walkthrough: Moving Work to a GitHub Organization](https://www.youtube.com/watch?v=sp5zpuG6_bA&t=1)
