@@ -6,8 +6,10 @@ nav_order: 1
 
 # Collaborate with GitHub Organizations
 
-A GitHub organization allows a team (or an individual like me)
-to collaborate on related repositories.
+[GitHub Organizations](https://docs.github.com/organizations)
+allow teams (or an individual like me) to collaborate on related repositories.
+Think of these as publishing and organizing vehicles for collectives
+or federations.
 The organization `owner`(s) manage `member`(s) and repositories (repos).
 Each repo can be `public` or `private`, and members can have one of 5 `permission` levels
 with increasing level of control/danger: read, triage, write, maintain or admin.
