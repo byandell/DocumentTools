@@ -11,7 +11,7 @@ permalink: /
 - [Data Sciences](./datasci/) ([slides](./quarto/datasci.html))
 - [Python Language](./python/) ([slides](./quarto/python.html))
 - [Share Projects with GitHub](./github/) ([slides](./quarto/github.html))
-- [Create Guides](guides.md)
+- [Create Guides](./guides/)
 - [Environmental Systems](./envsys/) ([slides](./quarto/envsys.html))
 - [Shiny Apps](./shiny/) ([slides](./quarto/ShinyApps.html))
 - [AI (Artificial Intelligence)](./AI/) ([slides](./quarto/AI.html))

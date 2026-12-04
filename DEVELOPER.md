@@ -70,7 +70,7 @@ The codebase is organized into topic-focused folders, each backed by a dedicated
 - [`README.md`](README.md): Primary entry point and site navigation index.
 - [`AGENTS.md`](AGENTS.md): Machine-readable pairing rules, vector subsetting notes, and style guidelines.
 - [`AGENTS_mini.md`](AGENTS_mini.md): Concise condensed variant of developer rules.
-- [`guides.md`](guides.md): Centralized guide overview linking key topic areas.
+- [`guides/README.md`](guides/README.md): Centralized guide overview linking key topic areas and workflows (including [`guides/video.md`](guides/video.md)).
 - [`todo.md`](todo.md): Active task list and pending documentation fixes.
 - [`link_check_report.md`](link_check_report.md): Automated external link validation audit report.
 - [`prompts/README.md`](prompts/README.md): Living reference index of prompt engineering recipes and workflow examples.
