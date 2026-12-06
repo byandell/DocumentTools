@@ -9,12 +9,13 @@ nav_order: 2
 A concise training guide for researchers using linear mixed-effects models (LMMs)—also called multilevel models (MLMs) or hierarchical linear models—with AI coding assistants (such as Gemini) to design, implement, visualize, and report nested and repeated-measures biological experiments.
 
 - [1. Experimental Design Primer](#1-experimental-design-primer)
-- [2. Core Modeling Approaches & Blueprint](#2-core-modeling-approaches--blueprint)
-- [3. Visualizing Nested Data with Block Variation Removed (BLUP SuperPlots)](#3-visualizing-nested-data-with-block-variation-removed-blup-superplots)
-- [4. Generic Manuscript Methods Template](#4-generic-manuscript-methods-template)
-- [5. Using AI Assistants (Gemini) for Nested Designs](#5-using-ai-assistants-gemini-for-nested-designs)
-- [6. Reusable AI Prompt Templates](#6-reusable-ai-prompt-templates)
-- [7. References](#7-references)
+- [2. Subsampling and Pseudoreplication](#2-subsampling-and-pseudoreplication)
+- [3. Core Modeling Approaches & Blueprint](#3-core-modeling-approaches--blueprint)
+- [4. Visualizing Nested Data with Block Variation Removed (BLUP SuperPlots)](#4-visualizing-nested-data-with-block-variation-removed-blup-superplots)
+- [5. Generic Manuscript Methods Template](#5-generic-manuscript-methods-template)
+- [6. Using AI Assistants (Gemini) for Nested Designs](#6-using-ai-assistants-gemini-for-nested-designs)
+- [7. Reusable AI Prompt Templates](#7-reusable-ai-prompt-templates)
+- [8. References](#8-references)
 
 ---
 
@@ -31,7 +32,7 @@ Standard linear regression and one-way ANOVA assume independent errors, which fa
 ### Experimental Unit of Replication vs. Subsampling
 
 - **Experimental unit of replication:** The smallest physical entity to which treatment is independently randomized. When units (e.g., isolated cells or islets) from each `<block>` (e.g., animal or donor) are independently randomized to `<treatment>`, **`<unit>` is the experimental unit** (not subsampling) and `<block>` is a random blocking factor.
-- **Subsampling (pseudoreplication):** Multiple technical readings taken on the *same* treated unit without independent randomization; treating subsamples as independent experimental units inflates degrees of freedom and yields anti-conservative $p$-values.
+- **Subsampling (pseudoreplication):** Multiple observations taken on the *same* treated unit without independent randomization; treating subsamples as independent experimental units inflates degrees of freedom and yields anti-conservative $p$-values (see [Section 2](#2-subsampling-and-pseudoreplication) for mouse-level treatments and per-mouse averaging vs. hierarchical models).
 
 ### Two Common Nested Designs
 
@@ -42,7 +43,66 @@ Standard linear regression and one-way ANOVA assume independent errors, which fa
 
 ---
 
-## 2. Core Modeling Approaches & Blueprint
+## 2. Subsampling and Pseudoreplication
+
+### Motivating Exchange & Bottom Line
+
+The following exchange—prompted by Sikkel et al. (2017) and Eisner (2021)—captures a common statistical question in physiology and islet biology:
+
+> **Alan:** Here is the article cited in the paper I sent you that describes hierarchical analysis. We routinely do islet experiments with multiple islet samples from mice. We do the conservative approach of averaging the technical replicates and then doing t-tests or ANOVA with $n$ = number of mice. I wonder if we should be using a hierarchical analysis. What do you think? Can you show me how to do it?
+>
+> **Brian:** Hierarchical analysis would give exactly the same result if nesting is balanced (same number of islets per animal). If not balanced, a weighted analysis would be equivalent. Not worth it generally. You are fine.
+
+For most bench experiments where treatments (e.g., diet, genotype, disease state) are applied to **mice** and multiple **islets** (or individual cells) are measured from each mouse:
+
+- **Averaging per mouse and running a t-test or ANOVA with $n$ = number of mice is statistically valid** and protects against false positives.
+- When every mouse contributes the same number of islets (a **balanced** design), per-mouse averaging gives the **exact same** test statistic and $p$-value as a hierarchical (mixed-effects) model for the group comparison.
+- A hierarchical model becomes genuinely useful when islet counts vary widely across mice, when you have islet-level covariates (such as islet size or imaging batch), or when your outcome is binary or count-based (such as single-cell data).
+
+### Biological Subsamples, Technical Replicates & Precision
+
+In lab jargon, multiple islets from one mouse are often called *technical replicates*, though strictly speaking different islets from one mouse are **biological subsamples** while repeated assay reads of the same lysate are **technical replicates**; statistically, both are nested within the mouse. Measuring multiple islets per mouse reduces measurement noise and improves **precision** per mouse, even though it never increases the number of independent animals available to test a group effect.
+
+### How Nesting Works in an ANOVA Table
+
+In an islet study, islets are **nested** within mice, and mice belong to experimental groups (e.g., healthy vs. sick). Suppose there are $n$ mice *total* across 2 groups (e.g., $n/2$ per group) and $c$ islets (or cells) measured per mouse:
+
+| Source of Variation | Levels | Degrees of Freedom (df) | What It Measures |
+| :--- | :--- | :--- | :--- |
+| `group` | $2$ | $1$ | Difference between healthy and sick groups |
+| `mouse(group)` | $n$ | $n - 2$ | Animal-to-animal variation within each group (**error term for `group`**) |
+| `islet(mouse)` | $n \times c$ | $n(c - 1)$ | Islet-to-islet variation within the same mouse |
+
+The key takeaway is that **the group comparison must be tested against `mouse(group)` ($n - 2$ df), not `islet(mouse)` ($n(c - 1)$ df)**:
+
+- With $n = 6$ mice (3 per group) and $c = 20$ islets per mouse, the true degrees of freedom for comparing groups is $6 - 2 = 4$—not $120 - 2 = 118$.
+- Measuring 20 islets per mouse shrinks the noise inside each mouse's mean, making `mouse(group)` variation cleaner, but never turns 6 mice into 120 independent animals.
+
+### Common Forms of Pseudoreplication
+
+Hurlbert (1984) classified pseudoreplication into three common patterns, all of which appear frequently in laboratory biology:
+
+- **Simple pseudoreplication:** Measuring many subsamples from a single unreplicated experimental unit per group (e.g., 30 islets from 1 control mouse vs. 30 islets from 1 treated mouse).
+- **Sacrificial pseudoreplication:** Having genuinely replicated animals (e.g., 5 mice per group), but pooling all islets across mice into a single t-test or ANOVA ($n = 150$ islets instead of $n = 10$ mice) without accounting for which mouse each islet came from.
+- **Temporal pseudoreplication:** Treating repeated measurements taken on the same mouse or islet over time as independent replicates rather than paired or longitudinal observations.
+
+### Mouse Averages vs. Hierarchical Models & Unbalanced Weighting
+
+| Approach | How It Works | Best Used When | Key Caveat |
+| :--- | :--- | :--- | :--- |
+| **Summary Measures (Per-Mouse Averaging)** | Average (or take the median of) all islets from each mouse into one value per mouse, then run a standard t-test or ANOVA with $n$ = number of mice. | Islet counts per mouse are equal or roughly similar; outcome is continuous; treatments are assigned at the mouse level. | Does not directly incorporate islet-level covariates (e.g., islet size) and ignores unequal precision if islet counts vary dramatically across mice. |
+| **Hierarchical / Mixed-Effects Models (LMM / GLMM)** | Fit a Linear Mixed Model (or Generalized Linear Mixed Model) with `group` as a fixed effect and `mouse` as a random effect, preserving every islet observation while partitioning within-mouse and between-mouse variance. | Islet counts per mouse are highly unbalanced; you need to adjust for islet-level covariates; you want to estimate mouse-vs.-islet variance (intraclass correlation, ICC); or the outcome is binary/count-based (e.g., scRNA-seq, proportion of responding cells). | Requires more care in model specification and checking convergence, especially with very small numbers of mice. |
+
+When mice contribute different numbers of islets ($c_i$), a hierarchical model does **not** simply weight each mouse by its islet count $c_i$. Instead, the optimal weight for mouse $i$ depends on both mouse-to-mouse variance ($\sigma^2_{\text{mouse}}$) and islet-to-islet variance ($\sigma^2_{\text{islet}}$):
+
+$$w_i \propto \frac{1}{\sigma^2_{\text{mouse}} + \sigma^2_{\text{islet}} / c_i}$$
+
+- When **mouse-to-mouse variation is large** (high ICC, typical in physiology), $\sigma^2_{\text{mouse}}$ dominates and all mice receive **nearly equal weight**—meaning simple unweighted mouse averages are actually closer to the mixed-model result than weighting by $c_i$ (which would over-weight mice that happened to yield more islets).
+- Weighting directly by $c_i$ is only optimal when animal-to-animal variation is near zero.
+
+---
+
+## 3. Core Modeling Approaches & Blueprint
 
 ### Choosing an Analytical Framework
 
@@ -60,7 +120,7 @@ Standard linear regression and one-way ANOVA assume independent errors, which fa
 
 ---
 
-## 3. Visualizing Nested Data with Block Variation Removed (BLUP SuperPlots)
+## 4. Visualizing Nested Data with Block Variation Removed (BLUP SuperPlots)
 
 ### Why BLUP Adjustment Beats Pooled Block-Mean Subtraction
 
@@ -77,7 +137,7 @@ Ad-hoc pooled centering $(y_{ijk} - \bar{y}_{i\cdot\cdot}) + \bar{y}_{\cdot\cdot
 
 ---
 
-## 4. Generic Manuscript Methods Template
+## 5. Generic Manuscript Methods Template
 
 Adapt the template below by replacing bracketed terms:
 
@@ -85,7 +145,7 @@ Adapt the template below by replacing bracketed terms:
 
 ---
 
-## 5. Using AI Assistants (Gemini) for Nested Designs
+## 6. Using AI Assistants (Gemini) for Nested Designs
 
 Gemini performs strongly as a **conceptual guide and code generator** for hierarchical, multilevel, and split-plot designs, though direct in-chat calculations on raw uploaded tables can be inconsistent. Effectiveness depends on using the AI to write reproducible R or Python scripts that you execute locally rather than asking it to crunch numbers in chat.
 
@@ -107,7 +167,7 @@ Gemini performs strongly as a **conceptual guide and code generator** for hierar
 
 ---
 
-## 6. Reusable AI Prompt Templates
+## 7. Reusable AI Prompt Templates
 
 Replace bracketed placeholders (`<block>`, `<unit>`, `<treatment>`, `<condition>`, `<response>`) with your study's variable names.
 
@@ -129,7 +189,7 @@ Replace bracketed placeholders (`<block>`, `<unit>`, `<treatment>`, `<condition>
 
 ---
 
-## 7. References
+## 8. References
 
 ### Statistical Literature
 
@@ -137,6 +197,16 @@ Replace bracketed placeholders (`<block>`, `<unit>`, `<treatment>`, `<condition>
 - **Harville, D. A. (1977).** Maximum likelihood approaches to variance component estimation and to related problems. *Journal of the American Statistical Association*, 72(358), 320–338.
 - **Brauer, M., & Curtin, J. J. (2018).** Linear mixed-effects models and the analysis of nonindependent data: A unified framework to analyze categorical and continuous independent variables that vary within-subjects and/or within-items. [PDF (UW–Madison)](https://psych.wisc.edu/Brauer/BrauerLab/wp-content/uploads/2014/04/Brauer-2018-Repeated-Measures.pdf)
 - **PMC Article on Nested & Repeated-Measures Mixed Models:** [PMC3638804](https://pmc.ncbi.nlm.nih.gov/articles/PMC3638804/)
+
+### Subsampling & Pseudoreplication Literature
+
+- **Sikkel, M. B., Francis, D. P., Howard, J., Gordon, F., Rowlands, C., Peters, N. S., Lyon, A. R., Harding, S. E., & MacLeod, K. T. (2017).** Hierarchical statistical techniques are necessary to draw reliable conclusions from analysis of isolated cardiomyocyte studies. *Cardiovascular Research*, 113(14), 1743–1752. <https://doi.org/10.1093/cvr/cvx151>
+- **Eisner, D. A. (2021).** Pseudoreplication in physiology: More means less. *Journal of General Physiology*, 153(2), e202012826. <https://doi.org/10.1085/jgp.202012826>
+- **Lazic, S. E. (2010).** The problem of pseudoreplication in neuroscientific studies: is it affecting your analysis? *BMC Neuroscience*, 11, 5. (Clarifies biological vs. technical replicates and mixed-model solutions.)
+- **Percie du Sert, N., et al. (2020).** The ARRIVE guidelines 2.0: Updated guidelines for reporting animal research. *PLOS Biology*, 18(7), e3000410. (Provides standard definitions for distinguishing experimental units from subsamples in preclinical research.)
+- **Hurlbert, S. H. (1984).** Pseudoreplication and the design of ecological field experiments. *Ecological Monographs*, 54(2), 187–211. (The foundational paper defining pseudoreplication and its subtypes.)
+- **Schank, J. C., & Koehnle, T. J. (2009).** Pseudoreplication is a pseudoproblem. *Journal of Comparative Psychology*, 123(4), 421–433. (A methodological critique advocating multilevel modeling over strict avoidance of subsampling.)
+- **Zimmerman, K. D., Espeland, M. A., & Langefeld, C. D. (2021).** A practical solution to pseudoreplication bias in single-cell studies. *Nature Communications*, 12, 738. (Demonstrates Type I error inflation in high-throughput single-cell subsampling and benchmarks GLMMs.)
 
 ### Course Notes & Tutorials on Nested and Repeated-Measures Designs
 

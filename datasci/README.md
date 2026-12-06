@@ -54,6 +54,7 @@ I feel honored to be engaged in some of these conversations.
   - [Significance and Importance](signif.md)
     - [Scatter Plots to Relate Measurements](signif.md#scatter-plots-to-relate-measurements)
   - [Nested and Repeated-Measures Designs](nested.md)
+    - [Subsampling and Pseudoreplication](nested.md#2-subsampling-and-pseudoreplication)
   - [Access Data](access.md)
   - [Data Sovereignty in Practice](sovereign.md)
   - [Data Repositories](repositories.md)

@@ -15,12 +15,19 @@ This guide gathers prompts and workflows for automatically generating presentati
 
 This workflow transforms existing documentation, PDF publications, or markdown notes into a styled, interactive Reveal.js presentation with a modern aesthetic, calibrated typography, and self-contained asset embedding.
 
+This document can be a `meta-prompt`. For instance, it is possible to turn a published paper into a
+slide deck ready for a discussion group on that paper. For instance, use the following prompt:
+
+> Using `https://byandell.github.io/DocumentTools/prompts/presentation_prompts.html`
+develop a comprehensive quarto slide deck for `[paper_url.pdf]`. Start by developing a plan broken into stages based on the main sections of this paper.
+
 ### Prompts and Refinements
 
 **Initial Generation Prompt:**
 > "Create a quarto slide deck from `[slidedeck].md` (or article PDF in `data/`) in light mode and place it in folder `quarto/` as `[slidedeck].qmd`. Start by developing a staged outline based on the main sections. Adjust slide styling to use a compact layout so that content fits neatly on each slide. Do not use chalkboard features; instead embed all resources (`embed-resources: true`). Calibrate inline backtick code elements so their font size matches the visual height of surrounding text. Update `.gitignore` for quarto documents as needed."
 
 **Production-Grade Refinement Directives:**
+
 - **Typography & Back-Quoted Strings**: Calibrate inline monospace elements (`code:not(pre code)`) to `0.88em` with baseline alignment and inherited line height across paragraphs, list items, tables, and spans to match adjacent sans-serif font size without distorting vertical rhythm.
 - **Figure Asset Sourcing**: Link directly to official CDN or publication URLs for high-resolution figures when available; Quarto dynamically base64-encodes them into the self-contained deck, avoiding large local binary files in version control.
 - **Layout Architecture & Collision Prevention**: For complex conceptual overviews or multi-part hypotheses, use responsive 2×2 callout grids (`::: {.columns}`) or statistical cards (`.stat-card`) rather than tall SVG/Mermaid flowcharts to prevent browser clipping and hidden slide rendering collisions (see [Draw Mermaid Diagrams](../github/mermaid.md) for RevealJS Mermaid sizing and styling hints).
@@ -30,6 +37,7 @@ This workflow transforms existing documentation, PDF publications, or markdown n
 
 1. **Quarto Slide Deck (`quarto/[slidedeck].qmd`)**:
    - Web-based **Reveal.js** format with self-contained bundling:
+
      ```yaml
      format:
        revealjs:
@@ -40,6 +48,7 @@ This workflow transforms existing documentation, PDF publications, or markdown n
          height: 900
          transition: fade
      ```
+
    - Structured into logical sections using background-colored slide breaks (`# Section Title {background-color="..."}`).
    - Utilizes advanced Quarto features such as column layouts (`::: {.columns}`), callout boxes, and incremental lists (`::: {.incremental}`).
    - Uses responsive 2×2 card or callout grids for multi-part hypotheses or methods to prevent SVG rendering collisions.
@@ -49,6 +58,7 @@ This workflow transforms existing documentation, PDF publications, or markdown n
    - **Light-Mode Scientific Aesthetic**: Clean Slate-50 background (`#f8fafc`), Slate-900 headings (`#0f172a`), Sky-600 links/accents (`#0284c7`), and subtle slate borders (`#e2e8f0`).
    - **Modern Font Pairing**: Google Fonts pairing with `Outfit` for presentation and slide headings, and `Inter` for body copy, tables, and statistics.
    - **Back-Quoted String Calibration (Inline Code)**: Monospace fonts inherently have taller x-heights and cap-heights than proportional sans-serif fonts. Calibrate inline backtick code elements to match surrounding text:
+
      ```scss
      // Inline code styling (backticks) - calibrated to match adjacent text size
      code:not(pre code) {
@@ -72,6 +82,7 @@ This workflow transforms existing documentation, PDF publications, or markdown n
        font-size: 0.88em !important;
      }
      ```
+
    - **Card & Compact Slide Utilities**: Includes `.stat-card` for KPI/metric highlights and `.compact-slide` class for high-density slides.
 
 3. **Rendered Output, Verification & PDF Export**:
@@ -81,6 +92,7 @@ This workflow transforms existing documentation, PDF publications, or markdown n
      - `O`: Toggle slide overview matrix
      - `Space` / `Arrow Keys`: Advance slides
    - **Export to PDF (Headless Chrome — 11" × 8.5" Landscape)**:
+
      ```bash
      "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome" \
        --headless \
@@ -89,6 +101,7 @@ This workflow transforms existing documentation, PDF publications, or markdown n
        --print-to-pdf="quarto/[slidedeck].pdf" \
        "file://$(pwd)/quarto/[slidedeck].html?print-pdf"
      ```
+
    - **Export to PDF (Browser Print Dialog)**:
      Open `quarto/[slidedeck].html?print-pdf` in Chrome/Safari/Edge, press `Cmd + P`, select *Save as PDF*, Layout: *Landscape*, Margins: *None*, and check *Background graphics*.
 
