@@ -19,7 +19,9 @@ This document can be a `meta-prompt`. For instance, it is possible to turn a pub
 slide deck ready for a discussion group on that paper. For instance, use the following prompt:
 
 > Using `https://byandell.github.io/DocumentTools/prompts/presentation_prompts.html`
-develop a comprehensive quarto slide deck for `[paper_url.pdf]`. Start by developing a plan broken into stages based on the main sections of this paper.
+develop a comprehensive quarto slide deck for `[document_url]` based on the main sections of that document.
+If available link directly to key figure URLs from the document's web site.
+Do not download any local images or assets.
 
 ### Prompts and Refinements
 
