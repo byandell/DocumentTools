@@ -1,7 +1,7 @@
 ---
 title: "Data Sovereignty in Practice"
 parent: "Data Sciences"
-nav_order: 5
+nav_order: 4
 ---
 
 # Data Sovereignty in Practice

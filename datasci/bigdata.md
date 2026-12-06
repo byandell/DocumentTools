@@ -1,7 +1,7 @@
 ---
 title: "Big Data"
 parent: "Data Sciences"
-nav_order: 3
+nav_order: 6
 ---
 
 ## Big Data
