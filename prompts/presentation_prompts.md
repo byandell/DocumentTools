@@ -20,7 +20,8 @@ slide deck ready for a discussion group on that paper. For instance, use the fol
 
 > Using `https://byandell.github.io/DocumentTools/prompts/presentation_prompts.html`
 develop a comprehensive quarto slide deck for `[document_url]` based on the main sections of that document.
-If available link directly to key figure URLs from the document's web site.
+Embed key figures using their external URLs from the document's web site with `iframe`
+(see `https://byandell.github.io/DocumentTools/github/embed.html`).
 Do not download any local images or assets.
 
 ### Prompts and Refinements
