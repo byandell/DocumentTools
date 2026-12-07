@@ -9,8 +9,25 @@ permalink: /github/
 # Share Projects with GitHub
 
 [GitHub](https://github.com/) is a great tool to organize and share digital projects stored as repositories (repos).
-While [Git](https://git-scm.com/) and GitHub were originally focused on code, they have now expanded to a variety of uses
-and capabilities.
+While [Git](https://git-scm.com/) and GitHub were originally focused on storing and
+sharing code,
+they have now expanded to a variety of uses and capabilities.
+
+A free GitHub account gives you a place to save a folder of files online as
+a "repository" (or "repo" for short).
+In fact, you can have multiple folders on different topics.
+At a minimum, this gives you a backup copy of your projects,
+which could be made "private" or "public" at your discretion.
+
+Get started with the
+[ESIIL Data Short Course: Create your own portfolio webpage](https://cu-esiil-edu.github.io/esiil-learning-portal/shortcourse/pages/03-git-github/03-github-portfolio/01-create-portfolio-website.html).
+This walks through setting up an account and creating a special GitHub repo that
+holds your "portfolio", which can be published as a homepage on the Internet.
+With a modest effort, you can learn how to
+[Embed Objects in GitHub Pages](embed.md),
+such as images or even dynamic apps.
+
+Taking this tool further, you can
 [Publish GitHub Pages](pages.md) to share projects as websites,
 [Access Data](../datasci/access.md),
 [Draw Mermaid Diagrams](mermaid.md),
