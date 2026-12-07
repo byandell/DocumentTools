@@ -466,19 +466,20 @@ Acts as the onboarding handbook for an AI agent entering a repository ([guide](.
 
 ## Agent Skills & `SKILL.md` {.compact-slide}
 
-Agent Skills represent a portable toolbox extending what an agent can perform ([guide](../AI/skills.html)):
+Agent Skills are portable, on-demand runbooks extending what an agent can execute ([guide](../AI/skills.html)):
 
-- **Skills vs. Tools vs. Apps**: *Skills* are procedural capabilities, *Tools* are instruments, *Apps* bundle both for specific workflows.
-- **Structured Workflows**: YAML frontmatter triggers, anti-rationalization rules (e.g., never skip tests), and helper scripts.
-- **User-Level & Scientific Skills**: Built-in platform skills act as internal manuals; see [Heureka Skills](https://heurekaskills.com/) and [Skill4AttieData](https://github.com/AttieLab-Systems-Genetics/Heureka/tree/main/Projects/Skill4AttieData).
+- **Layers**: *Rules* (`AGENTS.md`, always loaded) · *Skills* (`SKILL.md`, on demand) · *Tools/MCP* (callable APIs) · *Harnesses* (assurance).
+- **Progressive Disclosure**: Only `name` + `description` load upfront; full `SKILL.md`, `scripts/`, and `references/` load only when triggered.
+- **Discovery**: Project `.agents/skills/`, user `~/.agents/skills/`, GitHub `type=ai_resources`, and [Heureka Skills](https://heurekaskills.com/).
 
 ```markdown
 ---
-name: vercel-deploy
-description: Deploy my web app to Vercel production.
+name: quarto-slide-check
+description: Render and validate Quarto RevealJS slide decks in quarto/.
 ---
-# Deploy Skill
-...
+# Quarto Slide Check
+1. Verify YAML header & Slide 2 TOC anchors.
+2. Run `quarto render quarto/<deck>.qmd` and confirm exit code 0.
 ```
 
 ## Controlling Editor AI Behavior {.compact-slide}

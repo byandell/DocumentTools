@@ -1723,18 +1723,19 @@ Brian Yandell (<a href="https://byandell.github.io"><em>byandell.github.io</em><
 </section>
 <section id="agent-skills-skill.md" class="slide level2 compact-slide">
 <h2>Agent Skills &amp; <code>SKILL.md</code></h2>
-<p>Agent Skills represent a portable toolbox extending what an agent can perform (<a href="../AI/skills.html">guide</a>):</p>
+<p>Agent Skills are portable, on-demand runbooks extending what an agent can execute (<a href="../AI/skills.html">guide</a>):</p>
 <ul>
-<li><strong>Skills vs. Tools vs. Apps</strong>: <em>Skills</em> are procedural capabilities, <em>Tools</em> are instruments, <em>Apps</em> bundle both for specific workflows.</li>
-<li><strong>Structured Workflows</strong>: YAML frontmatter triggers, anti-rationalization rules (e.g., never skip tests), and helper scripts.</li>
-<li><strong>User-Level &amp; Scientific Skills</strong>: Built-in platform skills act as internal manuals; see <a href="https://heurekaskills.com/">Heureka Skills</a> and <a href="https://github.com/AttieLab-Systems-Genetics/Heureka/tree/main/Projects/Skill4AttieData">Skill4AttieData</a>.</li>
+<li><strong>Layers</strong>: <em>Rules</em> (<code>AGENTS.md</code>, always loaded) · <em>Skills</em> (<code>SKILL.md</code>, on demand) · <em>Tools/MCP</em> (callable APIs) · <em>Harnesses</em> (assurance).</li>
+<li><strong>Progressive Disclosure</strong>: Only <code>name</code> + <code>description</code> load upfront; full <code>SKILL.md</code>, <code>scripts/</code>, and <code>references/</code> load only when triggered.</li>
+<li><strong>Discovery</strong>: Project <code>.agents/skills/</code>, user <code>~/.agents/skills/</code>, GitHub <code>type=ai_resources</code>, and <a href="https://heurekaskills.com/">Heureka Skills</a>.</li>
 </ul>
 <div class="sourceCode" id="cb1"><pre class="sourceCode numberSource markdown number-lines code-with-copy"><code class="sourceCode markdown"><span id="cb1-1"><a></a><span class="co">---</span></span>
-<span id="cb1-2"><a></a><span class="an">name:</span><span class="co"> vercel-deploy</span></span>
-<span id="cb1-3"><a></a><span class="an">description:</span><span class="co"> Deploy my web app to Vercel production.</span></span>
+<span id="cb1-2"><a></a><span class="an">name:</span><span class="co"> quarto-slide-check</span></span>
+<span id="cb1-3"><a></a><span class="an">description:</span><span class="co"> Render and validate Quarto RevealJS slide decks in quarto/.</span></span>
 <span id="cb1-4"><a></a><span class="co">---</span></span>
-<span id="cb1-5"><a></a><span class="fu"># Deploy Skill</span></span>
-<span id="cb1-6"><a></a>...</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<span id="cb1-5"><a></a><span class="fu"># Quarto Slide Check</span></span>
+<span id="cb1-6"><a></a><span class="ss">1. </span>Verify YAML header &amp; Slide 2 TOC anchors.</span>
+<span id="cb1-7"><a></a><span class="ss">2. </span>Run <span class="in">`quarto render quarto/&lt;deck&gt;.qmd`</span> and confirm exit code 0.</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 </section>
 <section id="controlling-editor-ai-behavior" class="slide level2 compact-slide">
 <h2>Controlling Editor AI Behavior</h2>

@@ -7,106 +7,149 @@ nav_order: 2
 
 # Create and Use AI Skills
 
-A skill is an ability and/or set of knowledge.
-AI agents can create or use skills to complete tasks.
-Here are example prompts to create an AI skill
-and determine where its files are stored.
+An **Agent Skill** is a reusable, modular package of procedural knowledge and helper scripts that teaches an AI agent *how* to execute a specific multi-step workflow reliably. Instead of repeating long instructions in every chat, you save the procedure once in a `SKILL.md` file and let the agent load it on demand.
 
-**Prompts:**
-
-- Create a skill as described in project rationale.
-- Where do I find the products for this skill?
-
-An example skill and process to create it is in
-[Heureka/Projects/Skill4AttieData](https://github.com/AttieLab-Systems-Genetics/Heureka/tree/main/Projects/Skill4AttieData).
-
-## Resources
-
-- [Understanding Skills, Tools, and Apps](#understanding-skills-tools-and-apps)
-- [Comparison of Agent Skills and AGENTS.md](#comparison-of-agent-skills-and-agentsmd)
-  - [Agent Skills / SKILL.md (Actionable Capabilities)](#agent-skills--skillmd-actionable-capabilities)
-  - [Summary of Differences](#summary-of-differences)
-- [Gemini User-Level Skills](#gemini-user-level-skills)
-- Related Links
-  - [Skills for Scientific Discovery](https://heurekaskills.com/)
-  - [Inside scientific benchmarks - Heureka Labs](https://www.heurekalabs.co/blog/inside-scientific-benchmarks/)
-  - [lab-bench — Heureka Skills (harness info?)](https://heurekaskills.com/lab-bench/)
-  - [Skills vs. Tools](https://thisvsthat.io/skills-vs-tools)
-  - [Skill vs. Tool, MCP vs. API](https://taoproductleader.substack.com/p/skill-vs-tool-vs-mcp-vs-api)
-  - [AI Resources for Document Tools](https://github.com/search?q=owner%3Abyandell+-repo%3Abyandell%2FDocumentTools+%28%22byandell.github.io%2FDocumentTools%22+OR+%22byandell.github.io%2FDocumentation%22+OR+%22byandell.github.io%2FDocumention%22%29&type=ai_resources)
-
-## Understanding Skills, Tools, and Apps
-
-Skills refer to the abilities and knowledge individuals possess, while tools are physical or software aids that help complete tasks. Apps, on the other hand, are specific software applications designed to perform particular functions, often utilizing both skills and tools to enhance user experience and productivity.
-Each of these concepts plays a unique role in productivity and functionality.
-
-- Skills — Skills encompass abilities like problem-solving and communication, which are essential for effective task execution.
-- Tools — Tools are tangible or digital instruments, such as software programs or physical devices, that assist in completing tasks efficiently.
-- Apps — Apps are specialized software applications designed for specific tasks, often integrating various tools and requiring user skills to operate effectively.
-- Interrelation — Skills enhance the effective use of tools and apps, while tools and apps can facilitate the development of new skills.
-
-### Skills, Tools, and Apps Examples
-
-- Skills — Critical thinking, communication, and problem-solving abilities that enable effective task completion.
-- Tools — Software programs like spreadsheet applications or project management tools that facilitate task execution.
-- Apps — Mobile applications such as Slack or Asana, designed for specific tasks and integrating various tools and skills.
+- [Skills in Context: Rules, Skills, Tools, and Harnesses](#skills-in-context-rules-skills-tools-and-harnesses)
+  - [Comparison of `AGENTS.md` and Agent Skills](#comparison-of-agentsmd-and-agent-skills)
+- [Anatomy of a Skill & Progressive Disclosure](#anatomy-of-a-skill--progressive-disclosure)
+  - [Directory Layout](#directory-layout)
+  - [Progressive Disclosure & the Context Window](#progressive-disclosure--the-context-window)
+  - [Where Skills Live & Precedence](#where-skills-live--precedence)
+- [Hands-On: Creating & Using a Skill](#hands-on-creating--using-a-skill)
+  - [Example: `quarto-slide-check` Skill](#example-quarto-slide-check-skill)
+  - [Best Practices for Writing Skills](#best-practices-for-writing-skills)
+  - [Starter Prompts to Draft a Skill](#starter-prompts-to-draft-a-skill)
+- [Discovering & Auditing Skills on GitHub (`type=ai_resources`)](#discovering--auditing-skills-on-github-typeai_resources)
+- [Built-in Platform Skills (Antigravity / Gemini)](#built-in-platform-skills-antigravity--gemini)
+- [Curated Learning Resources](#curated-learning-resources)
 
 ---
 
-## Comparison of Agent Skills and AGENTS.md
+## Skills in Context: Rules, Skills, Tools, and Harnesses
 
-Based on the technical paradigms for AI coding assistants (such as Claude Code, GitHub Copilot, Cursor, and Codex), **Agent Skills** (or `SKILL.md`) and
-[**`AGENTS.md`**](agents.md)
-are two complementary standards used to provide context and capabilities to AI agents.
+AI coding assistants (such as Antigravity, Claude Code, Cursor, GitHub Copilot, and Codex) separate project customization into four complementary layers:
 
-A comparative breakdown highlights their distinct roles, structures, and intended use cases:
+| Layer | Config / Pattern | Role | When Loaded |
+| :--- | :--- | :--- | :--- |
+| **Rules** | [`AGENTS.md`](agents.md), `GEMINI.md` | Static repository context, coding standards, and safety boundaries | Always loaded automatically |
+| **Skills** | `skills/<name>/SKILL.md` | Portable, multi-step procedural runbooks and workflow recipes | On demand (progressive disclosure) |
+| **Tools / MCP** | `mcp_config.json`, CLIs | Executable instruments and APIs the agent can call | Registered with the environment |
+| **Harnesses** | Execution & assurance layers ([harness.md](harness.md)) | Governs preflight, deterministic execution, verification, and recovery | Enforced around agent runs |
 
-| Feature | `AGENTS.md` | Agent Skills (`SKILL.md`) |
-| --- | --- | --- |
-| **Primary Purpose** | Defines **repository-specific context** (tech stack, coding standards, project layout, architecture rules). | Packages **procedural knowledge** or actionable automation capabilities (how to deploy, audit, generate code, or test). |
-| **Scope** | Bound to a specific codebase/repository (Static local context). | Portable across different repositories and platforms (Reusable "recipes"). |
-| **Core Components** | A single Markdown file matching the [agents.md specification](https://agents.md). | A folder structure containing `SKILL.md` (frontmatter + rules) and optional automation scripts (Bash, Python, Node). |
-| **Trigger Mechanism** | Loaded automatically when an agent begins working inside that repository. | Activated dynamically on-demand when the agent recognizes a relevant trigger phrase or task. |
+Think of **Rules** as *where* and *how carefully* the agent works, **Skills** as *what repeatable workflows* it knows how to run, **Tools/MCP** as the *instruments* it invokes, and **Harnesses** as the *guardrails and test infrastructure* keeping results reliable.
+
+### Comparison of `AGENTS.md` and Agent Skills
+
+| Feature | [`AGENTS.md`](agents.md) | Agent Skills ([`SKILL.md`](https://agentskills.io/home)) |
+| :--- | :--- | :--- |
+| **Primary Purpose** | Defines **repository-specific context** (tech stack, coding standards, project layout, architecture rules). | Packages **procedural knowledge** or actionable automation capabilities (how to render, audit, deploy, or test). |
+| **Scope** | Bound to a specific codebase/repository (static local context). | Portable across different repositories and platforms (reusable "recipes"). |
+| **Core Components** | A single Markdown file matching the [agents.md specification](https://agents.md). | A folder containing `SKILL.md` (YAML frontmatter + steps) and optional `scripts/`, `references/`, and `examples/`. |
+| **Trigger Mechanism** | Loaded automatically when an agent begins working inside that repository. | Activated dynamically on demand when the agent recognizes a matching task or trigger. |
+
+For example, your `AGENTS.md` might state that R packages use `roxygen2` and `devtools::check()`, while an Agent Skill teaches the agent the exact multi-step checklist for cutting a release, auditing links, or rendering Quarto slides.
 
 ---
 
-### Agent Skills / `SKILL.md` (Actionable Capabilities)
+## Anatomy of a Skill & Progressive Disclosure
 
-Think of Agent Skills as a **toolbox or an app store** for the AI agent. Instead of general project guidelines, a skill teaches the agent how to execute a complex, multi-step workflow.
+### Directory Layout
 
-- **Target Audience:** The AI agent across _any_ project that requires this specific ability.
-- **Content Focus:**
-  - Strict step-by-step procedural workflows (e.g., `/spec`, `/plan`, `/review`).
-  - Structural anti-rationalization tables (rules preventing the agent from cutting corners, like skipping unit tests).
-  - Executable automation helpers (scripts located in a nested `scripts/` directory).
-- **Structure Requirements:** Requires structured YAML frontmatter at the top:
+Each skill lives in its own named subdirectory inside a `skills/` folder:
+
+```text
+.agents/skills/<skill-name>/
+├── SKILL.md          # Required: YAML frontmatter (name, description) + instructions
+├── scripts/          # Optional: helper scripts (Bash, Python, R)
+├── references/       # Optional: bulky docs or specs read only when needed
+└── examples/         # Optional: sample inputs, outputs, or templates
+```
+
+### Progressive Disclosure & the Context Window
+
+A common concern is whether adding many skills will bloat the agent's [context window](context.md). Agent Skills solve this using **progressive disclosure**:
+
+1. **Always visible (tiny footprint)**: Only each skill's `name` and `description` from the YAML frontmatter are injected into the agent's prompt so it knows what skills exist.
+2. **Loaded on demand**: The body of `SKILL.md` is read *only* when the agent (or user) activates that skill for a matching task.
+3. **Deep references on demand**: Bulky manuals or templates placed in `references/` or `examples/` are read only if the active workflow actually needs them.
+
+Because of this design, **`description` is the single most important field**—it tells the agent *what* the skill does and *when* to activate it.
+
+### Where Skills Live & Precedence
+
+- **Workspace / Project-level (`.agents/skills/`)**: Checked into Git at the repository root (or a subdirectory) so collaborators and agents share the same workflow recipes. Highest priority.
+- **User / Machine-level (`~/.agents/skills/` or `~/.gemini/config/`)**: Applies across all repositories on your machine for personal workflows.
+- **Built-in / Platform skills**: Bundled read-only inside the IDE/agent platform (see [Built-in Platform Skills](#built-in-platform-skills-antigravity--gemini)).
+
+---
+
+## Hands-On: Creating & Using a Skill
+
+### Example: `quarto-slide-check` Skill
+
+Below is a minimal, self-contained `SKILL.md` tailored to a Quarto documentation repository (stored at `.agents/skills/quarto-slide-check/SKILL.md`):
 
 ```markdown
 ---
-name: vercel-deploy
-description: Deploy my web app to Vercel production.
+name: quarto-slide-check
+description: >-
+  Render and validate Quarto RevealJS slide decks in quarto/. Use when the user
+  asks to update, audit, or verify a Quarto presentation before publishing.
 ---
-# Deploy Skill
-...
 
+# Quarto Slide Check
+
+Follow these steps whenever updating a `.qmd` slide deck in `quarto/`:
+
+## Steps
+
+1. Confirm the YAML header includes `embed-resources: true`, `history: false`,
+   and a valid `footer` link back to the parent section.
+2. Verify all Slide 2 Table of Contents anchor links match the `#` section
+   headings in the deck.
+3. Render the deck locally:
+   `quarto render quarto/<deck>.qmd`
+4. Verify rendered section IDs and confirm exit code `0` with no broken
+   relative links before reporting completion.
 ```
 
-Comments gleaned from Gemini browser summary:
+### Best Practices for Writing Skills
 
-- Agent skills typically refer to the capabilities or functions an AI can perform.
-- The context window includes the information the AI can reference during a conversation.
-- Skills may influence the AI's responses but are not directly counted in the context window.
-- The context window primarily consists of user inputs and previous exchanges.
-- Skills can enhance the AI's ability to interpret and respond to context effectively.
-- Understanding the distinction helps clarify how AI processes information during interactions.
+1. **Write clear trigger descriptions**: Use third-person in `description` to state both *what* the skill does and *when* the agent should activate it.
+2. **Keep `SKILL.md` concise**: Put long style guides, schemas, or reference tables in `references/` and link to them with relative paths so they do not waste tokens.
+3. **Include explicit verification steps**: Always tell the agent how to confirm success (e.g., `quarto render`, `pytest`, `devtools::check()`).
+4. **Add anti-rationalization rules where needed**: For critical workflows (like TDD or link verification), state explicitly that steps must not be skipped.
+5. **Avoid duplicating general knowledge**: Focus on *your* project's conventions and edge cases rather than explaining standard R, Python, or Markdown syntax.
 
-### Summary of Differences
+### Starter Prompts to Draft a Skill
 
-While **`AGENTS.md`** sets the **boundaries and context** of _where_ the agent is working, **Agent Skills** extend the **functional capability** of _what_ the agent can actually execute. For example, your `AGENTS.md` might dictate that you use Vitest for unit testing, but you would activate an `agent-skill` to execute a structured test-driven development workflow using those tools.
+You can ask your AI agent to scaffold a skill directly from an existing workflow or repository rationale:
+
+- *"Create a skill in `.agents/skills/<name>/SKILL.md` that captures the workflow we just ran, including verification steps."*
+- *"Create a skill as described in the project rationale."*
+- *"Where are the files for this skill stored, and when will it trigger?"*
+
+For a real-world scientific example created this way, see [Heureka/Projects/Skill4AttieData](https://github.com/AttieLab-Systems-Genetics/Heureka/tree/main/Projects/Skill4AttieData).
 
 ---
 
-## Gemini User-Level Skills
+## Discovering & Auditing Skills on GitHub (`type=ai_resources`)
+
+GitHub supports a dedicated `type=ai_resources` search filter that indexes AI customization files across repositories (such as `SKILL.md`, `AGENTS.md`, and instruction files).
+
+For example, this search finds all other `byandell` repositories whose AI resource files reference `DocumentTools` (including its earlier names `Documentation` and `Documention`):
+
+- [AI Resources for Document Tools](https://github.com/search?q=owner%3Abyandell+-repo%3Abyandell%2FDocumentTools+%28%22byandell.github.io%2FDocumentTools%22+OR+%22byandell.github.io%2FDocumentation%22+OR+%22byandell.github.io%2FDocumention%22%29&type=ai_resources)
+
+You can adapt this pattern to audit your own ecosystem or discover community skills:
+
+- **Audit all your AI resource files**: `owner:byandell` with `type=ai_resources` on GitHub Search.
+- **Find skills in a collaborating organization**: `owner:CU-ESIIL path:SKILL.md` or `owner:CU-ESIIL` with `type=ai_resources`.
+- **Browse open-source skill collections**: [GitHub Topics: agent-skills](https://github.com/topics/agent-skills).
+
+---
+
+## Built-in Platform Skills (Antigravity / Gemini)
 
 **Prompts:**
 
@@ -115,35 +158,55 @@ While **`AGENTS.md`** sets the **boundaries and context** of _where_ the agent i
 
 ### Built-in Skills
 
-The previous response referenced two built-in skills and their documentation
-located under `~/.gemini/antigravity/builtin/skills/`
+Antigravity bundles read-only built-in skills under `~/.gemini/antigravity/builtin/skills/`, for example:
 
 1. **Antigravity Guide**:
    - `antigravity_guide/SKILL.md`
-   - Accompanying editor reference
-     - `antigravity_guide/references/ide.md`
-     - _covers editor modalities: Tab Autocomplete vs. Inline Command <kbd>⌘</kbd>+<kbd>I</kbd>_
-
+   - Accompanying editor reference: `antigravity_guide/references/ide.md` (*covers editor modalities: Tab Autocomplete vs. Inline Command* <kbd>⌘</kbd>+<kbd>I</kbd>)
 2. **Antigravity Customizations**:
    - `agy-customizations/SKILL.md`
-   - Accompanying rules reference
-     - `agy-customizations/docs/rules.md`
-     - _covers discovery and hierarchy of global `AGENTS.md` rules_
+   - Accompanying rules reference: `agy-customizations/docs/rules.md` (*covers discovery and hierarchy of global `AGENTS.md` rules*)
 
 ### Other System Markdowns
 
-**No, you don’t need to read, edit, or manage these files.**
+**No, you don't need to read, edit, or manage these files.**
 
-They are read-only reference manuals bundled internally inside Antigravity's built-in skills directory (`~/.gemini/antigravity/builtin/skills/`).
-The agent consults them as "user manuals" to look up how the platform works.
-Here is a quick summary of what each covers
-and whether the underlying concept matters to you.
+They are read-only reference manuals bundled internally inside Antigravity's built-in skills directory (`~/.gemini/antigravity/builtin/skills/`). The agent consults them as "user manuals" to look up how the platform works:
 
 | Reference File | What It Covers | Do You Need to Care? |
 | :--- | :--- | :--- |
-| `agy-customizations/` `docs/rules.md` | How the system discovers and prioritizes `AGENTS.md` and `GEMINI.md` files. | **Useful concept only**: You don't need to read this file, but knowing that your personal `~/.agents/AGENTS.md` automatically governs all projects lets you set system-wide preferences. |
-| `antigravity_guide/` `references/ide.md` | The editor's three AI modes: Tab autocomplete, Inline Command (<kbd>⌘</kbd>+<kbd>I</kbd>), and Sidebar Chat. | **Optional**: Helpful if you want to know what editor shortcuts exist. |
-| `antigravity_guide/` `references/app.md` | The desktop app UI (sidebar, chat canvas, permissions, and settings). | **No**: Just platform documentation. |
-| `antigravity_guide/` `references/cli.md` | Terminal CLI flags and slash commands for `agy`. | **No** (unless you work from the command-line terminal using the `agy` CLI). |
+| `agy-customizations/docs/rules.md` | How the system discovers and prioritizes `AGENTS.md` and `GEMINI.md` files. | **Useful concept only**: Knowing that `~/.agents/AGENTS.md` governs all projects lets you set system-wide preferences. |
+| `antigravity_guide/references/ide.md` | The editor's three AI modes: Tab autocomplete, Inline Command (<kbd>⌘</kbd>+<kbd>I</kbd>), and Sidebar Chat. | **Optional**: Helpful if you want to know what editor shortcuts exist. |
+| `antigravity_guide/references/app.md` | The desktop app UI (sidebar, chat canvas, permissions, and settings). | **No**: Just platform documentation. |
+| `antigravity_guide/references/cli.md` | Terminal CLI flags and slash commands for `agy`. | **No** (unless you work from the terminal using the `agy` CLI). |
 
-In short: the only file you ever need to create or edit is your own `~/.agents/AGENTS.md` or local `.agents/` folders in your repositories. The `.md` files mentioned above are just internal references.
+In short: the only files you ever need to create or edit are your own `~/.agents/AGENTS.md` and project-level `.agents/` folders (rules and skills).
+
+---
+
+## Curated Learning Resources
+
+### Standards, Courses & Platform Docs
+
+- [AgentSkills.io](https://agentskills.io/home) — Open Agent Skills specification
+- [Introduction to Agent Skills (Anthropic Courses)](https://anthropic.skilljar.com/introduction-to-agent-skills)
+- [Antigravity Agent Skills](https://antigravity.google/docs/skills) & [Antigravity Skills (CodeLabs)](https://codelabs.developers.google.com/getting-started-google-antigravity#8)
+
+### Skill Libraries & Real-World Examples
+
+- [Anthropic Skills (GitHub)](https://github.com/anthropics/skills) & [Claude Skills](https://claude.com/skills)
+- [Agent Skills for Context Engineering (Murat Cankoylan)](https://github.com/muratcankoylan/Agent-Skills-for-Context-Engineering)
+- [GitHub Topics: agent-skills](https://github.com/topics/agent-skills)
+- [Heureka/Projects/Skill4AttieData](https://github.com/AttieLab-Systems-Genetics/Heureka/tree/main/Projects/Skill4AttieData)
+
+### Scientific Skills & Benchmarks
+
+- [Skills for Scientific Discovery (Heureka Skills)](https://heurekaskills.com/)
+- [lab-bench — Heureka Skills](https://heurekaskills.com/lab-bench/)
+- [Inside Scientific Benchmarks (Heureka Labs)](https://www.heurekalabs.co/blog/inside-scientific-benchmarks/)
+
+### Conceptual Comparisons
+
+- [Skills vs. Tools](https://thisvsthat.io/skills-vs-tools)
+- [Skill vs. Tool, MCP vs. API](https://taoproductleader.substack.com/p/skill-vs-tool-vs-mcp-vs-api)
+- [Agents and Workspace Rules (`AGENTS.md`)](agents.md) · [Context Engineering](context.md) · [What is an AI Harness?](harness.md)
