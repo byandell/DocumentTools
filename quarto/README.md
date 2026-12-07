@@ -9,9 +9,10 @@ permalink: /quarto/
 # Quarto Slides & References
 
 - [Slides](#slides)
-- [Quarto RealJS Slide Navigation](#quarto-realjs-slide-navigation)
+- [Quarto RevealJS Slide Navigation](#quarto-revealjs-slide-navigation)
 - [Quarto References](#quarto-references)
 - Additional Pages
+  - [Quarto & Presentation Prompts](../prompts/quarto.md)
   - [Preview HTML](preview.md)
   - [Draw Mermaid Diagrams](../github/mermaid.md)
 
@@ -27,9 +28,8 @@ permalink: /quarto/
 - [AI (Artificial Intelligence)](./AI.html) ([source](https://github.com/byandell/DocumentTools/blob/main/quarto/AI.qmd))
   - [AI Prompt Examples](./prompts.html) ([source](https://github.com/byandell/DocumentTools/blob/main/quarto/prompts.qmd))
 - [Geyser Shiny Examples](https://byandell.github.io/geyser)
-- [Quarto Narrative](./narrative.html) ([source](https://github.com/byandell/DocumentTools/blob/main/quarto/narrative.md))
 
-## Quarto RealJS Slide Navigation
+## Quarto RevealJS Slide Navigation
 
 These slide decks use Quarto's [RevealJS](https://revealjs.com/)
 linear presentation mode with slide menu enabled.
@@ -58,7 +58,7 @@ See navigation summary below and in references.
 - **Slide Menu button (`☰`, bottom-left)**: Opens the slide outline to jump directly to any section/slide, plus a **Tools** tab with clickable buttons for Fullscreen, Speaker View, Overview, PDF Export, Scroll View, and Keyboard Help.
 - **Progress bar (bottom edge)**: Click anywhere along the bar to jump proportionally through the deck.
 - **Swipe (touch/trackpad)**: Swipe left/right to move between slides (`touch: true`).
-- **Scroll (`serverless.html`)**: Slides with tall content can be scrolled vertically (`scrollable: true`).
+- **Returning to the parent page**: Click the `←` back link in the slide footer, or press the browser's Back button once (`history: false` keeps slide changes from piling up in browser history).
 - **On-screen arrows**: Hidden by default on desktop (`controlsAuto: true`), and shown automatically on touch devices or when embedded in an `<iframe>`.
 
 ## Quarto References
@@ -76,7 +76,7 @@ See navigation summary below and in references.
 - [RevealJS](https://revealjs.com/)
   - [Quarto RevealJS Overview](https://quarto.org/docs/presentations/revealjs/) — core syntax, columns, incremental lists, footers, and speaker notes.
   - [Presenting Slides](https://quarto.org/docs/presentations/revealjs/presenting.html) — navigation menu, keyboard shortcuts, jump-to-slide, speaker view, scroll view, overview mode, and PDF export.
-  - [Reveal Themes](https://quarto.org/docs/presentations/revealjs/themes.html) — built-in themes and customizing slides with SCSS variables (like [quarto/custom.scss](file:///Users/brianyandell/Documents/GitHub/DocumentTools/quarto/custom.scss)).
+  - [Reveal Themes](https://quarto.org/docs/presentations/revealjs/themes.html) — built-in themes and customizing slides with SCSS variables (like [`custom.scss`](custom.scss)).
   - [Advanced Reveal](https://quarto.org/docs/presentations/revealjs/advanced.html) — auto-animate, transitions, fragments, layout helpers (`.r-stretch`, `.r-fit-text`), and sizing.
   - [RevealJS YAML Options Reference](https://quarto.org/docs/reference/formats/revealjs.html) — complete list of `format: revealjs:` configuration keys (`controls`, `scrollable`, `margin`, `width`, `height`, `embed-resources`, etc.).
   - [Slidecrafting (Emil Hvitfeldt)](https://slidecrafting-book.com/) — practical book on designing functional, readable Quarto RevealJS decks (theming, SCSS, layout, interactivity, and extensions), with companion [workshop materials on GitHub](https://github.com/EmilHvitfeldt/workshop-slidecrafting).

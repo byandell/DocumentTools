@@ -84,7 +84,7 @@ template:
   and on lists inside nodes:
   `<ul style='margin:3px 0 0;padding-left:14px;text-align:left;white-space:nowrap;'><li>...</li></ul>`
 - **Match diagram shape to 16:9 slides**: Use `flowchart LR` for linear pipelines on widescreen RevealJS slides, or `flowchart TD` with wide stadium-pill decision nodes (`(["..."])`) and staggered `-->` / `--->` leaf ranks so wide decision trees do not crowd a single row.
-- **When not to use Mermaid on slides**: For complex conceptual overviews or multi-part hypotheses in RevealJS, prefer responsive 2×2 callout grids (`::: {.columns}`) or `.stat-card` layouts over tall Mermaid flowcharts to prevent browser clipping and hidden-slide SVG rendering collisions (see [Quarto & Presentation Prompts](../prompts/presentation_prompts.md#prompts-and-refinements)).
+- **When not to use Mermaid on slides**: For complex conceptual overviews or multi-part hypotheses in RevealJS, prefer responsive 2×2 callout grids (`::: {.columns}`) or `.stat-card` layouts over tall Mermaid flowcharts to prevent browser clipping and hidden-slide SVG rendering collisions (see [Quarto & Presentation Prompts](../prompts/quarto.md#prompts-and-refinements)).
 - **Light-mode palette & syntax safety**: Use soft pastel fills (e.g., `#e0f2fe`, `#eef2ff`, `#fef3c7`, `#d1fae5`) with matching strokes and dark slate text (`#0f172a`). Always quote node labels containing parentheses, brackets, or colons (e.g., `id["Label (Extra Info)"]`).
 
 ---

@@ -9,6 +9,13 @@ nav_order: 2
 
 This guide gathers prompts and workflows for automatically generating presentations from analysis pipelines and documentation, covering both web-based **Reveal.js** slide decks and Microsoft **PowerPoint** (`.pptx`) presentations.
 
+- [1. Web-Based Reveal.js Presentations with Quarto](#1-web-based-revealjs-presentations-with-quarto)
+  - [Prompts and Refinements](#prompts-and-refinements)
+  - [Key Configurations & Structure](#key-configurations--structure)
+- [2. Automated PowerPoint Deck Generation from R Pipelines](#2-automated-powerpoint-deck-generation-from-r-pipelines)
+  - [Case Study: Glucose Tolerance Test (GTT) Analysis Pipeline](#case-study-glucose-tolerance-test-gtt-analysis-pipeline)
+  - [Consolidated Pipeline Instructions](#consolidated-pipeline-instructions)
+
 ---
 
 ## 1. Web-Based Reveal.js Presentations with Quarto
@@ -19,7 +26,7 @@ This document can be a `meta-prompt` to turn a published paper into a
 slide deck ready for a discussion group on that paper:
 
 > Using
-[Document Tools: Presentation Automation Prompts](https://byandell.github.io/DocumentTools/prompts/presentation_prompts.html)
+[Document Tools: Presentation Automation Prompts](https://byandell.github.io/DocumentTools/prompts/quarto.html)
 develop a comprehensive quarto slide deck for `[document_url]` based on the main sections of that document.
 Embed key figures using their external URLs from the document's web site with `iframe`
 (see
@@ -36,7 +43,7 @@ Do not download any local images or assets.
 - **Typography & Back-Quoted Strings**: Calibrate inline monospace elements (`code:not(pre code)`) to `0.88em` with baseline alignment and inherited line height across paragraphs, list items, tables, and spans to match adjacent sans-serif font size without distorting vertical rhythm.
 - **Figure Asset Sourcing**: Link directly to official CDN or publication URLs for high-resolution figures when available; Quarto dynamically base64-encodes them into the self-contained deck, avoiding large local binary files in version control.
 - **Layout Architecture & Collision Prevention**: For complex conceptual overviews or multi-part hypotheses, use responsive 2×2 callout grids (`::: {.columns}`) or statistical cards (`.stat-card`) rather than tall SVG/Mermaid flowcharts to prevent browser clipping and hidden slide rendering collisions (see [Draw Mermaid Diagrams](../github/mermaid.md) for RevealJS Mermaid sizing and styling hints).
-- **Slide Navigation & Overview**: Configure 16:9 widescreen slides with progress bars, slide numbers, and matrix overview mode (`O` key).
+- **Slide Navigation & Overview**: Configure widescreen slides with progress bars, slide numbers, matrix overview mode (`O` key), `history: false` (so a single browser Back click returns to the parent page), and a clickable `←` back link in `footer:` (see [Quarto RevealJS Slide Navigation](../quarto/README.md#quarto-revealjs-slide-navigation)).
 
 ### Key Configurations & Structure
 
@@ -48,10 +55,11 @@ Do not download any local images or assets.
        revealjs:
          theme: [default, custom.scss]
          slide-number: true
+         show-slide-number: all
          embed-resources: true
-         width: 1600
-         height: 900
-         transition: fade
+         history: false
+         footer: "[← Section](../<section>/) | Document Tools"
+         transition: slide
      ```
 
    - Structured into logical sections using background-colored slide breaks (`# Section Title {background-color="..."}`).

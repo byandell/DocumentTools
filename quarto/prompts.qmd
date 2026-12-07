@@ -155,7 +155,7 @@ Establishing a culture of updating these docs enables the AI to update files on 
 :::
 
 ::: {.callout-note}
-See Diana and Alan's evolved prompt versions for [creating PowerPoint slides](../prompts/presentation_prompts.html#2-automated-powerpoint-deck-generation-from-r-pipelines).
+See Diana and Alan's evolved prompt versions for [creating PowerPoint slides](../prompts/quarto.html#2-automated-powerpoint-deck-generation-from-r-pipelines).
 :::
 
 ## GitHub Prompts: Versioning Files

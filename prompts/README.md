@@ -33,7 +33,7 @@ They illustrate a few principles along the way.
   - [Document Folders in ResearchDrive](#document-folders-in-researchdrive)
 - More detailed Prompt examples
   - [Version GitHub Docs](./github.md)
-  - [Quarto & Presentation Prompts](./presentation_prompts.md)
+  - [Quarto & Presentation Prompts](./quarto.md)
   - [Refactor Workflows](./workflow.md)
   - [Configure Just-the-Docs](./justthedocs.md)
   - [Create Developer Guides (Blueprint & Case Study)](./devel_guide.md)
@@ -229,7 +229,7 @@ The AI will likely include a title slide; you can also ask AI to add other mater
 
 **Example:**
 
-- [presentation_prompts.md](./presentation_prompts.md#2-automated-powerpoint-deck-generation-from-r-pipelines)
+- [quarto.md](./quarto.md#2-automated-powerpoint-deck-generation-from-r-pipelines)
 
 This prompt was used to create the powerpoint presentation for a GTT project.
 For more detail, see
