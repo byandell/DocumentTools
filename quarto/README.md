@@ -24,7 +24,7 @@ See [Quarto Guide](https://quarto.org/docs/guide/)
 and [Quarto Gallery](https://quarto.org/docs/gallery/)
 for a range of examples and demos.
 
-- [Slides](#slides)
+- [Slides using Quarto](#slides-using-quarto)
 - [Quarto RevealJS Slide Navigation](#quarto-revealjs-slide-navigation)
 - [Quarto References](#quarto-references)
 - Additional Pages
@@ -32,7 +32,7 @@ for a range of examples and demos.
   - [Preview HTML](preview.md)
   - [Draw Mermaid Diagrams](../github/mermaid.md)
 
-## Slides
+## Slides using Quarto
 
 - [R Language](./R.html) ([source](https://github.com/byandell/DocumentTools/blob/main/quarto/R.qmd))
 - [Python Language](./python.html) ([source](https://github.com/byandell/DocumentTools/blob/main/quarto/python.qmd))
