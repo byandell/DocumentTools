@@ -442,7 +442,7 @@
   <meta name="generator" content="quarto-1.6.33">
 
   <meta name="author" content="Brian Yandell (byandell.github.io)">
-  <meta name="dcterms.date" content="2026-12-02">
+  <meta name="dcterms.date" content="2026-12-07">
   <title>Share Projects with GitHub</title>
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -1053,7 +1053,7 @@ margin-right: 0; }
 
 <section id="title-slide" class="quarto-title-block center">
   <h1 class="title">Share Projects with GitHub</h1>
-  <p class="subtitle">Static Portfolios, Environment Caching, and Cloud Workspaces</p>
+  <p class="subtitle">Portfolios, Serverless Pages, Organizations, Connect &amp; Codespaces</p>
 
 <div class="quarto-title-authors">
 <div class="quarto-title-author">
@@ -1063,7 +1063,29 @@ Brian Yandell (<a href="https://byandell.github.io"><em>byandell.github.io</em><
 </div>
 </div>
 
-  <p class="date">2026-12-02</p>
+  <p class="date">2026-12-07</p>
+</section>
+<section id="getting-started-with-github" class="slide level2 compact-slide">
+<h2>Getting Started with GitHub</h2>
+<div class="columns">
+<div class="column" style="width:52%;">
+<h3 id="repositories-portfolios">Repositories &amp; Portfolios</h3>
+<ul>
+<li><strong><a href="https://github.com/">GitHub</a> &amp; <a href="https://git-scm.com/">Git</a></strong>: Originally built for code, now widely used to organize and share any digital project stored as a <strong>repository (“repo”)</strong>.</li>
+<li><strong>Backup &amp; Visibility</strong>: A free GitHub account stores multiple topic folders online, each set to <strong>private</strong> or <strong>public</strong> at your discretion.</li>
+<li><strong>First Portfolio</strong>: Start with the <a href="https://cu-esiil-edu.github.io/esiil-learning-portal/shortcourse/pages/03-git-github/03-github-portfolio/01-create-portfolio-website.html">ESIIL Data Short Course: Create your own portfolio webpage</a> to publish a personal homepage and <a href="../github/embed.html">Embed Objects in GitHub Pages</a>.</li>
+</ul>
+</div><div class="column" style="width:48%;">
+<h3 id="taking-github-further">Taking GitHub Further</h3>
+<ul>
+<li><a href="../github/pages.html">Publish GitHub Pages</a> to share projects as websites</li>
+<li><a href="../datasci/access.html">Access Data</a> across serverless web projects</li>
+<li><a href="../github/mermaid.html">Draw Mermaid Diagrams</a> directly in Markdown &amp; Quarto</li>
+<li><a href="../github/actions.html">Deploy with GitHub Actions</a> to automate builds</li>
+<li><a href="../github/org.html">Collaborate with GitHub Organizations</a> across a collective</li>
+<li><a href="../github/codespace.html">Use Codespaces within GitHub</a> for cloud dev environments</li>
+</ul>
+</div></div>
 </section>
 <section>
 <section id="github-pages-portfolios" class="title-slide slide level1 center" data-background-color="#e0f2fe">
@@ -1105,6 +1127,57 @@ Brian Yandell (<a href="https://byandell.github.io"><em>byandell.github.io</em><
 <li><a href="https://cu-esiil-edu.github.io/esiil-learning-portal/shortcourse/pages/03-git-github/03-github-portfolio/01-create-portfolio-website.html">Portfolio Creation Guide</a> (ESIIL)</li>
 <li><a href="https://docs.github.com/en/actions">GitHub Actions</a></li>
 </ul>
+</div>
+</div>
+</div>
+</div></div>
+</section>
+<section id="embedding-objects-mermaid-diagrams" class="slide level2 compact-slide">
+<h2>Embedding Objects &amp; Mermaid Diagrams</h2>
+<div class="columns">
+<div class="column" style="width:50%;">
+<h3 id="embedding-in-github-pages-embed.md">Embedding in GitHub Pages (<a href="../github/embed.html"><code>embed.md</code></a>)</h3>
+<ul>
+<li><strong>Images &amp; PDFs</strong>: Standard Markdown <code>![](...)</code> for images; <code>&lt;iframe&gt;</code> for PDFs and interactive HTML (avoid deprecated <code>&lt;embed&gt;</code>).</li>
+<li><strong>Dynamic HTML</strong>: <code>.html</code> widgets render on GitHub Pages (<code>byandell.github.io/...</code>) even though GitHub’s repo viewer shows raw code.</li>
+<li><strong>Shinylive (WebAssembly)</strong>: Zero server cost (<code>$0</code>), but ~150–300 MB browser RAM per app — isolate each demo in its own <code>.html</code> page rather than stacking multiple apps on one page.</li>
+</ul>
+</div><div class="column" style="width:50%;">
+<h3 id="mermaid-diagrams-mermaid.md">Mermaid Diagrams (<a href="../github/mermaid.html"><code>mermaid.md</code></a>)</h3>
+<ul>
+<li><strong>Jekyll / Just-the-Docs</strong>: Enable in <code>_config.yml</code> (<code>mermaid: version: &quot;10.9.1&quot;</code>) to render standard <code>```mermaid</code> blocks.</li>
+<li><strong>Quarto &amp; <code>pkgdown</code></strong>: Native <code>{mermaid}</code> chunks in Quarto (styled via <code>custom.scss</code>); <code>pkgdown</code> requires <code>in_header</code> Mermaid JS in <code>_pkgdown.yml</code> since <code>.nojekyll</code> disables Jekyll.</li>
+<li><strong>Local Preview</strong>: VS Code / Antigravity <strong>Markdown Preview Mermaid Support</strong> (<code>bierner.markdown-mermaid</code>), <code>bundle exec jekyll serve</code>, or <a href="https://mermaid.live">mermaid.live</a>.</li>
+</ul>
+</div></div>
+</section>
+<section id="serverless-apps-pkgdown-actions" class="slide level2 compact-slide">
+<h2>Serverless Apps, <code>pkgdown</code> &amp; Actions</h2>
+<div class="columns">
+<div class="column" style="width:52%;">
+<h3 id="automated-publishing-actions.md-pkgdown.md">Automated Publishing (<a href="../github/actions.html"><code>actions.md</code></a>, <a href="../github/pkgdown.html"><code>pkgdown.md</code></a>)</h3>
+<ul>
+<li><strong>GitHub Actions OIDC</strong>: <code>.github/workflows/</code> builds artifacts and publishes via <code>actions/upload-pages-artifact</code> + <code>actions/deploy-pages</code>.</li>
+<li><strong><code>.nojekyll</code> Hygiene</strong>: Add <code>docs/.nojekyll</code> or <code>site/.nojekyll</code> so GitHub Pages serves underscore directories (<code>_assets/</code>, <code>_kernel/</code>) intact.</li>
+<li><strong>R Package Sites (<code>pkgdown</code>)</strong>: Combine <code>pkgdown::build_site_github_pages()</code> with Quarto Shinylive demos under <code>docs/</code>.</li>
+</ul>
+</div><div class="column" style="width:48%;">
+<h3 id="serverless-spectrum-serverless.md">Serverless Spectrum (<a href="../github/serverless.html"><code>serverless.md</code></a>)</h3>
+<ul>
+<li><strong>Zero-Build</strong>: Direct <code>main:/docs</code> or isolated <code>site/</code> via Actions (<code>TERRA</code>).</li>
+<li><strong>Local Python</strong>: <code>docs/</code> offline apps, <code>gh-pages</code> + in-browser SQLite-WASM (<code>ResIST</code>), or CI-gated <code>site/</code> (<code>atni-task-force</code>).</li>
+<li><strong>Cloud CI &amp; Edge Proxy</strong>: Vite/TypeScript builds (<code>dynamic-drought-module</code>) or Cloudflare Worker API proxies (<code>policy-sentinel</code>).</li>
+</ul>
+<div class="callout callout-tip callout-titled callout-style-default">
+<div class="callout-body">
+<div class="callout-title">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<p><strong>Tip</strong></p>
+</div>
+<div class="callout-content">
+<p>See the dedicated slide deck: <a href="./serverless.html">Deploy Serverless Interactive Websites</a>.</p>
 </div>
 </div>
 </div>
@@ -1155,6 +1228,11 @@ Brian Yandell (<a href="https://byandell.github.io"><em>byandell.github.io</em><
 </div>
 </div>
 </div>
+</section></section>
+<section>
+<section id="organizations-profiles" class="title-slide slide level1 center" data-background-color="#e0f2fe">
+<h1>Organizations &amp; Profiles</h1>
+
 </section>
 <section id="collaborating-with-github-organizations" class="slide level2 compact-slide">
 <h2>Collaborating with GitHub Organizations</h2>
@@ -1181,6 +1259,59 @@ Brian Yandell (<a href="https://byandell.github.io"><em>byandell.github.io</em><
 <li><strong>ESIIL</strong>: <a href="https://github.com/cu-esiil">ESIIL Hub</a> | <a href="https://github.com/cu-esiil-edu">ESIIL Edu</a> | <a href="https://github.com/earthlab-education">Earth Lab</a></li>
 <li><strong>OLC</strong>: <a href="https://github.com/olc-techsupport">Geospatial Hub</a></li>
 </ul>
+</div></div>
+</section>
+<section id="organization-oauth-moving-work" class="slide level2 compact-slide">
+<h2>Organization OAuth &amp; Moving Work</h2>
+<div class="columns">
+<div class="column" style="width:50%;">
+<h3 id="fixing-ide-push-oauth-errors-org.md">Fixing IDE Push / OAuth Errors (<a href="../github/org.html#organization-authorization-oauth"><code>org.md</code></a>)</h3>
+<ul>
+<li><p><strong>Cause</strong>: Organizations block unapproved third-party OAuth apps by default, causing HTTPS remotes in IDEs to report no push permission.</p></li>
+<li><p><strong>Fastest Repo Fix</strong>: Switch <code>origin</code> from HTTPS to SSH:</p>
+<div class="sourceCode" id="cb1"><pre class="sourceCode numberSource bash number-lines code-with-copy"><code class="sourceCode bash"><span id="cb1-1"><a></a><span class="fu">git</span> remote set-url origin git@github.com:<span class="op">&lt;</span>org<span class="op">&gt;</span>/<span class="op">&lt;</span>repo<span class="op">&gt;</span>.git</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div></li>
+<li><p><strong>Org-Wide Fix</strong>: Approve the IDE under Org <strong>Settings → Third-party Access → OAuth app policy</strong> (or Personal <strong>Settings → Applications → Authorized OAuth Apps</strong>).</p></li>
+</ul>
+</div><div class="column" style="width:50%;">
+<h3 id="moving-personal-work-to-an-org-2026">Moving Personal Work to an Org (2026)</h3>
+<ul>
+<li>Direct user-to-organization account conversion was <strong>deprecated Jan 12, 2026</strong>.</li>
+<li><strong>New Flow</strong>: Personal <strong>Settings → Organizations → Move work to an organization</strong> to create/select an org and transfer repos in one step.</li>
+<li><strong>Keep Handle</strong>: Rename your personal username first if you want the org to use your original handle.</li>
+<li><strong>Caveat</strong>: Invite team collaborators to the new org <em>before</em> transferring repos so issue assignees are preserved.</li>
+</ul>
+</div></div>
+</section>
+<section id="public-preview-of-a-github-profile" class="slide level2 compact-slide">
+<h2>Public Preview of a GitHub Profile</h2>
+<div class="columns">
+<div class="column" style="width:55%;">
+<h3 id="preview-as-a-visitor-githubreadme.md">Preview as a Visitor (<a href="../github/#public-preview-a-github-profile"><code>github/README.md</code></a>)</h3>
+<p>GitHub has no built-in “View as Public” button for personal accounts:</p>
+<ol type="1">
+<li>Open an <strong>Incognito / Private</strong> browser window (or log out).</li>
+<li>Navigate to <code>https://github.com/&lt;your-username&gt;</code>.</li>
+<li>Inspect your bio, pinned repos, profile <code>README</code>, and contribution graph exactly as visitors see them.</li>
+</ol>
+</div><div class="column" style="width:45%;">
+<h3 id="making-your-profile-public">Making Your Profile Public</h3>
+<ul>
+<li>Go to <strong>Settings → Public profile</strong> → <strong>Contributions &amp; Activity</strong>.</li>
+<li>Uncheck <strong>Make profile private and hide activity</strong> and click <strong>Update preferences</strong>.</li>
+</ul>
+<div class="callout callout-note callout-titled callout-style-default">
+<div class="callout-body">
+<div class="callout-title">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<p><strong>Note</strong></p>
+</div>
+<div class="callout-content">
+<p>Making your profile public only reveals your activity feed and contribution graph — <strong>private repositories stay hidden</strong>.</p>
+</div>
+</div>
+</div>
 </div></div>
 </section></section>
 <section>
@@ -1231,13 +1362,13 @@ Brian Yandell (<a href="https://byandell.github.io"><em>byandell.github.io</em><
 </div><div class="column" style="width:50%;">
 <h3 id="the-renv-caching-solution">The renv Caching Solution</h3>
 <p>Force <code>renv</code> to explicitly write the GitHub source link to the lockfile:</p>
-<div class="sourceCode" id="cb1"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a></a><span class="co"># Install package through renv API</span></span>
-<span id="cb1-2"><a></a>renv<span class="sc">::</span><span class="fu">install</span>(<span class="st">&quot;github_user/package_name&quot;</span>)</span>
-<span id="cb1-3"><a></a></span>
-<span id="cb1-4"><a></a><span class="co"># Snapshot changes to renv.lock</span></span>
-<span id="cb1-5"><a></a>renv<span class="sc">::</span><span class="fu">snapshot</span>()</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="sourceCode" id="cb2"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb2-1"><a></a><span class="co"># Install package through renv API</span></span>
+<span id="cb2-2"><a></a>renv<span class="sc">::</span><span class="fu">install</span>(<span class="st">&quot;github_user/package_name&quot;</span>)</span>
+<span id="cb2-3"><a></a></span>
+<span id="cb2-4"><a></a><span class="co"># Snapshot changes to renv.lock</span></span>
+<span id="cb2-5"><a></a>renv<span class="sc">::</span><span class="fu">snapshot</span>()</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 <p>If it still fails, record the source metadata manually:</p>
-<div class="sourceCode" id="cb2"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb2-1"><a></a>renv<span class="sc">::</span><span class="fu">record</span>(<span class="st">&quot;github_user/package_name&quot;</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="sourceCode" id="cb3"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a></a>renv<span class="sc">::</span><span class="fu">record</span>(<span class="st">&quot;github_user/package_name&quot;</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 </div></div>
 <div class="callout callout-tip callout-titled callout-style-default">
 <div class="callout-body">

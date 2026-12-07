@@ -1,6 +1,6 @@
 ---
 title: "Share Projects with GitHub"
-subtitle: "Static Portfolios, Environment Caching, and Cloud Workspaces"
+subtitle: "Portfolios, Serverless Pages, Organizations, Connect & Codespaces"
 author: "Brian Yandell ([_byandell.github.io_](https://byandell.github.io))"
 date: last-modified
 format:
@@ -14,6 +14,27 @@ format:
     footer: "[← Share Projects with GitHub](../github/) | Document Tools"
     highlight-style: github
 ---
+
+## Getting Started with GitHub {.compact-slide}
+
+::: {.columns}
+::: {.column width="52%"}
+### Repositories & Portfolios
+- **[GitHub](https://github.com/) & [Git](https://git-scm.com/)**: Originally built for code, now widely used to organize and share any digital project stored as a **repository ("repo")**.
+- **Backup & Visibility**: A free GitHub account stores multiple topic folders online, each set to **private** or **public** at your discretion.
+- **First Portfolio**: Start with the [ESIIL Data Short Course: Create your own portfolio webpage](https://cu-esiil-edu.github.io/esiil-learning-portal/shortcourse/pages/03-git-github/03-github-portfolio/01-create-portfolio-website.html) to publish a personal homepage and [Embed Objects in GitHub Pages](../github/embed.html).
+:::
+
+::: {.column width="48%"}
+### Taking GitHub Further
+- [Publish GitHub Pages](../github/pages.html) to share projects as websites
+- [Access Data](../datasci/access.html) across serverless web projects
+- [Draw Mermaid Diagrams](../github/mermaid.html) directly in Markdown & Quarto
+- [Deploy with GitHub Actions](../github/actions.html) to automate builds
+- [Collaborate with GitHub Organizations](../github/org.html) across a collective
+- [Use Codespaces within GitHub](../github/codespace.html) for cloud dev environments
+:::
+:::
 
 # GitHub Pages & Portfolios {background-color="#e0f2fe"}
 
@@ -41,6 +62,46 @@ format:
 - [GitHub Page Themes](https://pages.github.com/themes/) & [Other Themes](https://github.com/barryclark/jekyll-now/#other-forkable-themes)
 - [Portfolio Creation Guide](https://cu-esiil-edu.github.io/esiil-learning-portal/shortcourse/pages/03-git-github/03-github-portfolio/01-create-portfolio-website.html) (ESIIL)
 - [GitHub Actions](https://docs.github.com/en/actions)
+:::
+:::
+:::
+
+## Embedding Objects & Mermaid Diagrams {.compact-slide}
+
+::: {.columns}
+::: {.column width="50%"}
+### Embedding in GitHub Pages ([`embed.md`](../github/embed.html))
+- **Images & PDFs**: Standard Markdown `![](...)` for images; `<iframe>` for PDFs and interactive HTML (avoid deprecated `<embed>`).
+- **Dynamic HTML**: `.html` widgets render on GitHub Pages (`byandell.github.io/...`) even though GitHub's repo viewer shows raw code.
+- **Shinylive (WebAssembly)**: Zero server cost (`$0`), but ~150–300 MB browser RAM per app — isolate each demo in its own `.html` page rather than stacking multiple apps on one page.
+:::
+
+::: {.column width="50%"}
+### Mermaid Diagrams ([`mermaid.md`](../github/mermaid.html))
+- **Jekyll / Just-the-Docs**: Enable in `_config.yml` (`mermaid: version: "10.9.1"`) to render standard ```` ```mermaid ```` blocks.
+- **Quarto & `pkgdown`**: Native `{mermaid}` chunks in Quarto (styled via `custom.scss`); `pkgdown` requires `in_header` Mermaid JS in `_pkgdown.yml` since `.nojekyll` disables Jekyll.
+- **Local Preview**: VS Code / Antigravity **Markdown Preview Mermaid Support** (`bierner.markdown-mermaid`), `bundle exec jekyll serve`, or [mermaid.live](https://mermaid.live).
+:::
+:::
+
+## Serverless Apps, `pkgdown` & Actions {.compact-slide}
+
+::: {.columns}
+::: {.column width="52%"}
+### Automated Publishing ([`actions.md`](../github/actions.html), [`pkgdown.md`](../github/pkgdown.html))
+- **GitHub Actions OIDC**: `.github/workflows/` builds artifacts and publishes via `actions/upload-pages-artifact` + `actions/deploy-pages`.
+- **`.nojekyll` Hygiene**: Add `docs/.nojekyll` or `site/.nojekyll` so GitHub Pages serves underscore directories (`_assets/`, `_kernel/`) intact.
+- **R Package Sites (`pkgdown`)**: Combine `pkgdown::build_site_github_pages()` with Quarto Shinylive demos under `docs/`.
+:::
+
+::: {.column width="48%"}
+### Serverless Spectrum ([`serverless.md`](../github/serverless.html))
+- **Zero-Build**: Direct `main:/docs` or isolated `site/` via Actions (`TERRA`).
+- **Local Python**: `docs/` offline apps, `gh-pages` + in-browser SQLite-WASM (`ResIST`), or CI-gated `site/` (`atni-task-force`).
+- **Cloud CI & Edge Proxy**: Vite/TypeScript builds (`dynamic-drought-module`) or Cloudflare Worker API proxies (`policy-sentinel`).
+
+::: {.callout-tip}
+See the dedicated slide deck: [Deploy Serverless Interactive Websites](./serverless.html).
 :::
 :::
 :::
@@ -74,6 +135,8 @@ format:
 OAuth authentication errors can prevent git pushes if you modify GitHub Actions files (`.github/workflows/`). See the [TutorialPedia resolution guide](https://www.tutorialpedia.org/blog/how-to-resolve-refusing-to-allow-an-oauth-app-to-create-or-update-workflow-on-git-push/) to resolve permission issues.
 :::
 
+# Organizations & Profiles {background-color="#e0f2fe"}
+
 ## Collaborating with GitHub Organizations {.compact-slide}
 
 ::: {.columns}
@@ -96,6 +159,51 @@ OAuth authentication errors can prevent git pushes if you modify GitHub Actions 
 - **UW-Madison**: [DSI](https://github.com/UW-Madison-DSI) | [Data Science Hub](https://github.com/UW-Madison-DataScience)
 - **ESIIL**: [ESIIL Hub](https://github.com/cu-esiil) | [ESIIL Edu](https://github.com/cu-esiil-edu) | [Earth Lab](https://github.com/earthlab-education)
 - **OLC**: [Geospatial Hub](https://github.com/olc-techsupport)
+:::
+:::
+
+## Organization OAuth & Moving Work {.compact-slide}
+
+::: {.columns}
+::: {.column width="50%"}
+### Fixing IDE Push / OAuth Errors ([`org.md`](../github/org.html#organization-authorization-oauth))
+- **Cause**: Organizations block unapproved third-party OAuth apps by default, causing HTTPS remotes in IDEs to report no push permission.
+- **Fastest Repo Fix**: Switch `origin` from HTTPS to SSH:
+  ```bash
+  git remote set-url origin git@github.com:<org>/<repo>.git
+  ```
+- **Org-Wide Fix**: Approve the IDE under Org **Settings → Third-party Access → OAuth app policy** (or Personal **Settings → Applications → Authorized OAuth Apps**).
+:::
+
+::: {.column width="50%"}
+### Moving Personal Work to an Org (2026)
+- Direct user-to-organization account conversion was **deprecated Jan 12, 2026**.
+- **New Flow**: Personal **Settings → Organizations → Move work to an organization** to create/select an org and transfer repos in one step.
+- **Keep Handle**: Rename your personal username first if you want the org to use your original handle.
+- **Caveat**: Invite team collaborators to the new org *before* transferring repos so issue assignees are preserved.
+:::
+:::
+
+## Public Preview of a GitHub Profile {.compact-slide}
+
+::: {.columns}
+::: {.column width="55%"}
+### Preview as a Visitor ([`github/README.md`](../github/#public-preview-a-github-profile))
+GitHub has no built-in "View as Public" button for personal accounts:
+
+1. Open an **Incognito / Private** browser window (or log out).
+2. Navigate to `https://github.com/<your-username>`.
+3. Inspect your bio, pinned repos, profile `README`, and contribution graph exactly as visitors see them.
+:::
+
+::: {.column width="45%"}
+### Making Your Profile Public
+- Go to **Settings → Public profile** → **Contributions & Activity**.
+- Uncheck **Make profile private and hide activity** and click **Update preferences**.
+
+::: {.callout-note}
+Making your profile public only reveals your activity feed and contribution graph — **private repositories stay hidden**.
+:::
 :::
 :::
 
