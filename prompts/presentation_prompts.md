@@ -15,13 +15,15 @@ This guide gathers prompts and workflows for automatically generating presentati
 
 This workflow transforms existing documentation, PDF publications, or markdown notes into a styled, interactive Reveal.js presentation with a modern aesthetic, calibrated typography, and self-contained asset embedding.
 
-This document can be a `meta-prompt`. For instance, it is possible to turn a published paper into a
-slide deck ready for a discussion group on that paper. For instance, use the following prompt:
+This document can be a `meta-prompt` to turn a published paper into a
+slide deck ready for a discussion group on that paper:
 
-> Using `https://byandell.github.io/DocumentTools/prompts/presentation_prompts.html`
+> Using
+[Document Tools: Presentation Automation Prompts](https://byandell.github.io/DocumentTools/prompts/presentation_prompts.html)
 develop a comprehensive quarto slide deck for `[document_url]` based on the main sections of that document.
 Embed key figures using their external URLs from the document's web site with `iframe`
-(see `https://byandell.github.io/DocumentTools/github/embed.html`).
+(see
+[Document Tools: Embed Objects in GitHub Pages](https://byandell.github.io/DocumentTools/github/embed.html)).
 Do not download any local images or assets.
 
 ### Prompts and Refinements
