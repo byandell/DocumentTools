@@ -21,8 +21,10 @@ resources:
 
 - [What is Data Science?](#what-is-data-science)
 - [Making Sense of Data & Statistical Significance](#making-sense-of-data--statistical-significance)
+- [Access Data](#access-data)
 - [Data Sovereignty & Open Science](#data-sovereignty--open-science)
 - [Big Data & Data Repositories](#big-data--data-repositories)
+- [Summary & Learning Path](#summary--learning-path)
 
 # What is Data Science? {background-color="#e0f2fe"}
 
@@ -39,7 +41,7 @@ Data science approaches vary widely depending on context, discipline, background
 ### Key Concepts
 - Data sciences bridge **computational thinking**, **quantitative methods**, and **domain expertise**.
 - Focus on how communities use data to understand health, environment, and local decision-making.
-- Part of the broader effort to [Document Tools](../README.md).
+- Part of the broader effort to [Document Tools](../).
 
 ## Blog Perspectives: `byandell.github.io`
 
@@ -214,6 +216,73 @@ Complex environmental and biological systems present unique analytical challenge
 :::
 :::
 
+## Nested & Repeated-Measures Designs {.compact-slide}
+
+::: {.columns}
+::: {.column width="52%"}
+### Mixed-Effects Blueprint ([`nested.md`](../datasci/nested.html))
+- **Experimental Unit**: Smallest entity independently randomized to treatment; avoid treating subsamples as independent replicates.
+- **Common Nested Designs (`nlme::lme` via REML)**:
+  - *Simple GRCBD*: `y ~ treatment`, `random = ~ 1 | block`
+  - *Split-Plot / Repeated Measures*: `y ~ treatment * condition`, `random = ~ 1 | block / unit`
+- **Inference**: Check variance/autocorrelation (`varIdent`, `corAR1`), test pure `treatment:condition` interactions (Type III marginal F), and control FDR via Benjamini–Hochberg (1995).
+:::
+
+::: {.column width="48%"}
+### BLUP SuperPlots & AI Workflow
+- **BLUP Adjustment**: Remove each block's random intercept $\hat{u}_i$ ($y - \hat{u}_i$, or $\exp(\log y - \hat{u}_i)$ on log scale) instead of ad-hoc pooled block-mean subtraction.
+- **SuperPlot Layers**: Unit points (`geom_quasirandom`), block means colored by Okabe–Ito palette, and LMM marginal means ± 95% CIs.
+- **AI Assistants**: Use Gemini/LLMs to generate reproducible R/Python scripts run locally rather than performing in-chat arithmetic.
+:::
+:::
+
+## Subsampling & Pseudoreplication {.compact-slide}
+
+::: {.columns}
+::: {.column width="50%"}
+### Nesting & Degrees of Freedom
+When treatment is assigned to **mice** ($n$ total across 2 groups) and $c$ **islets** are measured per mouse:
+
+- **Error Term**: Test `group` against `mouse(group)` ($n - 2$ df), **never** `islet(mouse)` ($n(c - 1)$ df).
+- **Precision vs. Replication**: More islets shrink per-mouse noise but never turn 6 mice into 120 animals.
+- **Pseudoreplication (Hurlbert, 1984)**: *Simple* (unreplicated unit), *Sacrificial* (pooling across mice), and *Temporal* (ignoring repeated measures).
+:::
+
+::: {.column width="50%"}
+### Mouse Averages vs. Hierarchical Models
+- **Balanced designs**: Per-mouse averaging + *t*-test/ANOVA gives the **exact same** result as an LMM.
+- **When LMM/GLMM helps**: Highly unbalanced islet counts, islet-level covariates, ICC estimation, or binary/count outcomes.
+- **Unbalanced weighting**:
+  $$w_i \propto \frac{1}{\sigma^2_{\text{mouse}} + \sigma^2_{\text{islet}} / c_i}$$
+  When $\sigma^2_{\text{mouse}}$ dominates (high ICC), mice receive nearly equal weight — unweighted mouse averages beat weighting by $c_i$.
+:::
+:::
+
+# Access Data {background-color="#e0f2fe"}
+
+## Accessing Data in Serverless Web Projects {.compact-slide}
+
+Across nine [ATNI Climate](https://github.com/atniclimate) projects ([`access.md`](../datasci/access.html)), data access spans five practical patterns without a 24/7 database server:
+
+::: {.columns}
+::: {.column width="60%"}
+1. **Local Only** (`ocr-engine-next`): Native offline binary; zero network egress.
+2. **Bundled Static** (`TSDF`, `climate-curriculum`, `TERRA`, `ResIST`): Data ships with the page (100% offline or in-browser checksum-verified SQLite-WASM).
+3. **Build-Time Pull + Privacy Gate** (`atni-task-force`, `climate-action-taskforce`): Local Python harvest + leak gates + lazy SHA-256 JSON shards.
+4. **Live Public Feeds** (`dynamic-drought-module`): Direct public agency APIs + range-streamed PMTiles/COGs.
+5. **Protected Relay** (`policy-sentinel`): Read-only Cloudflare Worker hides private API keys and enforces rate limits.
+:::
+
+::: {.column width="40%"}
+::: {.callout-tip}
+### Three Design Questions
+- **Freshness**: Does data change hourly, or is a build-time snapshot enough?
+- **Governance**: Who owns it, and what must stay local or opt-in?
+- **Secrets**: Never put API keys in browser code — keep them local or behind a thin edge relay.
+:::
+:::
+:::
+
 # Data Sovereignty & Open Science {background-color="#e0f2fe"}
 
 ## Balancing Open Data & Data Sovereignty
@@ -248,6 +317,24 @@ Key initiatives and frameworks shaping Indigenous data science:
 - **[Indigenous Data Alliance](https://indigenousdata.org/)**: Promoting Indigenous data rights globally.
 - **[CARE Data Maturity Model](https://indigenousdatalab.org/care-data-maturity-model/)**: Evaluating organizational alignment with CARE principles.
 - **[Tiered Sovereign Data Framework](https://atniclimate.github.io/TieredSovereignDataFramework/)**: Operationalizing tiered access controls for sovereign data.
+:::
+
+## Data Sovereignty in Practice (TSDF) {.compact-slide}
+
+::: {.columns}
+::: {.column width="50%"}
+### TSDF Boundaries & Rules ([`sovereign.md`](../datasci/sovereign.html))
+- **Four Nested Tiers**: **T0** Open/Public → **T1** Community Network (*views, not copies*) → **T2** Negotiated Partner (revocable FPIC) → **T3** Sovereign Restricted.
+- **Governing Rules**: Restrictive default (**T3**), authorized outward movement, and most-restrictive inheritance on derived outputs.
+- **Four Domains**: Data, Network, Digital, and Computational/AI — *public availability does not authorize AI/ML training*.
+:::
+
+::: {.column width="50%"}
+### Enforcing Sovereignty in Code
+- **Bring Your Own Data**: Live-fetched federal layers + empty deployer slots (`DDM`); zero analytics or map-view logs.
+- **Hard T0/T1 Gates**: Git-ignored T1 folders, verbatim leak checks, and human-logged AI screening (`atni-task-force`).
+- **Fail-Closed & Non-Inference**: SHA-256 manifest-derived monotonic tiers & verbatim text (`ResIST`); honest missingness (`CATF`); air-gapped no-egress tests & IEEE 2890-2025 local ledgers (`ocr-engine-next`).
+:::
 :::
 
 # Big Data & Data Repositories {background-color="#e0f2fe"}
@@ -291,22 +378,18 @@ Platforms and repositories supporting modern data science workflows:
   - [Hugging Face](https://huggingface.co/): Open repository for machine learning models and datasets.
   - [Kaggle](https://www.kaggle.com/): Community platform for datasets, notebooks, and challenges.
 - **Data Science Guides in this Site**:
-  - [Significance and Importance](../datasci/signif.md)
-  - [Data Repositories](../datasci/repositories.md)
-  - [Big Data Reference](../datasci/bigdata.md)
+  - [Significance and Importance](../datasci/signif.html) & [Nested / Repeated-Measures Designs](../datasci/nested.html)
+  - [Access Data](../datasci/access.html) & [Data Sovereignty in Practice](../datasci/sovereign.html)
+  - [Data Repositories](../datasci/repositories.html) & [Big Data Reference](../datasci/bigdata.html)
 :::
-
-# Conclusion & Next Steps {background-color="#e0f2fe"}
 
 ## Summary & Learning Path
 
 ::: {.incremental}
-- **Statistical Thinking**: Prioritize data visualization and clear reasoning over blind statistical testing.
-- **Contextual Awareness**: Account for spatial/temporal autocorrelation and cumulative effects.
-- **Responsible Governance**: Balance FAIR open science with CARE Indigenous data sovereignty principles.
-- **Explore Resources**: Visit the full [Data Sciences Index](../datasci/README.md) and companion slide decks ([R](R.html), [Python](python.html), [AI](AI.html)).
+- **Statistical Thinking**: Prioritize visualization, proper experimental units, and mixed-effects modeling over blind testing.
+- **Contextual Awareness**: Account for nesting, subsampling, spatial/temporal autocorrelation, and cumulative effects.
+- **Responsible Governance**: Balance FAIR open science with CARE and TSDF Indigenous data sovereignty principles enforced in code.
+- **Explore Resources**: Visit the full [Data Sciences Index](../datasci/) and companion slide decks ([R](R.html), [Python](python.html), [GitHub](github.html), [AI](AI.html)).
 :::
-
----
 
 _[byandell.github.io/DocumentTools](https://byandell.github.io/DocumentTools)_

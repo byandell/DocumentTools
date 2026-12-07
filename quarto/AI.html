@@ -442,7 +442,7 @@
   <meta name="generator" content="quarto-1.6.33">
 
   <meta name="author" content="Brian Yandell (byandell.github.io)">
-  <meta name="dcterms.date" content="2026-12-02">
+  <meta name="dcterms.date" content="2026-12-07">
   <title>AI (Artificial Intelligence)</title>
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -1063,15 +1063,29 @@ Brian Yandell (<a href="https://byandell.github.io"><em>byandell.github.io</em><
 </div>
 </div>
 
-  <p class="date">2026-12-02</p>
+  <p class="date">2026-12-07</p>
 </section>
 <section id="ai-artificial-intelligence-contents" class="title-slide slide level1 center">
 <h1>AI (Artificial Intelligence) Contents</h1>
+<p>A growing collection of references and material about AI concepts, tools, environments, and human-AI collaboration.</p>
 <ul>
 <li><a href="#/perspectives-environmental-impact">Perspectives &amp; Environmental Impact</a></li>
 <li><a href="#/ai-environments">AI Environments</a></li>
 <li><a href="#/prompt-context-engineering">Prompt &amp; Context Engineering</a></li>
 </ul>
+<div class="callout callout-tip callout-titled callout-style-default">
+<div class="callout-body">
+<div class="callout-title">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<p><strong>Tip</strong></p>
+</div>
+<div class="callout-content">
+<p>New to generative AI? Start with Tyson Swetnam’s self-paced workshop: <a href="https://tyson-swetnam.github.io/intro-gpt/">Generative AI &amp; Prompt Engineering</a>.</p>
+</div>
+</div>
+</div>
 </section>
 
 <section>
@@ -1161,9 +1175,10 @@ Brian Yandell (<a href="https://byandell.github.io"><em>byandell.github.io</em><
 </div>
 <p><strong>Ethics Resources</strong>:</p>
 <ul>
-<li><a href="https://byandell.github.io/The-Pope-and_AI/">Pope and AI</a></li>
+<li><a href="https://byandell.github.io/The-Pope-and-AI/">The Pope and AI</a> · <a href="https://byandell.github.io/An-Eye-for-an-AI/">An Eye for an AI</a> · <a href="https://byandell.github.io/AI-Goes-Rogue/">AI Goes Rogue</a></li>
+<li><a href="https://cu-esiil.github.io/Project_group_OASIS/ai-for-sustainability/what-does-it-cost/">What does AI cost? (CU ESIIL)</a></li>
 <li><a href="https://tysonswetnam.com/blog/posts/2025-01-14-gpt101/#ethics-of-ai">Ethics of AI (Tyson Swetnam)</a></li>
-<li><a href="https://Honorearth.org/stopdatacolonialism">No Data Centers on Native Land</a></li>
+<li><a href="https://Honorearth.org/stopdatacolonialism">No Data Centers on Native Land</a> · <a href="https://www.seedsforchange.se/groundwork#comp-mp13qhl75">AI &amp; Data Sovereignty</a></li>
 </ul>
 </section>
 <section id="data-center-resources-efficiency" class="slide level2">
@@ -1204,6 +1219,8 @@ Brian Yandell (<a href="https://byandell.github.io"><em>byandell.github.io</em><
 <li><a href="https://eos.org/opinions/the-governance-gap-threatening-long-term-ecological-archives/">Ecological archives governance</a></li>
 <li><a href="https://www.nature.com/articles/d41586-026-01595-5">Hallucinated references arXiv ban</a></li>
 <li><a href="https://www.nationalacademies.org/projects/DEPS-BEES-25-P-692/events/archive">AI for GHG Monitoring Webinar</a></li>
+<li><a href="https://doi.org/10.1038/s41586-026-10953-2">Operational Tropical Cyclone Forecasting with AI</a></li>
+<li><a href="https://www.universiteitleiden.nl/en/news/2026/06/leiden-declaration-warns-ai-is-challenging-the-core-values-of-mathematics">Leiden Declaration: AI &amp; Core Values of Math</a></li>
 <li><a href="https://doi.org/10.1038/s41586-026-10644-y">Accelerating scientific discovery with Co-Scientist</a></li>
 </ul>
 </div></div>
@@ -1285,15 +1302,68 @@ Brian Yandell (<a href="https://byandell.github.io"><em>byandell.github.io</em><
 <p><strong>Transition Note</strong></p>
 </div>
 <div class="callout-content">
-<p>IDE version 2.0 does not carry over history automatically. See <a href="../AI/recover_conversations.html">Recovering Antigravity Conversations</a> for step-by-step help.</p>
+<p>IDE version 2.0 does not carry over 1.x history automatically (migrated from <code>.pb</code> files to SQLite). See <a href="../AI/gemini_recover.html">Recover Antigravity 1</a> for CLI (<code>antigravity-history</code>) and manual recovery steps.</p>
 </div>
 </div>
 </div>
-<p><strong>Gemini Resources</strong>:</p>
+<p><strong>Gemini Resources</strong> (<a href="../AI/gemini.html">Google Gemini &amp; Antigravity</a>):</p>
 <ul>
-<li><a href="https://ai.google.dev/gemini-api/docs/prompt-design">Prompt Design Strategies</a> ⚠️</li>
-<li><a href="https://kb.wisc.edu/ai/135575">GitHub Repo Imports</a> ⚠️</li>
+<li><a href="https://ai.google.dev/gemini-api/docs/prompt-design">Prompt Design Strategies</a> ⚠️ · <a href="https://ai.google.dev/gemini-api/docs/file-inputs">File Input Methods</a> ⚠️</li>
+<li><a href="https://kb.wisc.edu/ai/135575">GitHub Repo Imports (UW-Madison)</a> ⚠️ · <a href="https://antigravity.google/docs/get-started">Antigravity Docs</a></li>
 </ul>
+</section>
+<section id="gemini-4-model-lineup" class="slide level2 compact-slide">
+<h2>Gemini 4 Model Lineup</h2>
+<p>Google’s Gemini 4 lineup uses element names along a <strong>speed, cost, and reasoning-depth</strong> curve (<a href="../AI/gemini.html#gemini-4-models">details</a>):</p>
+<table class="caption-top">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Model</th>
+<th style="text-align: left;">Role</th>
+<th style="text-align: left;">Best Used For</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;"><strong>Neon</strong></td>
+<td style="text-align: left;">Balanced frontier &amp; analytical reasoning</td>
+<td style="text-align: left;">Default for complex engineering, finance/legal, multimodal, and production agents (1M context)</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><strong>Carbon</strong></td>
+<td style="text-align: left;">Deep long-horizon specialist</td>
+<td style="text-align: left;">Sustained agentic sessions, system architecture, repo-wide debugging, cybersecurity</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><strong>Hydrogen</strong></td>
+<td style="text-align: left;">Fast execution &amp; high volume</td>
+<td style="text-align: left;">Everyday coding, prototyping, ~3× faster than Carbon, worker/verifier sub-agents</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><strong>Argon</strong></td>
+<td style="text-align: left;">Original frontier release</td>
+<td style="text-align: left;">Earlier enterprise/multimodal baseline; now largely superseded by Neon, Carbon, and Hydrogen</td>
+</tr>
+</tbody>
+</table>
+<div class="callout callout-tip callout-titled callout-style-default">
+<div class="callout-body">
+<div class="callout-title">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<p><strong>Multi-Model Routing</strong></p>
+</div>
+<div class="callout-content">
+<p>Pair a stronger coordinator (<strong>Neon</strong> or <strong>Carbon</strong>) with fast <strong>Hydrogen</strong> worker agents to balance accuracy, speed, and quota usage.</p>
+</div>
+</div>
+</div>
 </section>
 <section id="standalone-ai-ides-tools" class="slide level2">
 <h2>Standalone AI IDEs &amp; Tools</h2>
@@ -1314,29 +1384,28 @@ Brian Yandell (<a href="https://byandell.github.io"><em>byandell.github.io</em><
 <p><strong>Caution</strong></p>
 </div>
 <div class="callout-content">
-<p>Be careful when using terminal-based interactive interpreters (like <a href="../radian.html">radian</a>) alongside background AI terminal execution.</p>
+<p>Be careful when using terminal-based interactive interpreters (like <a href="../R/radian.html">radian</a>) alongside background AI terminal execution.</p>
 </div>
 </div>
 </div>
 </section>
-<section id="agentic-ai-multi-agent-orchestration" class="slide level2">
-<h2>Agentic AI &amp; Multi-Agent Orchestration</h2>
+<section id="agentic-ai-team-science-platforms" class="slide level2 compact-slide">
+<h2>Agentic AI &amp; Team Science Platforms</h2>
 <div class="columns">
 <div class="column" style="width:50%;">
 <h3 id="orchestrating-agent-teams">Orchestrating Agent Teams</h3>
 <ul>
-<li>Modern developers orchestrate multiple agents to tackle complex tasks.</li>
-<li>Each agent holds its own role, persona, and technical skills.</li>
-<li>Commercial frameworks exist in Claude, ChatGPT, and Antigravity.</li>
-<li><strong><a href="https://soul.md/">SOUL.md</a></strong>: Markdown-based configuration files defining agent personalities.</li>
+<li><strong>Go Big vs. Go Small (Local)</strong>: Trade-offs between large commercial multi-agent suites and smaller local open-source LLMs behind firewalls for data sovereignty.</li>
+<li><strong>Agentic Repository</strong>: Bundles code, data access, workflows, and strict agent rules (<a href="https://cu-esiil.github.io/LLM_lesson_exemplar/">CU-ESIIL Exemplar</a>).</li>
+<li><strong><a href="https://soul.md/">SOUL.md</a></strong>: Markdown configuration files defining agent roles and personalities.</li>
 </ul>
 </div><div class="column" style="width:50%;">
-<h3 id="team-science-platforms">Team Science Platforms</h3>
+<h3 id="open-commercial-platforms">Open &amp; Commercial Platforms</h3>
 <ul>
 <li><strong><a href="https://www.openclaw.ai/">OpenClaw</a> &amp; <a href="https://hermes-agent.org/">Hermes</a></strong>: Open orchestration engines.</li>
-<li><strong><a href="https://github.com/CU-ESIIL/openclaw_container">OASIS ScienceClaw</a> &amp; <a href="https://github.com/beita6969/ScienceClaw">ScienceClaw</a></strong>: Forks of OpenClaw acting as digital twins for scientific working groups.</li>
-<li><strong><a href="https://deepmind.google/blog/co-scientist-a-multi-agent-ai-partner-to-accelerate-research/">Co-Scientist</a></strong>: AI agents working in teams (DeepMind) (<a href="https://www.youtube.com/watch?v=aSY_vFFmkW0">YouTube</a>)</li>
-<li><strong><a href="https://claude.com/product/claude-science">Claude Science</a></strong>: AI agents working in teams (Anthropic)</li>
+<li><strong><a href="https://github.com/CU-ESIIL/openclaw_container">OASIS ScienceClaw</a> &amp; <a href="https://github.com/beita6969/ScienceClaw">ScienceClaw</a></strong>: Digital twins for scientific working groups.</li>
+<li><strong><a href="https://pegasus-ai.org/">PegasusAI</a></strong>: Uses <a href="https://specification.md/">Specification.md</a> with HTCondor &amp; PATh.</li>
+<li><strong><a href="https://deepmind.google/blog/co-scientist-a-multi-agent-ai-partner-to-accelerate-research/">Co-Scientist</a></strong> (DeepMind), <strong><a href="https://claude.com/product/claude-science">Claude Science</a></strong> (Anthropic), <strong><a href="https://openai.com/index/introducing-prism/">Prism</a></strong> (OpenAI).</li>
 </ul>
 </div></div>
 </section>
@@ -1461,9 +1530,45 @@ Brian Yandell (<a href="https://byandell.github.io"><em>byandell.github.io</em><
 </ul>
 </div></div>
 </section>
-<section id="harness-engineering-references" class="slide level2">
+<section id="harness-in-practice-document-content-analysis" class="slide level2 compact-slide">
+<h2>Harness in Practice: Document Content Analysis</h2>
+<p>Case study from <a href="https://github.com/atniclimate">ATNI Climate</a> (<a href="../AI/harness.html#harness-for-document-content-analysis">details</a>): a local-first execution and assurance framework around an OCR core.</p>
+<div class="columns">
+<div class="column" style="width:50%;">
+<h3 id="execution-flow">Execution Flow</h3>
+<ol type="1">
+<li><strong>Runtime &amp; Preflight</strong>: <code>ocr-cli doctor</code> checks PDFium/Tesseract; read-only batch inventory before processing.</li>
+<li><strong>Deterministic Keys</strong>: Work keyed by source hash, validated config, and engine/schema versions.</li>
+<li><strong>Transactional Publication</strong>: Private staging → SHA-256 commit marker → manifest &amp; optional SQLite persistence.</li>
+<li><strong>Recovery &amp; Resume</strong>: Matching work skipped; incomplete or conflicting work retried or rejected.</li>
+</ol>
+</div><div class="column" style="width:50%;">
+<h3 id="assurance-provenance">Assurance &amp; Provenance</h3>
+<ul>
+<li><strong>Resource &amp; Failure Scoping</strong>: Enforces page/pixel/timeout limits; scopes errors cleanly rather than reporting empty content.</li>
+<li><strong>Verification Harness</strong>: 327 Rust tests validate determinism, rollbacks, and corruption detection without opening real PDFs.</li>
+<li><strong>Governed Evaluation &amp; Provenance</strong>: JSON schemas track CER/WER, layout F1, and silent loss; observational IEEE 2890 hash-chained ledger.</li>
+</ul>
+</div></div>
+<div class="callout callout-important callout-titled callout-style-default">
+<div class="callout-body">
+<div class="callout-title">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<p><strong>Important</strong></p>
+</div>
+<div class="callout-content">
+<p><strong>Defining Principle</strong>: <em>Material content must not silently disappear</em> — any extraction or publication failure remains visible as review evidence.</p>
+</div>
+</div>
+</div>
+</section>
+<section id="harness-engineering-references" class="slide level2 compact-slide">
 <h2>Harness Engineering References</h2>
 <ul>
+<li><strong><a href="https://www.anthropic.com/engineering/harness-design-long-running-apps">Harness Design for Long-Running Application Development</a></strong> (Anthropic)</li>
+<li><strong><a href="https://anthropic.skilljar.com/">Anthropic Courses</a></strong> · <strong><a href="https://anthropic.skilljar.com/introduction-to-agent-skills">Introduction to Agent Skills</a></strong></li>
 <li><strong><a href="https://harness-engineering.ai/blog/agent-harness-complete-guide/">Complete Guide to Agent Harness</a></strong> (Sarah Chen, Harness Engineering)</li>
 <li><strong><a href="https://atlan.com/know/what-is-harness-engineering/">What is Harness Engineering?</a></strong> (Emily Winks, atlan)</li>
 <li><strong><a href="https://www.theneuron.ai/explainer-articles/ai-harnesses-and-clis-explained-the-real-reason-everyones-talking-about-infrastructure/">AI Harnesses and CLIs, Explained</a></strong> (Grant Harvey, eero)</li>
@@ -1542,10 +1647,30 @@ Brian Yandell (<a href="https://byandell.github.io"><em>byandell.github.io</em><
 <p><strong>Context Inflation</strong></p>
 </div>
 <div class="callout-content">
-<p>Avoid oversized onboarding files. Keep repository rules focused to preserve conversation token budget.</p>
+<p>Avoid oversized onboarding files. Keep repository rules focused to preserve conversation token budget (<a href="../AI/context.html">Context Engineering</a>).</p>
 </div>
 </div>
 </div>
+</section>
+<section id="in-context-learning-icl" class="slide level2 compact-slide">
+<h2>In-Context Learning (ICL)</h2>
+<p><strong>In-context learning</strong> lets an LLM adapt to a new task dynamically from examples placed directly in the prompt—with <strong>no retraining or weight updates</strong> (<a href="../AI/context.html#in-context-learning-icl">details</a>).</p>
+<div class="columns">
+<div class="column" style="width:50%;">
+<h3 id="how-icl-works">How ICL Works</h3>
+<ul>
+<li><strong>Prompt-Based Learning</strong>: Infers patterns from input-output examples during inference.</li>
+<li><strong>No Parameter Changes</strong>: Leverages pre-trained knowledge without fine-tuning.</li>
+<li><strong>Applications</strong>: Text generation, translation from example pairs, sentiment classification.</li>
+</ul>
+</div><div class="column" style="width:50%;">
+<h3 id="limitations-references">Limitations &amp; References</h3>
+<ul>
+<li><strong>Prompt Quality</strong>: Output depends heavily on clarity and relevance of examples.</li>
+<li><strong>Generalization</strong>: Degrades when examples don’t capture underlying task structure.</li>
+<li><strong>Guides</strong>: <a href="https://www.ibm.com/think/topics/in-context-learning">IBM Think</a> · <a href="https://www.prompthub.us/blog/in-context-learning-guide">PromptHub</a> · <a href="https://ai.stanford.edu/blog/understanding-incontext/">Stanford AI Lab</a> · <a href="https://research.google/blog/larger-language-models-do-in-context-learning-differently/">Google Research</a> · <a href="https://arxiv.org/abs/2509.10414">arXiv:2509.10414</a></li>
+</ul>
+</div></div>
 </section>
 <section id="context-agents.md-vs-agent-skills" class="slide level2">
 <h2>Context: <code>AGENTS.md</code> vs <code>Agent Skills</code></h2>
@@ -1582,28 +1707,27 @@ Brian Yandell (<a href="https://byandell.github.io"><em>byandell.github.io</em><
 </tbody>
 </table>
 </section>
-<section id="agents.md-repository-context" class="slide level2">
+<section id="agents.md-repository-context" class="slide level2 compact-slide">
 <h2><code>AGENTS.md</code> (Repository Context)</h2>
-<p>Acts as the onboarding handbook for an AI agent entering a repository:</p>
+<p>Acts as the onboarding handbook for an AI agent entering a repository (<a href="../AI/agents.html">guide</a>):</p>
 <ul>
-<li><strong>Directory Layout</strong>: Highlights where components, hooks, or styles live.</li>
-<li><strong>Design &amp; Coding Standards</strong>: Strict rules (e.g., <em>“Prefer existing <code>Button</code> components”</em>).</li>
-<li><strong>Layered Rules</strong>: Nested <code>AGENTS.md</code> can layer constraints on specific sub-folders.</li>
+<li><strong>Cascading Hierarchy</strong>: User-level (<code>~/.agents/AGENTS.md</code>) → Project root (<code>./AGENTS.md</code>) → Subdirectory rules.</li>
+<li><strong>CRAFT Framework</strong>: Structure token-efficient rules (20–35 lines) by <strong>C</strong>ontext, <strong>R</strong>ole, <strong>A</strong>ction &amp; Verification, <strong>F</strong>ormat, and <strong>T</strong>one (<a href="../prompts/agents_craft_templates.html">CRAFT Templates</a>).</li>
+<li><strong>Document Roles</strong>: <code>README.md</code> (users) vs. <code>DEVELOPER.md</code> (human devs) vs. <code>AGENTS.md</code> (AI constraints).</li>
 </ul>
 <h3 id="real-world-examples">Real-world Examples:</h3>
 <ul>
-<li><a href="https://github.com/CU-ESIIL/Working_group_OASIS/blob/main/AGENTS.md">OASIS Group AGENTS.md</a></li>
-<li><a href="https://github.com/CU-ESIIL/LLM_lesson_exemplar/blob/main/AGENTS.md">LLM Lesson Exemplar AGENTS.md</a></li>
-<li><a href="https://github.com/CU-ESIIL/openclaw_container/blob/main/AGENTS.md">OASIS ScienceClaw AGENTS.md</a></li>
+<li><a href="https://github.com/byandell/DocumentTools/blob/main/AGENTS.md">DocumentTools AGENTS.md</a> · <a href="https://github.com/byandell-sysgen/qtl2shiny/blob/master/AGENTS.md">qtl2shiny</a> · <a href="https://github.com/byandell-envsys/landmapyr/blob/main/AGENTS.md">landmapyr</a></li>
+<li><a href="https://github.com/CU-ESIIL/Working_group_OASIS/blob/main/AGENTS.md">OASIS Group</a> · <a href="https://github.com/CU-ESIIL/LLM_lesson_exemplar/blob/main/AGENTS.md">LLM Lesson Exemplar</a> · <a href="https://github.com/CU-ESIIL/openclaw_container/blob/main/AGENTS.md">OASIS ScienceClaw</a></li>
 </ul>
 </section>
-<section id="agent-skills-skill.md" class="slide level2">
+<section id="agent-skills-skill.md" class="slide level2 compact-slide">
 <h2>Agent Skills &amp; <code>SKILL.md</code></h2>
-<p>Agent Skills represent a portable toolbox extending what an agent can perform:</p>
+<p>Agent Skills represent a portable toolbox extending what an agent can perform (<a href="../AI/skills.html">guide</a>):</p>
 <ul>
-<li><strong>Trigger Actions</strong>: YAML frontmatter defines triggers for specific command hooks.</li>
-<li><strong>TDD Workflows</strong>: Anti-rationalization rules prevent agents from skipping steps (e.g. bypassing test suites).</li>
-<li><strong>Automation Scripts</strong>: Scripts (Node, Python, Bash) execute complex deployment routines.</li>
+<li><strong>Skills vs. Tools vs. Apps</strong>: <em>Skills</em> are procedural capabilities, <em>Tools</em> are instruments, <em>Apps</em> bundle both for specific workflows.</li>
+<li><strong>Structured Workflows</strong>: YAML frontmatter triggers, anti-rationalization rules (e.g., never skip tests), and helper scripts.</li>
+<li><strong>User-Level &amp; Scientific Skills</strong>: Built-in platform skills act as internal manuals; see <a href="https://heurekaskills.com/">Heureka Skills</a> and <a href="https://github.com/AttieLab-Systems-Genetics/Heureka/tree/main/Projects/Skill4AttieData">Skill4AttieData</a>.</li>
 </ul>
 <div class="sourceCode" id="cb1"><pre class="sourceCode numberSource markdown number-lines code-with-copy"><code class="sourceCode markdown"><span id="cb1-1"><a></a><span class="co">---</span></span>
 <span id="cb1-2"><a></a><span class="an">name:</span><span class="co"> vercel-deploy</span></span>
@@ -1611,6 +1735,18 @@ Brian Yandell (<a href="https://byandell.github.io"><em>byandell.github.io</em><
 <span id="cb1-4"><a></a><span class="co">---</span></span>
 <span id="cb1-5"><a></a><span class="fu"># Deploy Skill</span></span>
 <span id="cb1-6"><a></a>...</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</section>
+<section id="controlling-editor-ai-behavior" class="slide level2 compact-slide">
+<h2>Controlling Editor AI Behavior</h2>
+<p>Stay in charge and prevent hallucinated URLs or unvetted edits across all projects (<a href="../AI/editor.html">details</a>):</p>
+<ol type="1">
+<li><strong>Disable Passive Autocomplete</strong>: Set <code>&quot;editor.inlineSuggest.enabled&quot;: false</code> and <code>&quot;antigravity.tab.supercomplete&quot;: false</code> in global <code>settings.json</code>.
+<ul>
+<li>Switch to <strong>on-demand editing</strong>: highlight a block and press <code>⌘+I</code> (<em>Inline Edit</em>).</li>
+</ul></li>
+<li><strong>Enforce Global Guardrails (<code>~/.agents/AGENTS.md</code>)</strong>: Require zero hallucinated URLs, conservative targeted edits, and asking before speculating.</li>
+<li><strong>Optional Review Policies</strong>: In Antigravity <strong>Global Permissions</strong>, set <em>Artifact Review Mode</em> (<code>Asks for Review</code>) or <em>File Modifications</em> (<code>Ask</code>) for explicit approval before disk writes.</li>
+</ol>
 
 
 </section></section>

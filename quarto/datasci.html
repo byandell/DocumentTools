@@ -442,7 +442,7 @@
   <meta name="generator" content="quarto-1.6.33">
 
   <meta name="author" content="Brian Yandell (byandell.github.io)">
-  <meta name="dcterms.date" content="2026-12-02">
+  <meta name="dcterms.date" content="2026-12-07">
   <title>Data Sciences</title>
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -998,15 +998,17 @@ Brian Yandell (<a href="https://byandell.github.io"><em>byandell.github.io</em><
 </div>
 </div>
 
-  <p class="date">2026-12-02</p>
+  <p class="date">2026-12-07</p>
 </section>
 <section id="data-sciences-overview" class="title-slide slide level1 center">
 <h1>Data Sciences Overview</h1>
 <ul>
 <li><a href="#/what-is-data-science">What is Data Science?</a></li>
 <li><a href="#/making-sense-of-data--statistical-significance">Making Sense of Data &amp; Statistical Significance</a></li>
+<li><a href="#/access-data">Access Data</a></li>
 <li><a href="#/data-sovereignty--open-science">Data Sovereignty &amp; Open Science</a></li>
 <li><a href="#/big-data--data-repositories">Big Data &amp; Data Repositories</a></li>
+<li><a href="#/summary--learning-path">Summary &amp; Learning Path</a></li>
 </ul>
 </section>
 
@@ -1029,7 +1031,7 @@ Brian Yandell (<a href="https://byandell.github.io"><em>byandell.github.io</em><
 <ul>
 <li>Data sciences bridge <strong>computational thinking</strong>, <strong>quantitative methods</strong>, and <strong>domain expertise</strong>.</li>
 <li>Focus on how communities use data to understand health, environment, and local decision-making.</li>
-<li>Part of the broader effort to <a href="../README.md">Document Tools</a>.</li>
+<li>Part of the broader effort to <a href="../">Document Tools</a>.</li>
 </ul>
 </section>
 <section id="blog-perspectives-byandell.github.io" class="slide level2">
@@ -1231,6 +1233,86 @@ Brian Yandell (<a href="https://byandell.github.io"><em>byandell.github.io</em><
 <li>click <code>Reset View</code> to reset</li>
 </ul>
 </div></div>
+</section>
+<section id="nested-repeated-measures-designs" class="slide level2 compact-slide">
+<h2>Nested &amp; Repeated-Measures Designs</h2>
+<div class="columns">
+<div class="column" style="width:52%;">
+<h3 id="mixed-effects-blueprint-nested.md">Mixed-Effects Blueprint (<a href="../datasci/nested.html"><code>nested.md</code></a>)</h3>
+<ul>
+<li><strong>Experimental Unit</strong>: Smallest entity independently randomized to treatment; avoid treating subsamples as independent replicates.</li>
+<li><strong>Common Nested Designs (<code>nlme::lme</code> via REML)</strong>:
+<ul>
+<li><em>Simple GRCBD</em>: <code>y ~ treatment</code>, <code>random = ~ 1 | block</code></li>
+<li><em>Split-Plot / Repeated Measures</em>: <code>y ~ treatment * condition</code>, <code>random = ~ 1 | block / unit</code></li>
+</ul></li>
+<li><strong>Inference</strong>: Check variance/autocorrelation (<code>varIdent</code>, <code>corAR1</code>), test pure <code>treatment:condition</code> interactions (Type III marginal F), and control FDR via Benjamini–Hochberg (1995).</li>
+</ul>
+</div><div class="column" style="width:48%;">
+<h3 id="blup-superplots-ai-workflow">BLUP SuperPlots &amp; AI Workflow</h3>
+<ul>
+<li><strong>BLUP Adjustment</strong>: Remove each block’s random intercept <span class="math inline">\(\hat{u}_i\)</span> (<span class="math inline">\(y - \hat{u}_i\)</span>, or <span class="math inline">\(\exp(\log y - \hat{u}_i)\)</span> on log scale) instead of ad-hoc pooled block-mean subtraction.</li>
+<li><strong>SuperPlot Layers</strong>: Unit points (<code>geom_quasirandom</code>), block means colored by Okabe–Ito palette, and LMM marginal means ± 95% CIs.</li>
+<li><strong>AI Assistants</strong>: Use Gemini/LLMs to generate reproducible R/Python scripts run locally rather than performing in-chat arithmetic.</li>
+</ul>
+</div></div>
+</section>
+<section id="subsampling-pseudoreplication" class="slide level2 compact-slide">
+<h2>Subsampling &amp; Pseudoreplication</h2>
+<div class="columns">
+<div class="column" style="width:50%;">
+<h3 id="nesting-degrees-of-freedom">Nesting &amp; Degrees of Freedom</h3>
+<p>When treatment is assigned to <strong>mice</strong> (<span class="math inline">\(n\)</span> total across 2 groups) and <span class="math inline">\(c\)</span> <strong>islets</strong> are measured per mouse:</p>
+<ul>
+<li><strong>Error Term</strong>: Test <code>group</code> against <code>mouse(group)</code> (<span class="math inline">\(n - 2\)</span> df), <strong>never</strong> <code>islet(mouse)</code> (<span class="math inline">\(n(c - 1)\)</span> df).</li>
+<li><strong>Precision vs. Replication</strong>: More islets shrink per-mouse noise but never turn 6 mice into 120 animals.</li>
+<li><strong>Pseudoreplication (Hurlbert, 1984)</strong>: <em>Simple</em> (unreplicated unit), <em>Sacrificial</em> (pooling across mice), and <em>Temporal</em> (ignoring repeated measures).</li>
+</ul>
+</div><div class="column" style="width:50%;">
+<h3 id="mouse-averages-vs.-hierarchical-models">Mouse Averages vs. Hierarchical Models</h3>
+<ul>
+<li><strong>Balanced designs</strong>: Per-mouse averaging + <em>t</em>-test/ANOVA gives the <strong>exact same</strong> result as an LMM.</li>
+<li><strong>When LMM/GLMM helps</strong>: Highly unbalanced islet counts, islet-level covariates, ICC estimation, or binary/count outcomes.</li>
+<li><strong>Unbalanced weighting</strong>: <span class="math display">\[w_i \propto \frac{1}{\sigma^2_{\text{mouse}} + \sigma^2_{\text{islet}} / c_i}\]</span> When <span class="math inline">\(\sigma^2_{\text{mouse}}\)</span> dominates (high ICC), mice receive nearly equal weight — unweighted mouse averages beat weighting by <span class="math inline">\(c_i\)</span>.</li>
+</ul>
+</div></div>
+</section></section>
+<section>
+<section id="access-data" class="title-slide slide level1 center" data-background-color="#e0f2fe">
+<h1>Access Data</h1>
+
+</section>
+<section id="accessing-data-in-serverless-web-projects" class="slide level2 compact-slide">
+<h2>Accessing Data in Serverless Web Projects</h2>
+<p>Across nine <a href="https://github.com/atniclimate">ATNI Climate</a> projects (<a href="../datasci/access.html"><code>access.md</code></a>), data access spans five practical patterns without a 24/7 database server:</p>
+<div class="columns">
+<div class="column" style="width:60%;">
+<ol type="1">
+<li><strong>Local Only</strong> (<code>ocr-engine-next</code>): Native offline binary; zero network egress.</li>
+<li><strong>Bundled Static</strong> (<code>TSDF</code>, <code>climate-curriculum</code>, <code>TERRA</code>, <code>ResIST</code>): Data ships with the page (100% offline or in-browser checksum-verified SQLite-WASM).</li>
+<li><strong>Build-Time Pull + Privacy Gate</strong> (<code>atni-task-force</code>, <code>climate-action-taskforce</code>): Local Python harvest + leak gates + lazy SHA-256 JSON shards.</li>
+<li><strong>Live Public Feeds</strong> (<code>dynamic-drought-module</code>): Direct public agency APIs + range-streamed PMTiles/COGs.</li>
+<li><strong>Protected Relay</strong> (<code>policy-sentinel</code>): Read-only Cloudflare Worker hides private API keys and enforces rate limits.</li>
+</ol>
+</div><div class="column" style="width:40%;">
+<div class="callout callout-tip callout-titled callout-style-default">
+<div class="callout-body">
+<div class="callout-title">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<p><strong>Three Design Questions</strong></p>
+</div>
+<div class="callout-content">
+<ul>
+<li><strong>Freshness</strong>: Does data change hourly, or is a build-time snapshot enough?</li>
+<li><strong>Governance</strong>: Who owns it, and what must stay local or opt-in?</li>
+<li><strong>Secrets</strong>: Never put API keys in browser code — keep them local or behind a thin edge relay.</li>
+</ul>
+</div>
+</div>
+</div>
+</div></div>
 </section></section>
 <section>
 <section id="data-sovereignty-open-science" class="title-slide slide level1 center" data-background-color="#e0f2fe">
@@ -1269,6 +1351,25 @@ Brian Yandell (<a href="https://byandell.github.io"><em>byandell.github.io</em><
 <li class="fragment"><strong><a href="https://atniclimate.github.io/TieredSovereignDataFramework/">Tiered Sovereign Data Framework</a></strong>: Operationalizing tiered access controls for sovereign data.</li>
 </ul>
 </div>
+</section>
+<section id="data-sovereignty-in-practice-tsdf" class="slide level2 compact-slide">
+<h2>Data Sovereignty in Practice (TSDF)</h2>
+<div class="columns">
+<div class="column" style="width:50%;">
+<h3 id="tsdf-boundaries-rules-sovereign.md">TSDF Boundaries &amp; Rules (<a href="../datasci/sovereign.html"><code>sovereign.md</code></a>)</h3>
+<ul>
+<li><strong>Four Nested Tiers</strong>: <strong>T0</strong> Open/Public → <strong>T1</strong> Community Network (<em>views, not copies</em>) → <strong>T2</strong> Negotiated Partner (revocable FPIC) → <strong>T3</strong> Sovereign Restricted.</li>
+<li><strong>Governing Rules</strong>: Restrictive default (<strong>T3</strong>), authorized outward movement, and most-restrictive inheritance on derived outputs.</li>
+<li><strong>Four Domains</strong>: Data, Network, Digital, and Computational/AI — <em>public availability does not authorize AI/ML training</em>.</li>
+</ul>
+</div><div class="column" style="width:50%;">
+<h3 id="enforcing-sovereignty-in-code">Enforcing Sovereignty in Code</h3>
+<ul>
+<li><strong>Bring Your Own Data</strong>: Live-fetched federal layers + empty deployer slots (<code>DDM</code>); zero analytics or map-view logs.</li>
+<li><strong>Hard T0/T1 Gates</strong>: Git-ignored T1 folders, verbatim leak checks, and human-logged AI screening (<code>atni-task-force</code>).</li>
+<li><strong>Fail-Closed &amp; Non-Inference</strong>: SHA-256 manifest-derived monotonic tiers &amp; verbatim text (<code>ResIST</code>); honest missingness (<code>CATF</code>); air-gapped no-egress tests &amp; IEEE 2890-2025 local ledgers (<code>ocr-engine-next</code>).</li>
+</ul>
+</div></div>
 </section></section>
 <section>
 <section id="big-data-data-repositories" class="title-slide slide level1 center" data-background-color="#e0f2fe">
@@ -1315,31 +1416,23 @@ Brian Yandell (<a href="https://byandell.github.io"><em>byandell.github.io</em><
 </ul></li>
 <li class="fragment"><strong>Data Science Guides in this Site</strong>:
 <ul>
-<li class="fragment"><a href="../datasci/signif.md">Significance and Importance</a></li>
-<li class="fragment"><a href="../datasci/repositories.md">Data Repositories</a></li>
-<li class="fragment"><a href="../datasci/bigdata.md">Big Data Reference</a></li>
+<li class="fragment"><a href="../datasci/signif.html">Significance and Importance</a> &amp; <a href="../datasci/nested.html">Nested / Repeated-Measures Designs</a></li>
+<li class="fragment"><a href="../datasci/access.html">Access Data</a> &amp; <a href="../datasci/sovereign.html">Data Sovereignty in Practice</a></li>
+<li class="fragment"><a href="../datasci/repositories.html">Data Repositories</a> &amp; <a href="../datasci/bigdata.html">Big Data Reference</a></li>
 </ul></li>
 </ul>
 </div>
-</section></section>
-<section>
-<section id="conclusion-next-steps" class="title-slide slide level1 center" data-background-color="#e0f2fe">
-<h1>Conclusion &amp; Next Steps</h1>
-
 </section>
 <section id="summary-learning-path" class="slide level2">
 <h2>Summary &amp; Learning Path</h2>
 <div>
 <ul>
-<li class="fragment"><strong>Statistical Thinking</strong>: Prioritize data visualization and clear reasoning over blind statistical testing.</li>
-<li class="fragment"><strong>Contextual Awareness</strong>: Account for spatial/temporal autocorrelation and cumulative effects.</li>
-<li class="fragment"><strong>Responsible Governance</strong>: Balance FAIR open science with CARE Indigenous data sovereignty principles.</li>
-<li class="fragment"><strong>Explore Resources</strong>: Visit the full <a href="../datasci/README.md">Data Sciences Index</a> and companion slide decks (<a href="R.html">R</a>, <a href="python.html">Python</a>, <a href="AI.html">AI</a>).</li>
+<li class="fragment"><strong>Statistical Thinking</strong>: Prioritize visualization, proper experimental units, and mixed-effects modeling over blind testing.</li>
+<li class="fragment"><strong>Contextual Awareness</strong>: Account for nesting, subsampling, spatial/temporal autocorrelation, and cumulative effects.</li>
+<li class="fragment"><strong>Responsible Governance</strong>: Balance FAIR open science with CARE and TSDF Indigenous data sovereignty principles enforced in code.</li>
+<li class="fragment"><strong>Explore Resources</strong>: Visit the full <a href="../datasci/">Data Sciences Index</a> and companion slide decks (<a href="R.html">R</a>, <a href="python.html">Python</a>, <a href="github.html">GitHub</a>, <a href="AI.html">AI</a>).</li>
 </ul>
 </div>
-</section>
-<section class="slide level2">
-
 <p><em><a href="https://byandell.github.io/DocumentTools">byandell.github.io/DocumentTools</a></em></p>
 
 

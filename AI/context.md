@@ -7,7 +7,8 @@ nav_order: 5
 # Context Engineering
 
 - [What is Context Engineering?](#what-is-context-engineering)
-- [Context Engineering References](#context-engineering-references)
+- [In-Context Learning (ICL)](#in-context-learning-icl)
+- [Context References](#context-references)
 - Additional Pages
   - [Agents and Workspace Rules](agents.md)
   - [Create and Use AI Skills](skills.md)
@@ -40,13 +41,47 @@ Typically, these are all housed in a project-level folder like `.agents/skills/`
 See also
 [Agents and Workspace Rules](agents.md).
 
-## Context Engineering References
+## In-Context Learning (ICL)
+
+**In-context learning (ICL)** is a technique in which a large language model (LLM) learns a new task dynamically from examples included directly in the prompt—adapting during inference to recognize the pattern and produce the desired output without retraining or modifying the model's internal parameters.
+
+### How ICL Works
+
+- **Prompt-Based Learning**: ICL relies on examples provided in the prompt to guide the model's responses; the model analyzes those examples to identify patterns and generate matching outputs.
+- **No Parameter Changes**: Unlike traditional machine learning or fine-tuning, ICL never updates the model's weights—it leverages knowledge already encoded in the model during inference.
+
+| Feature | Description |
+| :--- | :--- |
+| **Dynamic Learning** | Adapts to new tasks based on examples in the prompt. |
+| **No Retraining Required** | Operates without modifying the model's internal parameters. |
+| **Pattern Recognition** | Learns to recognize and replicate patterns from the provided examples. |
+
+### Applications & Limitations
+
+- **Applications**: Text generation (producing coherent, contextually relevant text), translation (adapting to languages from example pairs), and sentiment analysis (categorizing tone from labeled examples).
+- **Dependence on Prompt Quality**: Effectiveness is closely tied to the quality, clarity, and relevance of the examples supplied in the prompt.
+- **Generalization Issues**: Performance can degrade on unseen tasks if the prompt examples do not adequately represent the underlying task structure.
+
+## Context References
+
+### Context Engineering & Agent Skills
 
 - [Agent Skills for Context Engineering (Murat Cankoylan)](https://github.com/muratcankoylan/Agent-Skills-for-Context-Engineering)
 - [Antigravity Agent Skills](https://antigravity.google/docs/skills)
 - [Antigravity Skills (CodeLabs)](https://codelabs.developers.google.com/getting-started-google-antigravity#8)
 - [Claude Skills](https://claude.com/skills)
 - [Anthropic Skills](https://github.com/anthropics/skills)
-& [Anthropic Context Engineering](https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents).
+& [Anthropic Context Engineering](https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents)
 - [AgentSkills.io](https://agentskills.io/home)
 - [GitHub Topics: agent-skills](https://github.com/topics/agent-skills)
+
+### In-Context Learning
+
+- [What is In-Context Learning? (IBM Think)](https://www.ibm.com/think/topics/in-context-learning)
+- [In-Context Learning Guide (PromptHub)](https://www.prompthub.us/blog/in-context-learning-guide)
+- [What is In-Context Learning? (Lakera AI)](https://www.lakera.ai/blog/what-is-in-context-learning)
+- [All You Need to Know About In-Context Learning (Towards Data Science)](https://towardsdatascience.com/all-you-need-to-know-about-in-context-learning-55bde1180610/)
+- [Introduction to In-Context Learning (`intro-to-icl.github.io`)](https://intro-to-icl.github.io)
+- [Understanding In-Context Learning (Stanford AI Lab)](https://ai.stanford.edu/blog/understanding-incontext/)
+- [Larger Language Models Do In-Context Learning Differently (Google Research)](https://research.google/blog/larger-language-models-do-in-context-learning-differently/)
+- [In-Context Learning Preprint (`arXiv:2509.10414`)](https://arxiv.org/abs/2509.10414)

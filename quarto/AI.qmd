@@ -17,9 +17,15 @@ format:
 
 # AI (Artificial Intelligence) Contents
 
+A growing collection of references and material about AI concepts, tools, environments, and human-AI collaboration.
+
 - [Perspectives & Environmental Impact](#perspectives-environmental-impact)
 - [AI Environments](#ai-environments)
 - [Prompt & Context Engineering](#prompt-context-engineering)
+
+::: {.callout-tip}
+New to generative AI? Start with Tyson Swetnam's self-paced workshop: [Generative AI & Prompt Engineering](https://tyson-swetnam.github.io/intro-gpt/).
+:::
 
 # Perspectives & Environmental Impact {background-color="#e0f2fe"}
 
@@ -70,9 +76,10 @@ Scientists warn in
 
 **Ethics Resources**:
 
-- [Pope and AI](https://byandell.github.io/The-Pope-and_AI/)
+- [The Pope and AI](https://byandell.github.io/The-Pope-and-AI/) · [An Eye for an AI](https://byandell.github.io/An-Eye-for-an-AI/) · [AI Goes Rogue](https://byandell.github.io/AI-Goes-Rogue/)
+- [What does AI cost? (CU ESIIL)](https://cu-esiil.github.io/Project_group_OASIS/ai-for-sustainability/what-does-it-cost/)
 - [Ethics of AI (Tyson Swetnam)](https://tysonswetnam.com/blog/posts/2025-01-14-gpt101/#ethics-of-ai)
-- [No Data Centers on Native Land](https://Honorearth.org/stopdatacolonialism)
+- [No Data Centers on Native Land](https://Honorearth.org/stopdatacolonialism) · [AI & Data Sovereignty](https://www.seedsforchange.se/groundwork#comp-mp13qhl75)
 
 ## Data Center Resources & Efficiency
 
@@ -111,6 +118,8 @@ Gleanings from the [ESIIL Network Slack Channel](https://esiil.slack.com/archive
 - [Ecological archives governance](https://eos.org/opinions/the-governance-gap-threatening-long-term-ecological-archives/)
 - [Hallucinated references arXiv ban](https://www.nature.com/articles/d41586-026-01595-5)
 - [AI for GHG Monitoring Webinar](https://www.nationalacademies.org/projects/DEPS-BEES-25-P-692/events/archive)
+- [Operational Tropical Cyclone Forecasting with AI](https://doi.org/10.1038/s41586-026-10953-2)
+- [Leiden Declaration: AI & Core Values of Math](https://www.universiteitleiden.nl/en/news/2026/06/leiden-declaration-warns-ai-is-challenging-the-core-values-of-mathematics)
 - [Accelerating scientific discovery with Co-Scientist](https://doi.org/10.1038/s41586-026-10644-y)
 :::
 :::
@@ -165,13 +174,29 @@ Launched May 2026 with four primary tools:
 
 ::: {.callout-warning}
 ### Transition Note
-IDE version 2.0 does not carry over history automatically. See [Recovering Antigravity Conversations](../AI/recover_conversations.html) for step-by-step help.
+IDE version 2.0 does not carry over 1.x history automatically (migrated from `.pb` files to SQLite). See [Recover Antigravity 1](../AI/gemini_recover.html) for CLI (`antigravity-history`) and manual recovery steps.
 :::
 
-**Gemini Resources**:
+**Gemini Resources** ([Google Gemini & Antigravity](../AI/gemini.html)):
 
-- [Prompt Design Strategies](https://ai.google.dev/gemini-api/docs/prompt-design) ⚠️
-- [GitHub Repo Imports](https://kb.wisc.edu/ai/135575) ⚠️
+- [Prompt Design Strategies](https://ai.google.dev/gemini-api/docs/prompt-design) ⚠️ · [File Input Methods](https://ai.google.dev/gemini-api/docs/file-inputs) ⚠️
+- [GitHub Repo Imports (UW-Madison)](https://kb.wisc.edu/ai/135575) ⚠️ · [Antigravity Docs](https://antigravity.google/docs/get-started)
+
+## Gemini 4 Model Lineup {.compact-slide}
+
+Google's Gemini 4 lineup uses element names along a **speed, cost, and reasoning-depth** curve ([details](../AI/gemini.html#gemini-4-models)):
+
+| Model | Role | Best Used For |
+| :--- | :--- | :--- |
+| **Neon** | Balanced frontier & analytical reasoning | Default for complex engineering, finance/legal, multimodal, and production agents (1M context) |
+| **Carbon** | Deep long-horizon specialist | Sustained agentic sessions, system architecture, repo-wide debugging, cybersecurity |
+| **Hydrogen** | Fast execution & high volume | Everyday coding, prototyping, ~3× faster than Carbon, worker/verifier sub-agents |
+| **Argon** | Original frontier release | Earlier enterprise/multimodal baseline; now largely superseded by Neon, Carbon, and Hydrogen |
+
+::: {.callout-tip}
+### Multi-Model Routing
+Pair a stronger coordinator (**Neon** or **Carbon**) with fast **Hydrogen** worker agents to balance accuracy, speed, and quota usage.
+:::
 
 ## Standalone AI IDEs & Tools
 
@@ -185,29 +210,26 @@ AI-native environments have quickly expanded beyond standard editor integrations
 
 ::: {.callout-caution}
 Be careful when using terminal-based interactive interpreters (like
-[radian](../radian.html))
+[radian](../R/radian.html))
 alongside background AI terminal execution.
 :::
 
-## Agentic AI & Multi-Agent Orchestration
+## Agentic AI & Team Science Platforms {.compact-slide}
 
 ::: {.columns}
 ::: {.column width="50%"}
 ### Orchestrating Agent Teams
-- Modern developers orchestrate multiple agents to tackle complex tasks.
-- Each agent holds its own role, persona, and technical skills.
-- Commercial frameworks exist in Claude, ChatGPT, and Antigravity.
-- **[SOUL.md](https://soul.md/)**: Markdown-based configuration files defining agent personalities.
+- **Go Big vs. Go Small (Local)**: Trade-offs between large commercial multi-agent suites and smaller local open-source LLMs behind firewalls for data sovereignty.
+- **Agentic Repository**: Bundles code, data access, workflows, and strict agent rules ([CU-ESIIL Exemplar](https://cu-esiil.github.io/LLM_lesson_exemplar/)).
+- **[SOUL.md](https://soul.md/)**: Markdown configuration files defining agent roles and personalities.
 :::
 
 ::: {.column width="50%"}
-### Team Science Platforms
-- **[OpenClaw](https://www.openclaw.ai/) &
-[Hermes](https://hermes-agent.org/)**: Open orchestration engines.
-- **[OASIS ScienceClaw](https://github.com/CU-ESIIL/openclaw_container) &
-[ScienceClaw](https://github.com/beita6969/ScienceClaw)**: Forks of OpenClaw acting as digital twins for scientific working groups.
-- **[Co-Scientist](https://deepmind.google/blog/co-scientist-a-multi-agent-ai-partner-to-accelerate-research/)**: AI agents working in teams (DeepMind) ([YouTube](https://www.youtube.com/watch?v=aSY_vFFmkW0))
-- **[Claude Science](https://claude.com/product/claude-science)**: AI agents working in teams (Anthropic)
+### Open & Commercial Platforms
+- **[OpenClaw](https://www.openclaw.ai/) & [Hermes](https://hermes-agent.org/)**: Open orchestration engines.
+- **[OASIS ScienceClaw](https://github.com/CU-ESIIL/openclaw_container) & [ScienceClaw](https://github.com/beita6969/ScienceClaw)**: Digital twins for scientific working groups.
+- **[PegasusAI](https://pegasus-ai.org/)**: Uses [Specification.md](https://specification.md/) with HTCondor & PATh.
+- **[Co-Scientist](https://deepmind.google/blog/co-scientist-a-multi-agent-ai-partner-to-accelerate-research/)** (DeepMind), **[Claude Science](https://claude.com/product/claude-science)** (Anthropic), **[Prism](https://openai.com/index/introducing-prism/)** (OpenAI).
 :::
 :::
 
@@ -323,8 +345,35 @@ alongside background AI terminal execution.
 :::
 :::
 
-## Harness Engineering References
+## Harness in Practice: Document Content Analysis {.compact-slide}
 
+Case study from [ATNI Climate](https://github.com/atniclimate) ([details](../AI/harness.html#harness-for-document-content-analysis)): a local-first execution and assurance framework around an OCR core.
+
+::: {.columns}
+::: {.column width="50%"}
+### Execution Flow
+1. **Runtime & Preflight**: `ocr-cli doctor` checks PDFium/Tesseract; read-only batch inventory before processing.
+2. **Deterministic Keys**: Work keyed by source hash, validated config, and engine/schema versions.
+3. **Transactional Publication**: Private staging → SHA-256 commit marker → manifest & optional SQLite persistence.
+4. **Recovery & Resume**: Matching work skipped; incomplete or conflicting work retried or rejected.
+:::
+
+::: {.column width="50%"}
+### Assurance & Provenance
+- **Resource & Failure Scoping**: Enforces page/pixel/timeout limits; scopes errors cleanly rather than reporting empty content.
+- **Verification Harness**: 327 Rust tests validate determinism, rollbacks, and corruption detection without opening real PDFs.
+- **Governed Evaluation & Provenance**: JSON schemas track CER/WER, layout F1, and silent loss; observational IEEE 2890 hash-chained ledger.
+:::
+:::
+
+::: {.callout-important}
+**Defining Principle**: *Material content must not silently disappear* — any extraction or publication failure remains visible as review evidence.
+:::
+
+## Harness Engineering References {.compact-slide}
+
+- **[Harness Design for Long-Running Application Development](https://www.anthropic.com/engineering/harness-design-long-running-apps)** (Anthropic)
+- **[Anthropic Courses](https://anthropic.skilljar.com/)** · **[Introduction to Agent Skills](https://anthropic.skilljar.com/introduction-to-agent-skills)**
 - **[Complete Guide to Agent Harness](https://harness-engineering.ai/blog/agent-harness-complete-guide/)** (Sarah Chen, Harness Engineering)
 - **[What is Harness Engineering?](https://atlan.com/know/what-is-harness-engineering/)** (Emily Winks, atlan)
 - **[AI Harnesses and CLIs, Explained](https://www.theneuron.ai/explainer-articles/ai-harnesses-and-clis-explained-the-real-reason-everyones-talking-about-infrastructure/)** (Grant Harvey, eero)
@@ -369,7 +418,27 @@ Check out ESIIL's Three Rivers working group [AI Prompt Engineering docs](https:
 
 ::: {.callout-important}
 ### Context Inflation
-Avoid oversized onboarding files. Keep repository rules focused to preserve conversation token budget.
+Avoid oversized onboarding files. Keep repository rules focused to preserve conversation token budget ([Context Engineering](../AI/context.html)).
+:::
+
+## In-Context Learning (ICL) {.compact-slide}
+
+**In-context learning** lets an LLM adapt to a new task dynamically from examples placed directly in the prompt—with **no retraining or weight updates** ([details](../AI/context.html#in-context-learning-icl)).
+
+::: {.columns}
+::: {.column width="50%"}
+### How ICL Works
+- **Prompt-Based Learning**: Infers patterns from input-output examples during inference.
+- **No Parameter Changes**: Leverages pre-trained knowledge without fine-tuning.
+- **Applications**: Text generation, translation from example pairs, sentiment classification.
+:::
+
+::: {.column width="50%"}
+### Limitations & References
+- **Prompt Quality**: Output depends heavily on clarity and relevance of examples.
+- **Generalization**: Degrades when examples don't capture underlying task structure.
+- **Guides**: [IBM Think](https://www.ibm.com/think/topics/in-context-learning) · [PromptHub](https://www.prompthub.us/blog/in-context-learning-guide) · [Stanford AI Lab](https://ai.stanford.edu/blog/understanding-incontext/) · [Google Research](https://research.google/blog/larger-language-models-do-in-context-learning-differently/) · [arXiv:2509.10414](https://arxiv.org/abs/2509.10414)
+:::
 :::
 
 ## Context: `AGENTS.md` vs `Agent Skills`
@@ -383,26 +452,25 @@ AI coding assistants (Claude Code, Antigravity, Cursor) leverage two core standa
 | **Structure** | Single Markdown file in root. | Folder with `SKILL.md` + scripts. |
 | **Trigger** | Loaded automatically. | Activated dynamically on keywords. |
 
-## `AGENTS.md` (Repository Context)
+## `AGENTS.md` (Repository Context) {.compact-slide}
 
-Acts as the onboarding handbook for an AI agent entering a repository:
+Acts as the onboarding handbook for an AI agent entering a repository ([guide](../AI/agents.html)):
 
-- **Directory Layout**: Highlights where components, hooks, or styles live.
-- **Design & Coding Standards**: Strict rules (e.g., *"Prefer existing `Button` components"*).
-- **Layered Rules**: Nested `AGENTS.md` can layer constraints on specific sub-folders.
+- **Cascading Hierarchy**: User-level (`~/.agents/AGENTS.md`) → Project root (`./AGENTS.md`) → Subdirectory rules.
+- **CRAFT Framework**: Structure token-efficient rules (20–35 lines) by **C**ontext, **R**ole, **A**ction & Verification, **F**ormat, and **T**one ([CRAFT Templates](../prompts/agents_craft_templates.html)).
+- **Document Roles**: `README.md` (users) vs. `DEVELOPER.md` (human devs) vs. `AGENTS.md` (AI constraints).
 
 ### Real-world Examples:
-- [OASIS Group AGENTS.md](https://github.com/CU-ESIIL/Working_group_OASIS/blob/main/AGENTS.md)
-- [LLM Lesson Exemplar AGENTS.md](https://github.com/CU-ESIIL/LLM_lesson_exemplar/blob/main/AGENTS.md)
-- [OASIS ScienceClaw AGENTS.md](https://github.com/CU-ESIIL/openclaw_container/blob/main/AGENTS.md)
+- [DocumentTools AGENTS.md](https://github.com/byandell/DocumentTools/blob/main/AGENTS.md) · [qtl2shiny](https://github.com/byandell-sysgen/qtl2shiny/blob/master/AGENTS.md) · [landmapyr](https://github.com/byandell-envsys/landmapyr/blob/main/AGENTS.md)
+- [OASIS Group](https://github.com/CU-ESIIL/Working_group_OASIS/blob/main/AGENTS.md) · [LLM Lesson Exemplar](https://github.com/CU-ESIIL/LLM_lesson_exemplar/blob/main/AGENTS.md) · [OASIS ScienceClaw](https://github.com/CU-ESIIL/openclaw_container/blob/main/AGENTS.md)
 
-## Agent Skills & `SKILL.md`
+## Agent Skills & `SKILL.md` {.compact-slide}
 
-Agent Skills represent a portable toolbox extending what an agent can perform:
+Agent Skills represent a portable toolbox extending what an agent can perform ([guide](../AI/skills.html)):
 
-* **Trigger Actions**: YAML frontmatter defines triggers for specific command hooks.
-* **TDD Workflows**: Anti-rationalization rules prevent agents from skipping steps (e.g. bypassing test suites).
-* **Automation Scripts**: Scripts (Node, Python, Bash) execute complex deployment routines.
+- **Skills vs. Tools vs. Apps**: *Skills* are procedural capabilities, *Tools* are instruments, *Apps* bundle both for specific workflows.
+- **Structured Workflows**: YAML frontmatter triggers, anti-rationalization rules (e.g., never skip tests), and helper scripts.
+- **User-Level & Scientific Skills**: Built-in platform skills act as internal manuals; see [Heureka Skills](https://heurekaskills.com/) and [Skill4AttieData](https://github.com/AttieLab-Systems-Genetics/Heureka/tree/main/Projects/Skill4AttieData).
 
 ```markdown
 ---
@@ -412,3 +480,12 @@ description: Deploy my web app to Vercel production.
 # Deploy Skill
 ...
 ```
+
+## Controlling Editor AI Behavior {.compact-slide}
+
+Stay in charge and prevent hallucinated URLs or unvetted edits across all projects ([details](../AI/editor.html)):
+
+1. **Disable Passive Autocomplete**: Set `"editor.inlineSuggest.enabled": false` and `"antigravity.tab.supercomplete": false` in global `settings.json`.
+   - Switch to **on-demand editing**: highlight a block and press `⌘+I` (*Inline Edit*).
+2. **Enforce Global Guardrails (`~/.agents/AGENTS.md`)**: Require zero hallucinated URLs, conservative targeted edits, and asking before speculating.
+3. **Optional Review Policies**: In Antigravity **Global Permissions**, set *Artifact Review Mode* (`Asks for Review`) or *File Modifications* (`Ask`) for explicit approval before disk writes.
