@@ -138,7 +138,8 @@ For a real-world scientific example created this way, see [Heureka/Projects/Skil
 
 ## Using `DocumentTools` as an Executable Toolkit
 
-A documentation repository like `DocumentTools` does not have to be a passive reference site that you copy-paste prompts from. By pairing the narrative guides in [`prompts/`](../prompts/) with concise `SKILL.md` runbooks in `.agents/skills/`, `DocumentTools` becomes an **executable toolkit** that AI agents can invoke directly across *all* of your other repositories.
+A documentation repository like `DocumentTools` does not have to be a passive reference site that you copy-paste prompts from. By pairing the narrative guides in [`prompts/`](../prompts/) with concise `SKILL.md` runbooks in
+[.agents/skills/](https://github.com/byandell/DocumentTools/tree/main/.agents/skills), `DocumentTools` becomes an **executable toolkit** that AI agents can invoke directly across *all* of your other repositories.
 
 ### How the Pattern Works
 
