@@ -16,7 +16,7 @@ permalink: /
 - [Shiny Apps](./shiny/) ([slides](./quarto/ShinyApps.html))
 - [AI (Artificial Intelligence)](./AI/) ([slides](./quarto/AI.html))
   - [Prompt Examples](./prompts/) ([slides](./quarto/prompts.html))
-- [Quarto Slides & References](./quarto/)
+- [Quarto Documents](./quarto/)
 
 _[byandell.github.io/DocumentTools](https://byandell.github.io/DocumentTools)_
 ([GitHub](https://github.com/byandell/DocumentTools))

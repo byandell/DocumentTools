@@ -1,12 +1,28 @@
 ---
-title: "Quarto"
+title: "Quarto Documents"
 parent: "Document Tools"
 has_children: true
 nav_order: 9
 permalink: /quarto/
 ---
 
-# Quarto Slides & References
+# Quarto Documents
+
+[Markdown](https://quarto.org/docs/authoring/markdown-basics.html)
+is a simple-to-learn way to format documents with sections, tables,
+hot links and more.
+[Quarto](https://quarto.org/) extends Markdown
+as a scientific and technical publishing system.
+It accomodates blocks of code in multiple languages as well
+as math and citations.
+([Rmarkdown](https://rmarkdown.rstudio.com/), a predecessor to Quarto,
+is still widely used.)
+Markdown and Quarto documents can be rendered as HTML, PDF, Word
+and other formats.
+Quarto is used for reports, slides (see below), books, and websites.
+See [Quarto Guide](https://quarto.org/docs/guide/)
+and [Quarto Gallery](https://quarto.org/docs/gallery/)
+for a range of examples and demos.
 
 - [Slides](#slides)
 - [Quarto RevealJS Slide Navigation](#quarto-revealjs-slide-navigation)
@@ -64,8 +80,8 @@ See navigation summary below and in references.
 ## Quarto References
 
 - [Quarto](https://quarto.org/)
+  - [Quarto Guide](https://quarto.org/docs/guide/)
   - [Get Started](https://quarto.org/docs/get-started/)
-  - [Quarto offers a range of features and project organization tools](https://quarto.org/docs/get-started/)
   - [Quarto presentations (including PowerPoint)](https://quarto.org/docs/presentations/)
   - Quarto [books](https://quarto.org/docs/books/) &
 [websites](https://quarto.org/docs/websites/) &

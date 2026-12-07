@@ -1,7 +1,7 @@
 ---
 title: "Preview HTML"
-parent: "Quarto"
-nav_order: 2
+parent: "Quarto Documents"
+nav_order: 1
 ---
 
 # Preview HTML
