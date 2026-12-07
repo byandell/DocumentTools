@@ -16,7 +16,7 @@ This guide gathers tools, platforms, and methodologies for reproducible computat
 
 Reproducible Research Tools This is an eclectic collection of links
 about reproducible research. Some of these will be relevant to [Online &
-Blended Courses](../skills/blended_online.md), probably for advanced topics, and some are
+Blended Courses](academic_programs.md#1-online--blended-courses-in-statistics), probably for advanced topics, and some are
 more relevant to research.
 
 - Workflow Systems
@@ -24,7 +24,7 @@ more relevant to research.
 - Genomics Platforms
 - Small Molecule Interaction Databases
 - Laboratory Information Management Systems
-- [Scaling up / High Throughput & High Performance Computing](scaling_up.md)
+- [Scaling up / High Throughput & High Performance Computing](scaling_teams.md#1-scaling-the-split-apply-combine-paradigm)
 - [Reproducible Research Forum](https://groups.google.com/forum/?fromgroups#!forum/reproducible-research)
 - [Software Carpentry R for Reproducible Scientific Research](http://swcarpentry.github.io/r-novice-gapminder/)
 

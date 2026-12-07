@@ -30,9 +30,9 @@ methods lend themselves to online courses at this time.
 - [Online Courses: Recent Statistics Offerings](#online-courses-recent-statistics-offerings)
 - [Other Online Resources](#other-online-resources)
 - Additional Pages
-  - [Non-traditional Statistics Programs](nontrad.md)
-  - [Professional Programs in Data Science or Data Analytics](programs.md)
-  - [Reproducible Research Tools](reproducible.md)
+  - [Non-traditional Statistics Programs](#3-non-traditional-student-programs--professional-certificates)
+  - [Professional Programs in Data Science or Data Analytics](#2-professional-programs-in-data-science--analytics)
+  - [Reproducible Research Tools](reproducible_publishing.md)
 
 ## UW-Madison & UW System
 

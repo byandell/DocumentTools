@@ -15,10 +15,10 @@ has_children: true
 > After completing this material, an individual will be able to
 > connect with other data science tools beyond R.
 >
-> - use [unix/linux shell](linux.md) to search and modify project
+> - use [unix/linux shell](dev_environment.md#1-linux-operating-system--bash-shell) to search and modify project
 > - [initial steps toward reproducible research](http://kbroman.org/steps2rr/)
 > - [build a basic pipeline or workflow in the shell](http://stat545-ubc.github.io/automation00_index.html) ⚠️
-> - [Scaling up the split-apply-combine paradigm](scaling_up.md)
+> - [Scaling up the split-apply-combine paradigm](scaling_teams.md#1-scaling-the-split-apply-combine-paradigm)
 >
 
 ## Pages
@@ -37,11 +37,11 @@ has_children: true
 - [Software Carpentry Automation with Make](http://swcarpentry.github.io/make-novice/)
 - [Jenny Bryan pipeline automation](http://stat545-ubc.github.io/automation00_index.html) ⚠️
 - [GNU Make Tutorial (Karl Broman)](http://kbroman.github.io/minimal_make)
-- [LaTeX Writing Language](latex.md)
-- [Reproducible Research Tools Links](reproducible.md)
-- [Docker & Guix](docker.md) (build & run isolated containers of software)
+- [LaTeX Writing Language](reproducible_publishing.md#2-latex--mathematical-typesetting)
+- [Reproducible Research Tools Links](reproducible_publishing.md)
+- [Docker & Guix](dev_environment.md#2-containerized-environments-docker--gnu-guix) (build & run isolated containers of software)
 
-- [Going beyond R](beyondR.md)
+- [Going beyond R](scaling_teams.md#2-statistical-computing-beyond-r)
 - <http://software-carpentry.org>
 - <http://chtc.cs.wisc.edu>
 - [history of teletype](https://en.wikipedia.org/wiki/Teleprinter) and relation to [short Unix command names](http://aplawrence.com/Unixart/newtounix.html#cryptic) ⚠️

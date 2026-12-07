@@ -54,13 +54,13 @@ The codebase is organized into topic-focused folders, each backed by a dedicated
 | --- | --- | --- |
 | [`R/`](R/README.md) | R programming notes, data structures, and packages | [`R/README.md`](R/README.md), [`R/radian.md`](R/radian.md) |
 | [`python/`](python/README.md) | Python programming notes, scripts, and environments | [`python/README.md`](python/README.md), [`python/strategy.md`](python/strategy.md) |
-| [`github/`](github/README.md) | Share Projects with GitHub: Git, GitHub Pages, Actions, Shinylive & web publishing | [`github/README.md`](github/README.md), [`github/pages.md`](github/pages.md), [`github/shinylive.md`](github/shinylive.md) |
+| [`github/`](github/README.md) | Share Projects with GitHub: Git, GitHub Pages, Actions, Shinylive & web publishing | [`github/README.md`](github/README.md), [`github/pages.md`](github/pages.md), [`github/embed.md`](github/embed.md) |
 | [`envsys/`](envsys/README.md) | Environmental data science, ESIIL, Maka Sitomniya & spatial analysis | [`envsys/README.md`](envsys/README.md), [`envsys/geospatial.md`](envsys/geospatial.md) |
 | [`AI/`](AI/README.md) | AI tools, LLM concepts, agent architecture & prompts | [`AI/README.md`](AI/README.md), [`AI/agents.md`](AI/agents.md), [`AI/LLM.md`](AI/LLM.md) |
 | [`datasci/`](datasci/README.md) | Data science methods, big data handling, statistical significance | [`datasci/README.md`](datasci/README.md), [`datasci/bigdata.md`](datasci/bigdata.md), [`datasci/signif.md`](datasci/signif.md) |
 | [`quarto/`](quarto/README.md) | Quarto presentations, slides, and rendered HTML decks | [`quarto/README.md`](quarto/README.md), [`quarto/AI.qmd`](quarto/AI.qmd), [`quarto/R.qmd`](quarto/R.qmd) |
 | [`shiny/`](shiny/README.md) | Shiny app architecture, modules, and package integration | [`shiny/README.md`](shiny/README.md), [`shiny/foundrShiny.md`](shiny/foundrShiny.md), [`shiny/qtl2shiny.md`](shiny/qtl2shiny.md) |
-| [`prompts/`](prompts/README.md) | Walkthroughs, prompt engineering recipes & developer guides | [`prompts/README.md`](prompts/README.md), [`prompts/devel_guide.md`](prompts/devel_guide.md), [`prompts/devel_guide_qtl2shiny.md`](prompts/devel_guide_qtl2shiny.md) |
+| [`prompts/`](prompts/README.md) | Walkthroughs, prompt engineering recipes & developer guides | [`prompts/README.md`](prompts/README.md), [`prompts/devel_guide.md`](prompts/devel_guide.md), [`prompts/agents_craft_templates.md`](prompts/agents_craft_templates.md) |
 | [`watson/`](watson/guide.md) | Watson developer guides and historical transcripts | [`watson/guide.md`](watson/guide.md), [`watson/chronology.md`](watson/chronology.md) |
 | [`scripts/`](scripts/check_links.py) | Python automation utilities for link checking and annotations | [`scripts/check_links.py`](scripts/check_links.py), [`scripts/add_glyphs.py`](scripts/add_glyphs.py) |
 | [`images/`](images/) | Image assets and diagrams referenced across pages | Static visual assets |
@@ -96,7 +96,7 @@ Key arguments for [`scripts/check_links.py`](scripts/check_links.py):
 - `--file <path>`: Audit a single file instead of the full workspace.
 - `--update-report`: Generate and write the audit output directly into [`link_check_report.md`](link_check_report.md).
 
-For detailed link auditing practices, see [`prompts/check_links.md`](prompts/check_links.md) and [`prompts/broken_links.md`](prompts/broken_links.md).
+For detailed link auditing practices, see [`prompts/check_links.md`](prompts/check_links.md).
 
 ### 2. Broken Link Annotation (Glyphs)
 
@@ -175,7 +175,7 @@ This repository serves as both a reference site and a testbed for AI agent pairi
 
 - **Developer Guide Blueprints**: When constructing developer documentation for R packages, Python projects, or hybrid systems, refer to the blueprints in:
   - [`prompts/devel_guide.md`](prompts/devel_guide.md): Universal blueprint for R, Python, and Documentation developer guides.
-  - [`prompts/devel_guide_qtl2shiny.md`](prompts/devel_guide_qtl2shiny.md): Detailed case study for R/Shiny package developer guides (`qtl2shiny`).
+  - [`prompts/devel_guide.md#case-study-qtl2shiny-package-developer-guide`](prompts/devel_guide.md#case-study-qtl2shiny-package-developer-guide): Detailed case study for R/Shiny package developer guides (`qtl2shiny`).
 - **AI Agent Guidance**: Refer to [`AGENTS.md`](AGENTS.md) for vector subsetting rules, package namespacing preferences (`pkg::func()`), and technical writing standards.
 
 ---

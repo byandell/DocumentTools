@@ -12,7 +12,7 @@ permalink: /quarto/
 - [Quarto RealJS Slide Navigation](#quarto-realjs-slide-navigation)
 - [Quarto References](#quarto-references)
 - Additional Pages
-  - [Preview HTML in AI IDE](previewHTML.md)
+  - [Preview HTML](preview.md)
   - [Draw Mermaid Diagrams](../github/mermaid.md)
 
 ## Slides

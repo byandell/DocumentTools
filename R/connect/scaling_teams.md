@@ -74,7 +74,7 @@ staticians.
 - [General References](#general-references)
 - Additional Pages
   - [R Language Tips & Tricks](/R/learn/learnR.md)
-  - [Reproducible Research Tools](reproducible.md)
+  - [Reproducible Research Tools](reproducible_publishing.md)
 
 ## General References
 

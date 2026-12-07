@@ -11,7 +11,7 @@ has_children: true
 # Analyze Data
 
 - [Analyze data with linear and other models](#analyze-data-with-linear-and-other-models)
-- [Systems Genetics](sysgen.md)
+- [Systems Genetics](#systems-genetics-in-r)
 
 ## Analyze data with linear and other models
 

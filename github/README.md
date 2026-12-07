@@ -29,7 +29,7 @@ and [Deploy with GitHub Actions](actions.md) to automate tasks.
   - [Version GitHub Docs](version.md)
   - [Prompt Examples](../prompts/)
     - [Create Developer Guides (Blueprint)](../prompts/devel_guide.md)
-      - [Create Developer Guide to `qtl2shiny` (Reference Case Study)](../prompts/devel_guide_qtl2shiny.md)
+      - [Create Developer Guide to `qtl2shiny` (Reference Case Study)](../prompts/devel_guide.md#case-study-qtl2shiny-package-developer-guide)
     - [Create Shiny App Gallery](../prompts/gallery.md)
     - [Version GitHub Docs Prompt](../prompts/github.md)
 

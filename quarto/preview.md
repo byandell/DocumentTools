@@ -1,10 +1,10 @@
 ---
-title: "Preview HTML in AI IDE"
+title: "Preview HTML"
 parent: "Quarto"
 nav_order: 2
 ---
 
-# Preview HTML in AI IDE
+# Preview HTML
 
 ## Ways to Preview HTML
 

@@ -33,6 +33,7 @@ An example skill and process to create it is in
   - [lab-bench — Heureka Skills (harness info?)](https://heurekaskills.com/lab-bench/)
   - [Skills vs. Tools](https://thisvsthat.io/skills-vs-tools)
   - [Skill vs. Tool, MCP vs. API](https://taoproductleader.substack.com/p/skill-vs-tool-vs-mcp-vs-api)
+  - [AI Resources for Document Tools](https://github.com/search?q=owner%3Abyandell+-repo%3Abyandell%2FDocumentTools+%28%22byandell.github.io%2FDocumentTools%22+OR+%22byandell.github.io%2FDocumentation%22+OR+%22byandell.github.io%2FDocumention%22%29&type=ai_resources)
 
 ## Understanding Skills, Tools, and Apps
 

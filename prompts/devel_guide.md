@@ -24,7 +24,7 @@ complementary files:
   - `DEVELOPER.md`: Developer-facing architecture notes and whole-repo guidance
 
 > [!TIP]
-> For a concrete case study of this blueprint applied to a mature R Shiny package, see the [qtl2shiny Developer Guide Reference](./devel_guide_qtl2shiny.md). For a hybrid R/Python package case study, see the [`geyser` developer documentation](https://byandell.github.io/geyser/DEVELOPER.html).
+> For a concrete case study of this blueprint applied to a mature R Shiny package, see the [qtl2shiny Developer Guide Reference](#case-study-qtl2shiny-package-developer-guide). For a hybrid R/Python package case study, see the [`geyser` developer documentation](https://byandell.github.io/geyser/DEVELOPER.html).
 
 ---
 

@@ -73,8 +73,8 @@ Additional resources located in the `R` directory:
 
 ::: {.column width="50%"}
 ### Background & Legacy
-- **[Background](../R/learn/background.html)**: Introductory slides on R history.
-- **[Bates Index](../R/learn/Bates.html)**: Special teaching index developed by Douglas Bates.
+- **[Background](../R/learn/history.html)**: Introductory slides on R history.
+- **[Bates Index](../R/learn/history.html#2-douglas-bates-stat-692-course-notes)**: Special teaching index developed by Douglas Bates.
 - **[R in VS Code](../R/radian.html)**: Modern R console with Radian.
 :::
 :::
@@ -101,7 +101,7 @@ Many thanks to Douglas Bates and the COMBEE Study Group for co-teaching and shar
 - [tidyverse](../R/curate/tidyverse.html) / [data_tables](../R/curate/data_tables.html)
 - [purrr](../R/curate/purrr.html): Vector iteration/mapping
 - [species](../R/curate/species.html): Integrated curation workflow
-- [string](../R/curate/string.html) / [regex](../R/curate/regex.html)
+- [string & regex](../R/curate/regex.html)
 - [file](../R/curate/file.html) / [applyExample](../R/curate/applyExample.html)
 :::
 :::
@@ -122,7 +122,7 @@ Many thanks to Douglas Bates and the COMBEE Study Group for co-teaching and shar
 ### Key Repository Modules
 - [ggplot2](../R/visualize/ggplot2.html)
 - [visualize](../R/visualize/visualize.html)
-- [graphics](../R/visualize/graphics.html)
+- [graphics](../R/visualize/ggplot2.html#dynamic--scientific-graphics-references)
 - [shiny](../R/visualize/shiny.html)
 - [network](../R/visualize/network/)
 :::
@@ -142,7 +142,7 @@ Many thanks to Douglas Bates and the COMBEE Study Group for co-teaching and shar
 
 ::: {.column width="40%"}
 ### Key Repository Modules
-- [Rmarkdown](../R/organize/Rmarkdown.html) / [RmarkdownExample](../R/organize/RmarkdownExample.html)
+- [RmarkdownExample](../R/organize/RmarkdownExample.html)
 - [function](../R/organize/function.html) / [package](../R/organize/package.html)
 - [BatesNotes](../R/organize/BatesNotes.html)
 - [SQLiteDplyr](../R/organize/SQLiteDplyr.html) (Database / dplyr)
@@ -166,7 +166,7 @@ Many thanks to Douglas Bates and the COMBEE Study Group for co-teaching and shar
 - [linear_model](../R/analyze/linear_model.html)
 - [Formulas](../R/analyze/Formulas.html)
 - [correlate](../R/analyze/correlate.html) / [covary](../R/analyze/covary.html)
-- [sysgen](../R/analyze/sysgen.html) (Systems Genetics)
+- [sysgen](../R/analyze/README.html#systems-genetics-in-r) (Systems Genetics)
 :::
 :::
 
@@ -184,7 +184,7 @@ Many thanks to Douglas Bates and the COMBEE Study Group for co-teaching and shar
 ::: {.column width="40%"}
 ### Key Repository Modules
 - [profile](../R/profile/profile.html) / [lineprof](../R/profile/lineprof.html)
-- [simulate](../R/profile/simulate.html): Simulation studies (Doug Bates)
+- [simulate](../R/profile/profile.html#simulation-studies-in-r): Simulation studies (Doug Bates)
 :::
 :::
 
@@ -202,12 +202,12 @@ Many thanks to Douglas Bates and the COMBEE Study Group for co-teaching and shar
 
 ::: {.column width="45%"}
 ### Key Repository Modules
-- [linux](../R/connect/linux.html) / [beyondR](../R/connect/beyondR.html)
-- [docker](../R/connect/docker.html) / [latex](../R/connect/latex.html)
-- [reproducible](../R/connect/reproducible.html) / [scaling_up](../R/connect/scaling_up.html)
-- [profSkills](../R/connect/profSkills.html) / [writing](../R/connect/writing.html)
-- [software](../R/connect/software.html) / [programs](../R/connect/programs.html)
-- [stat692notes](../R/connect/stat692notes.html) / [blended_online](../R/connect/blended_online.html)
+- [linux](../R/connect/dev_environment.html#1-linux-operating-system--bash-shell) / [beyondR](../R/connect/scaling_teams.html#2-statistical-computing-beyond-r)
+- [docker](../R/connect/dev_environment.html#2-containerized-environments-docker--gnu-guix) / [latex](../R/connect/reproducible_publishing.html#2-latex--mathematical-typesetting)
+- [reproducible](../R/connect/reproducible_publishing.html) / [scaling_up](../R/connect/scaling_teams.html#1-scaling-the-split-apply-combine-paradigm)
+- [profSkills](../R/connect/scaling_teams.html#4-professional-skills-for-data-science) / [writing](../R/connect/reproducible_publishing.html#3-statistical-communication--scientific-writing)
+- [software](../R/connect/dev_environment.html#3-editors--historical-statistical-software-tools) / [programs](../R/connect/academic_programs.html#2-professional-programs-in-data-science--analytics)
+- [stat692notes](../R/connect/stat692notes.html) / [blended_online](../R/connect/academic_programs.html#1-online--blended-courses-in-statistics)
 :::
 :::
 

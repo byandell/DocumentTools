@@ -11,8 +11,14 @@ This was developed to maintain the integrity of external links across the reposi
 
 The process parses all `.md`, `.qmd`, and `.Rmd` files, extracts HTTP/HTTPS URLs, cleans formatting and punctuation (including nested parentheses in Wikipedia links), and runs parallel network checks to identify dead or misconfigured links.
 See
-[Broken Links Summary](./broken_links.md)
+[Broken Links Summary](#broken-links-audit-summary)
 for current status.
+
+- [Execution Guide](#execution-guide)
+- [Addressing Broken Links](#addressing-broken-links)
+- [Annotating Broken Links with Warning Glyphs](#annotating-broken-links-with-warning-glyphs)
+- [Back-Tracing Inbound Links Across Repositories](#back-tracing-inbound-links-across-repositories)
+- [Broken Links Audit Summary](#broken-links-audit-summary)
 
 **Use**:
 Run the script directly on the terminal to check external links across the repo. If you want an AI agent to check links, improve the tool, or scan specific files, use the prompt below.
@@ -167,6 +173,47 @@ If you want to start updating these, you can instruct me to fix a specific file 
 > *"Help me fix the broken links in [AI/prompt.md](../AI/prompt.md) and [AI/env.md](../AI/env.md)"*
 
 I will then use web search to find the correct active URLs, verify them, and update the markdown files directly.
+
+---
+
+## Back-Tracing Inbound Links Across Repositories
+
+While `scripts/check_links.py` checks **outbound** links from this repository, renaming a repository or reorganizing pages (e.g., migrating from `Documentation` to `DocumentTools`—see [Prepare to Move a GitHub Repo](move_repo.md)) also requires finding **inbound** links in other repositories so you can update stale URLs.
+
+### 1. GitHub Web Code Search (All Hosted Repos)
+
+Run a query in the GitHub search bar (`github.com/search`) while signed in to search the default branch of all your public and private repositories:
+
+```text
+owner:byandell -repo:byandell/DocumentTools ("byandell.github.io/DocumentTools" OR "byandell.github.io/Documentation" OR "byandell.github.io/Documention")
+```
+
+To include GitHub organizations (such as `byandell-sysgen` and `byandell-envsys`) and legacy repository links:
+
+```text
+(owner:byandell OR owner:byandell-sysgen OR owner:byandell-envsys) -repo:byandell/DocumentTools ("byandell.github.io/DocumentTools" OR "byandell.github.io/Documentation" OR "github.com/byandell/Documentation")
+```
+
+### 2. Local Scan Across Cloned Workspaces
+
+Search all locally cloned repositories for exact file paths and line numbers:
+
+```bash
+grep -rnE "(byandell\.github\.io|github\.com/byandell)/(DocumentTools|Documentation|Documention)" \
+  ~/Documents/GitHub \
+  --exclude-dir=.git --exclude-dir=DocumentTools --exclude-dir=site_libs --exclude-dir=.quarto
+```
+
+*(Append additional parent directories such as `~/Documents/Research` if you keep repositories elsewhere.)*
+
+### 3. Scriptable Export via GitHub CLI (`gh`)
+
+With the GitHub CLI installed (`brew install gh && gh auth login`), export matching repositories and file paths as JSON:
+
+```bash
+gh search code "byandell.github.io/DocumentTools" --owner byandell --json repository,path
+gh search code "byandell.github.io/Documentation" --owner byandell --json repository,path
+```
 
 ---
 

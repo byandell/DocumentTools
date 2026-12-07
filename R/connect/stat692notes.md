@@ -62,7 +62,7 @@ cd stat692
 git pull
 ```
 
-See also github links at [Going Beyond R](beyondR.md)
+See also github links at [Going Beyond R](scaling_teams.md#2-statistical-computing-beyond-r)
 Add notes how to clone git repositorywithin Rstudio (if possible)
 
 ## Using Install button to get package polynom

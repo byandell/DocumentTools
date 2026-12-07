@@ -38,7 +38,7 @@ This and other lessons assume users already have some experience with R, for ins
 
 ## Character String Operations to Clean Data
 
-* [characters and strings](string.md)
+* [characters and strings](regex.md)
 * [regular expressions (regex)](regex.md)
 
 ## Create Functions to Collapse Steps
@@ -68,6 +68,6 @@ file | contents
 [tidyverse](tidyverse.md) | Tidyverse split-apply-combine example
 [purrr](purrr.md) | another example using `map` & `transpose`
 [species](species.md) | `dplyr`, `tidyr` and `purrr` ideas with `portal_mammals` data
-[string](string.md) | characters and strings
+[string](regex.md) | characters and strings
 [regex](regex.md) | regular expressions
 [file](file.md) | read and write files

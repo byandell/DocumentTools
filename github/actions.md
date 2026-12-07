@@ -26,7 +26,7 @@ Automating deployment via GitHub Actions keeps your repository clean and lightwe
 - [GitHub Pages Repository Settings](#github-pages-repository-settings)
 - [Local Verification & Server Testing](#local-verification--server-testing)
 - Related Topics
-  - [Shinylive Performance Tradeoffs](shinylive.md)
+  - [Shinylive Performance Tradeoffs](embed.md#shinylive-webassembly-embedding--performance-tradeoffs)
   - [Use `pkgdown` to Auto-Build GitHub Website](pkgdown.md)
 
 ---

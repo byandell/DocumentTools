@@ -48,12 +48,12 @@ AI instructions operate under a cascading hierarchy where more specific rules ov
 
 Sets universal developer habits, safety boundaries, and global preferences across all projects on your machine.
 
-- **Single Source of Truth**: Use `~/.agents/AGENTS.md` (see template in [Global AGENTS.md Template](../prompts/global_agents_template.md)).
+- **Single Source of Truth**: Use `~/.agents/AGENTS.md` (see template in [Global AGENTS.md Template](../prompts/agents_craft_templates.md#1-universal-system-instructions-agentsagentsmd)).
 - **Tool Bridging**: Symlink vendor-specific config files back to your canonical standard file:
 
   ```bash
   mkdir -p ~/.agents ~/.gemini/config ~/.claude
-  cp prompts/global_agents_template.md ~/.agents/AGENTS.md
+  # Copy the Universal System Instructions block from prompts/agents_craft_templates.md into ~/.agents/AGENTS.md
   ln -sf ~/.agents/AGENTS.md ~/.gemini/config/AGENTS.md
   ln -sf ~/.agents/AGENTS.md ~/.claude/CLAUDE.md
   ```

@@ -19,7 +19,7 @@ has_children: true
 >   - [lineprof](lineprof.md)
 >   - [Optimizing code](http://adv-r.had.co.nz/Profiling.html)
 >   - package build and checking; TravisCI
-> - [simulate](simulate.md) data to study statistical properties
+> - [simulate](profile.md#simulation-studies-in-r) data to study statistical properties
 >   - examine speed of simulations
 >   - simulate linear model fits
 > - create graphics to diagnose patterns in raw and derived data

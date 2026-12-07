@@ -38,9 +38,9 @@ The primary focus is the `R` language and the `RStudio` environment. However, th
 - [Developing Your Own Style](#developing-your-own-style)
 - Additional Pages
   - [R Syllabus](syllabus.md)
-  - [Background R Material](background.md)
+  - [Background R Material](history.md)
   - [R Language Tips & Tricks](learnR.md)
-  - [Douglas Bates Stat 692 Notes](Bates.md)
+  - [Douglas Bates Stat 692 Notes](history.md#2-douglas-bates-stat-692-course-notes)
   - [R References](reference.md)
 
 ## Setup
