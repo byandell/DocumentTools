@@ -78,18 +78,35 @@ this is not a future event, but something we are now experincing.
 
 ### What about ethics and environmental impact of AI?
 
-AI companies are trying to improve their efficiency, and their image.
-The power and water demands for rapid growth of data centers,
-including those for commercial AI companies,
-is a serious challenge
-even as machines and algorithms are becoming more efficient
-in their use of those scarce resources.
-Also, there is an emerging effort to support the communities that are protecting and nourishing the water that weaves through their lands.
-Below is an eclectic collection of resources about AI and its implications.
+AI companies are under pressure from the public and the
+scientific community to address security concerns and to
+dramatically reduce their environmental impact.
+The power, land and water demands of more data centers
+for AI companies appear to be environmentally unsustainable
+while the risks from AI-assisted sabatoge
+of public infrastructure grows.
 
-- [An Eye for an AI](https://byandell.github.io/An-Eye-for-an-AI/)
-- [The Pope and AI](https://byandell.github.io/The-Pope-and-AI/)
-- [AI Goes Rogue](https://byandell.github.io/AI-Goes-Rogue/)
+Recent insights (see Buhler et al. cited below)
+argue that the future of AI for science research
+does not need massive data centers and commercial AI
+but rather personal computing and local open-weight AI models.
+Emerging thinking argues to require AI development
+to support communities impacted by data center development
+through transforming the workforce and protecting and nourishing
+precious water and land upon which they live.
+
+Below is an eclectic collection of resources about AI and its implications.
+See for instance my recent blogs that
+touch on these topics.
+
+- Yandell Blogs
+  - [An Eye for an AI](https://byandell.github.io/An-Eye-for-an-AI/)
+  - [The Pope and AI](https://byandell.github.io/The-Pope-and-AI/)
+  - [AI Goes Rogue](https://byandell.github.io/AI-Goes-Rogue/)
+- Buhler CK, Pérez F, Boettiger C (2026)
+Why scientists should lead the shift away from AI mega data centres.
+*Nature 656*: 296-298.
+[DOI:10.1038/d41586-026-02451-2](https://doi.org/10.1038/d41586-026-02451-2)
 - [What does AI cost? (CU ESIIL)](https://cu-esiil.github.io/Project_group_OASIS/ai-for-sustainability/what-does-it-cost/)
 - [On AI, Sustainability, and the Tensions Worth Keeping (Juan Maestre)](https://setx-uifl.org/esiil-2026/)
 - [Ethics of AI (Tyson Swetnam Blog)](https://tysonswetnam.com/blog/posts/2025-01-14-gpt101/#ethics-of-ai)
