@@ -28,7 +28,7 @@ A practical guide and checklist for renaming repositories, transferring ownershi
 
 Moving a repository typically involves one or more of three scenarios:
 
-**Scenario A: Repository Renaming**
+**Scenario A: Rename Repository**
 
 - Change repository name while retaining the same owner account.  
 - repo: [byandell/Documentation](https://github.com/byandell/Documentation) →
@@ -36,7 +36,7 @@ Moving a repository typically involves one or more of three scenarios:
 - profile: [byandell.github.io/Documentation](https://byandell.github.io/Documentation) →
 [byandell.github.io/DocumentTools](https://byandell.github.io/DocumentTools)
 
-**Scenario B: Single-Repository Ownership Transfer**
+**Scenario B: Transfer Repository Ownership**
 
 - Transfer repository to another personal account or organization.
 - repo: [byandell/MafADiscovery](https://github.com/byandell/MafADiscovery) →
@@ -44,7 +44,7 @@ Moving a repository typically involves one or more of three scenarios:
 - profile: [byandell.github.io/MafADiscovery](https://byandell.github.io/MafADiscovery) →
 [chalab2022.github.io/MafADiscovery](https://chalab2022.github.io/MafADiscovery).
 
-**Scenario C: Move a Personal Account's Work to an Organization**:
+**Scenario C: Move Personal Account to an Organization**
 
 - Migrate repositories from personal account to new or existing organization.
 - Use GitHub's *Move work to an organization* workflow.
