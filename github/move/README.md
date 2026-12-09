@@ -28,32 +28,26 @@ A practical guide and checklist for renaming repositories, transferring ownershi
 
 Moving a repository typically involves one or more of three scenarios:
 
-A. **Repository Renaming** (e.g., `byandell/Documentation` → `byandell/DocumentTools`): Changing the repository name while retaining the same owner account.
-B. **Single-Repository Ownership Transfer** (e.g., `byandell/MafADiscovery` → `lab-org/MafADiscovery`): Transferring an individual repository to another personal account or organization.
-C. **Moving a Personal Account's Work to an Organization**: Migrating multiple repositories and projects from a personal account into a new or existing organization using GitHub's *Move work to an organization* workflow.
+**A. Repository Renaming**
 
-For a concrete example of scenario B,
+- Change repository name while retaining the same owner account.  
+- repo: [byandell/Documentation](https://github.com/byandell/Documentation) →
+[byandell/DocumentTools](https://github.com/byandell/DocumentTools)
+- profile: [byandell.github.io/Documentation](https://byandell.github.io/Documentation) →
+[byandell.github.io/DocumentTools](https://byandell.github.io/DocumentTools)
 
-- <https://github.com/byandell/MafADiscovery>
+**B. Single-Repository Ownership Transfer**
 
-is a pass-through to
+- Transfer repository to another personal account or organization.
+- repo: [byandell/MafADiscovery](https://github.com/byandell/MafADiscovery) →
+[Chalab2022/MafADiscovery](https://github.com/Chalab2022/MafADiscovery)
+- profile: [byandell.github.io/MafADiscovery](https://byandell.github.io/MafADiscovery) →
+[chalab2022.github.io/MafADiscovery](https://chalab2022.github.io/MafADiscovery).
 
-- <https://github.com/Chalab2022/MafADiscovery>,
+**C. Move a Personal Account's Work to an Organization**:
 
-which makes sure that
-
-- <https://byandell.github.io/MafADiscovery>
-
-immediately gets redirected to
-
-- <https://chalab2022.github.io/MafADiscovery>.
-
-With proper prep, you can accomplish this move in a few minutes with only a name change in one file.
-A similar but simpler process was used to move
-<https://github.com/byandell/Documentation>
-to
-<https://github.com/byandell/DocumentTools>
-under scenario A.
+- Migrate repositories from personal account to new or existing organization.
+- Use GitHub's *Move work to an organization* workflow.
 
 ### Challenges and Failure Modes
 
