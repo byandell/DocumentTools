@@ -24,7 +24,7 @@ For instance, this page you are viewing has the following instances:
 
 - [published with GitHub Pages](https://byandell.github.io/DocumentTools/github/)
 - [rendered Markdown in GitHub repo](https://github.com/byandell/DocumentTools/blob/main/github/README.md)
-- [raw code in GitHub repo](https://github.com/byandell/DocumentTools/blob/main/github/README.md)
+- [raw code in GitHub repo](https://github.com/byandell/DocumentTools/blob/main/github/README.md?plain=1)
 
 Get started with the
 [ESIIL Data Short Course: Create your own portfolio webpage](https://cu-esiil-edu.github.io/esiil-learning-portal/shortcourse/pages/03-git-github/03-github-portfolio/01-create-portfolio-website.html).
