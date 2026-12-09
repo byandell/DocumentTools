@@ -28,11 +28,11 @@ A practical guide and checklist for renaming repositories, transferring ownershi
 
 Moving a repository typically involves one or more of three scenarios:
 
-1. **Repository Renaming** (e.g., `byandell/Documentation` → `byandell/DocumentTools`): Changing the repository name while retaining the same owner account.
-2. **Single-Repository Ownership Transfer** (e.g., `byandell/MafADiscovery` → `lab-org/MafADiscovery`): Transferring an individual repository to another personal account or organization.
-3. **Moving a Personal Account's Work to an Organization**: Migrating multiple repositories and projects from a personal account into a new or existing organization using GitHub's *Move work to an organization* workflow.
+A. **Repository Renaming** (e.g., `byandell/Documentation` → `byandell/DocumentTools`): Changing the repository name while retaining the same owner account.
+B. **Single-Repository Ownership Transfer** (e.g., `byandell/MafADiscovery` → `lab-org/MafADiscovery`): Transferring an individual repository to another personal account or organization.
+C. **Moving a Personal Account's Work to an Organization**: Migrating multiple repositories and projects from a personal account into a new or existing organization using GitHub's *Move work to an organization* workflow.
 
-For a concrete example of scenario 2,
+For a concrete example of scenario B,
 
 - <https://github.com/byandell/MafADiscovery>
 
@@ -53,7 +53,7 @@ A similar but simpler process was used to move
 <https://github.com/byandell/Documentation>
 to
 <https://github.com/byandell/DocumentTools>
-under scenario 1.
+under scenario A.
 
 ### Challenges and Failure Modes
 
@@ -151,7 +151,8 @@ For transferring `old_owner/repo` → `new_owner/repo`:
 
 ### Scenario C: Move a Personal Account's Work to an Organization
 
-GitHub deprecated the direct conversion of personal user accounts into organizations on January 12, 2026. Instead, keep your personal account and use GitHub's **Move work** flow to migrate repositories into a new or existing organization.
+GitHub deprecated the direct conversion of personal user accounts into organizations on January 12, 2026. Instead, keep your personal account and use [GitHub's **Move work** flow](../org.md#move-a-github-user-account-to-an-organization)
+to migrate repositories into a new or existing organization.
 
 #### 1. Keep Your Original Username (Optional)
 
