@@ -33,15 +33,22 @@ Moving a repository typically involves one or more of three scenarios:
 3. **Moving a Personal Account's Work to an Organization**: Migrating multiple repositories and projects from a personal account into a new or existing organization using GitHub's *Move work to an organization* workflow.
 
 For a concrete example of scenario 2,
-<https://github.com/byandell/MafADiscovery>
+
+- <https://github.com/byandell/MafADiscovery>
+
 is a pass-through to
-<https://github.com/Chalab2022/MafADiscovery>,
+
+- <https://github.com/Chalab2022/MafADiscovery>,
+
 which makes sure that
-<https://byandell.github.io/MafADiscovery>
+
+- <https://byandell.github.io/MafADiscovery>
+
 immediately gets redirected to
-<https://chalab2022.github.io/MafADiscovery/>.
-With proper prep, this move was acoomplished
-in a few minutes with only a name change in one file.
+
+- <https://chalab2022.github.io/MafADiscovery/>.
+
+With proper prep, you can accomplish this move in a few minutes with only a name change in one file.
 
 ### Challenges and Failure Modes
 
