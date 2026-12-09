@@ -8,7 +8,7 @@ permalink: /github/
 
 # Share Projects with GitHub
 
-[GitHub](https://github.com/) is a great tool to organize and share digital projects stored as repositories (repos).
+[GitHub](https://github.com/) is a great tool to organize and share digital projects stored as online repositories.
 While [Git](https://git-scm.com/) and GitHub were originally focused on storing and
 sharing code,
 they have now expanded to a variety of uses and capabilities.
@@ -18,6 +18,13 @@ a "repository" (or "repo" for short).
 In fact, you can have multiple folders on different topics.
 At a minimum, this gives you a backup copy of your projects,
 which could be made "private" or "public" at your discretion.
+
+The `DocumentTools` GitHub repo is itself an example of many of these techniques.
+For instance, this page you are viewing has the following instances:
+
+- [published with GitHub Pages](https://byandell.github.io/DocumentTools/github/)
+- [rendered Markdown in GitHub repo](https://github.com/byandell/DocumentTools/blob/main/github/README.md)
+- [raw code in GitHub repo](https://github.com/byandell/DocumentTools/blob/main/github/README.md)
 
 Get started with the
 [ESIIL Data Short Course: Create your own portfolio webpage](https://cu-esiil-edu.github.io/esiil-learning-portal/shortcourse/pages/03-git-github/03-github-portfolio/01-create-portfolio-website.html).
@@ -35,6 +42,8 @@ and [Deploy with GitHub Actions](actions.md) to automate tasks.
 [Collaborate with GitHub Organizations](org.md) to coordinate sharing across a collective,
 or [Move or Rename a GitHub Repo](move/README.md) cleanly without broken Pages URLs.
 [Use Codespaces within GitHub](codespace.md) to create and share cloud based development environments.
+
+## Table of Contents
 
 - [View GitHub Slides](https://byandell.github.io/DocumentTools/quarto/github.html)
 - [Connect with GitHub](#connect-with-github)
