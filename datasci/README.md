@@ -50,6 +50,7 @@ I feel honored to be engaged in some of these conversations.
 - [What is Data Science?](#what-is-data-science)
 - [Making Sense of Data](#making-sense-of-data)
 - [Open Data & Open Science](#open-data--open-science)
+- [Data Sciences References](#data-sciences-references)
 - Additional Pages
   - [Significance and Importance](signif.md)
     - [Scatter Plots to Relate Measurements](signif.md#scatter-plots-to-relate-measurements)
@@ -90,6 +91,8 @@ It shows how to use color, symbol shape and facets to help reveal patterns in da
 - <https://byandell.github.io/scattyr/> (published report)
 - <https://github.com/byandell/scattyr> (GitHub repo)
 
+See in addition [Color Blind Safe Palettes](#color-blind-safe-palettes) below.
+
 A question came up of how to relate rain and drought (or any other measures over time and space).
 I figured out how to create the plot I suggested from cumulative rain and drought.
 I used an example of two counties in SD, which are homes to Oglala Lakota (Pine Ridge in Oglala Lakota County)
@@ -103,16 +106,27 @@ I also do not think correlation works well when considering processes over time 
 where there is substantial auto-correlation built in and variability due to the scale of measures.
 Cumulative measures are much better behaved for a variety of reasons.
 
-- Books
-  - [R for Data Science by Garrett Grolemund, Mine Çetinkaya-Rundel and Hadley Wickham (2nd Edition)](https://r4ds.hadley.nz/)
-  - [Practical Data Analysis for Designed Experiments by Brian S. Yandell (1997)](https://www.stat.wisc.edu/~yandell/pda/)
-  - [Visualizing Data by William S. Cleveland (1993)](https://archive.org/details/visualizingdata00will/)
+## Data Sciences References
+
+### Color Blind Safe Palettes
+
+Consider color scale alternatives to red/blue.
+
+- [Coloring in R's Blind Spot (Zeileis & Murrell, *The R Journal*, 2023)](https://journal.r-project.org/articles/RJ-2023-071/)
+- [Coloring for Colorblindness (David Nichols)](https://davidmathlogic.com/colorblind/#%23D81B60-%231E88E5-%23FFC107-%23004D40)
+- [Colorblind Safe Color Schemes (Alexandra Phillips, NCEAS, UCSB)](https://www.nceas.ucsb.edu/sites/default/files/2022-06/Colorblind%20Safe%20Color%20Schemes.pdf)
+
+### Books
+
+- [R for Data Science by Garrett Grolemund, Mine Çetinkaya-Rundel and Hadley Wickham (2nd Edition)](https://r4ds.hadley.nz/)
+- [Practical Data Analysis for Designed Experiments by Brian S. Yandell (1997)](https://www.stat.wisc.edu/~yandell/pda/)
+- [Visualizing Data by William S. Cleveland (1993)](https://archive.org/details/visualizingdata00will/)
 - [Document Tools](/)
   - [Curate R Data](/R/curate/)
   - [Visualize Data with R](/R/visualize/)
   - [Analyze Data with R](/R/analyze/)
 
-## Open Data & Open Science
+### Open Data & Open Science
 
 - [Open Source Program Office](https://dsi.wisc.edu/initiatives/ospo/)
   - [Open Awards](https://ospo.wisc.edu/open-awards/)
