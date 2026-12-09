@@ -40,6 +40,8 @@ which makes sure that
 <https://byandell.github.io/MafADiscovery>
 immediately gets redirected to
 <https://chalab2022.github.io/MafADiscovery/>.
+With proper prep, this move was acoomplished
+in a few minutes with only a name change in one file.
 
 ### Challenges and Failure Modes
 
