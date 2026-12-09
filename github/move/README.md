@@ -46,7 +46,7 @@ which makes sure that
 
 immediately gets redirected to
 
-- <https://chalab2022.github.io/MafADiscovery/>.
+- <https://chalab2022.github.io/MafADiscovery>.
 
 With proper prep, you can accomplish this move in a few minutes with only a name change in one file.
 
