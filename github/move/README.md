@@ -49,6 +49,11 @@ immediately gets redirected to
 - <https://chalab2022.github.io/MafADiscovery>.
 
 With proper prep, you can accomplish this move in a few minutes with only a name change in one file.
+A similar but simpler process was used to move
+<https://github.com/byandell/Documentation>
+to
+<https://github.com/byandell/DocumentTools>
+under scenario 1.
 
 ### Challenges and Failure Modes
 
