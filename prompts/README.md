@@ -89,7 +89,7 @@ They are meant to act as global rule to subsequent prompt chaining
 in an AI conversation.
 Tyson Swetnam has a nice example that I expand below for python _and_ R:
 
-```
+```text
 Please set up the following system instruction:
 # Project Context
 I'm a data scientist working on machine learning projects.
@@ -105,7 +105,7 @@ Include `docstrings` (python) or `roxygen2` (R) and type hints in all code.
 
 - [System Instructions Intro](https://docs.cloud.google.com/vertex-ai/generative-ai/docs/learn/prompts/system-instruction-introduction)
 - [System Instructions Use](https://docs.cloud.google.com/vertex-ai/generative-ai/docs/learn/prompts/system-instructions)
-- [Agent Skills](../AI/context.md#agent-skills--skillmd-actionable-capabilities)
+- [Agent Skills](../AI/skills.md)
 
 ### Prompt CRAFTs
 
@@ -115,7 +115,7 @@ framework.
 To illustrate, here is Tyson's example for a grant proposal.
 Note that this focuses on the "draft introduction" rather than the whole proposal.
 
-```
+```text
 Context: I'm preparing a grant proposal for NSF funding on AI in education  
 Role: Act as an experienced grant writer and education researcher  
 Action: Review my draft introduction and suggest improvements  
@@ -125,7 +125,7 @@ Tone: Professional, constructive, and encouraging
 
 Here is one for beginning to build a set of `python` notebooks:
 
-```
+```text
 Context: I'm preparing a set of `python` notebooks to document flooding impact  
 Role: Act as an experienced python programmer and software project manager  
 Action: Review my draft plan for building the setup notebook  
@@ -280,13 +280,13 @@ Continue until all versions are committed.
 4. Do not include the singleton files such as `source*v2.R`.
 5. Make sure to keep the versioned files intact.
 
-***
+---
 
 The above prompt is a great task for an AI or an automated script. The original prompt is logically sound but can be streamlined to be more "instructional" and clear about the desired state.
 The file
 [Version GitHub Docs](./github.md) has an improved, more concise version of the prompt.
 
-***
+---
 
 **Examples:**
 

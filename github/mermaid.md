@@ -78,9 +78,11 @@ template:
 
 - **Horizontal subblocks inside vertical flows**: To stack horizontal stages vertically in a `flowchart TD`, put `direction LR` inside each `subgraph` and connect **subgraph-to-subgraph** (`Dev ==> Hosting ==> Client`) rather than inner-node-to-inner-node (direct inner-node edges can cause Mermaid's dagre layout engine to collapse horizontal subgraphs back to vertical).
 - **Tight bullet lists & zero line wrapping**: Browser defaults give `<ul>` a 40px left indent and tall margins. Use compact inline styling and a `%%{init}%%` block:
+
   ```text
   %%{init: {'themeVariables': {'fontSize': '13px'}, 'flowchart': {'nodeSpacing': 18, 'rankSpacing': 26, 'padding': 8}}}%%
   ```
+
   and on lists inside nodes:
   `<ul style='margin:3px 0 0;padding-left:14px;text-align:left;white-space:nowrap;'><li>...</li></ul>`
 - **Match diagram shape to 16:9 slides**: Use `flowchart LR` for linear pipelines on widescreen RevealJS slides, or `flowchart TD` with wide stadium-pill decision nodes (`(["..."])`) and staggered `-->` / `--->` leaf ranks so wide decision trees do not crowd a single row.

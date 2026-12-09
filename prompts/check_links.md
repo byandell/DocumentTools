@@ -204,7 +204,7 @@ grep -rnE "(byandell\.github\.io|github\.com/byandell)/(DocumentTools|Documentat
   --exclude-dir=.git --exclude-dir=DocumentTools --exclude-dir=site_libs --exclude-dir=.quarto
 ```
 
-*(Append additional parent directories such as `~/Documents/Research` if you keep repositories elsewhere.)*
+Note: Append additional parent directories such as `~/Documents/Research` if you keep repositories elsewhere.
 
 ### 3. Scriptable Export via GitHub CLI (`gh`)
 
@@ -310,4 +310,4 @@ Below is the summary of link check results across all documentation files genera
 | `quarto/` | [envsys.qmd](../quarto/envsys.qmd) | 5 | 57 | 8.8% |
 | `quarto/` | [python.qmd](../quarto/python.qmd) | 2 | 35 | 5.7% |
 
-*Note: The summary lists files that contain at least one broken link.*
+Note: The summary lists files that contain at least one broken link.

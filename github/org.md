@@ -63,7 +63,7 @@ has dropdown sections to help
 organize multiple repos.
 This is done with old style HTML code:
 
-```
+```html
 <details>
 <summary>QTL Repos</summary>
 <br>
