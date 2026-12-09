@@ -46,7 +46,7 @@ These 6 skills are implemented in `.agents/skills/<skill-name>/SKILL.md`:
 Candidates to add later as needed:
 
 - **`devel-guide`** ([prompts/devel_guide.md](../prompts/devel_guide.md)) — Scaffolds a `DEVELOPER.md` architecture blueprint.
-- **`move-github-repo`** ([prompts/move_repo.md](../prompts/move_repo.md)) — Pre-transfer audit checklist before moving a GitHub repo.
+- **`move-github-repo`** ([github/move/](../github/move/)) — Pre-transfer audit checklist before moving or renaming a GitHub repo.
 - **`shiny-gallery`** ([prompts/gallery.md](../prompts/gallery.md), [prompts/debouncer.md](../prompts/debouncer.md)) — Builds a Shinylive/Quarto Shiny gallery and iframe/Plotly debouncer patterns.
 - **`render-rmd-pages`** ([prompts/render_rmd.md](../prompts/render_rmd.md)) — Renders R Markdown reports for GitHub Pages (`docs/.nojekyll`).
 

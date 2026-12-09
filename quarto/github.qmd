@@ -176,11 +176,11 @@ OAuth authentication errors can prevent git pushes if you modify GitHub Actions 
 :::
 
 ::: {.column width="50%"}
-### Moving Personal Work to an Org (2026)
+### Moving Personal Work & Repos ([`github/move/`](../github/move/))
 - Direct user-to-organization account conversion was **deprecated Jan 12, 2026**.
 - **New Flow**: Personal **Settings → Organizations → Move work to an organization** to create/select an org and transfer repos in one step.
 - **Keep Handle**: Rename your personal username first if you want the org to use your original handle.
-- **Caveat**: Invite team collaborators to the new org *before* transferring repos so issue assignees are preserved.
+- **Caveats**: Invite collaborators *before* transferring so issue assignees stay intact; use a redirect stub repo (`index.html` + `404.html`) so legacy GitHub Pages URLs don't 404.
 :::
 :::
 

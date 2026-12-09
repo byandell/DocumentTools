@@ -23,7 +23,7 @@ They illustrate a few principles along the way.
   - [System Instructions](#system-instructions)
   - [Prompt CRAFTs](#prompt-crafts)
   - [Conversations and Projects](#conversations-and-projects)
-- [Several Prompt Examples](#several-prompt-examples  )
+- [Several Prompt Examples](#several-prompt-examples)
   - [Create a `README.md` for a Folder](#create-a-readmemd-for-a-folder)
   - [Create a Table of Contents for a File](#create-a-table-of-contents-for-a-file)
   - [Convert DOCX files to Markdown](#convert-docx-files-to-markdown)
@@ -42,7 +42,7 @@ They illustrate a few principles along the way.
   - [Migrate Documentation from DSHub](./migrate.md)
   - [AI Agent Rules & CRAFT Templates](./agents_craft_templates.md)
   - [Check External Links & Audit Broken References](./check_links.md)
-  - [Prepare to Move a GitHub Repo](./move_repo.md)
+  - [Move or Rename a GitHub Repo](../github/move/README.md)
   - [Render R Markdown to GitHub Pages](./render_rmd.md)
   - [Refactor Documentation & Navigation](./refactor.md)
 - Additional Pages
@@ -197,7 +197,7 @@ Just as you can create a `README.md` for a folder, you can create a table of con
 **Example:**
 
 - [README for this repo](../)
-- [Table of Contents for this file](#table-of-contents)
+- [Table of Contents for this file](#prompt-examples)
 - [Pipelines in mkeller3Projects2](https://github.com/AttieLab-Systems-Genetics/mkeller3Projects2/blob/master/README.md#pipelines)
 
 Once you have these and establish a "culture" of updating them, the AI will sometimes make the changes on the fly as you evolve your material.
@@ -369,4 +369,4 @@ while still keeping research data secure.
   - Created GitHub repo for version control at
     [AttieLab-Systems-Genetics/mkeller3Projects2](https://github.com/AttieLab-Systems-Genetics/mkeller3Projects2)
   - Used version control to keep track of multiple versions of the same analysis (see
-  [Improved Multiple Versions Prompt](#improved-multiple-versions-prompt))
+  [Version GitHub Docs](./github.md))

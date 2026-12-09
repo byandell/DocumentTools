@@ -137,8 +137,8 @@ All 22 Mermaid diagrams currently in this repository, organized by main folder:
 | **`prompts/`** | [`prompts/debouncer.md`](../prompts/debouncer.md) | [What Actually Happened (Plotly Event Stream)](../prompts/debouncer.html#what-actually-happened-plotly-event-stream) |
 | **`prompts/`** | [`prompts/debouncer.md`](../prompts/debouncer.md) | [The Complete Solution Architecture](../prompts/debouncer.html#the-complete-solution-architecture) |
 | **`prompts/`** | [`prompts/justthedocs.md`](../prompts/justthedocs.md) | [4. Enabling Mermaid Diagrams](../prompts/justthedocs.html#4-enabling-mermaid-diagrams) |
-| **`prompts/`** | [`prompts/move_repo.md`](../prompts/move_repo.md) | [2. Core Architecture: The Single Source of Truth](../prompts/move_repo.html#2-core-architecture-the-single-source-of-truth) |
-| **`prompts/`** | [`prompts/move_repo.md`](../prompts/move_repo.md) | [7. Preserving Legacy URLs: The Redirect Stub Repository Pattern](../prompts/move_repo.html#7-preserving-legacy-urls-the-redirect-stub-repository-pattern) |
+| **`github/move/`** | [`github/move/links_redirects.md`](move/links_redirects.md) | [Core Architecture: The Single Source of Truth](move/links_redirects.html#core-architecture-the-single-source-of-truth) |
+| **`github/move/`** | [`github/move/links_redirects.md`](move/links_redirects.md) | [Preserving Legacy URLs: The Redirect Stub Repository Pattern](move/links_redirects.html#preserving-legacy-urls-the-redirect-stub-repository-pattern) |
 | **`prompts/`** | [`prompts/refactor.md`](../prompts/refactor.md) | [3. Phased Implementation Architecture](../prompts/refactor.html#3-phased-implementation-architecture) |
 | **`quarto/`** | [`quarto/serverless.qmd`](../quarto/serverless.qmd) | [High-Level System Architecture](../quarto/serverless.html#/high-level-system-architecture) |
 | **`quarto/`** | [`quarto/serverless.qmd`](../quarto/serverless.qmd) | [GitHub Actions Deployment Pipeline](../quarto/serverless.html#/github-actions-deployment-pipeline) |

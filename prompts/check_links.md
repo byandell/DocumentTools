@@ -124,7 +124,7 @@ Many websites reorganize their documentation, causing old paths to break.
 Some servers (e.g., Columbia University's `~gelman` directory) actively block programmatic/headless requests to prevent scraping, returning a `403 Forbidden` status even though the page works perfectly in a browser.
 
 - **Fix**: Verify them manually in a browser. If they work, they do not need to be updated.
-- **Enhancement**: We can update [check_links.py](file:///Users/brianyandell/Documents/GitHub/Documentation/scripts/check_links.py) to support an **Allowlist/Ignore List** for specific domains (like `columbia.edu` or `mcmaster.ca`) so they are skipped in future scans.
+- **Enhancement**: We can update [check_links.py](../scripts/check_links.py) to support an **Allowlist/Ignore List** for specific domains (like `columbia.edu` or `mcmaster.ca`) so they are skipped in future scans.
 
 ### 3. Expired or Misconfigured SSL Certificates
 
@@ -178,7 +178,7 @@ I will then use web search to find the correct active URLs, verify them, and upd
 
 ## Back-Tracing Inbound Links Across Repositories
 
-While `scripts/check_links.py` checks **outbound** links from this repository, renaming a repository or reorganizing pages (e.g., migrating from `Documentation` to `DocumentTools`—see [Prepare to Move a GitHub Repo](move_repo.md)) also requires finding **inbound** links in other repositories so you can update stale URLs.
+While `scripts/check_links.py` checks **outbound** links from this repository, renaming a repository or reorganizing pages (e.g., migrating from `Documentation` to `DocumentTools`—see [Move or Rename a GitHub Repo](../github/move/README.md)) also requires finding **inbound** links in other repositories so you can update stale URLs.
 
 ### 1. GitHub Web Code Search (All Hosted Repos)
 
@@ -258,28 +258,28 @@ Below is the summary of link check results across all documentation files genera
 | `AI/` | [prompt.md](../AI/prompt.md) | 2 | 22 | 9.1% |
 | `R/analyze/` | [linear_model.md](../R/analyze/linear_model.md) | 4 | 28 | 14.3% |
 | `R/connect/` | [README.md](../R/connect/README.md) | 2 | 11 | 18.2% |
-| `R/connect/` | [beyondR.md](../R/connect/beyondR.md) | 5 | 24 | 20.8% |
-| `R/connect/` | [blended_online.md](../R/connect/blended_online.md) | 80 | 184 | 43.5% |
-| `R/connect/` | [docker.md](../R/connect/docker.md) | 3 | 9 | 33.3% |
-| `R/connect/` | [latex.md](../R/connect/latex.md) | 5 | 16 | 31.2% |
-| `R/connect/` | [linux.md](../R/connect/linux.md) | 7 | 20 | 35.0% |
-| `R/connect/` | [nontrad.md](../R/connect/nontrad.md) | 2 | 7 | 28.6% |
-| `R/connect/` | [profSkills.md](../R/connect/profSkills.md) | 3 | 8 | 37.5% |
-| `R/connect/` | [programs.md](../R/connect/programs.md) | 40 | 79 | 50.6% |
-| `R/connect/` | [reproducible.md](../R/connect/reproducible.md) | 44 | 104 | 42.3% |
-| `R/connect/` | [scaling_up.md](../R/connect/scaling_up.md) | 5 | 25 | 20.0% |
-| `R/connect/` | [software.md](../R/connect/software.md) | 8 | 10 | 80.0% |
+| `R/connect/` | `beyondR.md` *(consolidated)* | 5 | 24 | 20.8% |
+| `R/connect/` | `blended_online.md` *(consolidated)* | 80 | 184 | 43.5% |
+| `R/connect/` | `docker.md` *(consolidated)* | 3 | 9 | 33.3% |
+| `R/connect/` | `latex.md` *(consolidated)* | 5 | 16 | 31.2% |
+| `R/connect/` | `linux.md` *(consolidated)* | 7 | 20 | 35.0% |
+| `R/connect/` | `nontrad.md` *(consolidated)* | 2 | 7 | 28.6% |
+| `R/connect/` | `profSkills.md` *(consolidated)* | 3 | 8 | 37.5% |
+| `R/connect/` | `programs.md` *(consolidated)* | 40 | 79 | 50.6% |
+| `R/connect/` | `reproducible.md` *(consolidated)* | 44 | 104 | 42.3% |
+| `R/connect/` | `scaling_up.md` *(consolidated)* | 5 | 25 | 20.0% |
+| `R/connect/` | `software.md` *(consolidated)* | 8 | 10 | 80.0% |
 | `R/connect/` | [stat692notes.md](../R/connect/stat692notes.md) | 4 | 25 | 16.0% |
-| `R/connect/` | [writing.md](../R/connect/writing.md) | 10 | 22 | 45.5% |
+| `R/connect/` | `writing.md` *(consolidated)* | 10 | 22 | 45.5% |
 | `R/curate/` | [data_tables.md](../R/curate/data_tables.md) | 9 | 55 | 16.4% |
 | `R/curate/` | [file.md](../R/curate/file.md) | 1 | 3 | 33.3% |
 | `R/curate/` | [intro_dplyr.md](../R/curate/intro_dplyr.md) | 1 | 4 | 25.0% |
 | `R/curate/` | [purrr.md](../R/curate/purrr.md) | 1 | 3 | 33.3% |
 | `R/curate/` | [regex.md](../R/curate/regex.md) | 2 | 7 | 28.6% |
-| `R/curate/` | [string.md](../R/curate/string.md) | 3 | 6 | 50.0% |
-| `R/learn/` | [Bates.md](../R/learn/Bates.md) | 1 | 14 | 7.1% |
+| `R/curate/` | `string.md` *(consolidated)* | 3 | 6 | 50.0% |
+| `R/learn/` | `Bates.md` *(consolidated)* | 1 | 14 | 7.1% |
 | `R/learn/` | [README.md](../R/learn/README.md) | 2 | 16 | 12.5% |
-| `R/learn/` | [background.md](../R/learn/background.md) | 1 | 14 | 7.1% |
+| `R/learn/` | `background.md` *(consolidated)* | 1 | 14 | 7.1% |
 | `R/learn/` | [learnR.md](../R/learn/learnR.md) | 15 | 53 | 28.3% |
 | `R/learn/` | [reference.md](../R/learn/reference.md) | 6 | 35 | 17.1% |
 | `R/learn/` | [syllabus.md](../R/learn/syllabus.md) | 2 | 15 | 13.3% |
@@ -290,9 +290,9 @@ Below is the summary of link check results across all documentation files genera
 | `R/profile/` | [README.md](../R/profile/README.md) | 1 | 8 | 12.5% |
 | `R/visualize/` | [README.md](../R/visualize/README.md) | 10 | 30 | 33.3% |
 | `R/visualize/` | [ggplot2.md](../R/visualize/ggplot2.md) | 13 | 41 | 31.7% |
-| `R/visualize/` | [graphics.md](../R/visualize/graphics.md) | 13 | 40 | 32.5% |
+| `R/visualize/` | `graphics.md` *(consolidated)* | 13 | 40 | 32.5% |
 | `R/visualize/` | [shiny.md](../R/visualize/shiny.md) | 7 | 44 | 15.9% |
-| `R/visualize/network/` | [README.md](../R/visualize/network/README.md) | 1 | 3 | 33.3% |
+| `R/visualize/network/` | `README.md` *(consolidated)* | 1 | 3 | 33.3% |
 | `datasci/` | [bigdata.md](../datasci/bigdata.md) | 27 | 50 | 54.0% |
 | `datasci/` | [repositories.md](../datasci/repositories.md) | 14 | 42 | 33.3% |
 | `envsys/` | [README.md](../envsys/README.md) | 2 | 48 | 4.2% |

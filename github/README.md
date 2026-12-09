@@ -32,7 +32,8 @@ Taking this tool further, you can
 [Access Data](../datasci/access.md),
 [Draw Mermaid Diagrams](mermaid.md),
 and [Deploy with GitHub Actions](actions.md) to automate tasks.
-[Collaborate with GitHub Organizations](org.md) to coordinate sharing across a collective.
+[Collaborate with GitHub Organizations](org.md) to coordinate sharing across a collective,
+or [Move or Rename a GitHub Repo](move/README.md) cleanly without broken Pages URLs.
 [Use Codespaces within GitHub](codespace.md) to create and share cloud based development environments.
 
 - [View GitHub Slides](https://byandell.github.io/DocumentTools/quarto/github.html)
@@ -41,6 +42,7 @@ and [Deploy with GitHub Actions](actions.md) to automate tasks.
 - [GitHub References](#github-references)
 - Additional Pages
   - [Collaborate with GitHub Organizations](org.md)
+  - [Move or Rename a GitHub Repo](move/README.md)
   - [Use Codespaces within GitHub](codespace.md)
   - [Publish GitHub Pages](pages.md)
   - [Version GitHub Docs](version.md)
