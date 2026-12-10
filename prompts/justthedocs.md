@@ -60,6 +60,8 @@ defaults:
       layout: default
 ```
 
+> **Note (GitHub Actions / Jekyll 4):** Including the `defaults:` block above is especially important when deploying via GitHub Actions (`Gemfile` + `theme: just-the-docs`) rather than native GitHub Pages (`remote_theme`), because standalone Jekyll 4 does not auto-apply `jekyll-default-layout`—omitting `layout: default` renders pages as unstyled HTML.
+
 ### 2. Page Navigation and Hierarchy
 
 Use Jekyll front matter at the top of each Markdown (`.md`) file to configure where it appears in the navigation sidebar:

@@ -18,6 +18,7 @@ Companion guides: `prompts/refactor.md` and `prompts/justthedocs.md` in `Documen
    - Preserve all unique links, code blocks, and commentary under structured `##` and `###` headings (single `# H1` per file).
    - Either replace retired stubs with a 3-line redirect notice (`nav_exclude: true`) or—if removing stubs completely—first back-trace and update all inbound links across the repo.
 2. **Phase 2 — Frontmatter, Hierarchy & TOCs**:
+   - Verify `_config.yml` includes a `defaults:` block setting `layout: default` for pages (required for standalone Jekyll 4 / GitHub Actions builds, which do not auto-apply `jekyll-default-layout`).
    - Enforce Just-the-Docs' 3-level hierarchy (`Site` → `parent` → `grand_parent` + `parent`), ensuring every parent page has `has_children: true` and sequential `nav_order`.
    - Verify exact spelling of `parent:` and `grand_parent:` titles (mismatches break breadcrumbs).
    - Keep subfolder `README.md` pages concise and high-level with direct relative links, and add/update a Table of Contents for long guides.
