@@ -92,11 +92,14 @@ Add the following entry to `~/.agents/skills.json` *(if the file already exists,
 {
   "entries": [
     {
-      "path": "~/Documents/GitHub/DocumentTools/.agents/skills"
+      "path": "/Users/<user-name>/Documents/GitHub/DocumentTools/.agents/skills"
     }
   ]
 }
 ```
+
+**Note:** Use full path with your personal `<user-name>` to skills folder instead of `~/`.
+The home `~/` requires extra steps to get expanded and will interfere in the discovery of skills.
 
 Because Antigravity IDE's global discovery root is `~/.gemini/config/` (just like your `AGENTS.md` symlink in [Agents and Workspace Rules](agents.md#user-level-rules-agentsagentsmd)), symlink `~/.agents/skills.json` into `~/.gemini/config/` so Antigravity loads it across all repositories:
 
