@@ -65,7 +65,7 @@ Whichever option is chosen, update every inbound reference cleanly and remove th
 3. [prompts/README.md](../prompts/README.md) — Update `Prepare to Move a GitHub Repo` link to point to `../github/...`.
 4. [prompts/check_links.md](../prompts/check_links.md) — Update reference to `move_repo.md`.
 5. [github/mermaid.md](mermaid.md) — Update the 2 Mermaid diagram index rows (`Core Architecture` and `Redirect Stub Repository Pattern`) to the new file path.
-6. [AI/skills_collection.md](../AI/skills_collection.md) — Update the Tier 2 `move-github-repo` source link.
+6. [AI/skills_companion.md](../AI/skills_companion.md) — Update the Tier 2 `move-github-repo` source link.
 7. [quarto/github.qmd](../quarto/github.qmd) — Update the slide link for moving work/repos to an organization and re-render `quarto/github.html`.
 8. Remove `prompts/move_repo.md` once all inbound links are updated and verified.
 

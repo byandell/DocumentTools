@@ -11,20 +11,21 @@ An **Agent Skill** is a reusable, modular package of procedural knowledge and he
 
 - [Skills in Context: Rules, Skills, Tools, and Harnesses](#skills-in-context-rules-skills-tools-and-harnesses)
   - [Comparison of `AGENTS.md` and Agent Skills](#comparison-of-agentsmd-and-agent-skills)
-- [Anatomy of a Skill & Progressive Disclosure](#anatomy-of-a-skill--progressive-disclosure)
+- [Anatomy of a Skill and Progressive Disclosure](#anatomy-of-a-skill-and-progressive-disclosure)
   - [Directory Layout](#directory-layout)
-  - [Progressive Disclosure & the Context Window](#progressive-disclosure--the-context-window)
-  - [Where Skills Live & Precedence](#where-skills-live--precedence)
-- [Hands-On: Creating & Using a Skill](#hands-on-creating--using-a-skill)
+  - [Progressive Disclosure and the Context Window](#progressive-disclosure-and-the-context-window)
+  - [Where Skills Live and Precedence](#where-skills-live-and-precedence)
+- [Hands-On: Creating and Using a Skill](#hands-on-creating-and-using-a-skill)
   - [Example: `quarto-slide-check` Skill](#example-quarto-slide-check-skill)
+  - [Invoking a Skill](#invoking-a-skill)
   - [Best Practices for Writing Skills](#best-practices-for-writing-skills)
   - [Starter Prompts to Draft a Skill](#starter-prompts-to-draft-a-skill)
-- [Using `DocumentTools` as an Executable Toolkit](#using-documenttools-as-an-executable-toolkit)
-- [Discovering & Auditing Skills on GitHub (`type=ai_resources`)](#discovering--auditing-skills-on-github-typeai_resources)
-- [Built-in Platform Skills (Antigravity / Gemini)](#built-in-platform-skills-antigravity--gemini)
+- [Relation of Skills on Your Computer and GitHub](#relation-of-skills-on-your-computer-and-github)
+- [Discovering and Auditing Skills on GitHub (`type=ai_resources`)](#discovering-and-auditing-skills-on-github-typeai_resources)
+- [Built-in Platform Skills (Antigravity and Gemini)](#built-in-platform-skills-antigravity-and-gemini)
 - [Curated Learning Resources](#curated-learning-resources)
 - Additional Pages
-  - [DocumentTools Companion Skills Collection](skills_collection.md)
+  - [DocumentTools Companion Skills](skills_companion.md)
 
 ---
 
@@ -54,7 +55,7 @@ For example, your `AGENTS.md` might state that R packages use `roxygen2` and `de
 
 ---
 
-## Anatomy of a Skill & Progressive Disclosure
+## Anatomy of a Skill and Progressive Disclosure
 
 ### Directory Layout
 
@@ -68,7 +69,7 @@ Each skill lives in its own named subdirectory inside a `skills/` folder:
 └── examples/         # Optional: sample inputs, outputs, or templates
 ```
 
-### Progressive Disclosure & the Context Window
+### Progressive Disclosure and the Context Window
 
 A common concern is whether adding many skills will bloat the agent's [context window](context.md). Agent Skills solve this using **progressive disclosure**:
 
@@ -78,15 +79,15 @@ A common concern is whether adding many skills will bloat the agent's [context w
 
 Because of this design, **`description` is the single most important field**—it tells the agent *what* the skill does and *when* to activate it.
 
-### Where Skills Live & Precedence
+### Where Skills Live and Precedence
 
 - **Workspace / Project-level (`.agents/skills/`)**: Checked into Git at the repository root (or a subdirectory) so collaborators and agents share the same workflow recipes. Highest priority.
 - **User / Machine-level (`~/.agents/skills/` or `~/.gemini/config/`)**: Applies across all repositories on your machine for personal workflows.
-- **Built-in / Platform skills**: Bundled read-only inside the IDE/agent platform (see [Built-in Platform Skills](#built-in-platform-skills-antigravity--gemini)).
+- **Built-in / Platform skills**: Bundled read-only inside the IDE/agent platform (see [Built-in Platform Skills](#built-in-platform-skills-antigravity-and-gemini)).
 
 ---
 
-## Hands-On: Creating & Using a Skill
+## Hands-On: Creating and Using a Skill
 
 ### Example: `quarto-slide-check` Skill
 
@@ -116,6 +117,14 @@ Follow these steps whenever updating a `.qmd` slide deck in `quarto/`:
    relative links before reporting completion.
 ```
 
+### Invoking a Skill
+
+Skills can be triggered in two ways:
+
+- **Automatic (default — description matching)**: At startup, the agent sees the `name` and `description` of every discovered skill. When your prompt matches a skill's description (e.g., *"audit broken links in this repo"* or *"scaffold an `AGENTS.md`"*), the agent loads that `SKILL.md` automatically.
+- **Explicit (by name)**: To guarantee a specific skill is used, name it directly in your prompt (e.g., *"Use the `check-links` skill on `README.md`"* or *"Run the `agents-craft` skill"*).
+- **Verify discovery**: Open any repository and ask *"Which custom skills do you have available?"* to confirm your configured skills are visible.
+
 ### Best Practices for Writing Skills
 
 1. **Write clear trigger descriptions**: Use third-person in `description` to state both *what* the skill does and *when* the agent should activate it.
@@ -136,48 +145,36 @@ For a real-world scientific example created this way, see [Heureka/Projects/Skil
 
 ---
 
-## Using `DocumentTools` as an Executable Toolkit
+## Relation of Skills on Your Computer and GitHub
 
-A documentation repository like `DocumentTools` does not have to be a passive reference site that you copy-paste prompts from. By pairing the narrative guides in [`prompts/`](../prompts/) with concise `SKILL.md` runbooks in
-[.agents/skills/](https://github.com/byandell/DocumentTools/tree/main/.agents/skills), `DocumentTools` becomes an **executable toolkit** that AI agents can invoke directly across *all* of your other repositories.
+**Skills must be on your computer.**
+Skills at the user level reside locally in folder `~/.agents/`,
+possibly alongside `~/.agents/AGENTS.md` and other files.
+AI coding assistants such as Antigravity read an optional global config file at
+`~/.agents/skills.json` or `~/.gemini/config/skills.json` (or similar address),
+which is read once at startup.
+The file `skills.json` only accepts **local filesystem paths**
+(absolute `/...`, home-relative `~/...`, or workspace-relative `./...`)
+and does not fetch `SKILL.md` files directly from a symbolic link or URL (such as GitHub) at runtime.
+Suppose your local copy of a repo containing skills is `~/Documents/GitHub/<repo-name>`,
+with `<repo-name>` standing in for your repository name (in this case `DocumentTools`).
+Think of the two systems working together:
 
-### How the Pattern Works
+- **GitHub**
+([`https://github.com/<user-name>/<repo-name>/.agents/skills/`](https://github.com/byandell/DocumentTools/tree/main/.agents/skills))
+is the canonical, versioned source of truth (`git pull` updates your skills on any machine, and lets collaborators copy or clone them).
+- **Your local clone**
+(`~/Documents/GitHub/<repo-name>/.agents/skills`)
+is what Antigravity reads locally, instantly, and offline.
 
-1. **Single source of truth**: Keep the human-readable rationale, examples, and background in `prompts/*.md`, and keep the crisp step-by-step execution checklist in `.agents/skills/<skill-name>/SKILL.md`.
-2. **Zero duplication across repos**: Instead of copying prompt files into every R package, Python project, or Quarto site you maintain, you point Antigravity IDE at your local `DocumentTools/.agents/skills` folder once.
-3. **Lightweight via progressive disclosure**: Even if `DocumentTools` holds a dozen skills, only each skill's `name` and `description` are visible until you ask for a matching task (e.g., *"check broken links"*, *"refactor this R script into a package"*, or *"scaffold an `AGENTS.md`"*).
+If you copy [`<repo-name>/.agents/skills/`](https://github.com/byandell/DocumentTools/tree/main/.agents/skills) from your repo or GitHub to your computer folder `~/.agents/skills/`,
+it will not be updated when `<repo-name>` changes in the future.
 
-### Active Companion Skills in `DocumentTools`
-
-Six core skills are currently available in `.agents/skills/` (see [DocumentTools Companion Skills Collection](skills_collection.md) for the full design plan and Tier 2 roadmap):
-
-- **`check-links`** ([guide](../prompts/check_links.md)) — Audit external URLs, internal relative links, and inbound cross-repo references.
-- **`quarto-slides`** ([guide](../prompts/quarto.md)) — Create, style, render, and validate Quarto RevealJS and `.pptx` decks.
-- **`agents-craft`** ([guide](../prompts/agents_craft_templates.md)) — Scaffold token-efficient CRAFT `AGENTS.md` files by repo archetype.
-- **`refactor-docs`** ([guide](../prompts/refactor.md)) — Consolidate Markdown stubs, standardize 3-level Just-the-Docs frontmatter, and verify builds.
-- **`r-workflow-package`** ([guide](../prompts/workflow.md)) — Modularize monolithic R analysis scripts into `R/` package functions and S3 methods.
-- **`version-r-history`** ([guide](../prompts/github.md)) — Reconstruct linear Git commit history from legacy `*_v1.R`, `*_v2.R` files safely.
-
-### Attaching `DocumentTools` Skills Across Other Projects (Antigravity IDE)
-
-- **Across every repository on your machine (recommended)**: Create or edit `~/.gemini/config/skills.json`:
-
-  ```json
-  {
-    "entries": [
-      {
-        "path": "~/Documents/GitHub/DocumentTools/.agents/skills"
-      }
-    ]
-  }
-  ```
-
-- **Selectively in a single repository**: Add `.agents/skills.json` inside that project with `"include_only"` to load only the skills relevant to that repo (for example, `["r-workflow-package", "agents-craft"]`).
-- **Sharing with a team**: Once a set of skills stabilizes, wrap `skills/` with a `plugin.json` manifest so collaborators can install and toggle the entire toolkit in one step (see [DocumentTools Companion Skills Collection](skills_collection.md#3-how-to-attach--employ-these-skills-in-antigravity-ide)).
+For the active inventory of companion skills in `DocumentTools` and step-by-step global, per-project, and plugin attachment recipes, see [DocumentTools Companion Skills](skills_companion.md#how-to-attach-and-employ-these-skills-in-antigravity-ide).
 
 ---
 
-## Discovering & Auditing Skills on GitHub (`type=ai_resources`)
+## Discovering and Auditing Skills on GitHub (`type=ai_resources`)
 
 GitHub supports a dedicated `type=ai_resources` search filter that indexes AI customization files across repositories (such as `SKILL.md`, `AGENTS.md`, and instruction files).
 
@@ -193,7 +190,7 @@ You can adapt this pattern to audit your own ecosystem or discover community ski
 
 ---
 
-## Built-in Platform Skills (Antigravity / Gemini)
+## Built-in Platform Skills (Antigravity and Gemini)
 
 **Prompts:**
 
