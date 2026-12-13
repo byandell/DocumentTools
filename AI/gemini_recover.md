@@ -1,11 +1,30 @@
 ---
-title: "Recover Antigravity 1"
+title: "Recover Antigravity Chats"
 parent: "Google Gemini & Antigravity"
 grand_parent: "AI Environments"
 nav_order: 1
 ---
 
-# Recover Antigravity 1
+# Recover Antigravity Chats
+
+- [Recover Conversation when Local Repo Moves](#recover-conversation-when-local-repo-moves)
+- [Recover Antigravity 1 Conversations in Antigravity 2](#recover-antigravity-1-conversations-in-antigravity-2)
+
+## Recover Conversation when Local Repo Moves
+
+An existing Antigravity conversation **cannot be moved** to a different workspace:
+
+- A conversation's workspace/project binding (`metadata.projectId` and working directory) is **immutable after creation** — `ConversationService/UpdateConversation` only updates user annotations (`title`, `archived`, `pinned`, `starred`, `tags`, `conversationGroupId`).
+- This conversation is still bound to `/Users/brianyandell/Documents/Research/byandell-sysgen/foundrShiny`, which no longer exists on disk (so terminal commands in this conversation also fail with `no such directory`).
+
+### How to Continue in Your Current Workspace
+
+1. Start a **new conversation** in your current workspace.
+2. Reference the files we already updated (`inst/chats/streamline.md` and `inst/chats/monorepo.md`) — and if you want the new conversation to have full context from this chat, paste a pointer to this conversation's transcript:
+   - [transcript.jsonl](file:///Users/brianyandell/.gemini/antigravity/brain/1d39507a-09ba-431f-a963-115b2236bb61/.system_generated/logs/transcript.jsonl) (conversation ID `1d39507a-09ba-431f-a963-115b2236bb61`)
+3. Optionally archive this old conversation in the sidebar once you've switched over.
+
+## Recover Antigravity 1 Conversations in Antigravity 2
 
 `Antigravity IDE 2.0` is an improvement over `Antigravity 1.x`,
 but it lost contact with any previously created conversations.
