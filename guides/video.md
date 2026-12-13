@@ -92,7 +92,7 @@ When publishing video outlines on a Just-the-Docs GitHub Pages site, readers oft
 
 ### Prompt for Embedded Player & Timestamp Seeking
 
-> Embed each YouTube video (`<iframe id="yt-player" src="https://www.youtube.com/embed/<VIDEO_ID>?enablejsapi=1" ...>`) immediately after the Executive Summary (with a Table of Contents placed above both) and add a Just-the-Docs `_includes/head_custom.html` script using the YouTube IFrame Player API so clicking any matching `&t=<seconds>s` timestamp link—including linked bold speaker names in `Speakers & Panelists`—seeks the embedded player in place (while keeping standard Markdown links clean on GitHub, allowing Cmd/Ctrl-click to open YouTube directly, and opening non-matching YouTube links in a named tab).
+> Embed each YouTube video (`<iframe id="yt-player" src="https://www.youtube.com/embed/<VIDEO_ID>?enablejsapi=1" ...>`) immediately after the Executive Summary (with a Table of Contents placed above both), add a chronological `speakers:` list (`[seconds, "Speaker Name"]`) to YAML frontmatter, and add a Just-the-Docs `_includes/head_custom.html` script using the YouTube IFrame Player API so clicking any matching `&t=<seconds>s` timestamp link—including linked bold speaker names in `Speakers & Panelists`—seeks the embedded player in place and updates a live `Current speaker:` line underneath the video (while keeping standard Markdown links clean on GitHub, allowing Cmd/Ctrl-click to open YouTube directly, and opening non-matching YouTube links in a named tab).
 
 ### Implementation Pattern
 
@@ -109,9 +109,19 @@ When publishing video outlines on a Just-the-Docs GitHub Pages site, readers oft
  allowfullscreen></iframe>
 ```
 
-2. **In `_includes/head_custom.html`** (loaded automatically by Just-the-Docs):
+2. **Optional live speaker display**: Add a sorted `speakers:` timeline in YAML frontmatter (invisible in GitHub Markdown and page body):
+
+```yaml
+speakers:
+  - [18, "Patrick Freeland"]
+  - [49, "Dr. Stephen Catt"]
+  - [266, "Dr. Stan Atcitty"]
+```
+
+3. **In `_includes/head_custom.html`** (loaded automatically by Just-the-Docs):
    - Lazy-load `https://www.youtube.com/iframe_api` **only** when `#yt-player` is present on the page (zero third-party requests on non-video pages).
    - Match `a[href*="youtube.com"], a[href*="youtu.be"]` links whose video ID matches `#yt-player` and whose query includes `t=`: on unmodified left-click, call `player.seekTo(seconds, true)`, `player.playVideo()`, and `iframe.scrollIntoView({ behavior: "smooth", block: "nearest" })`.
+   - When `page.speakers` is defined (`{{ page.speakers | jsonify }}`), insert `<p id="yt-speaker"><strong>Current speaker:</strong> <span>—</span></p>` directly below `#yt-player` and update it on timestamp clicks and every `500 ms` while `YT.PlayerState.PLAYING` (stopping on pause/end).
    - Set a named `target` (e.g., `target="pfguides-video"`) on other YouTube links (such as hub/channel links) so they open outside the guide tab.
 
 ## WebVTT Usage, Copyright & Attribution Considerations
