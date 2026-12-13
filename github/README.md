@@ -40,6 +40,7 @@ Taking this tool further, you can
 [Draw Mermaid Diagrams](mermaid.md),
 and [Deploy with GitHub Actions](actions.md) to automate tasks.
 [Collaborate with GitHub Organizations](org.md) to coordinate sharing across a collective,
+[Design a GitHub Repository](design.md) for simple, package, hybrid, or monorepo workflows,
 or [Move or Rename a GitHub Repo](move/README.md) cleanly without broken Pages URLs.
 [Use Codespaces within GitHub](codespace.md) to create and share cloud based development environments.
 
@@ -55,6 +56,7 @@ or [Move or Rename a GitHub Repo](move/README.md) cleanly without broken Pages U
   - [Use Codespaces within GitHub](codespace.md)
   - [Publish GitHub Pages](pages.md)
   - [Version GitHub Docs](version.md)
+  - [Design a GitHub Repository](design.md)
   - [Prompt Examples](../prompts/)
     - [Create Developer Guides (Blueprint)](../prompts/devel_guide.md)
       - [Create Developer Guide to `qtl2shiny` (Reference Case Study)](../prompts/devel_guide.md#case-study-qtl2shiny-package-developer-guide)
