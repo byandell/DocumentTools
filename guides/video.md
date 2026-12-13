@@ -24,7 +24,7 @@ A generic, portable workflow for capturing structured, timestamped Markdown outl
 
 Start a new video-outlining task with a prompt such as:
 
-> Create a plan to capture outlines of the videos linked in `<path>/README.md` with clickable timestamps and supporting reference features (speakers, Q&A breakdown, mentioned organizations/programs, acronyms glossary, notable quotes, and connections to this repository).
+> Create a plan to capture outlines of the videos linked in `<path>/README.md` with clickable timestamps and supporting reference features (speakers—with each bold speaker name linked to their first timestamp—Q&A breakdown, mentioned organizations/programs, acronyms glossary, notable quotes, and connections to this repository).
 
 Common decisions to confirm before running:
 
@@ -65,7 +65,7 @@ For each video, generate a Markdown guide containing:
 
 - **Metadata header** (video link, channel, upload date, duration, caption source, series navigation)
 - **Executive Summary** (1 concise paragraph)
-- **Speakers & Panelists** (roles, affiliations, and auto-caption spelling notes)
+- **Speakers & Panelists** (roles, affiliations, and auto-caption spelling notes; in the `Speaker` column, link each speaker's bold name to their first timestamped appearance—e.g., `[**Speaker Name**](https://www.youtube.com/watch?v=<id>&t=<seconds>s)`—repeating the first timestamp link from their row)
 - **Timestamped Outline** with clickable YouTube deep links (`https://www.youtube.com/watch?v=<id>&t=<seconds>s`)
 - **Q&A / Interactive Exchanges Breakdown**
 - **Key Themes & Takeaways**
