@@ -14,6 +14,7 @@ A generic, portable workflow for capturing structured, timestamped Markdown outl
   - [2. Normalize Rolling WebVTT Captions](#2-normalize-rolling-webvtt-captions)
   - [3. Draft Structured Markdown Outlines](#3-draft-structured-markdown-outlines)
   - [4. Verify Before Wrapping Up](#4-verify-before-wrapping-up)
+- [Embed Videos with In-Place Timestamps (Just-the-Docs)](#embed-videos-with-in-place-timestamps-just-the-docs)
 - [WebVTT Usage, Copyright & Attribution Considerations](#webvtt-usage-copyright--attribution-considerations)
   - [How `*.vtt` Files Are Used](#how-vtt-files-are-used)
   - [Copyright, Platform & Attribution Constraints](#copyright-platform--attribution-constraints)
@@ -78,6 +79,38 @@ For each video, generate a Markdown guide containing:
 - Confirm every `&t=<seconds>s` parameter matches its displayed `HH:MM:SS` timestamp and falls within `[0, duration]` from `metadata.json`.
 - Confirm every Markdown file has a single `#` H1 title and valid relative links.
 - Spot-check speaker names, organization spellings, acronyms, and metadata discrepancies (e.g., substitute speakers) against the normalized transcripts.
+
+## Embed Videos with In-Place Timestamps (Just-the-Docs)
+
+When publishing video outlines on a Just-the-Docs GitHub Pages site, readers often click many timestamp links on a single page:
+
+- **Why not `_config.yml` or per-link Kramdown attributes**: Just-the-Docs' `aux_links_new_tab: true` only affects top-right navigation links, and Kramdown `{:target="..."}` syntax on every timestamp renders as literal text in GitHub's Markdown viewer.
+- **Why not a named tab alone**: Setting `target="video-tab"` via JavaScript opens a new tab on the first click, but YouTube's `Cross-Origin-Opener-Policy` (COOP) headers can prevent modern browsers from reusing cross-origin window names, still spawning extra tabs.
+- **Recommended approach**: Embed the YouTube player on each outline page and wire timestamp links via `_includes/head_custom.html` using the YouTube IFrame Player API so clicks seek the embedded player in place, while all Markdown links remain standard and clean on GitHub.
+
+### Prompt for Embedded Player & Timestamp Seeking
+
+> Embed each YouTube video at the top of its outline page (`<iframe id="yt-player" src="https://www.youtube.com/embed/<VIDEO_ID>?enablejsapi=1" ...>`) and add a Just-the-Docs `_includes/head_custom.html` script using the YouTube IFrame Player API so clicking any matching `&t=<seconds>s` timestamp link seeks the embedded player in place (while keeping standard Markdown links clean on GitHub, allowing Cmd/Ctrl-click to open YouTube directly, and opening non-matching YouTube links in a named tab).
+
+### Implementation Pattern
+
+1. **In each outline Markdown file** (see also [Embed Objects in GitHub Pages](../github/embed.md)): add a responsive 16:9 `<iframe>` with `id="yt-player"` and `?enablejsapi=1`:
+
+```html
+<iframe id="yt-player"
+ src="https://www.youtube.com/embed/<VIDEO_ID>?enablejsapi=1"
+ title="<Video Title>"
+ width="100%" height="450"
+ style="aspect-ratio: 16 / 9; height: auto;"
+ frameborder="0"
+ allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+ allowfullscreen></iframe>
+```
+
+1. **In `_includes/head_custom.html`** (loaded automatically by Just-the-Docs):
+   - Lazy-load `https://www.youtube.com/iframe_api` **only** when `#yt-player` is present on the page (zero third-party requests on non-video pages).
+   - Match `a[href*="youtube.com"], a[href*="youtu.be"]` links whose video ID matches `#yt-player` and whose query includes `t=`: on unmodified left-click, call `player.seekTo(seconds, true)`, `player.playVideo()`, and `iframe.scrollIntoView({ behavior: "smooth", block: "nearest" })`.
+   - Set a named `target` (e.g., `target="pfguides-video"`) on other YouTube links (such as hub/channel links) so they open outside the guide tab.
 
 ## WebVTT Usage, Copyright & Attribution Considerations
 
