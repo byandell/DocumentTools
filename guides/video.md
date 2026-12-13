@@ -6,7 +6,7 @@ nav_order: 2
 
 # Video Outline Capture Workflow
 
-A generic, portable workflow for capturing structured, timestamped Markdown outlines from YouTube videos or webinar series using local CLI tools (`yt-dlp`, `jq`, and Python).
+A generic, portable workflow for capturing structured, timestamped Markdown outlines from YouTube videos or webinar series using local CLI tools (`yt-dlp`, `jq`, and Python). For a live working example using this layout, embedded players, and linked speaker tables, see [pfGuides Videos](https://byandell.github.io/pfGuides/video).
 
 - [Reusable Prompt Template](#reusable-prompt-template)
 - [Workflow Steps](#workflow-steps)
@@ -61,11 +61,13 @@ YouTube auto-generated `.vtt` files repeat lines across rolling cues and embed i
 
 ### 3. Draft Structured Markdown Outlines
 
-For each video, generate a Markdown guide containing:
+For each video, generate a Markdown guide following this top-to-bottom section order:
 
 - **Metadata header** (video link, channel, upload date, duration, caption source, series navigation)
+- **Table of Contents** (anchor links to all `##` sections, placed directly above the body sections)
 - **Executive Summary** (1 concise paragraph)
-- **Speakers & Panelists** (roles, affiliations, and auto-caption spelling notes; in the `Speaker` column, link each speaker's bold name to their first timestamped appearance—e.g., `[**Speaker Name**](https://www.youtube.com/watch?v=<id>&t=<seconds>s)`—repeating the first timestamp link from their row)
+- **Embedded Video** *(optional, for Just-the-Docs sites)* — responsive 16:9 YouTube `<iframe>` placed immediately after the Executive Summary and before Speakers & Panelists (see [Embed Videos with In-Place Timestamps (Just-the-Docs)](#embed-videos-with-in-place-timestamps-just-the-docs))
+- **Speakers & Panelists** (roles, affiliations, and auto-caption spelling notes; in the `Speaker` column, link each speaker's bold name to their first timestamped appearance—e.g., `[**Speaker Name**](https://www.youtube.com/watch?v=<id>&t=<seconds>s)`—repeating the first timestamp link from their row while keeping italic qualifiers such as `*(Audience Q&A)*` outside the link)
 - **Timestamped Outline** with clickable YouTube deep links (`https://www.youtube.com/watch?v=<id>&t=<seconds>s`)
 - **Q&A / Interactive Exchanges Breakdown**
 - **Key Themes & Takeaways**
@@ -90,11 +92,11 @@ When publishing video outlines on a Just-the-Docs GitHub Pages site, readers oft
 
 ### Prompt for Embedded Player & Timestamp Seeking
 
-> Embed each YouTube video at the top of its outline page (`<iframe id="yt-player" src="https://www.youtube.com/embed/<VIDEO_ID>?enablejsapi=1" ...>`) and add a Just-the-Docs `_includes/head_custom.html` script using the YouTube IFrame Player API so clicking any matching `&t=<seconds>s` timestamp link seeks the embedded player in place (while keeping standard Markdown links clean on GitHub, allowing Cmd/Ctrl-click to open YouTube directly, and opening non-matching YouTube links in a named tab).
+> Embed each YouTube video (`<iframe id="yt-player" src="https://www.youtube.com/embed/<VIDEO_ID>?enablejsapi=1" ...>`) immediately after the Executive Summary (with a Table of Contents placed above both) and add a Just-the-Docs `_includes/head_custom.html` script using the YouTube IFrame Player API so clicking any matching `&t=<seconds>s` timestamp link—including linked bold speaker names in `Speakers & Panelists`—seeks the embedded player in place (while keeping standard Markdown links clean on GitHub, allowing Cmd/Ctrl-click to open YouTube directly, and opening non-matching YouTube links in a named tab).
 
 ### Implementation Pattern
 
-1. **In each outline Markdown file** (see also [Embed Objects in GitHub Pages](../github/embed.md)): add a responsive 16:9 `<iframe>` with `id="yt-player"` and `?enablejsapi=1`:
+1. **In each outline Markdown file** (see also [Embed Objects in GitHub Pages](../github/embed.md) and the live example at [pfGuides Videos](https://byandell.github.io/pfGuides/video)): add a responsive 16:9 `<iframe>` with `id="yt-player"` and `?enablejsapi=1`:
 
 ```html
 <iframe id="yt-player"
@@ -107,7 +109,7 @@ When publishing video outlines on a Just-the-Docs GitHub Pages site, readers oft
  allowfullscreen></iframe>
 ```
 
-1. **In `_includes/head_custom.html`** (loaded automatically by Just-the-Docs):
+2. **In `_includes/head_custom.html`** (loaded automatically by Just-the-Docs):
    - Lazy-load `https://www.youtube.com/iframe_api` **only** when `#yt-player` is present on the page (zero third-party requests on non-video pages).
    - Match `a[href*="youtube.com"], a[href*="youtu.be"]` links whose video ID matches `#yt-player` and whose query includes `t=`: on unmodified left-click, call `player.seekTo(seconds, true)`, `player.playVideo()`, and `iframe.scrollIntoView({ behavior: "smooth", block: "nearest" })`.
    - Set a named `target` (e.g., `target="pfguides-video"`) on other YouTube links (such as hub/channel links) so they open outside the guide tab.
@@ -140,6 +142,7 @@ For human reading and LLM analysis, normalized `.txt` transcripts (~65–80 KB p
 ### Recommended Repository Policy
 
 - **Track in Git**: Outlines, series hub `README.md`, workflow notes (`video.md`), and compact `transcripts/metadata.json`.
+- **Exclude from Jekyll / Just-the-Docs builds**: Add `video/transcripts/` under `exclude:` in `_config.yml` so local transcript files are never copied into site output.
 - **Ignore via `.gitignore` (local audit trail only)**:
 
 ```gitignore
