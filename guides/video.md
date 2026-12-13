@@ -121,7 +121,7 @@ speakers:
 3. **In `_includes/head_custom.html`** (loaded automatically by Just-the-Docs):
    - Lazy-load `https://www.youtube.com/iframe_api` **only** when `#yt-player` is present on the page (zero third-party requests on non-video pages).
    - Match `a[href*="youtube.com"], a[href*="youtu.be"]` links whose video ID matches `#yt-player` and whose query includes `t=`: on unmodified left-click, call `player.seekTo(seconds, true)`, `player.playVideo()`, and `iframe.scrollIntoView({ behavior: "smooth", block: "nearest" })`.
-   - When `page.speakers` is defined (`{{ page.speakers | jsonify }}`), insert `<p id="yt-speaker"><strong>Current speaker:</strong> <span>—</span></p>` directly below `#yt-player` and update it on timestamp clicks and every `500 ms` while `YT.PlayerState.PLAYING` (stopping on pause/end).
+   - When `page.speakers` is defined (`{{ page.speakers | jsonify }}`), insert `<p id="yt-speaker"><strong>Current speaker:</strong> … (since HH:MM:SS)</p>` directly below `#yt-player`, updating on timestamp clicks and every `500 ms` while `YT.PlayerState.PLAYING` (stopping on pause/end), with the `since HH:MM:SS` link seeking back to the start of that speaker's current turn.
    - Set a named `target` (e.g., `target="pfguides-video"`) on other YouTube links (such as hub/channel links) so they open outside the guide tab.
 
 ## WebVTT Usage, Copyright & Attribution Considerations
