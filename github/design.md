@@ -224,8 +224,36 @@ Before adopting dedicated enterprise tooling, you can create a lightweight synth
 ```
 
 - **Zero migration cost**: Each repo keeps its own Git history, permissions, and [GitHub Organization](org.md) ownership.
+- **Mixed public/private custody**: Private, strictly offline repos (such as `ocr-engine-next`) stay local with zero web exposure while a documentation hub documents their architectural patterns alongside public sibling repos and distills general practices into a public toolkit repo.
 - **Shared agent instructions**: Global rules (`~/.agents/AGENTS.md`) and shared skills (see [AI Agents](../AI/agents.md), [AI Skills](../AI/skills.md), and [DocumentTools Companion Skills](../AI/skills_companion.md)) give AI agents consistent conventions across every local repo.
 - **Human-in-the-loop coordination**: Prompts reference sibling repo paths or shared conventions to keep docs, packages, and downstream apps aligned.
+
+In practice, this forms a bidirectional loop—implemented live across [pfGuides](https://byandell.github.io/pfGuides/) and `DocumentTools`:
+
+```mermaid
+flowchart TB
+  subgraph REPOS["Independent Sibling Repos"]
+    direction LR
+    PUB["Public Apps & Frameworks (separate Git histories & CI)"]
+    PRIV["Private / Local-Only Repos (offline custody preserved)"]
+  end
+
+  subgraph HUB["Coordination Hub (e.g., pfGuides)"]
+    GUIDE["Per-Repo Guides: design, deploy, access, sovereign"]
+  end
+
+  subgraph TOOLKIT["Shared Toolkit Repo (e.g., DocumentTools)"]
+    direction LR
+    PAT["Reusable Guides: design, serverless, access, sovereign"]
+    SKILLS["Shared .agents/skills: refactor-docs, check-links, agents-craft"]
+  end
+
+  PUB -->|"inspect layouts & pipelines"| GUIDE
+  PRIV -->|"document custody boundaries"| GUIDE
+  GUIDE -->|"distill general patterns"| PAT
+  PAT -.->|"prompts & conventions"| HUB
+  SKILLS -.->|"reusable agent runbooks"| HUB
+```
 
 Patrick Freeland operates a related collection of tools somewhat like a synthetic monorepo, complete with visualization tools (not yet public), bridging a core monorepo with companion repositories.
 
@@ -296,20 +324,27 @@ Across the [ATNI Climate](https://github.com/atniclimate) portfolio (documented 
 
 Regardless of which archetype you choose, adding lightweight agent metadata makes the repository self-describing for AI assistants:
 
-- **`AGENTS.md` at the repo root**: State the repository archetype, core folders, verification command (`quarto render`, `pytest`, `devtools::check()`, `npm test`), and any safety constraints (see [AI Agents](../AI/agents.md)).
-- **Shared `.agents/skills/`**: Keep reusable multi-step workflows in one central documentation/toolkit repo (like `DocumentTools/.agents/skills/`) and attach them to other repos instead of copy-pasting prompts (see [DocumentTools Companion Skills](../AI/skills_companion.md)).
+- **`AGENTS.md` at the repo root**: State the repository archetype, core folders, verification command (`quarto render`, `pytest`, `devtools::check()`, `npm test`), and any safety constraints (see [AI Agents](../AI/agents.md), e.g., `climate-action-taskforce`, `DocumentTools`).
+- **Multi-agent repo metadata in the wild**: Sibling projects often use companion conventions—such as `CLAUDE.md` and `.claude/` (with `.claude/settings.local.json` gitignored, as in `atni-task-force` and `climate-curriculum`), `llms.txt` for a machine-readable repository overview (`dynamic-drought-module`), or a root `.gitignore` allowlist (`/*` in `TERRA`) that keeps all local agent configs out of Git.
+- **Shared `.agents/skills/`**: Keep reusable multi-step workflows in one central documentation/toolkit repo (like `DocumentTools/.agents/skills/`) and register them globally (e.g., via `~/.gemini/config/skills.json`) instead of copy-pasting prompts across repos (see [DocumentTools Companion Skills](../AI/skills_companion.md)).
 - **Monorepo & synthetic monorepo rules**: Place shared conventions at the workspace or global (`~/.agents/AGENTS.md`) level, and keep per-repo `AGENTS.md` files short and focused on local build/test specifics.
+
+### Reusable Prompt for Repository Design Audits
+
+To document any repository's layout and boundaries consistently against this guide (as done across the 9 tool hubs in [pfGuides](https://byandell.github.io/pfGuides/)):
+
+> Using [Design a GitHub Repository](https://byandell.github.io/DocumentTools/github/design.html) as a guide, inspect `../<tool>` and document its repository archetype, annotated folder layout, boundary/build-output design, and AI/`.agents` cross-repo fit in `<tool>/design.md` without duplicating `deploy.md`, `access.md`, or `sovereign.md`.
 
 ---
 
 ## Example Monorepos & Path Forward
 
-### Example Monorepos I am Considering
+### Example Monorepos (Active & Planned)
 
-- `pfGuides` to coordinate documentation across Patrick Freeland's tools.
-- `AttieLabData` to coordinate data documentation and analysis scripts for different data collections (`HeurekaDO`, `sysgenDO1200`, `founder_diet_study`) and code (`mkeller3Projects2`, `sysgenAnalysis`, `FounderTools`).
-- `FounderTools` to coordinate across packages (`foundr`, `foundrShiny`, `foundrHarmony`) and deployment repos (`FounderDietStudy`, `FounderCalciumStudy`).
-- `qtl2` suite.
+- **[pfGuides](https://byandell.github.io/pfGuides/)** *(active lightweight synthetic monorepo)*: Coordinates per-tool documentation (`design.md`, `deploy.md`, `access.md`, `sovereign.md`) and video outlines across 9 Patrick Freeland / ATNI Climate sibling repos while feeding shared patterns back into `DocumentTools`.
+- `AttieLabData` *(planned)*: Coordinate data documentation and analysis scripts for different data collections (`HeurekaDO`, `sysgenDO1200`, `founder_diet_study`) and code (`mkeller3Projects2`, `sysgenAnalysis`, `FounderTools`).
+- `FounderTools` *(planned)*: Coordinate across packages (`foundr`, `foundrShiny`, `foundrHarmony`) and deployment repos (`FounderDietStudy`, `FounderCalciumStudy`).
+- `qtl2` suite *(planned)*.
 
 ### Path Forward
 
@@ -325,6 +360,7 @@ Regardless of which archetype you choose, adding lightweight agent metadata make
 ### Repository Examples & Lightweight Synthetic Monorepos
 
 - Documentation Repo Example (`byandell/DocumentTools`): <https://github.com/byandell/DocumentTools>
+- Lightweight Synthetic Monorepo Hub Example (`byandell/pfGuides`): <https://byandell.github.io/pfGuides/> (Source: <https://github.com/byandell/pfGuides>)
 - Serverless Node/Vite Web App Example (`atniclimate/dynamic-drought-module`): <https://github.com/atniclimate/dynamic-drought-module> (Live site: <https://atniclimate.github.io/dynamic-drought-module/>)
 - Hybrid Repo Example (`byandell/geyser`): <https://github.com/byandell/geyser/>
 - Monorepo Example (`atniclimate/CAST`): <https://github.com/atniclimate/CAST>
