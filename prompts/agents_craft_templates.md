@@ -67,6 +67,7 @@ This file defines the universal system instructions, safety boundaries, coding s
 - **Relative Path Hygiene**: Verify that file links use valid relative paths (`../index.html`, `vignettes/`) and valid markdown link syntax.
 - **Explicit Code Chunk Tagging**: Always tag code blocks with appropriate language identifiers (`{shinylive-r}`, `python`, `bash`, `r`, `json`, `yaml`).
 - **GitHub Pages Security (`.nojekyll`)**: When deploying Quarto or static web assets to GitHub Pages (`gh-pages`), ensure `docs/.nojekyll` exists.
+- **GitHub-Safe Math (MathJax/KaTeX)**: Use single `$` (no inner padding spaces) for inline math and newline-delimited `$$` blocks for display math; escape underscores inside inline math when needed so GitHub's Markdown parser does not treat them as italics, and avoid custom local macros.
 
 ---
 

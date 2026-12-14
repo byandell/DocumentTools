@@ -60,6 +60,7 @@ I feel honored to be engaged in some of these conversations.
   - [Data Sovereignty in Practice](sovereign.md)
   - [Data Repositories](repositories.md)
   - [Big Data](bigdata.md)
+  - [Render Math Symbols with MathJax](mathjax.md)
 
 ## What is Data Science?
 

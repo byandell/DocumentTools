@@ -83,6 +83,7 @@ without cluttering the top-level project rules.
 - **Git Conventions**: Commit message format, branch naming, no automated push.
 - **Communication Tone**: Concise responses, complete drop-in diffs.
 - **Coding Style Defaults**: Type hinting, docstring conventions.
+- **Markdown & Math Formatting**: Heading hierarchy, relative link hygiene, and GitHub-safe MathJax/KaTeX delimiters (see [Render Math Symbols with MathJax](../datasci/mathjax.md#configuring-antigravitys-ai-agent-for-github-safe-math)).
 
 ### Project-Level (`./AGENTS.md`)
 
@@ -110,8 +111,8 @@ Ready-to-use CRAFT templates for each archetype are cataloged in [Agents CRAFT T
 1. [**Pure R Package / Shiny App**](../prompts/agents_craft_templates.md#1-pure-r-package--shiny-app): Context (`R/`, `man/`, `inst/`), Role (*R package developer & Shiny architect*), Action (`devtools::document()`, `devtools::test()`, `devtools::check()`).
 2. [**Pure Python / Data Science**](../prompts/agents_craft_templates.md#2-pure-python--geospatial-package): Context (`src/`, `tests/`, virtualenv), Role (*Scientific Python & ML engineer*), Action (`pytest`, `ruff check`, `mypy`).
 3. [**Dual R + Python Polyglot Repos**](../prompts/agents_craft_templates.md#3-dual-r--python-polyglot-repos): Context (multi-language layout), Role (*Polyglot software engineer*), Action (separate test suites for R and Python).
-4. [**Documentation & Publishing**](../prompts/agents_craft_templates.md#4-documentation--web-publishing): Context (`quarto/`, `_quarto.yml`, Jekyll), Role (*Technical documentation architect*), Action (`quarto render`, `.nojekyll`).
-5. [**Technical & Discursive Writing**](../prompts/agents_craft_templates.md#5-technical--discursive--academic-writing): Context (`manuscript/`, `notes/`), Role (*Academic co-author & research reviewer*), Action (structural verification, tracked revision diffs).
+4. [**Documentation & Publishing**](../prompts/agents_craft_templates.md#4-documentation--web-publishing): Context (`quarto/`, `_quarto.yml`, Jekyll), Role (*Technical documentation architect*), Action (`quarto render`, `.nojekyll`; see [GitHub-safe MathJax rules](../datasci/mathjax.md#configuring-antigravitys-ai-agent-for-github-safe-math) for math-heavy docs).
+5. [**Technical & Discursive Writing**](../prompts/agents_craft_templates.md#5-technical--discursive--academic-writing): Context (`manuscript/`, `notes/`), Role (*Academic co-author & research reviewer*), Action (structural verification, tracked revision diffs, [GitHub-safe MathJax rules](../datasci/mathjax.md#configuring-antigravitys-ai-agent-for-github-safe-math)).
 
 ## Real-World `AGENTS.md` Examples
 
