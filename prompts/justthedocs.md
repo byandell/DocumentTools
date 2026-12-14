@@ -146,3 +146,9 @@ graph TD
 
 For local previewing, styling tips, and Quarto/`pkgdown` setup, see [Draw Mermaid Diagrams](../github/mermaid.md).
 
+### 5. Enabling MathJax Equations
+
+Unlike Mermaid, Just-the-Docs does not bundle MathJax by default. Add `_includes/head_custom.html` to load MathJax v3 conditionally whenever `math: mathjax` is set in a page's YAML front matter (recommended per page) or in `_config.yml` (site-wide).
+
+For the full `_includes/head_custom.html` snippet, cross-compatible `$...$` / `$$...$$` syntax, and local Antigravity preview tips, see [Render Math Symbols with MathJax](../datasci/mathjax.md#enabling-mathjax-on-github-pages-just-the-docs).
+

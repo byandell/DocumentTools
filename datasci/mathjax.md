@@ -2,6 +2,7 @@
 title: "Render Math Symbols with MathJax"
 parent: "Data Sciences"
 nav_order: 7
+math: mathjax
 ---
 
 # Render Math Symbols with MathJax
@@ -17,6 +18,7 @@ engine. To have math render reliably in both places, stick to standard `$inline$
 
 - [Shared Syntax That Works in Both Places](#shared-syntax-that-works-in-both-places)
 - [Ensure MathJax Preview and Published Form Agree](#ensure-mathjax-preview-and-published-form-agree)
+- [Enabling MathJax on GitHub Pages (Just-the-Docs)](#enabling-mathjax-on-github-pages-just-the-docs)
 - [Configuring Antigravity's AI Agent for GitHub-Safe Math](#configuring-antigravitys-ai-agent-for-github-safe-math)
 - [MathJax References](#mathjax-references)
 
@@ -70,6 +72,38 @@ Install an extension only if you run into one of these two cases:
 
 - **To preview GitHub's `` $`...`$ `` and ```` ```math ```` syntax locally**: Install [Markdown+Math (`goessner.mdmath`)](https://github.com/goessner/mdmath) in Antigravity IDE and configure it once globally: open Antigravity Settings (`Cmd+,` on macOS / `Ctrl+,` on Windows/Linux), select the **User** tab (not **Workspace**), and set **Mdmath: Delimiters** to `gitlab` (or add `"mdmath.delimiters": "gitlab"` to your user `settings.json`). Selecting **User** applies the setting across all local repositories.
 - **To replace KaTeX with MathJax in local previews**: Only if you write advanced LaTeX that KaTeX does not support, install *Markdown Preview Enhanced* (`shd101wyy.markdown-preview-enhanced`), then open Antigravity **User** Settings (`Cmd+,` / `Ctrl+,`) and change `Markdown-preview-enhanced: Math Rendering Option` from `KaTeX` to `MathJax`.
+
+---
+
+## Enabling MathJax on GitHub Pages (Just-the-Docs)
+
+While **GitHub.com** renders MathJax automatically when you view a `.md` file inside a repository, **GitHub Pages** sites built with Jekyll and the Just-the-Docs theme (see [Configure Just-the-Docs](../prompts/justthedocs.md)) do **not** bundle MathJax by default. Without loading MathJax in the page `<head>`, published HTML shows raw `$...$` and `$$...$$` text.
+
+To enable MathJax on a Just-the-Docs site:
+
+1. **Create `_includes/head_custom.html`** in the repository root to load MathJax v3 conditionally (with single-`$` support and `processEscapes: true` so `\$100` stays literal):
+
+{% raw %}
+```html
+{% assign math = page.math | default: layout.math | default: site.math %}
+{% if math == "mathjax" %}
+<script>
+  window.MathJax = {
+    tex: {
+      inlineMath: [['$', '$'], ['\\(', '\\)']],
+      displayMath: [['$$', '$$'], ['\\[', '\\]']],
+      processEscapes: true
+    }
+  };
+</script>
+<script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+{% endif %}
+```
+{% endraw %}
+
+2. **Opt in per page (recommended) or site-wide**:
+   - **Per page**: Add `math: mathjax` to the YAML frontmatter of any page containing equations (as on this page). This avoids loading MathJax on pages without math and prevents stray `$` currency signs on other pages from being parsed as equations.
+   - **Site-wide**: Add `math: mathjax` to `_config.yml` if you want MathJax active across every page.
 
 ---
 

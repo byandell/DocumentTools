@@ -34,6 +34,7 @@ more detailed guides and tutorials.
   - [Use `pkgdown` to Auto-Build GitHub Website](pkgdown.md)
   - [Deploy a Serverless Interactive Website](serverless.md)
   - [Draw Mermaid Diagrams](mermaid.md)
+  - [Render Math Symbols with MathJax](../datasci/mathjax.md)
 
 ## My GitHub Pages
 
