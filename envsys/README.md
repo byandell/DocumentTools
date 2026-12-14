@@ -14,7 +14,7 @@ on [Earth Data Analytics](https://github.com/byandell-envsys/EarthDataAnalytics)
 To help me understand and organize code and ideas, I developed the
 [landmapy](https://github.com/byandell-envsys/landmapy) package.
 See also
-[Python Strategy](..python/strategy.md).
+[Python Strategy](../python/strategy.md).
 
 - [View Environmental Systems Slides](https://byandell.github.io/DocumentTools/quarto/envsys.html)
 - [Earth Data Analytics](#earth-data-analytics)

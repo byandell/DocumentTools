@@ -12,7 +12,7 @@ nav_order: 1
 - [Cascading Hierarchy: User, Project, and Subfolder](#cascading-hierarchy-user-project-and-subfolder)
   - [User-Level Rules (`~/.agents/AGENTS.md`)](#user-level-rules-agentsagentsmd)
   - [Project-Level Rules (`./AGENTS.md` & `.agents/`)](#project-level-rules-agentsmd--agents)
-  - [Subdirectory / Monorepo Rules](#subdirectory--monorepo-rules)
+  - [Subdirectory Rules](#subdirectory-rules)
 - [What to Include at Each Level](#what-to-include-at-each-level)
 - [Structuring Project Rules with the CRAFT Framework](#structuring-project-rules-with-the-craft-framework)
 - [Repository Archetypes](#repository-archetypes)
@@ -108,11 +108,11 @@ To keep project `AGENTS.md` files token-efficient (20–35 lines) and structured
 
 Ready-to-use CRAFT templates for each archetype are cataloged in [Agents CRAFT Templates](../prompts/agents_craft_templates.md):
 
-1. [**Pure R Package / Shiny App**](../prompts/agents_craft_templates.md#1-pure-r-package--shiny-app): Context (`R/`, `man/`, `inst/`), Role (*R package developer & Shiny architect*), Action (`devtools::document()`, `devtools::test()`, `devtools::check()`).
-2. [**Pure Python / Data Science**](../prompts/agents_craft_templates.md#2-pure-python--geospatial-package): Context (`src/`, `tests/`, virtualenv), Role (*Scientific Python & ML engineer*), Action (`pytest`, `ruff check`, `mypy`).
-3. [**Dual R + Python Polyglot Repos**](../prompts/agents_craft_templates.md#3-dual-r--python-polyglot-repos): Context (multi-language layout), Role (*Polyglot software engineer*), Action (separate test suites for R and Python).
-4. [**Documentation & Publishing**](../prompts/agents_craft_templates.md#4-documentation--web-publishing): Context (`quarto/`, `_quarto.yml`, Jekyll), Role (*Technical documentation architect*), Action (`quarto render`, `.nojekyll`; see [GitHub-safe MathJax rules](../datasci/mathjax.md#configuring-antigravitys-ai-agent-for-github-safe-math) for math-heavy docs).
-5. [**Technical & Discursive Writing**](../prompts/agents_craft_templates.md#5-technical--discursive--academic-writing): Context (`manuscript/`, `notes/`), Role (*Academic co-author & research reviewer*), Action (structural verification, tracked revision diffs, [GitHub-safe MathJax rules](../datasci/mathjax.md#configuring-antigravitys-ai-agent-for-github-safe-math)).
+1. [**Pure R Package / Shiny App**](../prompts/agents_craft_templates.md#2-pure-r-package--shiny-app-template): Context (`R/`, `man/`, `inst/`), Role (*R package developer & Shiny architect*), Action (`devtools::document()`, `devtools::test()`, `devtools::check()`).
+2. [**Pure Python / Data Science**](../prompts/agents_craft_templates.md#3-pure-python--geospatial-package-template): Context (`src/`, `tests/`, virtualenv), Role (*Scientific Python & ML engineer*), Action (`pytest`, `ruff check`, `mypy`).
+3. [**Dual R + Python Polyglot Repos**](../prompts/agents_craft_templates.md#4-dual-r--python-polyglot-repos-template): Context (multi-language layout), Role (*Polyglot software engineer*), Action (separate test suites for R and Python).
+4. [**Documentation & Publishing**](../prompts/agents_craft_templates.md#5-documentation--web-publishing-template): Context (`quarto/`, `_quarto.yml`, Jekyll), Role (*Technical documentation architect*), Action (`quarto render`, `.nojekyll`; see [GitHub-safe MathJax rules](../datasci/mathjax.md#configuring-antigravitys-ai-agent-for-github-safe-math) for math-heavy docs).
+5. [**Technical & Discursive Writing**](../prompts/agents_craft_templates.md#6-technical--discursive--academic-writing-template): Context (`manuscript/`, `notes/`), Role (*Academic co-author & research reviewer*), Action (structural verification, tracked revision diffs, [GitHub-safe MathJax rules](../datasci/mathjax.md#configuring-antigravitys-ai-agent-for-github-safe-math)).
 
 ## Real-World `AGENTS.md` Examples
 

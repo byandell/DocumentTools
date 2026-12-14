@@ -3,7 +3,7 @@ title: "Version GitHub Docs"
 parent: "Share Projects with GitHub"
 author: "Brian S. Yandell"
 date: 2017-07-05
-nav_order: 4
+nav_order: 5
 ---
 
 # Version GitHub Docs

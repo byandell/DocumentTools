@@ -9,7 +9,7 @@ nav_order: 1
 
 - [Origin of the term "harness"](#origin-of-the-term-harness)
 - [Harness for Document Content Analysis](#harness-for-document-content-analysis)
-- [Harness References](#references)
+- [Harness References](#harness-references)
 
 ## Origin of the term "harness"
 
@@ -21,7 +21,7 @@ According to
 “It is the idea that anytime
 you find an agent makes a mistake, you take the time to engineer a solution such that the agent
 never makes that mistake again”
-[(Hashimoto, 2026)]((https://mitchellh.com/writing/my-ai-adoption-journey)). ...
+[(Hashimoto, 2026)](https://mitchellh.com/writing/my-ai-adoption-journey). ...
 And on February 18, Ethan Mollick’s widely read guide to AI both popularized and started
 the process of normalizing the term as it organized its entire framework around three concepts:
 “Models, Apps, and Harnesses”

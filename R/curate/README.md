@@ -10,7 +10,7 @@ permalink: /R/curate/
 
 # Curate R Data
 
-This and other lessons assume users already have some experience with R, for instance through a [Data Carpentry](http://kbroman.org/datacarpentry_R_2017-01-10/) workshop. See [References](reference.md) for useful introductory and advanced material.
+This and other lessons assume users already have some experience with R, for instance through a [Data Carpentry](http://kbroman.org/datacarpentry_R_2017-01-10/) workshop. See [References](../learn/reference.md) for useful introductory and advanced material.
 
 > ## Learning Objectives
 >

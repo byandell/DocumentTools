@@ -4,7 +4,7 @@ parent: "Data Sciences"
 nav_order: 6
 ---
 
-## Big Data
+# Big Data
 
 Big data refers to a collection of data sets so large and complex that
 it becomes difficult to process using on-hand database management tools

@@ -61,9 +61,8 @@ The codebase is organized into topic-focused folders, each backed by a dedicated
 | [`quarto/`](quarto/README.md) | Quarto presentations, slides, and rendered HTML decks | [`quarto/README.md`](quarto/README.md), [`quarto/AI.qmd`](quarto/AI.qmd), [`quarto/R.qmd`](quarto/R.qmd) |
 | [`shiny/`](shiny/README.md) | Shiny app architecture, modules, and package integration | [`shiny/README.md`](shiny/README.md), [`shiny/foundrShiny.md`](shiny/foundrShiny.md), [`shiny/qtl2shiny.md`](shiny/qtl2shiny.md) |
 | [`prompts/`](prompts/README.md) | Walkthroughs, prompt engineering recipes & developer guides | [`prompts/README.md`](prompts/README.md), [`prompts/devel_guide.md`](prompts/devel_guide.md), [`prompts/agents_craft_templates.md`](prompts/agents_craft_templates.md) |
-| [`watson/`](watson/guide.md) | Watson developer guides and historical transcripts | [`watson/guide.md`](watson/guide.md), [`watson/chronology.md`](watson/chronology.md) |
 | [`scripts/`](scripts/check_links.py) | Python automation utilities for link checking and annotations | [`scripts/check_links.py`](scripts/check_links.py), [`scripts/add_glyphs.py`](scripts/add_glyphs.py) |
-| [`images/`](images/) | Image assets and diagrams referenced across pages | Static visual assets |
+| `images/` | Image assets and diagrams referenced across pages | Static visual assets |
 
 ### Additional Root-Level Documents
 

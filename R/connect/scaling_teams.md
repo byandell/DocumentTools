@@ -53,8 +53,8 @@ This works best when tasks are "parallel" -- can be done independently of each o
     UW-Madison](http://sbel.wisc.edu/)
 - [TurnKeyLinux.org](http://www.turnkeylinux.org/) |
     [OwnCloud.org](http://owncloud.org/)
-- [OpenData Exchange](opendata.stackexchange.com) | [OpenData
-    Foundation](opendatafoundation.org)
+- [OpenData Exchange](https://opendata.stackexchange.com) | [OpenData
+    Foundation](https://opendatafoundation.org)
 - [Algorithms, Machines, People (AMP Lab,
     UC-Berkeley)](http://amplab.cs.berkeley.edu/)
 - [BIGDATA: White House Initiative](http://www.stat.wisc.edu/bigdata) ⚠️

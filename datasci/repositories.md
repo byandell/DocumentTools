@@ -4,7 +4,7 @@ parent: "Data Sciences"
 nav_order: 5
 ---
 
-## Data Repositories
+# Data Repositories
 
 We have a local directory [/p/stat/Data](file:///p/stat/Data) with data
 sets from Devore's "Engineering Statistics" (Devore, used in Statistics

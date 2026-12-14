@@ -8,6 +8,8 @@ nav_order: 6
 has_children: true
 ---
 
+# Profile & Simulate
+
 > ## Learning Objectives
 >
 > After completing this material, an individual will be able to

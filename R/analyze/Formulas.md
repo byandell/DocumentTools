@@ -226,7 +226,7 @@ anova(m1)
 ## Residuals  4 0.000299 0.000075
 ```
 
-# Formula examples
+## Formula examples
 
 ## Covariate names in the examples
 - In the formulas below we write the response as `y`, continuous covariates as `x,z,u,...` and categorical covariates as `f` and `g`.  

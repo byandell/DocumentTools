@@ -41,12 +41,12 @@ To do this well, researchers as data scientists need to be skilled with internet
   - develop annotated plots that reflect project design
   - organize linear model results with [broom](https://github.com/tidyverse/broom), [car](https://cran.r-project.org/web/packages/car/index.html), or [lsmeans](https://github.com/rvlenth/lsmeans) packages
   - clustering and trees, building networks
-  - [network](../visualize/network/) observations in connected graphs
+  - [network](../visualize/network_data.md) observations in connected graphs
 - [profile](../profile/) code for efficiency and error checking
   - [profile](../profile/profile.md) code to identify bottlenecks and logic errors
   - [simulate](../profile/simulate.Rmd) data to study statistical properties
   - create graphics to diagnose patterns in raw and derived data
-- [connect](/connect/) with other data science tools beyond R
+- [connect](../connect/) with other data science tools beyond R
   - use unix/linux shell to search and modify project
   - build a basic pipeline or workflow in the shell
   - high throughput computing

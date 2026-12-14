@@ -8,14 +8,14 @@ permalink: /
 
 - [My Documentation Journey](#my-documentation-journey)
 - [R Language](./R/) ([slides](./quarto/R.html))
-- [Data Sciences](./datasci/) ([slides](./quarto/datasci.html))
 - [Python Language](./python/) ([slides](./quarto/python.html))
 - [Share Projects with GitHub](./github/) ([slides](./quarto/github.html))
-- [Create Guides](./guides/)
 - [Environmental Systems](./envsys/) ([slides](./quarto/envsys.html))
 - [Shiny Apps](./shiny/) ([slides](./quarto/ShinyApps.html))
 - [AI (Artificial Intelligence)](./AI/) ([slides](./quarto/AI.html))
   - [Prompt Examples](./prompts/) ([slides](./quarto/prompts.html))
+- [Create Guides](./guides/)
+- [Data Sciences](./datasci/) ([slides](./quarto/datasci.html))
 - [Quarto Documents](./quarto/)
 
 _[byandell.github.io/DocumentTools](https://byandell.github.io/DocumentTools)_
@@ -38,7 +38,7 @@ See [Check External Links](./prompts/check_links.md) for a summary.
 - [Environmental Systems](#environmental-systems)
 - [Shiny Apps](#shiny-apps)
 - [Learning about AI](#learning-about-ai)
-- [Quarto Slides & References](#quarto-slides--references)
+- [Quarto Slides & References](./quarto/)
 - [About These Pages](#about-these-pages)
 
 ### R Language

@@ -81,7 +81,7 @@ both for repo editing and for use in
 which is a cloud-based IDE optionally
 integrated with each GitHub repo.
 GitHub also has capabilities to publish
-[GitHub Pages](../github/#github-pages),
+[GitHub Pages](../github/pages.md),
 such a personal or organization portfolios.
 
 [Google Colab](https://colab.research.google.com/)

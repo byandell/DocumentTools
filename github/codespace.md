@@ -1,7 +1,7 @@
 ---
 title: "Use CodeSpaces within GitHub"
 parent: "Share Projects with GitHub"
-nav_order: 2
+nav_order: 3
 ---
 
 # Use CodeSpaces within GitHub

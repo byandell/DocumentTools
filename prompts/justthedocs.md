@@ -152,3 +152,7 @@ Unlike Mermaid, Just-the-Docs does not bundle MathJax by default. Add `_includes
 
 For the full `_includes/head_custom.html` snippet, cross-compatible `$...$` / `$$...$$` syntax, and local Antigravity preview tips, see [Render Math Symbols with MathJax](../datasci/mathjax.md#enabling-mathjax-on-github-pages-just-the-docs).
 
+### 6. Monitoring Navigation & Link Health
+
+To audit `nav_order` collisions, parent/child frontmatter matching, H1 hygiene, and broken internal links across a growing Just-the-Docs site, see [Monitor Site Navigation & Links](../github/navigate.md).
+
