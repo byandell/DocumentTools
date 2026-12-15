@@ -60,7 +60,8 @@ Moving a repository typically involves one or more of three scenarios:
 | **Compiled Website Relative Pathing** | Deployed documentation links break when previewed locally or offline. | Hardcoded absolute URLs (`https://old.github.io/repo/docs/...`) prevent local preview servers and static builds from resolving internal pages relatively. |
 | **Project & IDE Containers** | RStudio / IDE configurations break or refer to obsolete projects. | Project descriptor files (such as `Documentation.Rproj`) fail to track the new repository naming. |
 | **Application Runtime Navigation** | Help/Guide buttons in Shiny/web apps point to obsolete URLs. | Hardcoded URLs in the application UI fail to track the new hosting namespace. |
-| **CI/CD Pipeline Lock-In** | Automated deployments fail or publish to incorrect locations. | Workflows with hardcoded organization or repository names fail upon transfer or rename. |
+| **CI/CD Pipeline Lock-In** | Automated deployments fail, publish to incorrect locations, or silently skip rebuilds. | Workflows with hardcoded organization/repo names fail upon transfer, and `on.push.paths:` filters that omit `config.R` / `_config.yml` skip rebuilding `docs/` after an owner change. |
+| **Fallback Configs & Stale HTML** | Old owner/repo links persist in `app.R`, `render_docs.R`, or tracked `docs/*.html`. | Link-sync scripts that only scan `*.md` miss hardcoded `if (!exists("GITHUB_CONFIG"))` fallback blocks in `.R` files, mixed-case owner names (`Chalab2022` vs. `chalab2022.github.io`), or un-rebuilt `docs/*.html`. |
 | **Issue Assignee Loss** | Collaborator issue assignments disappear during org migration. | Transferring team repositories before inviting collaborators to the destination organization clears their issue assignments. |
 
 To address these sustainably, decouple repository identity into a single source of truth ([Links, Sync & Redirect Stubs](links_redirects.md)) and keep web apps and GitHub Actions owner/repo-agnostic ([Apps & CI/CD Resilience](apps_ci.md)).
@@ -84,7 +85,13 @@ For renaming `owner/old_repo` → `owner/new_repo`:
    - Run `sync_markdown_links()` or the Python sync utility in [Links, Sync & Redirect Stubs](links_redirects.md#automated-markdown-link-synchronization).
    - Update governance files (`AGENTS.md`, `DEVELOPER.md`, `README.md`).
 4. **Recompile Documentation & Verify**:
-   - Recompile slides or site assets (`quarto render`).
+   - Recompile slides or site assets (`quarto render` or `Rscript render_docs.R` if `docs/` is tracked in Git).
+   - Run the **stale-reference `grep` gate** to confirm zero obsolete `(owner, repo)` references remain in code, docs, workflows, or compiled HTML (while leaving legitimate links to *other* repos owned by `<owner>` untouched):
+
+     ```bash
+     grep -rniE "(<owner>\.github\.io/<old_repo>|github\.com/<owner>/<old_repo>)" . --exclude-dir=.git
+     ```
+
    - Run link health checks (`python3 scripts/check_links.py`).
 5. **Commit & Push Prepared Changes**:
    - Push all updated files to the current remote repository on GitHub before renaming.
@@ -129,7 +136,17 @@ Search your other repositories and local clones for stale URLs pointing to `<old
 
 For transferring `old_owner/repo` → `new_owner/repo`:
 
-1. **Pre-Transfer Configuration**: Update `config.R` (`owner = "new-owner"`) or `_config.yml`, and run `sync_markdown_links()`. Commit and push to `origin/main`.
+1. **Pre-Transfer Configuration & Rebuild**:
+   - Update `config.R` (`owner = "<new_owner>"`) or `_config.yml`, and run `sync_markdown_links()` (or the Python sync script in [Links, Sync & Redirect Stubs](links_redirects.md#automated-markdown-link-synchronization)).
+   - Check `SHINY_APP/app.R` and `render_docs.R` for any hardcoded fallback `GITHUB_CONFIG` blocks, and confirm `config.R` is listed under `on.push.paths:` in `.github/workflows/*.yaml`.
+   - If `docs/*.html` is tracked in Git, re-run `Rscript render_docs.R` (or `quarto render`) so compiled navbars and body links pick up the new owner.
+   - Run the **mandatory stale-reference `grep` gate** (scoped to `<old_owner>` + `<repo>` so links to other repos like `byandell.github.io/DocumentTools/` are not falsely flagged):
+
+     ```bash
+     grep -rniE "(<old_owner>\.github\.io/<repo>|github\.com/<old_owner>/<repo>|owner\s*=\s*['\"]<old_owner>['\"])" . --exclude-dir=.git
+     ```
+
+   - Commit and push to `origin/main` only when the `grep` gate returns zero unintended matches.
 2. **Invite Collaborators First (If Transferring to an Organization)**: Ensure team members are already members of the destination organization so issue assignees are preserved.
 3. **GitHub Transfer (Web UI)**: Navigate to **Settings → General → Danger Zone → Transfer ownership** and confirm the transfer.
 4. **Post-Transfer Verification**:

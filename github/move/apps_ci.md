@@ -20,7 +20,7 @@ Patterns for keeping Shiny / Shinylive web applications and GitHub Actions workf
 
 ## Web Application Runtime Resilience
 
-Web applications (such as Shiny or Shinylive apps) should avoid hardcoding the deployment URL at runtime.
+Web applications (such as Shiny or Shinylive apps) should avoid hardcoding the deployment URL at runtime—and avoid duplicating hardcoded `if (!exists("GITHUB_CONFIG"))` fallback blocks in `SHINY_APP/app.R` that can silently retain a previous owner after a transfer.
 
 ### Dynamic Client-Side Path Resolution
 
@@ -74,6 +74,19 @@ function handleOpenApp(e) {
 Ensure GitHub Actions deployment workflows contain zero hardcoded user or repository names.
 
 In `.github/workflows/deploy-shinylive.yaml` or `.github/workflows/pages.yaml`:
+
+- **Trigger Rebuilds on Config Changes**: Always include `config.R` (or `_config.yml`) under `on.push.paths:` so updating repository ownership or repo name automatically rebuilds and redeploys `docs/`:
+
+  ```yaml
+  on:
+    push:
+      paths:
+        - 'config.R'
+        - 'render_docs.R'
+        - 'SHINY_APP/**'
+        - 'guides/**'
+        - '*.md'
+  ```
 
 - **Use Built-in Action Variables**: Rely on default repository tokens (`secrets.GITHUB_TOKEN`) and built-in Pages outputs:
 

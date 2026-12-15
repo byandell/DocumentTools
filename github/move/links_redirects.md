@@ -48,12 +48,14 @@ GITHUB_CONFIG <- list(
   branch = "main"               # Default production branch
 )
 
-# Derived URLs
-GITHUB_CONFIG$pages_url <- sprintf("https://%s.github.io/%s", GITHUB_CONFIG$owner, GITHUB_CONFIG$repo)
+# Derived URLs (GitHub Pages subdomains are always lowercase)
+GITHUB_CONFIG$pages_url <- sprintf("https://%s.github.io/%s", tolower(GITHUB_CONFIG$owner), GITHUB_CONFIG$repo)
 GITHUB_CONFIG$repo_url  <- sprintf("https://github.com/%s/%s", GITHUB_CONFIG$owner, GITHUB_CONFIG$repo)
 GITHUB_CONFIG$docs_url  <- sprintf("%s/docs", GITHUB_CONFIG$pages_url)
 GITHUB_CONFIG$blob_url  <- sprintf("%s/blob/%s", GITHUB_CONFIG$repo_url, GITHUB_CONFIG$branch)
 ```
+
+> **Avoid Hardcoded Fallback Blocks**: Do **not** duplicate `if (!exists("GITHUB_CONFIG")) { GITHUB_CONFIG <- list(owner = "old_owner", ...) }` inside `SHINY_APP/app.R` or `render_docs.R`. When a repository transfers ownership, fallback blocks silently keep the old owner unless updated manually. Prefer failing loudly (`stop("Missing config.R")`) when `config.R` is absent.
 
 #### B. Jekyll / Documentation Repositories (`_config.yml`)
 
@@ -120,37 +122,37 @@ When either `owner` or `repo` changes, an automated synchronization routine scan
 sync_markdown_links <- function(old_repo, new_repo,
                                 old_owner = "byandell", new_owner = old_owner,
                                 dry_run = FALSE) {
-  md_files <- list.files(
-    pattern = "\\.(md|qmd)$",
+  target_files <- list.files(
+    pattern = "\\.(md|qmd|R|py|yml|yaml)$",
     recursive = TRUE,
     full.names = TRUE
   )
   # Exclude build, cache, and git directories
-  md_files <- md_files[!grepl("^\\./(\\.git|site_libs|\\.quarto|_site)/", md_files)]
+  target_files <- target_files[!grepl("^\\./(\\.git|site_libs|\\.quarto|_site)/", target_files)]
 
   updated_count <- 0
 
   old_pages <- sprintf("https://%s\\.github\\.io/%s", old_owner, old_repo)
-  new_pages <- sprintf("https://%s.github.io/%s", new_owner, new_repo)
+  new_pages <- sprintf("https://%s.github.io/%s", tolower(new_owner), new_repo)
 
   old_repo_url <- sprintf("https://github\\.com/%s/%s", old_owner, old_repo)
   new_repo_url <- sprintf("https://github.com/%s/%s", new_owner, new_repo)
 
-  for (f in md_files) {
+  for (f in target_files) {
     content <- readLines(f, encoding = "UTF-8", warn = FALSE)
     orig_text <- paste(content, collapse = "\n")
     new_text <- orig_text
 
-    # 1. Update GitHub Pages URLs
-    new_text <- gsub(old_pages, new_pages, new_text)
+    # 1. Update GitHub Pages URLs (case-insensitive for mixed-case org/user names)
+    new_text <- gsub(old_pages, new_pages, new_text, ignore.case = TRUE)
 
     # 2. Update GitHub repository URLs
-    new_text <- gsub(old_repo_url, new_repo_url, new_text)
+    new_text <- gsub(old_repo_url, new_repo_url, new_text, ignore.case = TRUE)
 
     # 3. Update Markdown repository badges/slugs: [old_owner/old_repo]
     old_slug <- sprintf("\\[%s/%s\\]", old_owner, old_repo)
     new_slug <- sprintf("[%s/%s]", new_owner, new_repo)
-    new_text <- gsub(old_slug, new_slug, new_text)
+    new_text <- gsub(old_slug, new_slug, new_text, ignore.case = TRUE)
 
     if (new_text != orig_text) {
       if (!dry_run) {
@@ -185,10 +187,10 @@ def sync_links(
     new_owner = new_owner or old_owner
 
     patterns = [
-        (re.compile(rf"https://{old_owner}\.github\.io/{old_repo}"), f"https://{new_owner}.github.io/{new_repo}"),
-        (re.compile(rf"https://github\.com/{old_owner}/{old_repo}"), f"https://github.com/{new_owner}/{new_repo}"),
-        (re.compile(rf"\[{old_owner}/{old_repo}\]"), f"[{new_owner}/{new_repo}]"),
-        (re.compile(rf"localhost:4000/{old_repo}/"), f"localhost:4000/{new_repo}/"),
+        (re.compile(rf"https://{old_owner}\.github\.io/{old_repo}", re.IGNORECASE), f"https://{new_owner.lower()}.github.io/{new_repo}"),
+        (re.compile(rf"https://github\.com/{old_owner}/{old_repo}", re.IGNORECASE), f"https://github.com/{new_owner}/{new_repo}"),
+        (re.compile(rf"\[{old_owner}/{old_repo}\]", re.IGNORECASE), f"[{new_owner}/{new_repo}]"),
+        (re.compile(rf"localhost:4000/{old_repo}/", re.IGNORECASE), f"localhost:4000/{new_repo}/"),
     ]
 
     updated = 0
