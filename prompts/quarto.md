@@ -5,6 +5,8 @@ grand_parent: "AI (Artificial Intelligence)"
 nav_order: 2
 redirect_from:
   - /prompts/quarto.html
+  - /prompts/powerpoint.html
+  - /prompts/presentation_prompts.html
 ---
 
 # Quarto & Presentation Automation Prompts

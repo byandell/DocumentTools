@@ -4,6 +4,8 @@ parent: "Share Projects with GitHub"
 nav_order: 2
 has_children: true
 permalink: /github/move/
+redirect_from:
+  - /prompts/move_repo.html
 ---
 
 # Move or Rename a GitHub Repo
