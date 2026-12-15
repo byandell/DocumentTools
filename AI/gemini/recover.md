@@ -3,6 +3,9 @@ title: "Recover Antigravity Chats"
 parent: "Google Gemini & Antigravity"
 grand_parent: "AI (Artificial Intelligence)"
 nav_order: 1
+redirect_from:
+  - /AI/gemini_recover.html
+  - /AI/gemini/recover.html
 ---
 
 # Recover Antigravity Chats

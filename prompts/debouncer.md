@@ -3,6 +3,8 @@ title: "Plotly Debouncer & Iframe Embedding"
 parent: "Prompt Examples"
 grand_parent: "AI (Artificial Intelligence)"
 nav_order: 7
+redirect_from:
+  - /prompts/debouncer.html
 ---
 
 # Plotly Debouncer & Iframe Embedding

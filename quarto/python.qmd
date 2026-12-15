@@ -41,7 +41,7 @@ format:
 
 ::: {.callout-note}
 ### R Integration
-For multi-language workflows, refer to the guide on [Integrating Python Code with R](https://www.geeksforgeeks.org/integrating-python-code-with-r/). See related environmental topics in [Environmental Systems](../envsys.html).
+For multi-language workflows, refer to the guide on [Integrating Python Code with R](https://www.geeksforgeeks.org/integrating-python-code-with-r/). See related environmental topics in [Environmental Systems](../envsys/).
 :::
 
 ## Earth Data Analytics (EDA) {.compact-slide}

@@ -3,6 +3,8 @@ title: "Create Shiny App Gallery"
 parent: "Prompt Examples"
 grand_parent: "AI (Artificial Intelligence)"
 nav_order: 6
+redirect_from:
+  - /prompts/gallery.html
 ---
 
 # Create Shiny App Gallery

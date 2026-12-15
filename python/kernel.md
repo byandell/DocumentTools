@@ -2,6 +2,8 @@
 title: "Python Default Kernel for Quarto"
 parent: "Python Language"
 nav_order: 3
+redirect_from:
+  - /python/kernel.html
 ---
 
 # Python Default Kernel for Quarto

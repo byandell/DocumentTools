@@ -3,6 +3,8 @@ title: "Create Developer Guides (Blueprint)"
 parent: "Prompt Examples"
 grand_parent: "AI (Artificial Intelligence)"
 nav_order: 5
+redirect_from:
+  - /prompts/devel_guide.html
 ---
 
 # Create Developer Guides (Blueprint)

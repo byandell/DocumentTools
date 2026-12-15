@@ -3,6 +3,8 @@ title: "Covariation Analysis"
 parent: "Analyze Data"
 grand_parent: "R Language"
 nav_order: 2
+redirect_from:
+  - /R/analyze/covary.html
 ---
 
 # Covariation Analysis

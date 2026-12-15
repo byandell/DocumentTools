@@ -3,6 +3,8 @@ title: "Refactor Documentation & Navigation"
 parent: "Prompt Examples"
 grand_parent: "AI (Artificial Intelligence)"
 nav_order: 13
+redirect_from:
+  - /prompts/refactor.html
 ---
 
 # Refactor Documentation & Navigation

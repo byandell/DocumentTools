@@ -13,7 +13,7 @@ format:
     width: 1280
     height: 720
     margin: 0.04
-    footer: "[← Serverless Guide](../github/serverless.html) | Deploy Serverless Dynamic Drought Module (DDM)"
+    footer: "[← Serverless Guide](../github/serverless/) | Deploy Serverless Dynamic Drought Module (DDM)"
     highlight-style: github
 mermaid:
   theme: default
@@ -490,7 +490,7 @@ flowchart TD
 
 ::: {.column width="50%"}
 ### Further Reading
-- [Deploy a Serverless Interactive Website](https://byandell.github.io/DocumentTools/github/serverless.html): Full guide & matrix.
+- [Deploy a Serverless Interactive Website](https://byandell.github.io/DocumentTools/github/serverless/): Full guide & matrix.
 - [byandell/pfGuides](https://github.com/byandell/pfGuides): Per-repository deployment walkthroughs.
 - `README.md`, `DEVELOPER.md`, `ROADMAP.md`, `EXPLAIN_NPM.md`: Core DDM documentation.
 :::

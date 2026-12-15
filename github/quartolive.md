@@ -3,6 +3,8 @@ title: "Publish Quarto Dashboard"
 parent: "Publish GitHub Pages"
 grand_parent: "Share Projects with GitHub"
 nav_order: 3
+redirect_from:
+  - /github/quartolive.html
 ---
 
 # Publish Quarto Dashboard

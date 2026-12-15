@@ -2,6 +2,8 @@
 title: "Context Engineering"
 parent: "AI (Artificial Intelligence)"
 nav_order: 5
+redirect_from:
+  - /AI/context.html
 ---
 
 # Context Engineering

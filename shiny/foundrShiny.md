@@ -2,6 +2,8 @@
 title: "foundrShiny"
 parent: "Shiny Apps"
 nav_order: 2
+redirect_from:
+  - /shiny/foundrShiny.html
 ---
 
 # foundrShiny: pragmatic code reuse driven by collaborators

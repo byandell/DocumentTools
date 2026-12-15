@@ -2,6 +2,8 @@
 title: "Prompt Engineering"
 parent: "AI (Artificial Intelligence)"
 nav_order: 4
+redirect_from:
+  - /AI/prompt.html
 ---
 
 # Prompt Engineering

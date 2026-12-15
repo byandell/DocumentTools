@@ -3,6 +3,8 @@ title: "AI Environments"
 parent: "AI (Artificial Intelligence)"
 nav_order: 1
 has_children: true
+redirect_from:
+  - /AI/env.html
 ---
 
 # AI Environments

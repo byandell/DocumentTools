@@ -3,6 +3,8 @@ title: "Render Math Symbols with MathJax"
 parent: "Data Sciences"
 nav_order: 7
 math: mathjax
+redirect_from:
+  - /datasci/mathjax.html
 ---
 
 # Render Math Symbols with MathJax

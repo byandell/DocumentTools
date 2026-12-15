@@ -2,6 +2,8 @@
 title: "Nested and Repeated-Measures Designs"
 parent: "Data Sciences"
 nav_order: 2
+redirect_from:
+  - /datasci/nested.html
 ---
 
 # Nested and Repeated-Measures Designs

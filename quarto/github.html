@@ -442,7 +442,7 @@
   <meta name="generator" content="quarto-1.6.33">
 
   <meta name="author" content="Brian Yandell (byandell.github.io)">
-  <meta name="dcterms.date" content="2026-12-09">
+  <meta name="dcterms.date" content="2026-12-15">
   <title>Share Projects with GitHub</title>
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -1063,7 +1063,7 @@ Brian Yandell (<a href="https://byandell.github.io"><em>byandell.github.io</em><
 </div>
 </div>
 
-  <p class="date">2026-12-09</p>
+  <p class="date">2026-12-15</p>
 </section>
 <section id="getting-started-with-github" class="slide level2 compact-slide">
 <h2>Getting Started with GitHub</h2>
@@ -1073,17 +1073,17 @@ Brian Yandell (<a href="https://byandell.github.io"><em>byandell.github.io</em><
 <ul>
 <li><strong><a href="https://github.com/">GitHub</a> &amp; <a href="https://git-scm.com/">Git</a></strong>: Originally built for code, now widely used to organize and share any digital project stored as a <strong>repository (“repo”)</strong>.</li>
 <li><strong>Backup &amp; Visibility</strong>: A free GitHub account stores multiple topic folders online, each set to <strong>private</strong> or <strong>public</strong> at your discretion.</li>
-<li><strong>First Portfolio</strong>: Start with the <a href="https://cu-esiil-edu.github.io/esiil-learning-portal/shortcourse/pages/03-git-github/03-github-portfolio/01-create-portfolio-website.html">ESIIL Data Short Course: Create your own portfolio webpage</a> to publish a personal homepage and <a href="../github/embed.html">Embed Objects in GitHub Pages</a>.</li>
+<li><strong>First Portfolio</strong>: Start with the <a href="https://cu-esiil-edu.github.io/esiil-learning-portal/shortcourse/pages/03-git-github/03-github-portfolio/01-create-portfolio-website.html">ESIIL Data Short Course: Create your own portfolio webpage</a> to publish a personal homepage and <a href="../github/embed/">Embed Objects in GitHub Pages</a>.</li>
 </ul>
 </div><div class="column" style="width:48%;">
 <h3 id="taking-github-further">Taking GitHub Further</h3>
 <ul>
-<li><a href="../github/pages.html">Publish GitHub Pages</a> to share projects as websites</li>
-<li><a href="../datasci/access.html">Access Data</a> across serverless web projects</li>
-<li><a href="../github/mermaid.html">Draw Mermaid Diagrams</a> directly in Markdown &amp; Quarto</li>
-<li><a href="../github/actions.html">Deploy with GitHub Actions</a> to automate builds</li>
-<li><a href="../github/org.html">Collaborate with GitHub Organizations</a> across a collective</li>
-<li><a href="../github/codespace.html">Use Codespaces within GitHub</a> for cloud dev environments</li>
+<li><a href="../github/pages/">Publish GitHub Pages</a> to share projects as websites</li>
+<li><a href="../datasci/access/">Access Data</a> across serverless web projects</li>
+<li><a href="../github/mermaid/">Draw Mermaid Diagrams</a> directly in Markdown &amp; Quarto</li>
+<li><a href="../github/actions/">Deploy with GitHub Actions</a> to automate builds</li>
+<li><a href="../github/org/">Collaborate with GitHub Organizations</a> across a collective</li>
+<li><a href="../github/codespace/">Use Codespaces within GitHub</a> for cloud dev environments</li>
 </ul>
 </div></div>
 </section>
@@ -1136,14 +1136,14 @@ Brian Yandell (<a href="https://byandell.github.io"><em>byandell.github.io</em><
 <h2>Embedding Objects &amp; Mermaid Diagrams</h2>
 <div class="columns">
 <div class="column" style="width:50%;">
-<h3 id="embedding-in-github-pages-embed.md">Embedding in GitHub Pages (<a href="../github/embed.html"><code>embed.md</code></a>)</h3>
+<h3 id="embedding-in-github-pages-embed.md">Embedding in GitHub Pages (<a href="../github/embed/"><code>embed.md</code></a>)</h3>
 <ul>
 <li><strong>Images &amp; PDFs</strong>: Standard Markdown <code>![](...)</code> for images; <code>&lt;iframe&gt;</code> for PDFs and interactive HTML (avoid deprecated <code>&lt;embed&gt;</code>).</li>
 <li><strong>Dynamic HTML</strong>: <code>.html</code> widgets render on GitHub Pages (<code>byandell.github.io/...</code>) even though GitHub’s repo viewer shows raw code.</li>
 <li><strong>Shinylive (WebAssembly)</strong>: Zero server cost (<code>$0</code>), but ~150–300 MB browser RAM per app — isolate each demo in its own <code>.html</code> page rather than stacking multiple apps on one page.</li>
 </ul>
 </div><div class="column" style="width:50%;">
-<h3 id="mermaid-diagrams-mermaid.md">Mermaid Diagrams (<a href="../github/mermaid.html"><code>mermaid.md</code></a>)</h3>
+<h3 id="mermaid-diagrams-mermaid.md">Mermaid Diagrams (<a href="../github/mermaid/"><code>mermaid.md</code></a>)</h3>
 <ul>
 <li><strong>Jekyll / Just-the-Docs</strong>: Enable in <code>_config.yml</code> (<code>mermaid: version: &quot;10.9.1&quot;</code>) to render standard <code>```mermaid</code> blocks.</li>
 <li><strong>Quarto &amp; <code>pkgdown</code></strong>: Native <code>{mermaid}</code> chunks in Quarto (styled via <code>custom.scss</code>); <code>pkgdown</code> requires <code>in_header</code> Mermaid JS in <code>_pkgdown.yml</code> since <code>.nojekyll</code> disables Jekyll.</li>
@@ -1155,14 +1155,14 @@ Brian Yandell (<a href="https://byandell.github.io"><em>byandell.github.io</em><
 <h2>Serverless Apps, <code>pkgdown</code> &amp; Actions</h2>
 <div class="columns">
 <div class="column" style="width:52%;">
-<h3 id="automated-publishing-actions.md-pkgdown.md">Automated Publishing (<a href="../github/actions.html"><code>actions.md</code></a>, <a href="../github/pkgdown.html"><code>pkgdown.md</code></a>)</h3>
+<h3 id="automated-publishing-actions.md-pkgdown.md">Automated Publishing (<a href="../github/actions/"><code>actions.md</code></a>, <a href="../github/pkgdown/"><code>pkgdown.md</code></a>)</h3>
 <ul>
 <li><strong>GitHub Actions OIDC</strong>: <code>.github/workflows/</code> builds artifacts and publishes via <code>actions/upload-pages-artifact</code> + <code>actions/deploy-pages</code>.</li>
 <li><strong><code>.nojekyll</code> Hygiene</strong>: Add <code>docs/.nojekyll</code> or <code>site/.nojekyll</code> so GitHub Pages serves underscore directories (<code>_assets/</code>, <code>_kernel/</code>) intact.</li>
 <li><strong>R Package Sites (<code>pkgdown</code>)</strong>: Combine <code>pkgdown::build_site_github_pages()</code> with Quarto Shinylive demos under <code>docs/</code>.</li>
 </ul>
 </div><div class="column" style="width:48%;">
-<h3 id="serverless-spectrum-serverless.md">Serverless Spectrum (<a href="../github/serverless.html"><code>serverless.md</code></a>)</h3>
+<h3 id="serverless-spectrum-serverless.md">Serverless Spectrum (<a href="../github/serverless/"><code>serverless.md</code></a>)</h3>
 <ul>
 <li><strong>Zero-Build</strong>: Direct <code>main:/docs</code> or isolated <code>site/</code> via Actions (<code>TERRA</code>).</li>
 <li><strong>Local Python</strong>: <code>docs/</code> offline apps, <code>gh-pages</code> + in-browser SQLite-WASM (<code>ResIST</code>), or CI-gated <code>site/</code> (<code>atni-task-force</code>).</li>
@@ -1265,7 +1265,7 @@ Brian Yandell (<a href="https://byandell.github.io"><em>byandell.github.io</em><
 <h2>Organization OAuth &amp; Moving Work</h2>
 <div class="columns">
 <div class="column" style="width:50%;">
-<h3 id="fixing-ide-push-oauth-errors-org.md">Fixing IDE Push / OAuth Errors (<a href="../github/org.html#organization-authorization-oauth"><code>org.md</code></a>)</h3>
+<h3 id="fixing-ide-push-oauth-errors-org.md">Fixing IDE Push / OAuth Errors (<a href="../github/org/#organization-authorization-oauth"><code>org.md</code></a>)</h3>
 <ul>
 <li><p><strong>Cause</strong>: Organizations block unapproved third-party OAuth apps by default, causing HTTPS remotes in IDEs to report no push permission.</p></li>
 <li><p><strong>Fastest Repo Fix</strong>: Switch <code>origin</code> from HTTPS to SSH:</p>

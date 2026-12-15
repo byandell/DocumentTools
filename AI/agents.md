@@ -3,6 +3,8 @@ title: "Agents and Workspace Rules"
 parent: "Context Engineering"
 grand_parent: "AI (Artificial Intelligence)"
 nav_order: 1
+redirect_from:
+  - /AI/agents.html
 ---
 
 # Agents and Workspace Rules

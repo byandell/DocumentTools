@@ -3,6 +3,8 @@ title: "Links, Sync & Redirect Stubs"
 parent: "Move or Rename a GitHub Repo"
 grand_parent: "Share Projects with GitHub"
 nav_order: 1
+redirect_from:
+  - /github/move/links_redirects.html
 ---
 
 # Links, Sync & Redirect Stubs

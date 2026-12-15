@@ -3,6 +3,8 @@ title: "Stat 692 Fall 2014 Notes"
 parent: "Connect Data Tools Beyond `R`"
 grand_parent: "R Language"
 nav_order: 5
+redirect_from:
+  - /R/connect/stat692notes.html
 ---
 
 # Stat 692 Fall 2014 Notes

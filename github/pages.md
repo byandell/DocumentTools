@@ -3,6 +3,8 @@ title: "Publish GitHub Pages"
 parent: "Share Projects with GitHub"
 nav_order: 4
 has_children: true
+redirect_from:
+  - /github/pages.html
 ---
 
 # Publish GitHub Pages

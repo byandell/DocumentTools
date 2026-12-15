@@ -3,6 +3,8 @@ title: "Characters, Strings, and Regular Expressions"
 parent: "Curate R Data"
 grand_parent: "R Language"
 nav_order: 7
+redirect_from:
+  - /R/curate/regex.html
 ---
 
 # Characters, Strings, and Regular Expressions in R

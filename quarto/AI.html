@@ -1302,7 +1302,7 @@ Brian Yandell (<a href="https://byandell.github.io"><em>byandell.github.io</em><
 <p><strong>Transition Note</strong></p>
 </div>
 <div class="callout-content">
-<p>IDE version 2.0 does not carry over 1.x history automatically (migrated from <code>.pb</code> files to SQLite). See <a href="../AI/gemini/recover.html">Recover Antigravity 1</a> for CLI (<code>antigravity-history</code>) and manual recovery steps.</p>
+<p>IDE version 2.0 does not carry over 1.x history automatically (migrated from <code>.pb</code> files to SQLite). See <a href="../AI/gemini/recover/">Recover Antigravity 1</a> for CLI (<code>antigravity-history</code>) and manual recovery steps.</p>
 </div>
 </div>
 </div>
@@ -1384,7 +1384,7 @@ Brian Yandell (<a href="https://byandell.github.io"><em>byandell.github.io</em><
 <p><strong>Caution</strong></p>
 </div>
 <div class="callout-content">
-<p>Be careful when using terminal-based interactive interpreters (like <a href="../R/radian.html">radian</a>) alongside background AI terminal execution.</p>
+<p>Be careful when using terminal-based interactive interpreters (like <a href="../R/radian/">radian</a>) alongside background AI terminal execution.</p>
 </div>
 </div>
 </div>
@@ -1532,7 +1532,7 @@ Brian Yandell (<a href="https://byandell.github.io"><em>byandell.github.io</em><
 </section>
 <section id="harness-in-practice-document-content-analysis" class="slide level2 compact-slide">
 <h2>Harness in Practice: Document Content Analysis</h2>
-<p>Case study from <a href="https://github.com/atniclimate">ATNI Climate</a> (<a href="../AI/harness.html#harness-for-document-content-analysis">details</a>): a local-first execution and assurance framework around an OCR core.</p>
+<p>Case study from <a href="https://github.com/atniclimate">ATNI Climate</a> (<a href="../AI/harness/#harness-for-document-content-analysis">details</a>): a local-first execution and assurance framework around an OCR core.</p>
 <div class="columns">
 <div class="column" style="width:50%;">
 <h3 id="execution-flow">Execution Flow</h3>
@@ -1647,14 +1647,14 @@ Brian Yandell (<a href="https://byandell.github.io"><em>byandell.github.io</em><
 <p><strong>Context Inflation</strong></p>
 </div>
 <div class="callout-content">
-<p>Avoid oversized onboarding files. Keep repository rules focused to preserve conversation token budget (<a href="../AI/context.html">Context Engineering</a>).</p>
+<p>Avoid oversized onboarding files. Keep repository rules focused to preserve conversation token budget (<a href="../AI/context/">Context Engineering</a>).</p>
 </div>
 </div>
 </div>
 </section>
 <section id="in-context-learning-icl" class="slide level2 compact-slide">
 <h2>In-Context Learning (ICL)</h2>
-<p><strong>In-context learning</strong> lets an LLM adapt to a new task dynamically from examples placed directly in the prompt—with <strong>no retraining or weight updates</strong> (<a href="../AI/context.html#in-context-learning-icl">details</a>).</p>
+<p><strong>In-context learning</strong> lets an LLM adapt to a new task dynamically from examples placed directly in the prompt—with <strong>no retraining or weight updates</strong> (<a href="../AI/context/#in-context-learning-icl">details</a>).</p>
 <div class="columns">
 <div class="column" style="width:50%;">
 <h3 id="how-icl-works">How ICL Works</h3>
@@ -1709,10 +1709,10 @@ Brian Yandell (<a href="https://byandell.github.io"><em>byandell.github.io</em><
 </section>
 <section id="agents.md-repository-context" class="slide level2 compact-slide">
 <h2><code>AGENTS.md</code> (Repository Context)</h2>
-<p>Acts as the onboarding handbook for an AI agent entering a repository (<a href="../AI/agents.html">guide</a>):</p>
+<p>Acts as the onboarding handbook for an AI agent entering a repository (<a href="../AI/agents/">guide</a>):</p>
 <ul>
 <li><strong>Cascading Hierarchy</strong>: User-level (<code>~/.agents/AGENTS.md</code>) → Project root (<code>./AGENTS.md</code>) → Subdirectory rules.</li>
-<li><strong>CRAFT Framework</strong>: Structure token-efficient rules (20–35 lines) by <strong>C</strong>ontext, <strong>R</strong>ole, <strong>A</strong>ction &amp; Verification, <strong>F</strong>ormat, and <strong>T</strong>one (<a href="../prompts/agents_craft_templates.html">CRAFT Templates</a>).</li>
+<li><strong>CRAFT Framework</strong>: Structure token-efficient rules (20–35 lines) by <strong>C</strong>ontext, <strong>R</strong>ole, <strong>A</strong>ction &amp; Verification, <strong>F</strong>ormat, and <strong>T</strong>one (<a href="../prompts/agents_craft_templates/">CRAFT Templates</a>).</li>
 <li><strong>Document Roles</strong>: <code>README.md</code> (users) vs. <code>DEVELOPER.md</code> (human devs) vs. <code>AGENTS.md</code> (AI constraints).</li>
 </ul>
 <h3 id="real-world-examples">Real-world Examples:</h3>
@@ -1739,7 +1739,7 @@ Brian Yandell (<a href="https://byandell.github.io"><em>byandell.github.io</em><
 </section>
 <section id="controlling-editor-ai-behavior" class="slide level2 compact-slide">
 <h2>Controlling Editor AI Behavior</h2>
-<p>Stay in charge and prevent hallucinated URLs or unvetted edits across all projects (<a href="../AI/editor.html">details</a>):</p>
+<p>Stay in charge and prevent hallucinated URLs or unvetted edits across all projects (<a href="../AI/editor/">details</a>):</p>
 <ol type="1">
 <li><strong>Disable Passive Autocomplete</strong>: Set <code>&quot;editor.inlineSuggest.enabled&quot;: false</code> and <code>&quot;antigravity.tab.supercomplete&quot;: false</code> in global <code>settings.json</code>.
 <ul>

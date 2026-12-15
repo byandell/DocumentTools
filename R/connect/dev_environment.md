@@ -3,6 +3,8 @@ title: "Computing Environments: Linux, Bash, Docker, and Tooling"
 parent: "Connect Data Tools Beyond `R`"
 grand_parent: "R Language"
 nav_order: 1
+redirect_from:
+  - /R/connect/dev_environment.html
 ---
 
 # Computing Environments: Linux, Bash, Docker, and Tooling

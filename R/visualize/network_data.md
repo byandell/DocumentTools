@@ -3,6 +3,8 @@ title: "Network Data Preparation"
 parent: "Visualize Data with R"
 grand_parent: "R Language"
 nav_order: 3
+redirect_from:
+  - /R/visualize/network_data.html
 ---
 
 # Network Data Preparation

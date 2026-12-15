@@ -3,6 +3,8 @@ title: "History of R & Doug Bates Background"
 parent: "Overview of R Material"
 grand_parent: "R Language"
 nav_order: 2
+redirect_from:
+  - /R/learn/history.html
 ---
 
 # History of R & Doug Bates Background

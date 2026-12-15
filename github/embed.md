@@ -3,6 +3,8 @@ title: "Embed Objects in GitHub Pages"
 parent: "Publish GitHub Pages"
 grand_parent: "Share Projects with GitHub"
 nav_order: 1
+redirect_from:
+  - /github/embed.html
 ---
 
 # Embed Objects in GitHub Pages

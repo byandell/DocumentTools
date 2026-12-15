@@ -4,6 +4,8 @@ parent: "Share Projects with GitHub"
 author: "Brian S. Yandell"
 date: 2017-07-05
 nav_order: 5
+redirect_from:
+  - /github/version.html
 ---
 
 # Version GitHub Docs

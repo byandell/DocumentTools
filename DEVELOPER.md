@@ -2,6 +2,8 @@
 title: "Developer Architecture & Maintenance Guide"
 parent: "Create Guides"
 nav_order: 1
+redirect_from:
+  - /DEVELOPER.html
 ---
 
 # Developer Architecture & Maintenance Guide

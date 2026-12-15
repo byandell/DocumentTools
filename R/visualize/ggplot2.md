@@ -3,6 +3,8 @@ title: "ggplot2 Visualization"
 parent: "Visualize Data with R"
 grand_parent: "R Language"
 nav_order: 1
+redirect_from:
+  - /R/visualize/ggplot2.html
 ---
 
 # ggplot2 Visualization

@@ -3,6 +3,8 @@ title: "Professional Data Science Programs & Online Courses"
 parent: "Connect Data Tools Beyond `R`"
 grand_parent: "R Language"
 nav_order: 4
+redirect_from:
+  - /R/connect/academic_programs.html
 ---
 
 # Professional Data Science Programs & Online Courses

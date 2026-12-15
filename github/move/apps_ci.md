@@ -3,6 +3,8 @@ title: "Apps & CI/CD Resilience"
 parent: "Move or Rename a GitHub Repo"
 grand_parent: "Share Projects with GitHub"
 nav_order: 2
+redirect_from:
+  - /github/move/apps_ci.html
 ---
 
 # Apps & CI/CD Resilience

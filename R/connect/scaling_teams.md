@@ -3,6 +3,8 @@ title: "Scaling R & Data Science Teams"
 parent: "Connect Data Tools Beyond `R`"
 grand_parent: "R Language"
 nav_order: 3
+redirect_from:
+  - /R/connect/scaling_teams.html
 ---
 
 # Scaling R & Data Science Teams

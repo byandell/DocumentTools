@@ -3,6 +3,8 @@ title: "Migrate Documentation from DSHub"
 parent: "Prompt Examples"
 grand_parent: "AI (Artificial Intelligence)"
 nav_order: 8
+redirect_from:
+  - /prompts/migrate.html
 ---
 
 # Migrate Documentation from DSHub

@@ -3,6 +3,8 @@ title: "Linear Models"
 parent: "Analyze Data"
 grand_parent: "R Language"
 nav_order: 3
+redirect_from:
+  - /R/analyze/linear_model.html
 ---
 
 # Linear Models

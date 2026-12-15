@@ -3,6 +3,8 @@ title: "Examples Using for and apply"
 parent: "Curate R Data"
 grand_parent: "R Language"
 nav_order: 2
+redirect_from:
+  - /R/curate/applyExample.html
 ---
 
 # Examples Using for and apply

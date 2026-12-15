@@ -220,7 +220,7 @@ Complex environmental and biological systems present unique analytical challenge
 
 ::: {.columns}
 ::: {.column width="52%"}
-### Mixed-Effects Blueprint ([`nested.md`](../datasci/nested.html))
+### Mixed-Effects Blueprint ([`nested.md`](../datasci/nested/))
 - **Experimental Unit**: Smallest entity independently randomized to treatment; avoid treating subsamples as independent replicates.
 - **Common Nested Designs (`nlme::lme` via REML)**:
   - *Simple GRCBD*: `y ~ treatment`, `random = ~ 1 | block`
@@ -262,7 +262,7 @@ When treatment is assigned to **mice** ($n$ total across 2 groups) and $c$ **isl
 
 ## Accessing Data in Serverless Web Projects {.compact-slide}
 
-Across nine [ATNI Climate](https://github.com/atniclimate) projects ([`access.md`](../datasci/access.html)), data access spans five practical patterns without a 24/7 database server:
+Across nine [ATNI Climate](https://github.com/atniclimate) projects ([`access.md`](../datasci/access/)), data access spans five practical patterns without a 24/7 database server:
 
 ::: {.columns}
 ::: {.column width="60%"}
@@ -323,7 +323,7 @@ Key initiatives and frameworks shaping Indigenous data science:
 
 ::: {.columns}
 ::: {.column width="50%"}
-### TSDF Boundaries & Rules ([`sovereign.md`](../datasci/sovereign.html))
+### TSDF Boundaries & Rules ([`sovereign.md`](../datasci/sovereign/))
 - **Four Nested Tiers**: **T0** Open/Public → **T1** Community Network (*views, not copies*) → **T2** Negotiated Partner (revocable FPIC) → **T3** Sovereign Restricted.
 - **Governing Rules**: Restrictive default (**T3**), authorized outward movement, and most-restrictive inheritance on derived outputs.
 - **Four Domains**: Data, Network, Digital, and Computational/AI — *public availability does not authorize AI/ML training*.
@@ -378,9 +378,9 @@ Platforms and repositories supporting modern data science workflows:
   - [Hugging Face](https://huggingface.co/): Open repository for machine learning models and datasets.
   - [Kaggle](https://www.kaggle.com/): Community platform for datasets, notebooks, and challenges.
 - **Data Science Guides in this Site**:
-  - [Significance and Importance](../datasci/signif.html) & [Nested / Repeated-Measures Designs](../datasci/nested.html)
-  - [Access Data](../datasci/access.html) & [Data Sovereignty in Practice](../datasci/sovereign.html)
-  - [Data Repositories](../datasci/repositories.html) & [Big Data Reference](../datasci/bigdata.html)
+  - [Significance and Importance](../datasci/signif/) & [Nested / Repeated-Measures Designs](../datasci/nested/)
+  - [Access Data](../datasci/access/) & [Data Sovereignty in Practice](../datasci/sovereign/)
+  - [Data Repositories](../datasci/repositories/) & [Big Data Reference](../datasci/bigdata/)
 :::
 
 ## Summary & Learning Path

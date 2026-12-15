@@ -2,6 +2,8 @@
 title: "Data Repositories"
 parent: "Data Sciences"
 nav_order: 5
+redirect_from:
+  - /datasci/repositories.html
 ---
 
 # Data Repositories

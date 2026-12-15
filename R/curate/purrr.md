@@ -3,6 +3,8 @@ title: "purrr Package Example"
 parent: "Curate R Data"
 grand_parent: "R Language"
 nav_order: 5
+redirect_from:
+  - /R/curate/purrr.html
 ---
 
 # purrr Package Example

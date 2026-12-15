@@ -3,6 +3,8 @@ title: "R Functions"
 parent: "Organize Data & Docs"
 grand_parent: "R Language"
 nav_order: 2
+redirect_from:
+  - /R/organize/function.html
 ---
 
 # R Functions

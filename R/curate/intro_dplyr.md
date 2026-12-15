@@ -3,6 +3,8 @@ title: "Intro to R Adapted to dplyr"
 parent: "Curate R Data"
 grand_parent: "R Language"
 nav_order: 3
+redirect_from:
+  - /R/curate/intro_dplyr.html
 ---
 
 # Intro to R Adapted to dplyr

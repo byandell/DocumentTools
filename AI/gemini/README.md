@@ -4,6 +4,8 @@ parent: "AI (Artificial Intelligence)"
 nav_order: 9
 has_children: true
 permalink: /AI/gemini/
+redirect_from:
+  - /AI/gemini.html
 ---
 
 # Google Gemini and Antigravity

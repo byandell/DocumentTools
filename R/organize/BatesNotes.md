@@ -3,6 +3,8 @@ title: "Organizing data in R"
 parent: "Organize Data & Docs"
 grand_parent: "R Language"
 nav_order: 5
+redirect_from:
+  - /R/organize/BatesNotes.html
 ---
 
 # Organizing data in R (Doug Bates)

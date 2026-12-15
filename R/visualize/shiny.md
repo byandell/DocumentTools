@@ -3,6 +3,8 @@ title: "Shiny Web Applications"
 parent: "Visualize Data with R"
 grand_parent: "R Language"
 nav_order: 2
+redirect_from:
+  - /R/visualize/shiny.html
 ---
 
 # Shiny Web Applications

@@ -3,6 +3,8 @@ title: "Formulas for Linear Models"
 parent: "Analyze Data"
 grand_parent: "R Language"
 nav_order: 4
+redirect_from:
+  - /R/analyze/Formulas.html
 ---
 
 # Formulas for linear models

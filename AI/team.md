@@ -2,6 +2,8 @@
 title: "Team Science Platforms"
 parent: "AI (Artificial Intelligence)"
 nav_order: 3
+redirect_from:
+  - /AI/team.html
 ---
 
 # Team Science Platforms

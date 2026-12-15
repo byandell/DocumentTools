@@ -3,6 +3,8 @@ title: "Correlation Analysis"
 parent: "Analyze Data"
 grand_parent: "R Language"
 nav_order: 1
+redirect_from:
+  - /R/analyze/correlate.html
 ---
 
 # Correlation Analysis

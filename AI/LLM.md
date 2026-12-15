@@ -2,6 +2,8 @@
 title: "Large Language Models (LLMs)"
 parent: "AI (Artificial Intelligence)"
 nav_order: 2
+redirect_from:
+  - /AI/LLM.html
 ---
 
 # Large Language Models (LLMs)

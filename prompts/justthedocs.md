@@ -3,6 +3,8 @@ title: "Configure Just-the-Docs"
 parent: "Prompt Examples"
 grand_parent: "AI (Artificial Intelligence)"
 nav_order: 4
+redirect_from:
+  - /prompts/justthedocs.html
 ---
 
 # Configure Just-the-Docs
@@ -34,6 +36,7 @@ title: "Document Tools"
 description: "Document Tools"
 url: "https://byandell.github.io"
 baseurl: "/DocumentTools"
+permalink: pretty
 
 # Theme setup
 remote_theme: just-the-docs/just-the-docs
@@ -42,10 +45,11 @@ remote_theme: just-the-docs/just-the-docs
 mermaid:
   version: "10.9.1"
 
-# Plugins for remote theme and relative links
+# Plugins for remote theme, relative links, and zero-stub redirects
 plugins:
   - jekyll-relative-links
   - jekyll-remote-theme
+  - jekyll-redirect-from
 
 relative_links:
   enabled: true

@@ -2,6 +2,8 @@
 title: "Video Outline Capture Workflow"
 parent: "Create Guides"
 nav_order: 2
+redirect_from:
+  - /guides/video.html
 ---
 
 # Video Outline Capture Workflow

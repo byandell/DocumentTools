@@ -3,6 +3,8 @@ title: "SQLite and dplyr"
 parent: "Organize Data & Docs"
 grand_parent: "R Language"
 nav_order: 3
+redirect_from:
+  - /R/organize/SQLiteDplyr.html
 ---
 
 # SQLite and dplyr

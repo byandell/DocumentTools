@@ -2,6 +2,8 @@
 title: "Access Data"
 parent: "Data Sciences"
 nav_order: 3
+redirect_from:
+  - /datasci/access.html
 ---
 
 # Access Data

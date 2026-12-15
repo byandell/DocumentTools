@@ -22,17 +22,17 @@ format:
 ### Repositories & Portfolios
 - **[GitHub](https://github.com/) & [Git](https://git-scm.com/)**: Originally built for code, now widely used to organize and share any digital project stored as a **repository ("repo")**.
 - **Backup & Visibility**: A free GitHub account stores multiple topic folders online, each set to **private** or **public** at your discretion.
-- **First Portfolio**: Start with the [ESIIL Data Short Course: Create your own portfolio webpage](https://cu-esiil-edu.github.io/esiil-learning-portal/shortcourse/pages/03-git-github/03-github-portfolio/01-create-portfolio-website.html) to publish a personal homepage and [Embed Objects in GitHub Pages](../github/embed.html).
+- **First Portfolio**: Start with the [ESIIL Data Short Course: Create your own portfolio webpage](https://cu-esiil-edu.github.io/esiil-learning-portal/shortcourse/pages/03-git-github/03-github-portfolio/01-create-portfolio-website.html) to publish a personal homepage and [Embed Objects in GitHub Pages](../github/embed/).
 :::
 
 ::: {.column width="48%"}
 ### Taking GitHub Further
-- [Publish GitHub Pages](../github/pages.html) to share projects as websites
-- [Access Data](../datasci/access.html) across serverless web projects
-- [Draw Mermaid Diagrams](../github/mermaid.html) directly in Markdown & Quarto
-- [Deploy with GitHub Actions](../github/actions.html) to automate builds
-- [Collaborate with GitHub Organizations](../github/org.html) across a collective
-- [Use Codespaces within GitHub](../github/codespace.html) for cloud dev environments
+- [Publish GitHub Pages](../github/pages/) to share projects as websites
+- [Access Data](../datasci/access/) across serverless web projects
+- [Draw Mermaid Diagrams](../github/mermaid/) directly in Markdown & Quarto
+- [Deploy with GitHub Actions](../github/actions/) to automate builds
+- [Collaborate with GitHub Organizations](../github/org/) across a collective
+- [Use Codespaces within GitHub](../github/codespace/) for cloud dev environments
 :::
 :::
 
@@ -70,14 +70,14 @@ format:
 
 ::: {.columns}
 ::: {.column width="50%"}
-### Embedding in GitHub Pages ([`embed.md`](../github/embed.html))
+### Embedding in GitHub Pages ([`embed.md`](../github/embed/))
 - **Images & PDFs**: Standard Markdown `![](...)` for images; `<iframe>` for PDFs and interactive HTML (avoid deprecated `<embed>`).
 - **Dynamic HTML**: `.html` widgets render on GitHub Pages (`byandell.github.io/...`) even though GitHub's repo viewer shows raw code.
 - **Shinylive (WebAssembly)**: Zero server cost (`$0`), but ~150–300 MB browser RAM per app — isolate each demo in its own `.html` page rather than stacking multiple apps on one page.
 :::
 
 ::: {.column width="50%"}
-### Mermaid Diagrams ([`mermaid.md`](../github/mermaid.html))
+### Mermaid Diagrams ([`mermaid.md`](../github/mermaid/))
 - **Jekyll / Just-the-Docs**: Enable in `_config.yml` (`mermaid: version: "10.9.1"`) to render standard ```` ```mermaid ```` blocks.
 - **Quarto & `pkgdown`**: Native `{mermaid}` chunks in Quarto (styled via `custom.scss`); `pkgdown` requires `in_header` Mermaid JS in `_pkgdown.yml` since `.nojekyll` disables Jekyll.
 - **Local Preview**: VS Code / Antigravity **Markdown Preview Mermaid Support** (`bierner.markdown-mermaid`), `bundle exec jekyll serve`, or [mermaid.live](https://mermaid.live).
@@ -88,14 +88,14 @@ format:
 
 ::: {.columns}
 ::: {.column width="52%"}
-### Automated Publishing ([`actions.md`](../github/actions.html), [`pkgdown.md`](../github/pkgdown.html))
+### Automated Publishing ([`actions.md`](../github/actions/), [`pkgdown.md`](../github/pkgdown/))
 - **GitHub Actions OIDC**: `.github/workflows/` builds artifacts and publishes via `actions/upload-pages-artifact` + `actions/deploy-pages`.
 - **`.nojekyll` Hygiene**: Add `docs/.nojekyll` or `site/.nojekyll` so GitHub Pages serves underscore directories (`_assets/`, `_kernel/`) intact.
 - **R Package Sites (`pkgdown`)**: Combine `pkgdown::build_site_github_pages()` with Quarto Shinylive demos under `docs/`.
 :::
 
 ::: {.column width="48%"}
-### Serverless Spectrum ([`serverless.md`](../github/serverless.html))
+### Serverless Spectrum ([`serverless.md`](../github/serverless/))
 - **Zero-Build**: Direct `main:/docs` or isolated `site/` via Actions (`TERRA`).
 - **Local Python**: `docs/` offline apps, `gh-pages` + in-browser SQLite-WASM (`ResIST`), or CI-gated `site/` (`atni-task-force`).
 - **Cloud CI & Edge Proxy**: Vite/TypeScript builds (`dynamic-drought-module`) or Cloudflare Worker API proxies (`policy-sentinel`).
@@ -166,7 +166,7 @@ OAuth authentication errors can prevent git pushes if you modify GitHub Actions 
 
 ::: {.columns}
 ::: {.column width="50%"}
-### Fixing IDE Push / OAuth Errors ([`org.md`](../github/org.html#organization-authorization-oauth))
+### Fixing IDE Push / OAuth Errors ([`org.md`](../github/org/#organization-authorization-oauth))
 - **Cause**: Organizations block unapproved third-party OAuth apps by default, causing HTTPS remotes in IDEs to report no push permission.
 - **Fastest Repo Fix**: Switch `origin` from HTTPS to SSH:
   ```bash

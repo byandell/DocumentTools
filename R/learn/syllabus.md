@@ -5,6 +5,8 @@ grand_parent: "R Language"
 author: "Brian S Yandell"
 date: 2017-07-01
 nav_order: 1
+redirect_from:
+  - /R/learn/syllabus.html
 ---
 
 # R Syllabus

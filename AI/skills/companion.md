@@ -3,6 +3,9 @@ title: "DocumentTools Companion Skills"
 parent: "Create and Use AI Skills"
 grand_parent: "AI (Artificial Intelligence)"
 nav_order: 1
+redirect_from:
+  - /AI/skills_companion.html
+  - /AI/skills/companion.html
 ---
 
 # DocumentTools Companion Skills

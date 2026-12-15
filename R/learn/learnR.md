@@ -5,6 +5,8 @@ grand_parent: "R Language"
 author: "Brian S. Yandell"
 date: 2017-06-29
 nav_order: 3
+redirect_from:
+  - /R/learn/learnR.html
 ---
 
 # R Language Tips & Tricks

@@ -2,6 +2,8 @@
 title: "Interactive and Dynamic Plots"
 parent: "Python Language"
 nav_order: 2
+redirect_from:
+  - /python/interactive.html
 ---
 
 # Interactive and Dynamic Plots

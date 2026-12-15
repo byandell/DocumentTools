@@ -3,6 +3,8 @@ title: "Memory Profiling with lineprof"
 parent: "Profile & Simulate"
 grand_parent: "R Language"
 nav_order: 2
+redirect_from:
+  - /R/profile/lineprof.html
 ---
 
 # Memory Profiling with lineprof

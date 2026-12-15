@@ -174,7 +174,7 @@ Launched May 2026 with four primary tools:
 
 ::: {.callout-warning}
 ### Transition Note
-IDE version 2.0 does not carry over 1.x history automatically (migrated from `.pb` files to SQLite). See [Recover Antigravity 1](../AI/gemini/recover.html) for CLI (`antigravity-history`) and manual recovery steps.
+IDE version 2.0 does not carry over 1.x history automatically (migrated from `.pb` files to SQLite). See [Recover Antigravity 1](../AI/gemini/recover/) for CLI (`antigravity-history`) and manual recovery steps.
 :::
 
 **Gemini Resources** ([Google Gemini & Antigravity](../AI/gemini/)):
@@ -210,7 +210,7 @@ AI-native environments have quickly expanded beyond standard editor integrations
 
 ::: {.callout-caution}
 Be careful when using terminal-based interactive interpreters (like
-[radian](../R/radian.html))
+[radian](../R/radian/))
 alongside background AI terminal execution.
 :::
 
@@ -347,7 +347,7 @@ alongside background AI terminal execution.
 
 ## Harness in Practice: Document Content Analysis {.compact-slide}
 
-Case study from [ATNI Climate](https://github.com/atniclimate) ([details](../AI/harness.html#harness-for-document-content-analysis)): a local-first execution and assurance framework around an OCR core.
+Case study from [ATNI Climate](https://github.com/atniclimate) ([details](../AI/harness/#harness-for-document-content-analysis)): a local-first execution and assurance framework around an OCR core.
 
 ::: {.columns}
 ::: {.column width="50%"}
@@ -418,12 +418,12 @@ Check out ESIIL's Three Rivers working group [AI Prompt Engineering docs](https:
 
 ::: {.callout-important}
 ### Context Inflation
-Avoid oversized onboarding files. Keep repository rules focused to preserve conversation token budget ([Context Engineering](../AI/context.html)).
+Avoid oversized onboarding files. Keep repository rules focused to preserve conversation token budget ([Context Engineering](../AI/context/)).
 :::
 
 ## In-Context Learning (ICL) {.compact-slide}
 
-**In-context learning** lets an LLM adapt to a new task dynamically from examples placed directly in the prompt—with **no retraining or weight updates** ([details](../AI/context.html#in-context-learning-icl)).
+**In-context learning** lets an LLM adapt to a new task dynamically from examples placed directly in the prompt—with **no retraining or weight updates** ([details](../AI/context/#in-context-learning-icl)).
 
 ::: {.columns}
 ::: {.column width="50%"}
@@ -454,10 +454,10 @@ AI coding assistants (Claude Code, Antigravity, Cursor) leverage two core standa
 
 ## `AGENTS.md` (Repository Context) {.compact-slide}
 
-Acts as the onboarding handbook for an AI agent entering a repository ([guide](../AI/agents.html)):
+Acts as the onboarding handbook for an AI agent entering a repository ([guide](../AI/agents/)):
 
 - **Cascading Hierarchy**: User-level (`~/.agents/AGENTS.md`) → Project root (`./AGENTS.md`) → Subdirectory rules.
-- **CRAFT Framework**: Structure token-efficient rules (20–35 lines) by **C**ontext, **R**ole, **A**ction & Verification, **F**ormat, and **T**one ([CRAFT Templates](../prompts/agents_craft_templates.html)).
+- **CRAFT Framework**: Structure token-efficient rules (20–35 lines) by **C**ontext, **R**ole, **A**ction & Verification, **F**ormat, and **T**one ([CRAFT Templates](../prompts/agents_craft_templates/)).
 - **Document Roles**: `README.md` (users) vs. `DEVELOPER.md` (human devs) vs. `AGENTS.md` (AI constraints).
 
 ### Real-world Examples:
@@ -484,7 +484,7 @@ description: Render and validate Quarto RevealJS slide decks in quarto/.
 
 ## Controlling Editor AI Behavior {.compact-slide}
 
-Stay in charge and prevent hallucinated URLs or unvetted edits across all projects ([details](../AI/editor.html)):
+Stay in charge and prevent hallucinated URLs or unvetted edits across all projects ([details](../AI/editor/)):
 
 1. **Disable Passive Autocomplete**: Set `"editor.inlineSuggest.enabled": false` and `"antigravity.tab.supercomplete": false` in global `settings.json`.
    - Switch to **on-demand editing**: highlight a block and press `⌘+I` (*Inline Edit*).

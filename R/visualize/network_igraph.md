@@ -3,6 +3,8 @@ title: "igraph Network Visualization: Datasets 1 & 2"
 parent: "Visualize Data with R"
 grand_parent: "R Language"
 nav_order: 4
+redirect_from:
+  - /R/visualize/network_igraph.html
 ---
 
 # igraph Network Visualization: Datasets 1 & 2

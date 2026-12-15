@@ -3,6 +3,8 @@ title: "Reading and Writing Files"
 parent: "Curate R Data"
 grand_parent: "R Language"
 nav_order: 8
+redirect_from:
+  - /R/curate/file.html
 ---
 
 # Reading and Writing Files

@@ -3,6 +3,8 @@ title: "What is an AI Harness?"
 parent: "AI Environments"
 grand_parent: "AI (Artificial Intelligence)"
 nav_order: 1
+redirect_from:
+  - /AI/harness.html
 ---
 
 # What is an AI Harness?

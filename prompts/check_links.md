@@ -3,6 +3,8 @@ title: "Check External Links"
 parent: "Prompt Examples"
 grand_parent: "AI (Artificial Intelligence)"
 nav_order: 10
+redirect_from:
+  - /prompts/check_links.html
 ---
 
 # Check External Links
@@ -214,6 +216,32 @@ With the GitHub CLI installed (`brew install gh && gh auth login`), export match
 gh search code "byandell.github.io/DocumentTools" --owner byandell --json repository,path
 gh search code "byandell.github.io/Documentation" --owner byandell --json repository,path
 ```
+
+### 4. Validate Inbound Deep Links Automatically (`scripts/check_inbound_links.py`)
+
+Finding inbound URLs is only half the job—you also want to confirm that every deep link from sibling repositories (such as `pfGuides` or `byandell.github.io`) still resolves to a valid route and `#anchor` in `DocumentTools`.
+
+Run [scripts/check_inbound_links.py](../scripts/check_inbound_links.py) (Python 3 stdlib only, no extra packages required) from the `DocumentTools` root:
+
+```bash
+python3 scripts/check_inbound_links.py --scan-dir ~/Documents/GitHub
+```
+
+Useful flags:
+- `--show-ok`: Include working (`OK`) links in the Markdown output table.
+- `--report inbound_report.md`: Write the summary table to a file.
+- `--scan-dir ../pfGuides`: Scan a single sibling repository instead of all clones.
+
+Each discovered link is classified against local `DocumentTools` routes (`permalink: pretty`, explicit `permalink:`, `redirect_from:`, static `quarto/*.html`, and Markdown heading `#anchors`):
+- **`OK`**: Resolves directly to a canonical route and valid `#anchor`.
+- **`REDIRECT`**: Resolves via `jekyll-redirect-from` (works live in browsers; consider updating the source repo to the canonical extensionless URL).
+- **`BROKEN_ANCHOR`**: Target page exists, but the `#anchor` heading no longer matches.
+- **`BROKEN_PATH`**: Target route does not exist in `DocumentTools`.
+
+**Cross-Repo Deep-Linking Guidelines:**
+- Prefer **extensionless permalinks** (e.g., `https://byandell.github.io/DocumentTools/github/serverless/`) over `.html` paths so links survive if a flat file later becomes a subfolder. (GitHub Pages automatically `301`-redirects missing trailing `/` to `/`, though including `/` avoids the extra hop.)
+- Link to page roots rather than deep `#anchors` unless the heading is stable.
+- Whenever moving or renaming a linked page in `DocumentTools`, add a `redirect_from:` entry in frontmatter and re-run `scripts/check_inbound_links.py`.
 
 ---
 

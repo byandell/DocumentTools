@@ -3,6 +3,8 @@ title: "Quarto & Presentation Prompts"
 parent: "Prompt Examples"
 grand_parent: "AI (Artificial Intelligence)"
 nav_order: 2
+redirect_from:
+  - /prompts/quarto.html
 ---
 
 # Quarto & Presentation Automation Prompts
@@ -26,11 +28,11 @@ This document can be a `meta-prompt` to turn a published paper into a
 slide deck ready for a discussion group on that paper:
 
 > Using
-[Document Tools: Presentation Automation Prompts](https://byandell.github.io/DocumentTools/prompts/quarto.html)
+[Document Tools: Presentation Automation Prompts](https://byandell.github.io/DocumentTools/prompts/quarto/)
 develop a comprehensive quarto slide deck for `[document_url]` based on the main sections of that document.
 Embed key figures using their external URLs from the document's web site with `iframe`
 (see
-[Document Tools: Embed Objects in GitHub Pages](https://byandell.github.io/DocumentTools/github/embed.html)).
+[Document Tools: Embed Objects in GitHub Pages](https://byandell.github.io/DocumentTools/github/embed/)).
 Do not download any local images or assets.
 
 ### Prompts and Refinements

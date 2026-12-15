@@ -2,6 +2,8 @@
 title: "Design a GitHub Repository"
 parent: "Share Projects with GitHub"
 nav_order: 6
+redirect_from:
+  - /github/design.html
 ---
 
 # Design a GitHub Repository
@@ -333,7 +335,7 @@ Regardless of which archetype you choose, adding lightweight agent metadata make
 
 To document any repository's layout and boundaries consistently against this guide (as done across the 9 tool hubs in [pfGuides](https://byandell.github.io/pfGuides/)):
 
-> Using [Design a GitHub Repository](https://byandell.github.io/DocumentTools/github/design.html) as a guide, inspect `../<tool>` and document its repository archetype, annotated folder layout, boundary/build-output design, and AI/`.agents` cross-repo fit in `<tool>/design.md` without duplicating `deploy.md`, `access.md`, or `sovereign.md`.
+> Using [Design a GitHub Repository](https://byandell.github.io/DocumentTools/github/design/) as a guide, inspect `../<tool>` and document its repository archetype, annotated folder layout, boundary/build-output design, and AI/`.agents` cross-repo fit in `<tool>/design.md` without duplicating `deploy.md`, `access.md`, or `sovereign.md`.
 
 ---
 

@@ -3,6 +3,8 @@ title: "R Markdown for Reproducible Reports"
 parent: "Organize Data & Docs"
 grand_parent: "R Language"
 nav_order: 1
+redirect_from:
+  - /R/organize/RmarkdownExample.html
 ---
 
 # R Markdown for Reproducible Reports

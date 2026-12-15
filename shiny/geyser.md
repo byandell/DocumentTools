@@ -2,6 +2,8 @@
 title: "geyser"
 parent: "Shiny Apps"
 nav_order: 1
+redirect_from:
+  - /shiny/geyser.html
 ---
 
 # geyser: modular concepts and construction

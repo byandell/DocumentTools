@@ -3,6 +3,8 @@ title: "R Packages"
 parent: "Organize Data & Docs"
 grand_parent: "R Language"
 nav_order: 4
+redirect_from:
+  - /R/organize/package.html
 ---
 
 # R Packages

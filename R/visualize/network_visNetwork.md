@@ -3,6 +3,8 @@ title: "visNetwork Interactive Visualization"
 parent: "Visualize Data with R"
 grand_parent: "R Language"
 nav_order: 5
+redirect_from:
+  - /R/visualize/network_visNetwork.html
 ---
 
 # visNetwork Interactive Visualization

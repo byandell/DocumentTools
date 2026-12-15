@@ -2,6 +2,8 @@
 title: "R in VS Code with Radian"
 parent: "R Language"
 nav_order: 8
+redirect_from:
+  - /R/radian.html
 ---
 
 # R in VS Code with Radian

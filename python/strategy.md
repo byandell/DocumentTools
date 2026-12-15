@@ -2,6 +2,8 @@
 title: "Python Coding Strategy"
 parent: "Python Language"
 nav_order: 1
+redirect_from:
+  - /python/strategy.html
 ---
 
 # Python Coding Strategy

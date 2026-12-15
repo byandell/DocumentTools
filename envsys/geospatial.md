@@ -2,6 +2,8 @@
 title: "Geospatial Resources"
 parent: "Environmental Systems"
 nav_order: 1
+redirect_from:
+  - /envsys/geospatial.html
 ---
 
 # Geospatial Resources

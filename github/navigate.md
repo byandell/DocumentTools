@@ -3,6 +3,8 @@ title: "Monitor Site Navigation & Links"
 parent: "Publish GitHub Pages"
 grand_parent: "Share Projects with GitHub"
 nav_order: 7
+redirect_from:
+  - /github/navigate.html
 ---
 
 # Monitor Site Navigation & Links
@@ -32,9 +34,10 @@ Run through these checks whenever adding, renaming, or reorganizing a page:
    - Use exactly one `# H1` title matching the page's purpose, followed by strict `##` and `###` subheadings.
 5. **Sync `README.md` indexes**:
    - Keep the top-level `README.md` list aligned with `nav_order` (1..N), and update the parent folder's `README.md` whenever a child page is added or renamed.
-6. **Proactive cross-linking**:
+6. **Proactive cross-linking & stable URLs**:
    - Check related cross-cutting pages in sibling folders and add reciprocal links rather than relying solely on the sidebar tree.
    - When consolidating overlapping topics into a flat page or 3-level subfolder, follow [Consolidating Overlapping Topics](../prompts/refactor.md#6-consolidating-overlapping-topics-flat-page-vs-subfolder).
+   - Because `_config.yml` uses `permalink: pretty` and `jekyll-redirect-from`, always add `redirect_from:` in frontmatter when moving or renaming a published page, and validate cross-repo deep links with [Validate Inbound Deep Links](../prompts/check_links.md#4-validate-inbound-deep-links-automatically-scriptscheck_inbound_linkspy).
 
 ---
 

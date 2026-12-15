@@ -3,6 +3,8 @@ title: "Profiling, Benchmarking, and Simulation in R"
 parent: "Profile & Simulate"
 grand_parent: "R Language"
 nav_order: 1
+redirect_from:
+  - /R/profile/profile.html
 ---
 
 # Profiling, Benchmarking, and Simulation in R

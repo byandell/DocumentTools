@@ -4,6 +4,8 @@ parent: "AI (Artificial Intelligence)"
 nav_order: 6
 has_children: true
 permalink: /AI/skills/
+redirect_from:
+  - /AI/skills.html
 ---
 
 # Create and Use AI Skills

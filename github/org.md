@@ -2,6 +2,8 @@
 title: "Collaborate with GitHub Organizations"
 parent: "Share Projects with GitHub"
 nav_order: 1
+redirect_from:
+  - /github/org.html
 ---
 
 # Collaborate with GitHub Organizations

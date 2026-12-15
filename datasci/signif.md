@@ -2,6 +2,8 @@
 title: "Significance and Importance"
 parent: "Data Sciences"
 nav_order: 1
+redirect_from:
+  - /datasci/signif.html
 ---
 
 # Significance and Importance

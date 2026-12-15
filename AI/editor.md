@@ -2,6 +2,8 @@
 title: "Modify Editor AI Behavior"
 parent: "AI (Artificial Intelligence)"
 nav_order: 8
+redirect_from:
+  - /AI/editor.html
 ---
 
 # Modify Editor AI Behavior

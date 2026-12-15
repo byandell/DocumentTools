@@ -2,6 +2,8 @@
 title: "Data Sovereignty in Practice"
 parent: "Data Sciences"
 nav_order: 4
+redirect_from:
+  - /datasci/sovereign.html
 ---
 
 # Data Sovereignty in Practice

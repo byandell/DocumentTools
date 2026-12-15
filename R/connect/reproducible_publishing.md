@@ -3,6 +3,8 @@ title: "Reproducible Research, LaTeX & Scientific Writing"
 parent: "Connect Data Tools Beyond `R`"
 grand_parent: "R Language"
 nav_order: 2
+redirect_from:
+  - /R/connect/reproducible_publishing.html
 ---
 
 # Reproducible Research, LaTeX & Scientific Writing

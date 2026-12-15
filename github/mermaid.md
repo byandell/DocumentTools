@@ -3,6 +3,8 @@ title: "Draw Mermaid Diagrams"
 parent: "Publish GitHub Pages"
 grand_parent: "Share Projects with GitHub"
 nav_order: 6
+redirect_from:
+  - /github/mermaid.html
 ---
 
 # Draw Mermaid Diagrams
@@ -126,28 +128,28 @@ All 22 Mermaid diagrams currently in this repository, organized by main folder:
 
 | Section | Document | Diagram / Section |
 | :--- | :--- | :--- |
-| **Root** | [`DEVELOPER.md`](../DEVELOPER.md) | [Architecture & Rendering Pipeline](../DEVELOPER.html#architecture--rendering-pipeline) |
-| **`datasci/`** | [`datasci/access.md`](../datasci/access.md) | [Five-Pattern Data Access Spectrum](../datasci/access.html#access-data) |
-| **`datasci/`** | [`datasci/sovereign.md`](../datasci/sovereign.md) | [The Tiered Sovereign Data Framework (TSDF)](../datasci/sovereign.html#the-tiered-sovereign-data-framework-tsdf) |
-| **`github/`** | [`github/actions.md`](actions.md) | [Workflow Architecture](actions.html#workflow-architecture) |
-| **`github/`** | [`github/pkgdown.md`](pkgdown.md) | [Usage in R Markdown Vignettes (`vignettes/*.Rmd`)](pkgdown.html#usage-in-r-markdown-vignettes-vignettesrmd) |
-| **`github/`** | [`github/serverless.md`](serverless.md) | [Simplified Serverless Architecture Overview](serverless.html#deploy-a-serverless-interactive-website) |
-| **`github/`** | [`github/serverless.md`](serverless.md) | [1. High-Level Architecture: How It Works Without a Backend](serverless.html#1-high-level-architecture-how-it-works-without-a-backend) |
-| **`github/`** | [`github/serverless.md`](serverless.md) | [4. How the GitHub Actions Pipeline Deploys to GitHub Pages](serverless.html#4-how-the-github-actions-pipeline-deploys-to-github-pages) |
-| **`github/`** | [`github/serverless.md`](serverless.md) | [7. Architectural Variations Across Projects](serverless.html#7-architectural-variations-across-projects) |
-| **`prompts/`** | [`prompts/debouncer.md`](../prompts/debouncer.md) | [The Problem: Anatomy of the Plotly Legend Race Condition](../prompts/debouncer.html#the-problem-anatomy-of-the-plotly-legend-race-condition) |
-| **`prompts/`** | [`prompts/debouncer.md`](../prompts/debouncer.md) | [What Actually Happened (Plotly Event Stream)](../prompts/debouncer.html#what-actually-happened-plotly-event-stream) |
-| **`prompts/`** | [`prompts/debouncer.md`](../prompts/debouncer.md) | [The Complete Solution Architecture](../prompts/debouncer.html#the-complete-solution-architecture) |
-| **`prompts/`** | [`prompts/justthedocs.md`](../prompts/justthedocs.md) | [4. Enabling Mermaid Diagrams](../prompts/justthedocs.html#4-enabling-mermaid-diagrams) |
-| **`github/move/`** | [`github/move/links_redirects.md`](move/links_redirects.md) | [Core Architecture: The Single Source of Truth](move/links_redirects.html#core-architecture-the-single-source-of-truth) |
-| **`github/move/`** | [`github/move/links_redirects.md`](move/links_redirects.md) | [Preserving Legacy URLs: The Redirect Stub Repository Pattern](move/links_redirects.html#preserving-legacy-urls-the-redirect-stub-repository-pattern) |
-| **`prompts/`** | [`prompts/refactor.md`](../prompts/refactor.md) | [3. Phased Implementation Architecture](../prompts/refactor.html#3-phased-implementation-architecture) |
-| **`quarto/`** | [`quarto/serverless.qmd`](../quarto/serverless.qmd) | [High-Level System Architecture](../quarto/serverless.html#/high-level-system-architecture) |
-| **`quarto/`** | [`quarto/serverless.qmd`](../quarto/serverless.qmd) | [GitHub Actions Deployment Pipeline](../quarto/serverless.html#/github-actions-deployment-pipeline) |
-| **`quarto/`** | [`quarto/serverless.qmd`](../quarto/serverless.qmd) | [Choosing a Serverless Deployment Pattern](../quarto/serverless.html#/choosing-a-serverless-deployment-pattern) |
-| **`shiny/`** | [`shiny/foundrShiny.md`](../shiny/foundrShiny.md) | [High-Level Architecture & Reactivity Flow](../shiny/foundrShiny.html#high-level-architecture--reactivity-flow) |
-| **`shiny/`** | [`shiny/geyser.md`](../shiny/geyser.md) | [Progressive Modularization Flow](../shiny/geyser.html#progressive-modularization-flow) |
-| **`shiny/`** | [`shiny/qtl2shiny.md`](../shiny/qtl2shiny.md) | [Module Communication & Data Flow](../shiny/qtl2shiny.html#module-communication--data-flow) |
+| **Root** | [`DEVELOPER.md`](../DEVELOPER.md) | [Architecture & Rendering Pipeline](../DEVELOPER.md#architecture--rendering-pipeline) |
+| **`datasci/`** | [`datasci/access.md`](../datasci/access.md) | [Five-Pattern Data Access Spectrum](../datasci/access.md#access-data) |
+| **`datasci/`** | [`datasci/sovereign.md`](../datasci/sovereign.md) | [The Tiered Sovereign Data Framework (TSDF)](../datasci/sovereign.md#the-tiered-sovereign-data-framework-tsdf) |
+| **`github/`** | [`github/actions.md`](actions.md) | [Workflow Architecture](actions.md#workflow-architecture) |
+| **`github/`** | [`github/pkgdown.md`](pkgdown.md) | [Usage in R Markdown Vignettes (`vignettes/*.Rmd`)](pkgdown.md#usage-in-r-markdown-vignettes-vignettesrmd) |
+| **`github/`** | [`github/serverless.md`](serverless.md) | [Simplified Serverless Architecture Overview](serverless.md#deploy-a-serverless-interactive-website) |
+| **`github/`** | [`github/serverless.md`](serverless.md) | [1. High-Level Architecture: How It Works Without a Backend](serverless.md#1-high-level-architecture-how-it-works-without-a-backend) |
+| **`github/`** | [`github/serverless.md`](serverless.md) | [4. How the GitHub Actions Pipeline Deploys to GitHub Pages](serverless.md#4-how-the-github-actions-pipeline-deploys-to-github-pages) |
+| **`github/`** | [`github/serverless.md`](serverless.md) | [7. Architectural Variations Across Projects](serverless.md#7-architectural-variations-across-projects) |
+| **`prompts/`** | [`prompts/debouncer.md`](../prompts/debouncer.md) | [The Problem: Anatomy of the Plotly Legend Race Condition](../prompts/debouncer.md#the-problem-anatomy-of-the-plotly-legend-race-condition) |
+| **`prompts/`** | [`prompts/debouncer.md`](../prompts/debouncer.md) | [What Actually Happened (Plotly Event Stream)](../prompts/debouncer.md#what-actually-happened-plotly-event-stream) |
+| **`prompts/`** | [`prompts/debouncer.md`](../prompts/debouncer.md) | [The Complete Solution Architecture](../prompts/debouncer.md#the-complete-solution-architecture) |
+| **`prompts/`** | [`prompts/justthedocs.md`](../prompts/justthedocs.md) | [4. Enabling Mermaid Diagrams](../prompts/justthedocs.md#4-enabling-mermaid-diagrams) |
+| **`github/move/`** | [`github/move/links_redirects.md`](move/links_redirects.md) | [Core Architecture: The Single Source of Truth](move/links_redirects.md#core-architecture-the-single-source-of-truth) |
+| **`github/move/`** | [`github/move/links_redirects.md`](move/links_redirects.md) | [Preserving Legacy URLs: The Redirect Stub Repository Pattern](move/links_redirects.md#preserving-legacy-urls-the-redirect-stub-repository-pattern) |
+| **`prompts/`** | [`prompts/refactor.md`](../prompts/refactor.md) | [3. Phased Implementation Architecture](../prompts/refactor.md#3-phased-implementation-architecture) |
+| **`quarto/`** | [`quarto/serverless.qmd`](../quarto/serverless.qmd) | [High-Level System Architecture](https://byandell.github.io/DocumentTools/quarto/serverless.html#/high-level-system-architecture) |
+| **`quarto/`** | [`quarto/serverless.qmd`](../quarto/serverless.qmd) | [GitHub Actions Deployment Pipeline](https://byandell.github.io/DocumentTools/quarto/serverless.html#/github-actions-deployment-pipeline) |
+| **`quarto/`** | [`quarto/serverless.qmd`](../quarto/serverless.qmd) | [Choosing a Serverless Deployment Pattern](https://byandell.github.io/DocumentTools/quarto/serverless.html#/choosing-a-serverless-deployment-pattern) |
+| **`shiny/`** | [`shiny/foundrShiny.md`](../shiny/foundrShiny.md) | [High-Level Architecture & Reactivity Flow](../shiny/foundrShiny.md#high-level-architecture--reactivity-flow) |
+| **`shiny/`** | [`shiny/geyser.md`](../shiny/geyser.md) | [Progressive Modularization Flow](../shiny/geyser.md#progressive-modularization-flow) |
+| **`shiny/`** | [`shiny/qtl2shiny.md`](../shiny/qtl2shiny.md) | [Module Communication & Data Flow](../shiny/qtl2shiny.md#module-communication--data-flow) |
 
 ---
 

@@ -3,6 +3,8 @@ title: "Species Analysis with dplyr and purrr"
 parent: "Curate R Data"
 grand_parent: "R Language"
 nav_order: 6
+redirect_from:
+  - /R/curate/species.html
 ---
 
 # Species Analysis with dplyr and purrr

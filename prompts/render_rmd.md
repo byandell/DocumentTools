@@ -3,6 +3,8 @@ title: "Render R Markdown to GitHub Pages"
 parent: "Prompt Examples"
 grand_parent: "AI (Artificial Intelligence)"
 nav_order: 12
+redirect_from:
+  - /prompts/render_rmd.html
 ---
 
 # Render R Markdown to GitHub Pages

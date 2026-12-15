@@ -2,6 +2,8 @@
 title: "Preview HTML"
 parent: "Quarto Documents"
 nav_order: 1
+redirect_from:
+  - /quarto/preview.html
 ---
 
 # Preview HTML
