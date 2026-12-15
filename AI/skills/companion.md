@@ -1,13 +1,13 @@
 ---
 title: "DocumentTools Companion Skills"
-parent: "Context Engineering"
+parent: "Create and Use AI Skills"
 grand_parent: "AI (Artificial Intelligence)"
-nav_order: 3
+nav_order: 1
 ---
 
 # DocumentTools Companion Skills
 
-This page documents the executable companion skills stored in [`.agents/skills/`](https://github.com/byandell/DocumentTools/tree/main/.agents/skills) and how to attach them across your other repositories. See [Create and Use AI Skills](skills.md) for general Agent Skills concepts, authoring guidelines, and [how local skills relate to GitHub](skills.md#relation-of-skills-on-your-computer-and-github).
+This page documents the executable companion skills stored in [`.agents/skills/`](https://github.com/byandell/DocumentTools/tree/main/.agents/skills) and how to attach them across your other repositories. See [Create and Use AI Skills](README.md) for general Agent Skills concepts, authoring guidelines, and [how local skills relate to GitHub](README.md#relation-of-skills-on-your-computer-and-github).
 
 - [Using `DocumentTools` as an Executable Toolkit](#using-documenttools-as-an-executable-toolkit)
 - [Inventory of Embedded Workflows](#inventory-of-embedded-workflows)
@@ -24,7 +24,7 @@ This page documents the executable companion skills stored in [`.agents/skills/`
 
 > "It seems that this repo has a bunch of skills embedded in it. If this is correct, develop a plan to create a collection of skills as a companion to the repo contents. Suggest whether those skills should be part of this repo or belong in another repo. Suggest how those skills can be attached (or however employed) with Antigravity IDE."
 
-A documentation repository like `DocumentTools` does not have to be a passive reference site that you copy-paste prompts from. By pairing the narrative guides in [`prompts/`](../prompts/) with concise `SKILL.md` runbooks in [`.agents/skills/`](https://github.com/byandell/DocumentTools/tree/main/.agents/skills), `DocumentTools` becomes an **executable toolkit** across all of your repositories:
+A documentation repository like `DocumentTools` does not have to be a passive reference site that you copy-paste prompts from. By pairing the narrative guides in [`prompts/`](../../prompts/) with concise `SKILL.md` runbooks in [`.agents/skills/`](https://github.com/byandell/DocumentTools/tree/main/.agents/skills), `DocumentTools` becomes an **executable toolkit** across all of your repositories:
 
 1. **Single source of truth**: Keep the human-readable rationale, examples, and background in `prompts/*.md`, and keep the crisp step-by-step execution checklist in `.agents/skills/<skill-name>/SKILL.md`.
 2. **Zero duplication across repos**: Instead of copying prompt files into every R package, Python project, or Quarto site you maintain, point Antigravity IDE at your local `DocumentTools/.agents/skills` folder once.
@@ -40,21 +40,21 @@ These 6 skills are implemented in `.agents/skills/<skill-name>/SKILL.md`:
 
 | Skill Name | Skill File | Source Guide in `DocumentTools` | What It Automates |
 | :--- | :--- | :--- | :--- |
-| **`check-links`** | [`SKILL.md`](https://github.com/byandell/DocumentTools/blob/main/.agents/skills/check-links/SKILL.md) | [prompts/check_links.md](../prompts/check_links.md) | Audits internal relative links, external HTTP URLs, and back-traces inbound links before moving/removing files |
-| **`quarto-slides`** | [`SKILL.md`](https://github.com/byandell/DocumentTools/blob/main/.agents/skills/quarto-slides/SKILL.md) | [prompts/quarto.md](../prompts/quarto.md) | Creates/updates RevealJS decks (`custom.scss`, `embed-resources: true`, `history: false`, Slide 2 TOC anchors, `quarto render`) and R-to-`.pptx` decks |
-| **`agents-craft`** | [`SKILL.md`](https://github.com/byandell/DocumentTools/blob/main/.agents/skills/agents-craft/SKILL.md) | [prompts/agents_craft_templates.md](../prompts/agents_craft_templates.md), [AI/agents.md](agents.md) | Scaffolds token-efficient (20–35 line) CRAFT-structured `AGENTS.md` files by repo archetype (R/Shiny, Python, Polyglot, Docs, Academic) |
-| **`refactor-docs`** | [`SKILL.md`](https://github.com/byandell/DocumentTools/blob/main/.agents/skills/refactor-docs/SKILL.md) | [prompts/refactor.md](../prompts/refactor.md), [prompts/justthedocs.md](../prompts/justthedocs.md) | Refactors Markdown / Just-the-Docs folders: concise `README.md` indexes, single H1 + TOC hygiene, Jekyll frontmatter, and stub consolidation |
-| **`r-workflow-package`** | [`SKILL.md`](https://github.com/byandell/DocumentTools/blob/main/.agents/skills/r-workflow-package/SKILL.md) | [prompts/workflow.md](../prompts/workflow.md) | Refactors monolithic R scripts into `R/` package functions (`roxygen2`), a clean `workflow.qmd`, and reproducible outputs |
-| **`version-r-history`** | [`SKILL.md`](https://github.com/byandell/DocumentTools/blob/main/.agents/skills/version-r-history/SKILL.md) | [prompts/github.md](../prompts/github.md) | Reconstructs clean Git commit history from legacy `*_v1.R`, `*_v2.R` files without overwriting the versioned originals |
+| **`check-links`** | [`SKILL.md`](https://github.com/byandell/DocumentTools/blob/main/.agents/skills/check-links/SKILL.md) | [prompts/check_links.md](../../prompts/check_links.md) | Audits internal relative links, external HTTP URLs, and back-traces inbound links before moving/removing files |
+| **`quarto-slides`** | [`SKILL.md`](https://github.com/byandell/DocumentTools/blob/main/.agents/skills/quarto-slides/SKILL.md) | [prompts/quarto.md](../../prompts/quarto.md) | Creates/updates RevealJS decks (`custom.scss`, `embed-resources: true`, `history: false`, Slide 2 TOC anchors, `quarto render`) and R-to-`.pptx` decks |
+| **`agents-craft`** | [`SKILL.md`](https://github.com/byandell/DocumentTools/blob/main/.agents/skills/agents-craft/SKILL.md) | [prompts/agents_craft_templates.md](../../prompts/agents_craft_templates.md), [AI/agents.md](../agents.md) | Scaffolds token-efficient (20–35 line) CRAFT-structured `AGENTS.md` files by repo archetype (R/Shiny, Python, Polyglot, Docs, Academic) |
+| **`refactor-docs`** | [`SKILL.md`](https://github.com/byandell/DocumentTools/blob/main/.agents/skills/refactor-docs/SKILL.md) | [prompts/refactor.md](../../prompts/refactor.md), [prompts/justthedocs.md](../../prompts/justthedocs.md) | Refactors Markdown / Just-the-Docs folders: concise `README.md` indexes, single H1 + TOC hygiene, Jekyll frontmatter, and stub consolidation |
+| **`r-workflow-package`** | [`SKILL.md`](https://github.com/byandell/DocumentTools/blob/main/.agents/skills/r-workflow-package/SKILL.md) | [prompts/workflow.md](../../prompts/workflow.md) | Refactors monolithic R scripts into `R/` package functions (`roxygen2`), a clean `workflow.qmd`, and reproducible outputs |
+| **`version-r-history`** | [`SKILL.md`](https://github.com/byandell/DocumentTools/blob/main/.agents/skills/version-r-history/SKILL.md) | [prompts/github.md](../../prompts/github.md) | Reconstructs clean Git commit history from legacy `*_v1.R`, `*_v2.R` files without overwriting the versioned originals |
 
 ### Tier 2: Specialized Skills
 
 Candidates to add later as needed:
 
-- **`devel-guide`** ([prompts/devel_guide.md](../prompts/devel_guide.md)) — Scaffolds a `DEVELOPER.md` architecture blueprint.
-- **`move-github-repo`** ([github/move/README.md](../github/move/README.md)) — Pre-transfer audit checklist before moving or renaming a GitHub repo.
-- **`shiny-gallery`** ([prompts/gallery.md](../prompts/gallery.md), [prompts/debouncer.md](../prompts/debouncer.md)) — Builds a Shinylive/Quarto Shiny gallery and iframe/Plotly debouncer patterns.
-- **`render-rmd-pages`** ([prompts/render_rmd.md](../prompts/render_rmd.md)) — Renders R Markdown reports for GitHub Pages (`docs/.nojekyll`).
+- **`devel-guide`** ([prompts/devel_guide.md](../../prompts/devel_guide.md)) — Scaffolds a `DEVELOPER.md` architecture blueprint.
+- **`move-github-repo`** ([github/move/README.md](../../github/move/README.md)) — Pre-transfer audit checklist before moving or renaming a GitHub repo.
+- **`shiny-gallery`** ([prompts/gallery.md](../../prompts/gallery.md), [prompts/debouncer.md](../../prompts/debouncer.md)) — Builds a Shinylive/Quarto Shiny gallery and iframe/Plotly debouncer patterns.
+- **`render-rmd-pages`** ([prompts/render_rmd.md](../../prompts/render_rmd.md)) — Renders R Markdown reports for GitHub Pages (`docs/.nojekyll`).
 
 ---
 
@@ -78,7 +78,7 @@ Candidates to add later as needed:
 
 ## How to Attach and Employ These Skills in Antigravity IDE
 
-Antigravity discovers skills automatically via **progressive disclosure** (only `name` and `description` are loaded upfront; the full `SKILL.md` loads only when triggered). Because `skills.json` reads local filesystem paths (see [Relation of Skills on Your Computer and GitHub](skills.md#relation-of-skills-on-your-computer-and-github)), point it at your local clone of `DocumentTools` using one of four patterns:
+Antigravity discovers skills automatically via **progressive disclosure** (only `name` and `description` are loaded upfront; the full `SKILL.md` loads only when triggered). Because `skills.json` reads local filesystem paths (see [Relation of Skills on Your Computer and GitHub](README.md#relation-of-skills-on-your-computer-and-github)), point it at your local clone of `DocumentTools` using one of four patterns:
 
 ### A. Automatic Inside `DocumentTools`
 
@@ -101,7 +101,7 @@ Add the following entry to `~/.agents/skills.json` *(if the file already exists,
 **Note:** Use full path with your personal `<user-name>` to skills folder instead of `~/`.
 The home `~/` requires extra steps to get expanded and will interfere in the discovery of skills.
 
-Because Antigravity IDE's global discovery root is `~/.gemini/config/` (just like your `AGENTS.md` symlink in [Agents and Workspace Rules](agents.md#user-level-rules-agentsagentsmd)), symlink `~/.agents/skills.json` into `~/.gemini/config/` so Antigravity loads it across all repositories:
+Because Antigravity IDE's global discovery root is `~/.gemini/config/` (just like your `AGENTS.md` symlink in [Agents and Workspace Rules](../agents.md#user-level-rules-agentsagentsmd)), symlink `~/.agents/skills.json` into `~/.gemini/config/` so Antigravity loads it across all repositories:
 
 ```bash
 mkdir -p ~/.gemini/config

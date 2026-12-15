@@ -108,7 +108,7 @@ For reusable libraries published to npm, replace `public/` and `vite.config.ts` 
 
 A documentation repository organizes narrative guides, slides, and reference material—and can double as an **executable toolkit** when paired with `.agents/skills/`.
 
-[`byandell/DocumentTools`](https://github.com/byandell/DocumentTools) is a live example of this pattern, combining Markdown pages published via Just-the-Docs Jekyll ([Publish GitHub Pages](pages.md)), RevealJS presentations built with Quarto (`quarto/`), and reusable companion skills ([DocumentTools Companion Skills](../AI/skills_companion.md)):
+[`byandell/DocumentTools`](https://github.com/byandell/DocumentTools) is a live example of this pattern, combining Markdown pages published via Just-the-Docs Jekyll ([Publish GitHub Pages](pages.md)), RevealJS presentations built with Quarto (`quarto/`), and reusable companion skills ([DocumentTools Companion Skills](../AI/skills/companion.md)):
 
 ```text
 DocumentTools/
@@ -225,7 +225,7 @@ Before adopting dedicated enterprise tooling, you can create a lightweight synth
 
 - **Zero migration cost**: Each repo keeps its own Git history, permissions, and [GitHub Organization](org.md) ownership.
 - **Mixed public/private custody**: Private, strictly offline repos (such as `ocr-engine-next`) stay local with zero web exposure while a documentation hub documents their architectural patterns alongside public sibling repos and distills general practices into a public toolkit repo.
-- **Shared agent instructions**: Global rules (`~/.agents/AGENTS.md`) and shared skills (see [AI Agents](../AI/agents.md), [AI Skills](../AI/skills.md), and [DocumentTools Companion Skills](../AI/skills_companion.md)) give AI agents consistent conventions across every local repo.
+- **Shared agent instructions**: Global rules (`~/.agents/AGENTS.md`) and shared skills (see [AI Agents](../AI/agents.md), [AI Skills](../AI/skills/README.md), and [DocumentTools Companion Skills](../AI/skills/companion.md)) give AI agents consistent conventions across every local repo.
 - **Human-in-the-loop coordination**: Prompts reference sibling repo paths or shared conventions to keep docs, packages, and downstream apps aligned.
 
 In practice, this forms a bidirectional loop—implemented live across [pfGuides](https://byandell.github.io/pfGuides/) and `DocumentTools`:
@@ -326,7 +326,7 @@ Regardless of which archetype you choose, adding lightweight agent metadata make
 
 - **`AGENTS.md` at the repo root**: State the repository archetype, core folders, verification command (`quarto render`, `pytest`, `devtools::check()`, `npm test`), and any safety constraints (see [AI Agents](../AI/agents.md), e.g., `climate-action-taskforce`, `DocumentTools`).
 - **Multi-agent repo metadata in the wild**: Sibling projects often use companion conventions—such as `CLAUDE.md` and `.claude/` (with `.claude/settings.local.json` gitignored, as in `atni-task-force` and `climate-curriculum`), `llms.txt` for a machine-readable repository overview (`dynamic-drought-module`), or a root `.gitignore` allowlist (`/*` in `TERRA`) that keeps all local agent configs out of Git.
-- **Shared `.agents/skills/`**: Keep reusable multi-step workflows in one central documentation/toolkit repo (like `DocumentTools/.agents/skills/`) and register them globally (e.g., via `~/.gemini/config/skills.json`) instead of copy-pasting prompts across repos (see [DocumentTools Companion Skills](../AI/skills_companion.md)).
+- **Shared `.agents/skills/`**: Keep reusable multi-step workflows in one central documentation/toolkit repo (like `DocumentTools/.agents/skills/`) and register them globally (e.g., via `~/.gemini/config/skills.json`) instead of copy-pasting prompts across repos (see [DocumentTools Companion Skills](../AI/skills/companion.md)).
 - **Monorepo & synthetic monorepo rules**: Place shared conventions at the workspace or global (`~/.agents/AGENTS.md`) level, and keep per-repo `AGENTS.md` files short and focused on local build/test specifics.
 
 ### Reusable Prompt for Repository Design Audits

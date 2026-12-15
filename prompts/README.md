@@ -105,7 +105,7 @@ Include `docstrings` (python) or `roxygen2` (R) and type hints in all code.
 
 - [System Instructions Intro](https://docs.cloud.google.com/vertex-ai/generative-ai/docs/learn/prompts/system-instruction-introduction)
 - [System Instructions Use](https://docs.cloud.google.com/vertex-ai/generative-ai/docs/learn/prompts/system-instructions)
-- [Agent Skills](../AI/skills.md)
+- [Agent Skills](../AI/skills/README.md)
 
 ### Prompt CRAFTs
 

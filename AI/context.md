@@ -11,7 +11,7 @@ nav_order: 5
 - [Context References](#context-references)
 - Additional Pages
   - [Agents and Workspace Rules](agents.md)
-  - [Create and Use AI Skills](skills.md)
+  - [Create and Use AI Skills](skills/README.md)
 
 ## What is Context Engineering?
 

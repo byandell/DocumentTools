@@ -1,8 +1,9 @@
 ---
 title: "Create and Use AI Skills"
-parent: "Context Engineering"
-grand_parent: "AI (Artificial Intelligence)"
-nav_order: 2
+parent: "AI (Artificial Intelligence)"
+nav_order: 6
+has_children: true
+permalink: /AI/skills/
 ---
 
 # Create and Use AI Skills
@@ -25,7 +26,7 @@ An **Agent Skill** is a reusable, modular package of procedural knowledge and he
 - [Built-in Platform Skills (Antigravity and Gemini)](#built-in-platform-skills-antigravity-and-gemini)
 - [Curated Learning Resources](#curated-learning-resources)
 - Additional Pages
-  - [DocumentTools Companion Skills](skills_companion.md)
+  - [DocumentTools Companion Skills](companion.md)
 
 ---
 
@@ -35,16 +36,16 @@ AI coding assistants (such as Antigravity, Claude Code, Cursor, GitHub Copilot, 
 
 | Layer | Config / Pattern | Role | When Loaded |
 | :--- | :--- | :--- | :--- |
-| **Rules** | [`AGENTS.md`](agents.md), `GEMINI.md` | Static repository context, coding standards, and safety boundaries | Always loaded automatically |
+| **Rules** | [`AGENTS.md`](../agents.md), `GEMINI.md` | Static repository context, coding standards, and safety boundaries | Always loaded automatically |
 | **Skills** | `skills/<name>/SKILL.md` | Portable, multi-step procedural runbooks and workflow recipes | On demand (progressive disclosure) |
 | **Tools / MCP** | `mcp_config.json`, CLIs | Executable instruments and APIs the agent can call | Registered with the environment |
-| **Harnesses** | Execution & assurance layers ([harness.md](harness.md)) | Governs preflight, deterministic execution, verification, and recovery | Enforced around agent runs |
+| **Harnesses** | Execution & assurance layers ([harness.md](../harness.md)) | Governs preflight, deterministic execution, verification, and recovery | Enforced around agent runs |
 
 Think of **Rules** as *where* and *how carefully* the agent works, **Skills** as *what repeatable workflows* it knows how to run, **Tools/MCP** as the *instruments* it invokes, and **Harnesses** as the *guardrails and test infrastructure* keeping results reliable.
 
 ### Comparison of `AGENTS.md` and Agent Skills
 
-| Feature | [`AGENTS.md`](agents.md) | Agent Skills ([`SKILL.md`](https://agentskills.io/home)) |
+| Feature | [`AGENTS.md`](../agents.md) | Agent Skills ([`SKILL.md`](https://agentskills.io/home)) |
 | :--- | :--- | :--- |
 | **Primary Purpose** | Defines **repository-specific context** (tech stack, coding standards, project layout, architecture rules). | Packages **procedural knowledge** or actionable automation capabilities (how to render, audit, deploy, or test). |
 | **Scope** | Bound to a specific codebase/repository (static local context). | Portable across different repositories and platforms (reusable "recipes"). |
@@ -71,7 +72,7 @@ Each skill lives in its own named subdirectory inside a `skills/` folder:
 
 ### Progressive Disclosure and the Context Window
 
-A common concern is whether adding many skills will bloat the agent's [context window](context.md). Agent Skills solve this using **progressive disclosure**:
+A common concern is whether adding many skills will bloat the agent's [context window](../context.md). Agent Skills solve this using **progressive disclosure**:
 
 1. **Always visible (tiny footprint)**: Only each skill's `name` and `description` from the YAML frontmatter are injected into the agent's prompt so it knows what skills exist.
 2. **Loaded on demand**: The body of `SKILL.md` is read *only* when the agent (or user) activates that skill for a matching task.
@@ -170,7 +171,7 @@ is what Antigravity reads locally, instantly, and offline.
 If you copy [`<repo-name>/.agents/skills/`](https://github.com/byandell/DocumentTools/tree/main/.agents/skills) from your repo or GitHub to your computer folder `~/.agents/skills/`,
 it will not be updated when `<repo-name>` changes in the future.
 
-For the active inventory of companion skills in `DocumentTools` and step-by-step global, per-project, and plugin attachment recipes, see [DocumentTools Companion Skills](skills_companion.md#how-to-attach-and-employ-these-skills-in-antigravity-ide).
+For the active inventory of companion skills in `DocumentTools` and step-by-step global, per-project, and plugin attachment recipes, see [DocumentTools Companion Skills](companion.md#how-to-attach-and-employ-these-skills-in-antigravity-ide).
 
 ---
 
@@ -250,4 +251,4 @@ In short: the only files you ever need to create or edit are your own `~/.agents
 
 - [Skills vs. Tools](https://thisvsthat.io/skills-vs-tools)
 - [Skill vs. Tool, MCP vs. API](https://taoproductleader.substack.com/p/skill-vs-tool-vs-mcp-vs-api)
-- [Agents and Workspace Rules (`AGENTS.md`)](agents.md) · [Context Engineering](context.md) · [What is an AI Harness?](harness.md)
+- [Agents and Workspace Rules (`AGENTS.md`)](../agents.md) · [Context Engineering](../context.md) · [What is an AI Harness?](../harness.md)

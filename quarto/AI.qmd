@@ -174,17 +174,17 @@ Launched May 2026 with four primary tools:
 
 ::: {.callout-warning}
 ### Transition Note
-IDE version 2.0 does not carry over 1.x history automatically (migrated from `.pb` files to SQLite). See [Recover Antigravity 1](../AI/gemini_recover.html) for CLI (`antigravity-history`) and manual recovery steps.
+IDE version 2.0 does not carry over 1.x history automatically (migrated from `.pb` files to SQLite). See [Recover Antigravity 1](../AI/gemini/recover.html) for CLI (`antigravity-history`) and manual recovery steps.
 :::
 
-**Gemini Resources** ([Google Gemini & Antigravity](../AI/gemini.html)):
+**Gemini Resources** ([Google Gemini & Antigravity](../AI/gemini/)):
 
 - [Prompt Design Strategies](https://ai.google.dev/gemini-api/docs/prompt-design) ⚠️ · [File Input Methods](https://ai.google.dev/gemini-api/docs/file-inputs) ⚠️
 - [GitHub Repo Imports (UW-Madison)](https://kb.wisc.edu/ai/135575) ⚠️ · [Antigravity Docs](https://antigravity.google/docs/get-started)
 
 ## Gemini 4 Model Lineup {.compact-slide}
 
-Google's Gemini 4 lineup uses element names along a **speed, cost, and reasoning-depth** curve ([details](../AI/gemini.html#gemini-4-models)):
+Google's Gemini 4 lineup uses element names along a **speed, cost, and reasoning-depth** curve ([details](../AI/gemini/#gemini-4-models)):
 
 | Model | Role | Best Used For |
 | :--- | :--- | :--- |
@@ -466,7 +466,7 @@ Acts as the onboarding handbook for an AI agent entering a repository ([guide](.
 
 ## Agent Skills & `SKILL.md` {.compact-slide}
 
-Agent Skills are portable, on-demand runbooks extending what an agent can execute ([guide](../AI/skills.html)):
+Agent Skills are portable, on-demand runbooks extending what an agent can execute ([guide](../AI/skills/)):
 
 - **Layers**: *Rules* (`AGENTS.md`, always loaded) · *Skills* (`SKILL.md`, on demand) · *Tools/MCP* (callable APIs) · *Harnesses* (assurance).
 - **Progressive Disclosure**: Only `name` + `description` load upfront; full `SKILL.md`, `scripts/`, and `references/` load only when triggered.

@@ -179,3 +179,16 @@ In October 2026, the `byandell/DocumentTools` repository underwent a comprehensi
 - **Broken Redirects**: 0 (100% of legacy paths preserved via `nav_exclude: true`).
 - **Navigation Errors**: 0 missing parents, 0 missing grandparents, 0 duplicate `nav_order` values.
 - **Build Verification**: Clean Quarto render across all 8 slide decks.
+
+---
+
+## 6. Consolidating Overlapping Topics (Flat Page vs. Subfolder)
+
+When a single topic grows across multiple complementary pages (rather than micro-stubs), follow this 4-step workflow before moving files:
+
+1. **Overlap Audit Table**: Inventory every page touching the topic (`Location`, `Lines`, `Focus`, `Overlap / Disposition`) so you know which sections merge, which stay as cross-links, and which are distinct.
+2. **Choose Flat Page vs. 3-Level Subfolder**:
+   - **Flat page**: Best when combined material stays concise (~100–350 lines) and fits a single concern.
+   - **Modular subfolder**: When combined material exceeds ~400 lines or spans distinct sub-topics (e.g., [github/move/](../github/move/README.md) splitting checklists, link/redirect scripts, and CI/runtime resilience), create a subfolder `README.md` (`has_children: true`, `permalink:`) with focused child pages (`parent:` + `grand_parent:`), staying within Just-the-Docs' 3-level limit.
+3. **Anchor-Preserving Section Stubs**: When moving a section out of an existing page (such as moving a migration section out of `github/org.md`), leave a 2–3 line summary and cross-link under the original `##` heading so external `#anchor` bookmarks never break.
+4. **Companion-File Sweep & Verification**: Before deleting the old source file, `grep` for all inbound references—including Markdown guides, Quarto slide decks (`quarto/*.qmd`, then re-render), diagram indexes (`github/mermaid.md`), and skill docs (`AI/skills/companion.md`)—then run the local audit script in [Monitor Site Navigation & Links](../github/navigate.md).

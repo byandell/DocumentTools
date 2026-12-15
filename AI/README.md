@@ -26,8 +26,11 @@ To learn about (generative) AI, start with the self-paced workshop on
     - [Prompt Examples](/prompts/)
   - [Context Engineering](context.md)
     - [Agents and Workspace Rules](agents.md)
-    - [Create and Use AI Skills](skills.md)
+  - [Create and Use AI Skills](skills/README.md)
+    - [DocumentTools Companion Skills](skills/companion.md)
   - [Modify Editor AI Behavior](editor.md)
+  - [Google Gemini & Antigravity](gemini/README.md)
+    - [Recover Antigravity Chats](gemini/recover.md)
 
 ## Articles about AI
 

@@ -1,8 +1,9 @@
 ---
 title: "Google Gemini & Antigravity"
-parent: "AI Environments"
-grand_parent: "AI (Artificial Intelligence)"
-nav_order: 2
+parent: "AI (Artificial Intelligence)"
+nav_order: 9
+has_children: true
+permalink: /AI/gemini/
 ---
 
 # Google Gemini and Antigravity
@@ -12,7 +13,7 @@ nav_order: 2
 - [Gemini 4 Models](#gemini-4-models)
 - [Gemini References](#gemini-references)
 - Additional Pages
-  - [Recover Antigravity Chats](gemini_recover.md)
+  - [Recover Antigravity Chats](recover.md)
 
 ## Overview
 
@@ -49,7 +50,7 @@ but not directly relevant to those of us developing code-based tools.
 Again, unfortunately, the IDE did not carry any previous chat history
 (known as `conversations`) over to 2.0.
 See
-[Recover Antigravity Chats](gemini_recover.md)
+[Recover Antigravity Chats](recover.md)
 for a guide I wrote to recover them based on community response.
 
 ## Gemini 4 Models
@@ -86,7 +87,7 @@ For a broader walkthrough of how the lineup fits together, MindStudio breaks dow
 - [Antigravity](https://antigravity.google/)
   - [Google Antigravity Documentation](https://antigravity.google/docs/get-started)
   - [Getting Started with Google Antigravity (CodeLabs)](https://codelabs.developers.google.com/getting-started-google-antigravity)
-  - [Recover Antigravity Chats](gemini_recover.md)
+  - [Recover Antigravity Chats](recover.md)
 - Gemini 4 Models
   - [Google DeepMind: Gemini Models](https://deepmind.google/models/gemini/)
   - [Google DeepMind: Gemini 4 Neon Model Card](https://deepmind.google/models/model-cards/gemini-4-neon/)

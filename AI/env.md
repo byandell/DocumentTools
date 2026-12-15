@@ -28,7 +28,7 @@ and will add notes here as I learn more.
   - [Team Science Platforms](team.md)
   - [Large Language Models (LLMs)](LLM.md)
   - [What is an AI Harness?](harness.md)
-  - [Google Gemini & Antigravity](gemini.md)
+  - [Google Gemini & Antigravity](gemini/README.md)
 
 ## What is an AI Environment?
 
@@ -127,7 +127,7 @@ and benefit from technical guidance.
 that integrate LLMs with collaboration on a user's local files and tools.
 Some have evolved away from these roots toward standalone apps.
 
-- [Google Gemini & Antigravity](gemini.md)
+- [Google Gemini & Antigravity](gemini/README.md)
 - [Anthropic's Claude Code](https://www.anthropic.com/product/code) ⚠️
 - [Open AI's Codex](https://openai.com/index/openai-codex/)
 - [Posit's Positron](https://posit.co/products/open-source/positron/) ⚠️
