@@ -62,6 +62,14 @@ Because Antigravity previews Markdown with **KaTeX** while GitHub publishes it w
 - **Use standard `$...$` and `$$` blocks**: Plain `$...$` for inline math and newline-delimited `$$` blocks for display math work out of the box in both Antigravity (KaTeX) and GitHub (MathJax).
 - **Avoid custom local macros**: Even if you configure custom macros in local editor settings (such as `markdown.math.macros`), GitHub's hosted Markdown renderer strips custom configurations and runs a restricted MathJax environment. Define macros directly inside an equation block (e.g., `\newcommand`) only if supported, or write out standard LaTeX commands.
 
+### Troubleshooting Pandoc / Google Docs Exports (`\$...\$`)
+
+Exporting a document from Google Docs or Word via Pandoc often escapes every dollar sign and LaTeX operator—producing text like `\$p \< 0.05\$`, `\$\\log\_2\\text{FC} \= \+0.43\$`, or `\$\sim 47\\\$`. Because `\$` tells Markdown to render a literal dollar sign, **neither Antigravity (KaTeX) nor GitHub (MathJax)** will render those expressions as math until you:
+
+- Un-escape the delimiters (`\$...\$` → `$...$`) and double-escaped commands (`\\log\_2\\text{FC}` → `\log_2\text{FC}`).
+- Un-escape math operators (`\<`, `\=`, `\+`, `\-` → `<`, `=`, `+`, `-`) and fix mangled percent signs (`\\\$` → `\%$`).
+- Check for leftover escaped math with `grep -rn '\\\$' *.md`.
+
 ### Why GitHub Offers Dollar-Backtick Syntax (`` $`...`$ `` and ```` ```math ````)
 
 You do **not** need dollar-backtick syntax for most math. GitHub added `` $`...`$ `` and fenced ```` ```math ```` blocks to solve one specific problem: **GitHub's Markdown parser runs before MathJax**. In plain Markdown, pairs of `_` or `*` mean *italics*, and `\` acts as an escape character—so an inline expression like `$a_1 + a_2$` or `$x*y + z*w$` can have `_1 + a_` turned into italics (`<em>1 + a</em>`) before MathJax ever sees it.
@@ -113,7 +121,7 @@ To enable MathJax on a Just-the-Docs site:
 
 When asking Antigravity's agent to write or edit `.md` files for your repository, add a rule to your workspace `AGENTS.md` or global `~/.agents/AGENTS.md` file (see [Agents and Workspace Rules](../AI/agents.md) for how User-level and Project-level rules cascade):
 
-> When writing math in Markdown files, always use single `$` (with no inner padding spaces) for inline math and newline-delimited `$$` blocks for display math. Escape underscores inside inline math when needed so GitHub's Markdown parser does not treat them as italics, and avoid non-standard LaTeX packages.
+> When writing math in Markdown files, always use single `$` (with no inner padding spaces) for inline math and newline-delimited `$$` blocks for display math. Un-escape Pandoc/Google Docs `\$...\$` exports, escape underscores inside inline math only when needed so GitHub's Markdown parser does not treat them as italics, and avoid non-standard LaTeX packages.
 
 ---
 
