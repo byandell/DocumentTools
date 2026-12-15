@@ -1,11 +1,20 @@
 ---
-title: "Password Protect a Quarto Report on GitHub Pages"
+title: "Password Protect for GitHub Pages"
 parent: "Publish GitHub Pages"
 grand_parent: "Share Projects with GitHub"
 nav_order: 8
 ---
 
-# Password Protect a Quarto HTML Report on GitHub Pages
+# Password Protect for GitHub Pages
+
+During development of ideas in research,
+or when working with confidential or sovereign data,
+it is important to protect ideas and data.
+One way to do that for GitHub Pages
+is to use a password to protect a document
+or public facing page.
+
+## Password Protection for Quarto Document
 
 A reusable workflow for rendering a Quarto document (`.qmd`)—including interactive HTML widgets such as Plotly—into a self-contained HTML page, encrypting it with **StatiCrypt** (client-side AES-256), and publishing it to [GitHub Pages](pages.md) via [GitHub Actions](actions.md).
 
@@ -62,6 +71,7 @@ format:
 Adapt the `paths`, R/Python dependencies, and `<path/to/report>.qmd` path for your repository:
 
 {% raw %}
+
 ```yaml
 name: Publish Protected Quarto Report
 
@@ -145,6 +155,7 @@ jobs:
         id: deployment
         uses: actions/deploy-pages@v4
 ```
+
 {% endraw %}
 
 > **Note on `.nojekyll`:** Creating `_site/.nojekyll` prevents GitHub Pages from running Jekyll over Quarto/Plotly output assets.
