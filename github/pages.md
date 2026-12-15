@@ -37,6 +37,7 @@ more detailed guides and tutorials.
   - [Deploy a Serverless Interactive Website](serverless.md)
   - [Draw Mermaid Diagrams](mermaid.md)
   - [Monitor Site Navigation & Links](navigate.md)
+  - [Password Protect a Quarto Report on GitHub Pages](password.md)
   - [Render Math Symbols with MathJax](../datasci/mathjax.md)
 
 ## My GitHub Pages

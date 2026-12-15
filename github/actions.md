@@ -30,6 +30,7 @@ Automating deployment via GitHub Actions keeps your repository clean and lightwe
 - Related Topics
   - [Shinylive Performance Tradeoffs](embed.md#shinylive-webassembly-embedding--performance-tradeoffs)
   - [Use `pkgdown` to Auto-Build GitHub Website](pkgdown.md)
+  - [Password Protect a Quarto Report on GitHub Pages](password.md)
 
 ---
 
