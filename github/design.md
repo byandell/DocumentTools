@@ -12,12 +12,12 @@ Projects evolve over time. What starts as a handful of analysis scripts often gr
 
 - [Choosing a Repository Archetype](#choosing-a-repository-archetype)
 - [Repository Archetypes & Folder Layouts](#repository-archetypes--folder-layouts)
-  - [1. Simple Repository](#1-simple-repository)
-  - [2. Language-Specific Package or App Repository](#2-language-specific-package-or-app-repository)
-  - [3. Documentation Repository](#3-documentation-repository)
-  - [4. Hybrid Repository](#4-hybrid-repository)
-  - [5. Monorepo](#5-monorepo)
-  - [6. Synthetic Monorepo](#6-synthetic-monorepo)
+  - [Simple Repository](#simple-repository)
+  - [Language-Specific Package or App Repository](#language-specific-package-or-app-repository)
+  - [Documentation Repository](#documentation-repository)
+  - [Hybrid Repository](#hybrid-repository)
+  - [Monorepo](#monorepo)
+  - [Metarepo](#metarepo)
 - [Deployment & Boundary Design](#deployment--boundary-design)
   - [Deployment Design by Archetype](#deployment-design-by-archetype)
   - [Sovereignty, Boundary Gates & Local-Only Repos](#sovereignty-boundary-gates--local-only-repos)
@@ -36,13 +36,13 @@ Projects evolve over time. What starts as a handful of analysis scripts often gr
 | **Documentation** | Guides, notes, slides, shared prompt/skill libraries | `_config.yml`, `_quarto.yml` | GitHub Pages (Jekyll / Quarto) | `AGENTS.md` + reusable `.agents/skills/` |
 | **Hybrid** | Multi-language apps (R + Python + Shiny + web) | Multiple manifests + CI workflow | GitHub Actions, Posit Connect, or serverless | Polyglot `AGENTS.md` noting boundaries |
 | **Monorepo** | Tightly coupled projects/tools sharing one history | Workspace config (`package.json`, `nx.json`, etc.) | Per-project CI/CD pipelines | Root `AGENTS.md` + per-package overrides |
-| **Synthetic Monorepo** | Coordinating separate repos without merging them | Local workspace + `.agents/` or Polygraph | Coordinated per-repo PRs & CI | Shared `.agents/skills/` or meta-harness |
+| **Metarepo / Synthetic Monorepo** | Coordinating separate repos without merging them | Manifest, local workspace + `.agents/`, or Polygraph | Coordinated per-repo PRs & CI | Shared `.agents/skills/` or meta-harness |
 
 ---
 
 ## Repository Archetypes & Folder Layouts
 
-### 1. Simple Repository
+### Simple Repository
 
 A simple repository holds a focused collection of scripts, notebooks, or notes without formal packaging overhead. It is ideal for exploratory data analysis, class materials, or small utilities.
 
@@ -60,7 +60,7 @@ my-analysis/
 
 ---
 
-### 2. Language-Specific Package or App Repository
+### Language-Specific Package or App Repository
 
 When code is meant to be installed, tested, or compiled into a standalone application, follow the standard directory layout for its language ecosystem so tooling, CI, and AI agents immediately understand where everything lives.
 
@@ -106,7 +106,7 @@ For reusable libraries published to npm, replace `public/` and `vite.config.ts` 
 
 ---
 
-### 3. Documentation Repository
+### Documentation Repository
 
 A documentation repository organizes narrative guides, slides, and reference material—and can double as an **executable toolkit** when paired with `.agents/skills/`.
 
@@ -134,7 +134,7 @@ Key conventions for documentation repos:
 
 ---
 
-### 4. Hybrid Repository
+### Hybrid Repository
 
 Some projects naturally span multiple languages or runtimes in one repository—such as combining R analysis code, Python utilities, and a Shiny web application ([`byandell/geyser`](https://github.com/byandell/geyser/)), or pairing a static Vite frontend with a serverless Cloudflare Worker edge proxy ([`policy-sentinel`](https://atniclimate.github.io/policy-sentinel/), see [Pattern D in `serverless.md`](serverless.md#pattern-d-hybrid-static-spa-with-serverless-edge-proxy-policy-sentinel)).
 
@@ -157,7 +157,7 @@ Design tips for hybrid repos:
 
 ---
 
-### 5. Monorepo
+### Monorepo
 
 My projects have gotten more complex over the years, leading in several cases to dividing material (usually code) into multiple repositories (often as packages). In other cases, a **monorepo**—such as [`atniclimate/CAST`](https://github.com/atniclimate/CAST) or Patrick Freeland's monorepo setup—brings related tools together under one roof.
 
@@ -204,15 +204,26 @@ While Git works very well for single projects, it can become unwieldy in a large
 
 ---
 
-### 6. Synthetic Monorepo
+### Metarepo
 
-When related projects already live in separate repositories—or must stay separate due to ownership, public/private visibility, or independent release cycles—a **synthetic monorepo** connects them into a coordinated environment without moving any code.
+A **metarepo** (*meta-repository*) is an umbrella repository or management layer that coordinates multiple independent repositories, packages, or research artifacts without merging them into a single monorepo. In AI-assisted software engineering, the closely related term **synthetic monorepo** emphasizes giving humans and AI agents monorepo-style visibility, dependency graphs, and coordinated workflows across those separate repositories while preserving their independent Git histories, ownership, and visibility.
 
-There are two practical ways to adopt this pattern: a **lightweight local setup** built on prompts and `.agents` rules, and a **tool-backed setup** using cross-repo dependency graphs and meta-harnesses.
+Depending on the domain, metarepos typically appear in three forms:
 
-#### Lightweight Local Synthetic Monorepo (Prompts & `.agents`)
+- **Multi-repo software development**: A lightweight umbrella workspace or manifest-driven CLI (such as `git-metarepo` as an alternative to Git submodules, or Rust-based multi-repo CLIs like `metarepo`) that tracks sibling Git repositories, runs batch operations, and shares docs or AI/agent instructions without forcing a monorepo migration.
+- **Reproducible research**: A single entry point tying together minted datasets, DOIs, software versions, and figure scripts for a publication (e.g., `IMMM-SFA/metarepo`).
+- **Package & metadata registries**: Systems that aggregate upstream package mirrors into managed downstream pools or validate and query shared metadata schemas.
 
-Before adopting dedicated enterprise tooling, you can create a lightweight synthetic monorepo directly in your local development environment. As highlighted in [Build a Portfolio That Opens Doors and Launch It as a Website with AI](https://dev.to/gdg/build-a-portfolio-that-opens-doors-and-launch-it-as-a-website-with-ai-2e2a) and practiced in `DocumentTools`, you coordinate sibling repositories through structured prompts, shared `AGENTS.md` instructions, and reusable `.agents/skills/` runbooks:
+**Trade-offs vs. a Monorepo:**
+
+- **Pros**: Keeps independent release cycles, CI pipelines, public/private custody, and Git histories intact; avoids disruptive repository rewrites.
+- **Cons**: No single atomic cross-repo commit by default (changes land as coordinated per-repo PRs), and shared manifests or docs can drift out of sync unless tooling or link-audit checks enforce consistency.
+
+In practice, you can adopt a metarepo at two scales: a **lightweight local metarepo** built on prompts and `.agents` rules, or a **tool-backed synthetic monorepo** using cross-repo dependency graphs and meta-harnesses.
+
+#### Lightweight Local Metarepo (Prompts & `.agents`)
+
+Before adopting dedicated enterprise tooling, you can create a lightweight metarepo (or local synthetic monorepo) directly in your local development environment. As highlighted in [Build a Portfolio That Opens Doors and Launch It as a Website with AI](https://dev.to/gdg/build-a-portfolio-that-opens-doors-and-launch-it-as-a-website-with-ai-2e2a) and practiced in `DocumentTools`, you coordinate sibling repositories through structured prompts, shared `AGENTS.md` instructions, and reusable `.agents/skills/` runbooks:
 
 ```text
 ~/Documents/GitHub/
@@ -369,8 +380,15 @@ To document any repository's layout and boundaries consistently against this gui
 - ATNI Climate Organization Portfolio (`pfGuides` / serverless & sovereignty patterns): <https://github.com/atniclimate> (see [Architectural Variations Across Projects](serverless.md#7-architectural-variations-across-projects))
 - DEV Community (GDG), *Build a Portfolio That Opens Doors and Launch It as a Website with AI*: <https://dev.to/gdg/build-a-portfolio-that-opens-doors-and-launch-it-as-a-website-with-ai-2e2a>
 
-### Monorepos & Synthetic Monorepos
+### Metarepos, Monorepos & Synthetic Monorepos
 
+- IMMM-SFA, `metarepo` (Reproducible Research Template): <https://github.com/IMMM-SFA/metarepo> (Documentation: <https://immm-sfa.github.io/metarepo/>)
+- `git-metarepo` (Manifest-Based Multi-Repo Tool): <https://github.com/blejdfist/git-metarepo>
+- `codyaverett/metarepo` (Rust Multi-Repo CLI, Context7): <https://context7.com/codyaverett/metarepo>
+- DEV Community, *The Meta-Repo as AI Multiplier*: <https://dev.to/jensreynderstech/the-meta-repo-as-ai-multiplier-2dda>
+- DevNewsletter, *The Meta-Repo Pattern*: <https://devnewsletter.com/p/meta-repo-pattern/>
+- `metarepo` Read the Docs (Package Mirror Pools): <https://metarepo.readthedocs.io/>
+- NFFA-Europe, *MetaRepo Virtual Access Service*: <https://nffa.eu/apply/virtual-access-services/metarepo/>
 - Wikipedia, *Monorepo*: <https://en.wikipedia.org/wiki/Monorepo>
 - Monorepo Explained: <https://monorepo.tools/>
 - Monorepo Explained, *Synthetic Monorepos*: <https://monorepo.tools/synthetic-monorepos>
