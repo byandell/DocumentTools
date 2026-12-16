@@ -61,6 +61,7 @@ I feel honored to be engaged in some of these conversations.
   - [Data Repositories](repositories.md)
   - [Big Data](bigdata.md)
   - [Render Math Symbols with MathJax](mathjax.md)
+  - [Volcano Plots](volcano.md)
 
 ## What is Data Science?
 

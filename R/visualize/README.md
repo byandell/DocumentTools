@@ -29,6 +29,7 @@ permalink: /R/visualize/
 * [Network Data Preparation](network_data.md)
 * [igraph Network Visualization (Datasets 1 & 2)](network_igraph.md)
 * [visNetwork Interactive Visualization](network_visNetwork.md)
+* [Interactive Volcano Plots in R](volcano.md)
 * Additional Pages
   * [R4DS Book](http://r4ds.had.co.nz/)
     * [Data Visualization](http://r4ds.had.co.nz/data-visualisation.html)

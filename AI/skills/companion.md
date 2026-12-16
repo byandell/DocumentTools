@@ -39,7 +39,7 @@ A documentation repository like `DocumentTools` does not have to be a passive re
 
 ### Tier 1: High-Reuse Core Skills
 
-These 6 skills are implemented in `.agents/skills/<skill-name>/SKILL.md`:
+These 7 skills are implemented in `.agents/skills/<skill-name>/SKILL.md`:
 
 | Skill Name | Skill File | Source Guide in `DocumentTools` | What It Automates |
 | :--- | :--- | :--- | :--- |
@@ -49,6 +49,7 @@ These 6 skills are implemented in `.agents/skills/<skill-name>/SKILL.md`:
 | **`refactor-docs`** | [`SKILL.md`](https://github.com/byandell/DocumentTools/blob/main/.agents/skills/refactor-docs/SKILL.md) | [prompts/refactor.md](../../prompts/refactor.md), [prompts/justthedocs.md](../../prompts/justthedocs.md) | Refactors Markdown / Just-the-Docs folders: concise `README.md` indexes, single H1 + TOC hygiene, Jekyll frontmatter, and stub consolidation |
 | **`r-workflow-package`** | [`SKILL.md`](https://github.com/byandell/DocumentTools/blob/main/.agents/skills/r-workflow-package/SKILL.md) | [prompts/workflow.md](../../prompts/workflow.md) | Refactors monolithic R scripts into `R/` package functions (`roxygen2`), a clean `workflow.qmd`, and reproducible outputs |
 | **`version-r-history`** | [`SKILL.md`](https://github.com/byandell/DocumentTools/blob/main/.agents/skills/version-r-history/SKILL.md) | [prompts/github.md](../../prompts/github.md) | Reconstructs clean Git commit history from legacy `*_v1.R`, `*_v2.R` files without overwriting the versioned originals |
+| **`volcano-plot`** | [`SKILL.md`](https://github.com/byandell/DocumentTools/blob/main/.agents/skills/volcano-plot/SKILL.md) | [datasci/volcano.md](../../datasci/volcano.md), [R/visualize/volcano.md](../../R/visualize/volcano.md) | Builds interactive R volcano plots (`plotly` + optional `limma`) from CSV/TSV/XLSX with BH FDR $q$ vs. raw $p$ toggle and optional `bslib` Shiny module/app |
 
 ### Tier 2: Specialized Skills
 

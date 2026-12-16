@@ -42,6 +42,7 @@ relationships that are practically meaningless.
 - [Multiple Testing](#multiple-testing)
 - [`p`-hacking and Data Dredging](#p-hacking-and-data-dredging)
 - Additional Pages
+  - [Volcano Plots](volcano.md) (BH FDR $q$-values vs. raw $p$-values; R implementation in [Interactive Volcano Plots in R](../R/visualize/volcano.md))
   - [scattyr](https://byandell.github.io/scattyr/) (Scatter Plots in R and Python)
   - [rainDrought](https://byandell.github.io/rainDrought/) (Scatter Plots of Cumulative Rain and Drought)
   - [climate](https://byandell-envsys.github.io/landmapyr/climate.html#scatter-plots-with-ggplot) (Scatter Plots for Habitat Suitability Modeling)
@@ -161,6 +162,7 @@ And remember that all approaches to multiple testing are imperfect
 approximations.
 Judgement and external knowledge of a system are paramount.
 
+- [Volcano Plots](volcano.md#raw-p-values-vs-bh-adjusted-fdr-q-values) (practical BH FDR $q$-value vs. raw $p$-value workflow)
 - [Multiple Comparisons Problem (Wikipedia)](https://en.wikipedia.org/wiki/Multiple_comparisons_problem)
 - [Multiple Testing Problem (Statistics How To)](https://www.statisticshowto.com/multiple-testing-problem/)
 - [Use and misuse of corrections for multiple testing (ScienceDirect)](https://www.sciencedirect.com/science/article/pii/S2590260123000115)
