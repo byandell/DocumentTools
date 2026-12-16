@@ -89,7 +89,7 @@ Place skills in `DocumentTools/.agents/skills/<skill-name>/SKILL.md`. Antigravit
 
 ### B. Global Machine-Wide Attachment (Recommended for Daily Use)
 
-Add the following entry to `~/.agents/skills.json` *(if the file already exists, add the `{ "path": ... }` object to its existing `"entries"` array instead of overwriting it)*:
+Add the following entry to `~/.agents/skills.json` (`%USERPROFILE%\.agents\skills.json` on Windows) *(if the file already exists, add the `{ "path": ... }` object to its existing `"entries"` array instead of overwriting it)*:
 
 ```json
 {
@@ -101,14 +101,21 @@ Add the following entry to `~/.agents/skills.json` *(if the file already exists,
 }
 ```
 
-**Note:** Use full path with your personal `<user-name>` to skills folder instead of `~/`.
+**Note:** Use the full absolute path with your personal `<user-name>` instead of `~/` (e.g., `"C:/Users/<user-name>/Documents/GitHub/DocumentTools/.agents/skills"` on Windows).
 The home `~/` requires extra steps to get expanded and will interfere in the discovery of skills.
 
-Because Antigravity IDE's global discovery root is `~/.gemini/config/` (just like your `AGENTS.md` symlink in [Agents and Workspace Rules](../agents.md#user-level-rules-agentsagentsmd)), symlink `~/.agents/skills.json` into `~/.gemini/config/` so Antigravity loads it across all repositories:
+Because Antigravity IDE's global discovery root is `~/.gemini/config/` (`%USERPROFILE%\.gemini\config\` on Windows — just like your `AGENTS.md` symlink in [Agents and Workspace Rules](../agents.md#user-level-rules-agentsagentsmd)), symlink `skills.json` into it so Antigravity loads it across all repositories:
 
 ```bash
+# macOS / Linux
 mkdir -p ~/.gemini/config
 ln -sf ~/.agents/skills.json ~/.gemini/config/skills.json
+```
+
+```powershell
+# Windows (PowerShell — requires Developer Mode enabled or Run as Administrator)
+New-Item -ItemType Directory -Force "$env:USERPROFILE\.gemini\config"
+New-Item -ItemType SymbolicLink -Force -Path "$env:USERPROFILE\.gemini\config\skills.json" -Target "$env:USERPROFILE\.agents\skills.json"
 ```
 
 Every repository you open in Antigravity IDE (R packages, Python projects, Quarto sites) then has access to your `DocumentTools` skills—no copying or symlinking of individual skills. You can optionally add `"include_only"` or `"exclude"` arrays to filter which skills are active globally, and verify discovery in another repo by asking *"Which custom skills do you have available?"*.

@@ -442,7 +442,7 @@
   <meta name="generator" content="quarto-1.6.33">
 
   <meta name="author" content="Brian Yandell (byandell.github.io)">
-  <meta name="dcterms.date" content="2026-12-02">
+  <meta name="dcterms.date" content="2026-12-16">
   <title>Environmental Systems &amp; Geospatial References</title>
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -1063,7 +1063,7 @@ Brian Yandell (<a href="https://byandell.github.io"><em>byandell.github.io</em><
 </div>
 </div>
 
-  <p class="date">2026-12-02</p>
+  <p class="date">2026-12-16</p>
 </section>
 <section>
 <section id="earth-data-analytics-setup" class="title-slide slide level1 center" data-background-color="#e0f2fe">
@@ -1114,7 +1114,8 @@ Brian Yandell (<a href="https://byandell.github.io"><em>byandell.github.io</em><
 <li><strong><a href="https://git-scm.com/downloads">Git Version Control</a></strong>: Already included in tools like RStudio, or install separately.</li>
 <li><strong><a href="https://docs.anaconda.com/miniconda/">Miniconda</a></strong>: Lightweight Conda package manager.
 <ul>
-<li>For macOS (M1/M2 Apple Silicon), download and run the Apple Silicon bash installer.</li>
+<li><strong>macOS (Apple Silicon):</strong> Run the bash installer below.</li>
+<li><strong>Windows:</strong> Download and run the 64-bit <code>.exe</code> installer from the Miniconda page.</li>
 </ul></li>
 </ul>
 <h3 id="conda-terminal-commands">Conda Terminal Commands</h3>
@@ -1140,13 +1141,14 @@ Brian Yandell (<a href="https://byandell.github.io"><em>byandell.github.io</em><
 <h3 id="step-1-generate-an-ssh-key">Step 1: Generate an SSH Key</h3>
 <p>Open your terminal and run the key-generator:</p>
 <div class="sourceCode" id="cb2"><pre class="sourceCode numberSource bash number-lines code-with-copy"><code class="sourceCode bash"><span id="cb2-1"><a></a><span class="fu">ssh-keygen</span> <span class="at">-t</span> ed25519 <span class="at">-C</span> <span class="st">&quot;byandell@wisc.edu&quot;</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
-<p>Press enter to accept the default storage location: <code>~/.ssh/id_ed25519</code></p>
+<p>Press enter to accept the default storage location: <code>~/.ssh/id_ed25519</code> (<code>%USERPROFILE%\.ssh\id_ed25519</code> on Windows)</p>
 </div><div class="column" style="width:40%;">
 <h3 id="step-2-copy-public-key">Step 2: Copy Public Key</h3>
-<p>Copy the key to your clipboard using macOS <code>pbcopy</code>:</p>
-<div class="sourceCode" id="cb3"><pre class="sourceCode numberSource bash number-lines code-with-copy"><code class="sourceCode bash"><span id="cb3-1"><a></a><span class="fu">cat</span> ~/.ssh/id_ed25519.pub <span class="kw">|</span> <span class="ex">pbcopy</span></span>
-<span id="cb3-2"><a></a><span class="co"># or alternative pipe syntax</span></span>
-<span id="cb3-3"><a></a><span class="ex">pbcopy</span> <span class="op">&lt;</span> ~/.ssh/id_ed25519.pub</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<p>Copy the key to your clipboard:</p>
+<div class="sourceCode" id="cb3"><pre class="sourceCode numberSource bash number-lines code-with-copy"><code class="sourceCode bash"><span id="cb3-1"><a></a><span class="co"># macOS</span></span>
+<span id="cb3-2"><a></a><span class="ex">pbcopy</span> <span class="op">&lt;</span> ~/.ssh/id_ed25519.pub</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="sourceCode" id="cb4"><pre class="sourceCode numberSource powershell number-lines code-with-copy"><code class="sourceCode powershell"><span id="cb4-1"><a></a><span class="co"># Windows (PowerShell)</span></span>
+<span id="cb4-2"><a></a><span class="fu">Get-Content</span> <span class="st">&quot;</span><span class="va">$env</span><span class="op">:</span><span class="va">USERPROFILE</span><span class="st">\.ssh\id_ed25519.pub&quot;</span> <span class="op">|</span> <span class="fu">Set-Clipboard</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 <p>Add the copied key under GitHub settings.</p>
 </div></div>
 <div class="callout callout-note callout-titled callout-style-default">
@@ -1253,8 +1255,8 @@ Brian Yandell (<a href="https://byandell.github.io"><em>byandell.github.io</em><
 </div><div class="column" style="width:45%;">
 <h3 id="integration-code">Integration Code</h3>
 <p>Register the key inside your R script:</p>
-<div class="sourceCode" id="cb4"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb4-1"><a></a><span class="fu">library</span>(ggmap)</span>
-<span id="cb4-2"><a></a><span class="fu">register_google</span>(<span class="at">key =</span> <span class="st">&quot;YOUR_API_KEY&quot;</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="sourceCode" id="cb5"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb5-1"><a></a><span class="fu">library</span>(ggmap)</span>
+<span id="cb5-2"><a></a><span class="fu">register_google</span>(<span class="at">key =</span> <span class="st">&quot;YOUR_API_KEY&quot;</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 <h3 id="institutional-guidelines">Institutional Guidelines</h3>
 <ul>
 <li><a href="https://developers.google.com/maps/documentation/maps-static/get-api-key/">Get Static Maps API Key</a>.</li>

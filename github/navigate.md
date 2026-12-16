@@ -13,6 +13,7 @@ As a Just-the-Docs documentation site grows, navigation naturally drifts: `nav_o
 
 - [Navigation Hygiene Checklist](#navigation-hygiene-checklist)
 - [Managing Cross-Cutting Topics](#managing-cross-cutting-topics)
+- [Cross-Platform Documentation Hygiene (macOS & Windows)](#cross-platform-documentation-hygiene-macos--windows)
 - [Local Navigation & Link Audit Script](#local-navigation--link-audit-script)
 - [Prompt for Periodic AI Navigation Audits](#prompt-for-periodic-ai-navigation-audits)
 - [Navigation References](#navigation-references)
@@ -49,6 +50,24 @@ Just-the-Docs uses a **single-parent tree** (each page belongs to exactly one `p
 - **AI Workflows & Repo Design**: [Agents and Workspace Rules](../AI/agents.md), [Create and Use AI Skills](../AI/skills/README.md), [DocumentTools Companion Skills](../AI/skills/companion.md), [What is an AI Harness?](../AI/harness.md), and [Design a GitHub Repository](design.md).
 
 Rather than moving pages (which breaks published URLs), keep each page in its primary home folder and maintain reciprocal links in **Additional Pages** / **Related** sections—enforced via the **Proactive Cross-Linking** rule in `AGENTS.md`.
+
+---
+
+## Cross-Platform Documentation Hygiene (macOS & Windows)
+
+When authoring or auditing setup guides across `DocumentTools`, avoid leaving instructions macOS-only. Follow the dual-platform style used in [Box and Gemini](../AI/gemini/box.md) and [Render Math Symbols with MathJax](../datasci/mathjax.md):
+
+- **Home & Config Paths**: Pair macOS/Linux paths (`~/`, `~/Library/Application Support/...`, `~/.zshrc`) with Windows equivalents (`%USERPROFILE%`, `%APPDATA%\...`, persistent User environment variables).
+- **Shell Snippets**: Pair `# macOS / Linux` (`bash`) blocks with `# Windows (PowerShell)` (`powershell`) blocks—for example, `New-Item -ItemType SymbolicLink` (noting Developer Mode or Administrator privilege), `Set-Clipboard` instead of `pbcopy`, and `winget` alongside `brew`.
+- **Keyboard Shortcuts**: List both macOS and Windows/Linux bindings inline (e.g., `Cmd+Shift+P` / `Ctrl+Shift+P`, `⌘+I` / `Ctrl+I`).
+- **Portable Links**: Never commit hardcoded `file:///Users/...` links; use relative Markdown links or inline code paths.
+- **Quick Drift Audit**: Scan `.md` and `.qmd` sources periodically for unaddressed macOS-specific assumptions:
+
+  ```bash
+  grep -rnE '(/Users/|~/Library|/Applications|/Volumes|\bbrew\b|pbcopy|\.zshrc|ln -sf?|Cmd\s*\+|⌘)' \
+    --include="*.md" --include="*.qmd" \
+    --exclude-dir=.git --exclude-dir=_site --exclude-dir=.quarto --exclude-dir=site_libs --exclude-dir=docs .
+  ```
 
 ---
 
@@ -135,7 +154,7 @@ For external HTTP/HTTPS link auditing, see [Check External Links](../prompts/che
 
 ## Prompt for Periodic AI Navigation Audits
 
-> Run the local navigation and link audit script in [github/navigate.md](navigate.md). Report duplicate titles, `nav_order` collisions, unmatched parents, missing `nav_exclude` flags, H1 violations, broken internal links/anchors, and orphan pages. Group findings into a prioritized cleanup plan before editing files.
+> Run the local navigation and link audit script in [github/navigate.md](navigate.md). Report duplicate titles, `nav_order` collisions, unmatched parents, missing `nav_exclude` flags, H1 violations, broken internal links/anchors, orphan pages, and any new macOS-only instructions lacking Windows equivalents. Group findings into a prioritized cleanup plan before editing files.
 
 ---
 

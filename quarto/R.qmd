@@ -281,7 +281,7 @@ Add the following settings to your VS Code `settings.json` and system path:
 "r.sessionWatcher.showSavePrompt": false
 ```
 
-In your `.Rprofile` home file, disable automatic completion-on-type to prevent latency:
+In your `.Rprofile` home file (`~/.Rprofile` on macOS/Linux; `%USERPROFILE%\Documents\.Rprofile` on Windows), disable automatic completion-on-type to prevent latency:
 ```R
 options(radian.complete_while_typing = FALSE)
 ```

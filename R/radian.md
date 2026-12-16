@@ -29,7 +29,13 @@ In fact, `radian` can interfere with the "memory" and operation of these tools.
 ## Files and Setups
 
 ```bash
+# macOS / Linux
 export PATH=$PATH:/usr/local/bin/radian
+```
+
+```powershell
+# Windows (PowerShell — add your Python Scripts folder containing radian.exe)
+$env:PATH += ";$env:LOCALAPPDATA\Programs\Python\Python310\Scripts"
 ```
 
 Some useful VS Code Settings for `settings.json` file:
@@ -54,7 +60,7 @@ Some useful VS Code Settings for `settings.json` file:
 }
 ```
 
-In the `.Rprofile` in home directory, add this line:
+In the `.Rprofile` in your home directory (`~/.Rprofile` on macOS/Linux; `%USERPROFILE%\Documents\.Rprofile` or `path.expand("~/.Rprofile")` on Windows), add this line:
 
 ```r
 options(radian.complete_while_typing = FALSE)

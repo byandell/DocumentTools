@@ -178,7 +178,7 @@ with larger and/or multiple projects.
 
 Since I plan to use this function in multiple projects,
 I will separate it from any particular project by putting it in its own place.
-For my purposes, I have projects in folder `~/Documents/GitHub/`,
+For my purposes, I have projects in folder `~/Documents/GitHub/` (`%USERPROFILE%\Documents\GitHub\` on Windows),
 so I will put the function in a folder `~/Documents/GitHub/landmapy/`.
 For technical reasons (below), I put the function in a subfolder,
 also called `landmapy`.

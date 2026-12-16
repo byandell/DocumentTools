@@ -23,11 +23,17 @@ To begin, open RStudio and select **File &rarr; New File &rarr; R Markdown** (HT
 - [R Markdown Cheat Sheet](https://rstudio.github.io/cheatsheets/rmarkdown.pdf)
 - [Bookdown: Authoring Books and Technical Documents](https://bookdown.org/)
 
-### Adding Pandoc to Your PATH (macOS / Linux)
+### Adding Pandoc to Your PATH (macOS / Linux / Windows)
 If running knitr from the terminal or shell scripts outside RStudio:
 
 ```bash
+# macOS
 export PATH=$PATH:/Applications/RStudio.app/Contents/MacOS/quarto/bin:/Applications/RStudio.app/Contents/MacOS/pandoc
+```
+
+```powershell
+# Windows (PowerShell — adjust if RStudio is installed in a custom location)
+$env:PATH += ";C:\Program Files\RStudio\resources\app\bin\quarto\bin\tools"
 ```
 
 ---

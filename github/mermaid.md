@@ -99,7 +99,7 @@ The three easiest ways to preview Mermaid diagrams locally:
 
 1. **Right in your editor (fastest for `.md` files)**
    - Install the **Markdown Preview Mermaid Support** extension (`bierner.markdown-mermaid`) in VS Code / Antigravity.
-   - Open a Markdown file (such as [github/serverless.md](serverless.md)) and press `Cmd + K V` (side-by-side preview) or `Cmd + Shift + V` — Mermaid blocks render live as you edit.
+   - Open a Markdown file (such as [github/serverless.md](serverless.md)) and press `Cmd + K V` / `Ctrl + K V` (side-by-side preview) or `Cmd + Shift + V` / `Ctrl + Shift + V` — Mermaid blocks render live as you edit.
 
 2. **Exact GitHub Pages / Quarto preview (best for checking final width & styling)**
    - **Jekyll `.md` pages** (uses Mermaid v10.9.1 from [`_config.yml`](../_config.yml)):

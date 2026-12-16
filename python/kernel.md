@@ -12,22 +12,35 @@ To set the default Python kernel for Quarto, you have a few options depending on
 
 ### Option 1: Set `QUARTO_PYTHON` globally (Recommended for a system-wide default)
 
-The most reliable way to force Quarto to use a specific Python executable globally is by setting the `QUARTO_PYTHON` environment variable in your shell profile (e.g., `~/.zshrc` or `~/.bashrc`).
+The most reliable way to force Quarto to use a specific Python executable globally is by setting the `QUARTO_PYTHON` environment variable in your shell profile (macOS/Linux) or user environment variables (Windows).
 
 1. Find the path to the Python environment you want to use (e.g., your `earth-analytics-python` conda environment):
 
    ```bash
+   # macOS / Linux
    conda activate earth-analytics-python
    which python
    ```
 
-2. Add that path to your `~/.zshrc` file:
-
-   ```bash
-   export QUARTO_PYTHON="/path/to/your/earth-analytics-python/bin/python"
+   ```powershell
+   # Windows (PowerShell)
+   conda activate earth-analytics-python
+   (Get-Command python).Source
    ```
 
-3. Restart your terminal or run `source ~/.zshrc`.
+2. Set `QUARTO_PYTHON` persistently:
+
+   - **macOS / Linux:** Add to your `~/.zshrc` (or `~/.bashrc`) file, then restart your terminal or run `source ~/.zshrc`:
+
+     ```bash
+     export QUARTO_PYTHON="/path/to/your/earth-analytics-python/bin/python"
+     ```
+
+   - **Windows (PowerShell):** Set a persistent User environment variable, then open a new terminal:
+
+     ```powershell
+     [System.Environment]::SetEnvironmentVariable("QUARTO_PYTHON", "C:\Users\<user>\miniconda3\envs\earth-analytics-python\python.exe", "User")
+     ```
 
 ### Option 2: Specify the Kernel in the Document's YAML Header
 

@@ -50,15 +50,26 @@ AI instructions operate under a cascading hierarchy where more specific rules ov
 
 Sets universal developer habits, safety boundaries, and global preferences across all projects on your machine.
 
-- **Single Source of Truth**: Use `~/.agents/AGENTS.md` (see template in [Global AGENTS.md Template](../prompts/agents_craft_templates.md#1-universal-system-instructions-agentsagentsmd)).
+- **Single Source of Truth**: Use `~/.agents/AGENTS.md` on macOS/Linux (`%USERPROFILE%\.agents\AGENTS.md` on Windows) — see template in [Global AGENTS.md Template](../prompts/agents_craft_templates.md#1-universal-system-instructions-agentsagentsmd).
 - **Tool Bridging**: Symlink vendor-specific config files back to your canonical standard file:
 
   ```bash
+  # macOS / Linux
   mkdir -p ~/.agents ~/.gemini/config ~/.claude
   # Copy the Universal System Instructions block from prompts/agents_craft_templates.md into ~/.agents/AGENTS.md
   ln -sf ~/.agents/AGENTS.md ~/.gemini/config/AGENTS.md
   ln -sf ~/.agents/AGENTS.md ~/.claude/CLAUDE.md
   ```
+
+  ```powershell
+  # Windows (PowerShell — requires Developer Mode enabled or Run as Administrator)
+  New-Item -ItemType Directory -Force "$env:USERPROFILE\.agents", "$env:USERPROFILE\.gemini\config", "$env:USERPROFILE\.claude"
+  # Copy the Universal System Instructions block from prompts/agents_craft_templates.md into $env:USERPROFILE\.agents\AGENTS.md
+  New-Item -ItemType SymbolicLink -Force -Path "$env:USERPROFILE\.gemini\config\AGENTS.md" -Target "$env:USERPROFILE\.agents\AGENTS.md"
+  New-Item -ItemType SymbolicLink -Force -Path "$env:USERPROFILE\.claude\CLAUDE.md" -Target "$env:USERPROFILE\.agents\AGENTS.md"
+  ```
+
+  *(If Windows symlinks are restricted by IT policy, copy `AGENTS.md` into `.gemini\config\` and `.claude\` instead.)*
 
 ### Project-Level Rules (`./AGENTS.md` & `.agents/`)
 

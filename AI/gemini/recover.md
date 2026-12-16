@@ -119,16 +119,28 @@ pip install antigravity-history
 
 You can convert all your old `.pb` files into readable Markdown documents using the `export` command.
 
-1. Create a target directory for your exports (e.g., `~/Desktop/Antigravity_Backup`):
+1. Create a target directory for your exports (e.g., `~/Desktop/Antigravity_Backup` on macOS/Linux, or `%USERPROFILE%\Desktop\Antigravity_Backup` on Windows):
 
    ```bash
+   # macOS / Linux
    mkdir -p ~/Desktop/Antigravity_Backup
+   ```
+
+   ```powershell
+   # Windows (PowerShell)
+   New-Item -ItemType Directory -Force "$env:USERPROFILE\Desktop\Antigravity_Backup"
    ```
 
 2. Run the tool to export the files:
 
    ```bash
+   # macOS / Linux
    aghistory export --output ~/Desktop/Antigravity_Backup
+   ```
+
+   ```powershell
+   # Windows (PowerShell)
+   aghistory export --output "$env:USERPROFILE\Desktop\Antigravity_Backup"
    ```
 
 This will generate standard `.md` files for every past conversation, preserving your prompts, the AI's responses, and code blocks.
@@ -186,7 +198,13 @@ If you only need to restore one or two specific conversations directly into the 
 1. **Back up your files:**
 
    ```bash
+   # macOS / Linux
    cp -r ~/.gemini/antigravity-ide/conversations ~/Desktop/conversations_backup
+   ```
+
+   ```powershell
+   # Windows (PowerShell)
+   Copy-Item -Recurse "$env:USERPROFILE\.gemini\antigravity-ide\conversations" "$env:USERPROFILE\Desktop\conversations_backup"
    ```
 
 2. **Open Antigravity IDE** and create a **new, blank chat**.
@@ -194,20 +212,38 @@ If you only need to restore one or two specific conversations directly into the 
 4. Open the conversations directory in your terminal:
 
    ```bash
+   # macOS / Linux
    cd ~/.gemini/antigravity-ide/conversations
+   ```
+
+   ```powershell
+   # Windows (PowerShell)
+   Set-Location "$env:USERPROFILE\.gemini\antigravity-ide\conversations"
    ```
 
 5. List the files sorted by modification time to find the ID of the new dummy chat you just created:
 
    ```bash
+   # macOS / Linux
    ls -lt
+   ```
+
+   ```powershell
+   # Windows (PowerShell)
+   Get-ChildItem | Sort-Object LastWriteTime -Descending
    ```
 
    _Identify the latest `.pb` file (e.g., `NEW_DUMMY_ID.pb`)._
 6. Copy that filename, delete the new `.pb` file, and rename the **old** `.pb` file you want to recover to match that name exactly:
 
    ```bash
+   # macOS / Linux
    mv OLD_CONVERSATION_ID.pb NEW_DUMMY_ID.pb
+   ```
+
+   ```powershell
+   # Windows (PowerShell)
+   Move-Item -Force OLD_CONVERSATION_ID.pb NEW_DUMMY_ID.pb
    ```
 
 7. **Relaunch Antigravity IDE.** The sidebar will load the dummy chat name, but clicking it will display your recovered past conversation history.

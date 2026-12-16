@@ -206,11 +206,11 @@ grep -rnE "(byandell\.github\.io|github\.com/byandell)/(DocumentTools|Documentat
   --exclude-dir=.git --exclude-dir=DocumentTools --exclude-dir=site_libs --exclude-dir=.quarto
 ```
 
-Note: Append additional parent directories such as `~/Documents/Research` if you keep repositories elsewhere.
+Note: Append additional parent directories such as `~/Documents/Research` if you keep repositories elsewhere (on Windows, replace `~` with `%USERPROFILE%`, e.g., `C:\Users\<user>\Documents\GitHub`).
 
 ### 3. Scriptable Export via GitHub CLI (`gh`)
 
-With the GitHub CLI installed (`brew install gh && gh auth login`), export matching repositories and file paths as JSON:
+With the GitHub CLI installed (`brew install gh` on macOS or `winget install --id GitHub.cli` on Windows, followed by `gh auth login`), export matching repositories and file paths as JSON:
 
 ```bash
 gh search code "byandell.github.io/DocumentTools" --owner byandell --json repository,path
@@ -224,7 +224,13 @@ Finding inbound URLs is only half the job—you also want to confirm that every 
 Run [scripts/check_inbound_links.py](../scripts/check_inbound_links.py) (Python 3 stdlib only, no extra packages required) from the `DocumentTools` root:
 
 ```bash
+# macOS / Linux
 python3 scripts/check_inbound_links.py --scan-dir ~/Documents/GitHub
+```
+
+```powershell
+# Windows (PowerShell)
+python scripts/check_inbound_links.py --scan-dir "$env:USERPROFILE\Documents\GitHub"
 ```
 
 Useful flags:

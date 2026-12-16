@@ -46,7 +46,8 @@ format:
 - **[Visual Studio Code](https://code.visualstudio.com/download)**: Primary IDE.
 - **[Git Version Control](https://git-scm.com/downloads)**: Already included in tools like RStudio, or install separately.
 - **[Miniconda](https://docs.anaconda.com/miniconda/)**: Lightweight Conda package manager.
-  - For macOS (M1/M2 Apple Silicon), download and run the Apple Silicon bash installer.
+  - **macOS (Apple Silicon):** Run the bash installer below.
+  - **Windows:** Download and run the 64-bit `.exe` installer from the Miniconda page.
 
 ### Conda Terminal Commands
 Run the following commands in the terminal to set up Miniconda:
@@ -77,16 +78,19 @@ Open your terminal and run the key-generator:
 ssh-keygen -t ed25519 -C "byandell@wisc.edu"
 ```
 Press enter to accept the default storage location:
-`~/.ssh/id_ed25519`
+`~/.ssh/id_ed25519` (`%USERPROFILE%\.ssh\id_ed25519` on Windows)
 :::
 
 ::: {.column width="40%"}
 ### Step 2: Copy Public Key
-Copy the key to your clipboard using macOS `pbcopy`:
+Copy the key to your clipboard:
 ```bash
-cat ~/.ssh/id_ed25519.pub | pbcopy
-# or alternative pipe syntax
+# macOS
 pbcopy < ~/.ssh/id_ed25519.pub
+```
+```powershell
+# Windows (PowerShell)
+Get-Content "$env:USERPROFILE\.ssh\id_ed25519.pub" | Set-Clipboard
 ```
 Add the copied key under GitHub settings.
 :::

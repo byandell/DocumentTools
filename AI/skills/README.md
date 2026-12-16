@@ -206,7 +206,7 @@ Antigravity bundles read-only built-in skills under `~/.gemini/antigravity/built
 
 1. **Antigravity Guide**:
    - `antigravity_guide/SKILL.md`
-   - Accompanying editor reference: `antigravity_guide/references/ide.md` (*covers editor modalities: Tab Autocomplete vs. Inline Command* <kbd>⌘</kbd>+<kbd>I</kbd>)
+   - Accompanying editor reference: `antigravity_guide/references/ide.md` (*covers editor modalities: Tab Autocomplete vs. Inline Command* <kbd>⌘</kbd>+<kbd>I</kbd> / <kbd>Ctrl</kbd>+<kbd>I</kbd>)
 2. **Antigravity Customizations**:
    - `agy-customizations/SKILL.md`
    - Accompanying rules reference: `agy-customizations/docs/rules.md` (*covers discovery and hierarchy of global `AGENTS.md` rules*)
@@ -220,7 +220,7 @@ They are read-only reference manuals bundled internally inside Antigravity's bui
 | Reference File | What It Covers | Do You Need to Care? |
 | :--- | :--- | :--- |
 | `agy-customizations/docs/rules.md` | How the system discovers and prioritizes `AGENTS.md` and `GEMINI.md` files. | **Useful concept only**: Knowing that `~/.agents/AGENTS.md` governs all projects lets you set system-wide preferences. |
-| `antigravity_guide/references/ide.md` | The editor's three AI modes: Tab autocomplete, Inline Command (<kbd>⌘</kbd>+<kbd>I</kbd>), and Sidebar Chat. | **Optional**: Helpful if you want to know what editor shortcuts exist. |
+| `antigravity_guide/references/ide.md` | The editor's three AI modes: Tab autocomplete, Inline Command (<kbd>⌘</kbd>+<kbd>I</kbd> / <kbd>Ctrl</kbd>+<kbd>I</kbd>), and Sidebar Chat. | **Optional**: Helpful if you want to know what editor shortcuts exist. |
 | `antigravity_guide/references/app.md` | The desktop app UI (sidebar, chat canvas, permissions, and settings). | **No**: Just platform documentation. |
 | `antigravity_guide/references/cli.md` | Terminal CLI flags and slash commands for `agy`. | **No** (unless you work from the terminal using the `agy` CLI). |
 

@@ -487,6 +487,6 @@ description: Render and validate Quarto RevealJS slide decks in quarto/.
 Stay in charge and prevent hallucinated URLs or unvetted edits across all projects ([details](../AI/editor/)):
 
 1. **Disable Passive Autocomplete**: Set `"editor.inlineSuggest.enabled": false` and `"antigravity.tab.supercomplete": false` in global `settings.json`.
-   - Switch to **on-demand editing**: highlight a block and press `⌘+I` (*Inline Edit*).
-2. **Enforce Global Guardrails (`~/.agents/AGENTS.md`)**: Require zero hallucinated URLs, conservative targeted edits, and asking before speculating.
+   - Switch to **on-demand editing**: highlight a block and press `⌘+I` / `Ctrl+I` (*Inline Edit*).
+2. **Enforce Global Guardrails (`~/.agents/AGENTS.md` / `%USERPROFILE%\.agents\AGENTS.md`)**: Require zero hallucinated URLs, conservative targeted edits, and asking before speculating.
 3. **Optional Review Policies**: In Antigravity **Global Permissions**, set *Artifact Review Mode* (`Asks for Review`) or *File Modifications* (`Ask`) for explicit approval before disk writes.

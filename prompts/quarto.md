@@ -111,6 +111,7 @@ Do not download any local images or assets.
    - **Export to PDF (Headless Chrome — 11" × 8.5" Landscape)**:
 
      ```bash
+     # macOS
      "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome" \
        --headless \
        --run-all-compositor-stages-before-draw \
@@ -119,8 +120,18 @@ Do not download any local images or assets.
        "file://$(pwd)/quarto/[slidedeck].html?print-pdf"
      ```
 
+     ```powershell
+     # Windows (PowerShell)
+     & "C:\Program Files\Google\Chrome\Application\chrome.exe" `
+       --headless `
+       --run-all-compositor-stages-before-draw `
+       --no-pdf-header-footer `
+       --print-to-pdf="quarto\[slidedeck].pdf" `
+       "file:///$(($PWD.Path -replace '\\','/'))/quarto/[slidedeck].html?print-pdf"
+     ```
+
    - **Export to PDF (Browser Print Dialog)**:
-     Open `quarto/[slidedeck].html?print-pdf` in Chrome/Safari/Edge, press `Cmd + P`, select *Save as PDF*, Layout: *Landscape*, Margins: *None*, and check *Background graphics*.
+     Open `quarto/[slidedeck].html?print-pdf` in Chrome/Safari/Edge, press `Cmd + P` (macOS) or `Ctrl + P` (Windows/Linux), select *Save as PDF*, Layout: *Landscape*, Margins: *None*, and check *Background graphics*.
 
 ---
 

@@ -31,9 +31,10 @@ By default, the editor proactively suggests completions and multi-line edits as 
 
 #### Option B: Global Settings (`settings.json`)
 
-[For Antigravity IDE on macOS, this file is in
-`~/Library/Application Support/Antigravity/User/settings.json`.]
-Open your global User Settings (<kbd>⌘</kbd>+<kbd>,</kbd>) or add these directly to your global `settings.json` (accessible via <kbd>⌘</kbd>+<kbd>Shift</kbd>+<kbd>P</kbd> → *Preferences: Open User Settings (JSON)*):
+[For Antigravity IDE, this file is in
+`~/Library/Application Support/Antigravity/User/settings.json` on macOS, or
+`%APPDATA%\Antigravity\User\settings.json` on Windows.]
+Open your global User Settings (<kbd>⌘</kbd>+<kbd>,</kbd> on macOS / <kbd>Ctrl</kbd>+<kbd>,</kbd> on Windows/Linux) or add these directly to your global `settings.json` (accessible via <kbd>⌘</kbd>+<kbd>Shift</kbd>+<kbd>P</kbd> / <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>P</kbd> → *Preferences: Open User Settings (JSON)*):
 
 ```json
 {
@@ -49,7 +50,7 @@ Open your global User Settings (<kbd>⌘</kbd>+<kbd>,</kbd>) or add these direct
 
 With passive autocomplete turned off, you remain in charge. When you *do* want AI assistance on a specific snippet:
 
-- Highlight the exact text block and press <kbd>⌘</kbd>+<kbd>I</kbd> (*Instructive Inline Edit*).
+- Highlight the exact text block and press <kbd>⌘</kbd>+<kbd>I</kbd> (macOS) or <kbd>Ctrl</kbd>+<kbd>I</kbd> (Windows/Linux) (*Instructive Inline Edit*).
 - Enter a specific prompt (e.g., *"clean up markdown formatting"* or *"document this function"*). The AI will modify **only** what you highlighted.
 
 ---

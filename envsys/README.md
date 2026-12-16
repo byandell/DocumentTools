@@ -51,12 +51,12 @@ See also
   - Install `git`, maybe `git-gui`.
   - Start `git-gui` from shell.
 - [miniconda](https://docs.anaconda.com/miniconda/)
-  - Install `bash`, not `pkg`.
-  - [Miniconda3 macOS Apple M1 64-bit bash](https://repo.anaconda.com/miniconda/Miniconda3-latest-MacOSX-arm64.sh)
+  - **macOS:** Install `bash`, not `pkg`: [Miniconda3 macOS Apple M1 64-bit bash](https://repo.anaconda.com/miniconda/Miniconda3-latest-MacOSX-arm64.sh)
+  - **Windows:** Download the Windows 64-bit installer (`.exe`) from the [Miniconda installer page](https://docs.anaconda.com/miniconda/) and run it (or install via PowerShell/winget).
 
-Command line entries to install `miniconda` via bash:
+Command line entries to install `miniconda` on macOS via bash:
 
-```
+```bash
 mkdir -p ~/miniconda3
 curl https://repo.anaconda.com/miniconda/Miniconda3-latest-MacOSX-arm64.sh -o ~/miniconda3/miniconda.sh
 bash ~/miniconda3/miniconda.sh -b -u -p ~/miniconda3
@@ -67,19 +67,23 @@ rm ~/miniconda3/miniconda.sh
 
 [Generating a new SSH key and adding it to the ssh-agent](https://docs.github.com/en/authentication/connecting-to-github-with-ssh/generating-a-new-ssh-key-and-adding-it-to-the-ssh-agent)
 
-```
+```bash
 ssh-keygen -t ed25519 -C "byandell@wisc.edu"
 ```
 
-Default storage is in
-`~/.ssh/id_ed25519`.
+Default storage is `~/.ssh/id_ed25519` on macOS/Linux (`%USERPROFILE%\.ssh\id_ed25519` on Windows).
 
-Can use `pbcopy` to copy public key to clipboard for
-subsequent paste to GitHub SSH key generation (2 ways).
+Copy the public key to the clipboard for subsequent paste into GitHub SSH key settings:
 
-```
+```bash
+# macOS (2 ways)
 cat ~/.ssh/id_ed25519.pub | pbcopy
 pbcopy < ~/.ssh/id_ed25519.pub
+```
+
+```powershell
+# Windows (PowerShell)
+Get-Content "$env:USERPROFILE\.ssh\id_ed25519.pub" | Set-Clipboard
 ```
 
 ## Open Street Map
