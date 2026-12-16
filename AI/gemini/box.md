@@ -13,6 +13,7 @@ However, beware that Box Drive may be slow to sync files.
 
 - [Link Box Drive Folder to Antigravity](#link-box-drive-folder-to-antigravity)
 - [Troubleshoot Sync Issues](#troubleshoot-sync-issues)
+- [Box Web Preview Limitations (Markdown)](#box-web-preview-limitations-markdown)
 - [Box References](#box-references)
 
 ## Link Box Drive Folder to Antigravity
@@ -133,6 +134,17 @@ When you need up-to-date files immediately and Box Drive is lagging:
 
 - **Manual download**: Download the updated files from the Box web UI directly into `<project>/data/`.
 - **Programmatic sync**: Use `boxr::box_fetch()` (Option 3) or a Direct Link (Option 2), which query Box's servers directly and avoid Box Drive caching.
+
+---
+
+## Box Web Preview Limitations (Markdown)
+
+Box's web Markdown preview renders each file in isolation by file ID, so it has two common limitations compared with local editors (Antigravity, VS Code) or GitHub:
+
+- **Relative images do not render:** Links such as `![alt](figure.png)` cannot resolve sibling files in the same Box folder, and standard Box file/shared links return an HTML viewer page rather than raw image bytes.
+- **LaTeX math is not rendered:** Inline and display math (`$...$`, `$$...$$`) appear as raw text.
+
+**Workarounds for sharing on Box:** Export a **PDF** or **Word (`.docx`)** via Quarto/Pandoc (which embeds figures and rendered math), paste figures into a **Box Note**, or publish rendered HTML via GitHub Pages.
 
 ---
 
