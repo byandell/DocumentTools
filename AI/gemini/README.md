@@ -15,6 +15,7 @@ redirect_from:
 - [Gemini 4 Models](#gemini-4-models)
 - [Gemini References](#gemini-references)
 - Additional Pages
+  - [Connect Box Drive to Antigravity](box.md)
   - [Recover Antigravity Chats](recover.md)
 
 ## Overview
@@ -54,6 +55,8 @@ Again, unfortunately, the IDE did not carry any previous chat history
 See
 [Recover Antigravity Chats](recover.md)
 for a guide I wrote to recover them based on community response.
+To access Box folders alongside a local Antigravity workspace (or from R and GitHub Actions), see
+[Box and Gemini](box.md).
 
 ## Gemini 4 Models
 
@@ -90,6 +93,7 @@ For a broader walkthrough of how the lineup fits together, MindStudio breaks dow
   - [Google Antigravity Documentation](https://antigravity.google/docs/get-started)
   - [Getting Started with Google Antigravity (CodeLabs)](https://codelabs.developers.google.com/getting-started-google-antigravity)
   - [Recover Antigravity Chats](recover.md)
+  - [Box and Gemini](box.md)
 - Gemini 4 Models
   - [Google DeepMind: Gemini Models](https://deepmind.google/models/gemini/)
   - [Google DeepMind: Gemini 4 Neon Model Card](https://deepmind.google/models/model-cards/gemini-4-neon/)

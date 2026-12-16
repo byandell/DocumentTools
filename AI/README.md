@@ -31,6 +31,7 @@ To learn about (generative) AI, start with the self-paced workshop on
   - [Modify Editor AI Behavior](editor.md)
   - [Google Gemini & Antigravity](gemini/README.md)
     - [Recover Antigravity Chats](gemini/recover.md)
+    - [Box and Gemini](gemini/box.md)
 
 ## Articles about AI
 
