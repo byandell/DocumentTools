@@ -40,7 +40,7 @@ Taking this tool further, you can
 [Access Data](../datasci/access.md),
 [Draw Mermaid Diagrams](mermaid.md),
 and [Deploy with GitHub Actions](actions.md) to automate tasks.
-[Collaborate with GitHub Organizations](org.md) to coordinate sharing across a collective,
+[Collaborate with GitHub Orgs](org.md) to coordinate sharing across a collective,
 [Design a GitHub Repository](design.md) for simple, package, hybrid, or monorepo workflows,
 [Private Repos with Public Report](private.md) to pair private working repos with a public `metarepo`,
 or [Move or Rename a GitHub Repo](move/README.md) cleanly without broken Pages URLs.
@@ -53,12 +53,12 @@ or [Move or Rename a GitHub Repo](move/README.md) cleanly without broken Pages U
 - [Public Preview a GitHub Profile](#public-preview-a-github-profile)
 - [GitHub References](#github-references)
 - Additional Pages
-  - [Collaborate with GitHub Organizations](org.md)
+  - [Collaborate with GitHub Orgs](org.md)
   - [Move or Rename a GitHub Repo](move/README.md)
-  - [Use Codespaces within GitHub](codespace.md)
+  - [Use Codespaces in GitHub](codespace.md)
   - [Publish GitHub Pages](pages.md)
   - [Version GitHub Docs](version.md)
-  - [Design a GitHub Repository](design.md)
+  - [Design a GitHub Repo](design.md)
   - [Private Repos with Public Report](private.md)
   - [Prompt Examples](../prompts/)
     - [Create Developer Guides (Blueprint)](../prompts/devel_guide.md)

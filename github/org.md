@@ -1,12 +1,12 @@
 ---
-title: "Collaborate with GitHub Organizations"
+title: "Collaborate with GitHub Orgs"
 parent: "Share Projects with GitHub"
 nav_order: 1
 redirect_from:
   - /github/org.html
 ---
 
-# Collaborate with GitHub Organizations
+# Collaborate with GitHub Orgs
 
 [GitHub Organizations](https://docs.github.com/organizations)
 allow teams (or an individual like me) to collaborate on related repositories.

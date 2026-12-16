@@ -1,12 +1,12 @@
 ---
-title: "Design a GitHub Repository"
+title: "Design a GitHub Repo"
 parent: "Share Projects with GitHub"
 nav_order: 6
 redirect_from:
   - /github/design.html
 ---
 
-# Design a GitHub Repository
+# Design a GitHub Repo
 
 Projects evolve over time. What starts as a handful of analysis scripts often grows into a language package, a documentation site, a multi-language hybrid application, or an interconnected family of repositories. Choosing the right repository layout—and knowing when to graduate from one pattern to another—keeps projects maintainable for both human collaborators and AI coding agents.
 
