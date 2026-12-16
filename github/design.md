@@ -237,7 +237,7 @@ Before adopting dedicated enterprise tooling, you can create a lightweight metar
 ```
 
 - **Zero migration cost**: Each repo keeps its own Git history, permissions, and [GitHub Organization](org.md) ownership.
-- **Mixed public/private custody**: Private, strictly offline repos (such as `ocr-engine-next`) stay local with zero web exposure while a documentation hub documents their architectural patterns alongside public sibling repos and distills general practices into a public toolkit repo.
+- **Mixed public/private custody**: Private, strictly offline repos (such as `ocr-engine-next`) stay local with zero web exposure while a documentation hub documents their architectural patterns alongside public sibling repos and distills general practices into a public toolkit repo (see also [Private Repos with Public Report](private.md)).
 - **Shared agent instructions**: Global rules (`~/.agents/AGENTS.md`) and shared skills (see [AI Agents](../AI/agents.md), [AI Skills](../AI/skills/README.md), and [DocumentTools Companion Skills](../AI/skills/companion.md)) give AI agents consistent conventions across every local repo.
 - **Human-in-the-loop coordination**: Prompts reference sibling repo paths or shared conventions to keep docs, packages, and downstream apps aligned.
 

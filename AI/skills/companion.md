@@ -18,6 +18,7 @@ This page documents the executable companion skills stored in [`.agents/skills/`
   - [Tier 2: Specialized Skills](#tier-2-specialized-skills)
 - [Repo Placement: Inside `DocumentTools` vs. Separate Repo](#repo-placement-inside-documenttools-vs-separate-repo)
 - [How to Attach and Employ These Skills in Antigravity IDE](#how-to-attach-and-employ-these-skills-in-antigravity-ide)
+- [Organize and Scale a Growing Skill Collection](#organize-and-scale-a-growing-skill-collection)
 
 ---
 
@@ -36,6 +37,8 @@ A documentation repository like `DocumentTools` does not have to be a passive re
 ---
 
 ## Inventory of Embedded Workflows
+
+> **Note:** "Tier 1" and "Tier 2" below are documentation labels for prioritization—not subfolders inside `.agents/skills/`. See [Organizing and Scaling a Growing Skill Collection](#organizing-and-scaling-a-growing-skill-collection) for how to expose selective tiers or domain bundles to users.
 
 ### Tier 1: High-Reuse Core Skills
 
@@ -162,3 +165,30 @@ Wrap the folder with a `plugin.json` manifest (`plugins/document-tools/plugin.js
 - [Google Antigravity Documentation: Plugins](https://antigravity.google/docs/plugins)
 - [Claude Code Documentation: Plugins](https://code.claude.com/docs/en/plugins)
 - [Claude Code Plugins Reference (`plugin.json` Schema)](https://code.claude.com/docs/en/plugins-reference)
+
+---
+
+## Organize and Scale a Growing Skill Collection
+
+### Why `.agents/skills/` Stays Flat (One-Level Discovery)
+
+Antigravity scans `.agents/skills/`—and each directory listed in `skills.json` `"entries"`—**only one level deep** (`<dir>/<skill-name>/SKILL.md`). Nesting skills in subfolders such as `.agents/skills/tier1/<skill-name>/SKILL.md` breaks automatic discovery.
+
+### Ways to Organize Skills for Selective Installation
+
+1. **Flat `.agents/skills/` + preset `skills.json` manifests (most compatible)**: Keep all skills flat in `.agents/skills/<skill-name>/SKILL.md` so zero-config discovery works everywhere, and ship small preset manifests (e.g., `.agents/skills-tier1.json`) that filter with `"include_only"`. Users can then reference a preset via `"inherits"` in their own `~/.agents/skills.json` (`%USERPROFILE%\.agents\skills.json` on Windows) or pass `"include_only"` / `"exclude"` directly.
+2. **Sibling tier folders + workspace `.agents/skills.json`**: Store skills in separate sibling directories (e.g., `.agents/skills-tier1/` and `.agents/skills-tier2/`), register both in `DocumentTools/.agents/skills.json` for local use, and let external users point their `skills.json` at just one folder. *(Trade-off: tools that only scan `.agents/skills/*/SKILL.md` without reading `skills.json` will not auto-discover sibling folders.)*
+3. **Domain-based Antigravity Plugins (best for sharing and UI toggles)**: Group cohesive skills by role or domain into separate plugins (`plugins/<bundle>/plugin.json` + `skills/`), such as `document-tools-docs`, `document-tools-r`, and `document-tools-ai`. Each bundle gets its own on/off switch in **Settings → Plugins** instead of an all-or-nothing toggle.
+4. **Domain naming prefixes and repo-level scoping**: Keep `.agents/skills/` flat with consistent prefixes (e.g., `docs-*`, `r-*`), and keep project-specific workflows in their own repo's `.agents/skills/` rather than attaching them globally.
+
+### Penalty of Adding More Skills
+
+Because Antigravity uses **progressive disclosure**, only each skill's `name`, path, and `description` (~20–50 tokens) are loaded at startup; the full `SKILL.md` and any `references/` or `scripts/` are read only when activated.
+
+- **Up to ~15–20 skills**: Practically negligible overhead (~300–1,000 tokens total) as long as descriptions are crisp and distinct.
+- **Beyond ~20–40+ active skills**: Three trade-offs emerge:
+  1. **Routing ambiguity (main practical risk)**: Overlapping `description` fields across similar skills can cause the agent to pick the wrong skill, miss the right one, or read a skill unnecessarily.
+  2. **Baseline context tax**: Dozens of unused skill descriptions accumulate a few thousand tokens on every turn.
+  3. **Maintenance drift**: More `SKILL.md` files require ongoing synchronization with their companion `prompts/*.md` guides.
+
+Splitting into domain-based plugins or `skills.json` presets mainly pays off once a collection grows past ~20–30 skills or when collaborators only want a specific subset (e.g., R workflows without documentation tooling).
