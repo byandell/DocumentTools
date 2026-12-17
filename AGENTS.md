@@ -23,7 +23,7 @@ Act as a technical documentation architect and digital tools writer.
 - Single `# H1` title tag per `.md` / `.qmd` file with strict `##` and `###` hierarchy.
 - Use clickable file links with valid relative markdown paths.
 - Keep subfolder `README.md` summaries concise and high-level with direct file links.
-- **Proactive Cross-Linking**: Whenever adding or editing a page, always check and update (1) its parent folder `README.md` and `nav_order` (no collisions), and (2) reciprocal cross-links in related cross-cutting pages (especially `AI/agents.md`, `prompts/`, `github/pages.md`, and `github/design.md`).
+- **Proactive Cross-Linking**: Whenever adding or editing a page, always check and update (1) its parent folder `README.md` and `nav_order` (no collisions), and (2) reciprocal cross-links in related cross-cutting pages (especially `AI/agents.md`, `prompts/`, `github/pages.md`, and `github/design/README.md`).
 - **Cross-Platform Hygiene**: Pair macOS/Linux paths, shell commands, and `Cmd` shortcuts with Windows PowerShell / `Ctrl` equivalents, and avoid hardcoded `file:///Users/...` links (see [github/navigate.md](github/navigate.md#cross-platform-documentation-hygiene-macos--windows)).
 
 ## Tone & Collaboration
