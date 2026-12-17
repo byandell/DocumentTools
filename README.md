@@ -19,6 +19,6 @@ permalink: /
 - [My Data & Tools Journey](./journey.md)
 - [About These Pages](./about.md)
 
-_[byandell.github.io](https://byandell.github.io/)_
+Brian Yandell (_[byandell.github.io](https://byandell.github.io/)_)
 
 ![](images/adobe-express-qr-code.png)
