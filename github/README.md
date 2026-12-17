@@ -35,17 +35,15 @@ With a modest effort, you can learn how to
 [Embed Objects in GitHub Pages](embed.md),
 such as images or even dynamic apps.
 
-Taking this tool further, you can
+GitHub provides a flexible platform to
 [Publish GitHub Pages](pages.md) to share projects as websites,
 [Access Data](../datasci/access.md),
-[Draw Mermaid Diagrams](mermaid.md),
 and [Deploy with GitHub Actions](actions.md) to automate tasks.
-[Collaborate with GitHub Orgs](org.md) to coordinate sharing across a collective,
-[Design a GitHub Repository](design/README.md) for simple, package, hybrid, monorepo, or [metarepo](design/metarepo.md) workflows,
-[Multi-Folder Workspaces for Metarepos](design/workspace.md) to attach and persist sibling repositories in VS Code or Antigravity IDE,
-[Private Repos with Public Report](design/private.md) to pair private working repos with a public `metarepo`,
-or [Move or Rename a GitHub Repo](move/README.md) cleanly without broken Pages URLs.
-[Use Codespaces within GitHub](codespace.md) to create and share cloud based development environments.
+[Collaborate with GitHub Orgs](org.md)
+to coordinate sharing across a collective or federation.
+[Draw Mermaid Diagrams](mermaid.md) to illustrate workflows and process diagrams.
+[Design a GitHub Repository](design/) for simple or complex projects.
+[Use Codespaces within GitHub](codespace.md) to create and share cloud-based development environments.
 
 ## Table of Contents
 
@@ -55,14 +53,11 @@ or [Move or Rename a GitHub Repo](move/README.md) cleanly without broken Pages U
 - [GitHub References](#github-references)
 - Additional Pages
   - [Collaborate with GitHub Orgs](org.md)
-  - [Move or Rename a GitHub Repo](move/README.md)
+  - [Move or Rename a GitHub Repo](move/)
   - [Use Codespaces in GitHub](codespace.md)
   - [Publish GitHub Pages](pages.md)
   - [Version GitHub Docs](version.md)
-  - [Design a GitHub Repository](design/README.md)
-    - [Metarepos & Synthetic Monorepos](design/metarepo.md)
-    - [Multi-Folder Workspaces for Metarepos](design/workspace.md)
-    - [Private Repos with Public Report](design/private.md)
+  - [Design a GitHub Repository](design/)
   - [Prompt Examples](../prompts/)
     - [Create Developer Guides (Blueprint)](../prompts/devel_guide.md)
       - [Create Developer Guide to `qtl2shiny` (Reference Case Study)](../prompts/devel_guide.md#case-study-qtl2shiny-package-developer-guide)
