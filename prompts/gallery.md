@@ -14,7 +14,7 @@ This guide explains how to display both a Shiny application and its source code 
 
 We cover two main approaches: using embedded client-side **Shinylive** apps in a Quarto page (highly recommended for hosting on static sites like GitHub Pages without folder clutter), and R's built-in **Showcase Mode** (best for local R console development).
 
-See also [GitHub Actions](../github/actions.md) for information on how to deploy the app.
+See also [GitHub Actions](../github/pages/actions.md) for information on how to deploy the app.
 
 ---
 

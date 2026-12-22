@@ -30,7 +30,7 @@ In addition, `README.md`, `DEVELOPER.md` and `AGENTS.md` files are handy for ove
 ### Prompts
 
 - [Create Developer Guides (Blueprint & Case Study)](../prompts/devel_guide.md)
-- [Use `pkgdown` to Auto-Build GitHub Website](../github/pkgdown.md)
+- [Use `pkgdown` to Auto-Build GitHub Website](../github/pages/pkgdown.md)
 
 ### Guides and Overviews
 

@@ -148,7 +148,7 @@ graph TD
     C --> D[SVG Diagram Output]
 ```
 
-For local previewing, styling tips, and Quarto/`pkgdown` setup, see [Draw Mermaid Diagrams](../github/mermaid.md).
+For local previewing, styling tips, and Quarto/`pkgdown` setup, see [Draw Mermaid Diagrams](../github/pages/mermaid.md).
 
 ### 5. Enabling MathJax Equations
 
@@ -158,5 +158,5 @@ For the full `_includes/head_custom.html` snippet, cross-compatible `$...$` / `$
 
 ### 6. Monitoring Navigation & Link Health
 
-To audit `nav_order` collisions, parent/child frontmatter matching, H1 hygiene, and broken internal links across a growing Just-the-Docs site, see [Monitor Site Navigation & Links](../github/navigate.md).
+To audit `nav_order` collisions, parent/child frontmatter matching, H1 hygiene, and broken internal links across a growing Just-the-Docs site, see [Monitor Site Navigation & Links](../github/pages/navigate.md).
 

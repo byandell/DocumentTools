@@ -331,7 +331,7 @@ Below is the summary of link check results across all documentation files genera
 | `datasci/` | [repositories.md](../datasci/repositories.md) | 14 | 42 | 33.3% |
 | `envsys/` | [README.md](../envsys/README.md) | 2 | 48 | 4.2% |
 | `envsys/` | [geospatial.md](../envsys/geospatial.md) | 4 | 60 | 6.7% |
-| `github/` | [pages.md](../github/pages.md) | 1 | 32 | 3.1% |
+| `github/` | [pages.md](../github/pages/README.md) | 1 | 32 | 3.1% |
 | `github/` | [version.md](../github/version.md) | 3 | 26 | 11.5% |
 | `prompts/` | [README.md](../prompts/README.md) | 1 | 30 | 3.3% |
 | `prompts/` | [workflow.md](../prompts/workflow.md) | 1 | 3 | 33.3% |

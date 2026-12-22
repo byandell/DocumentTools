@@ -164,8 +164,8 @@ In October 2026, the `byandell/DocumentTools` repository underwent a comprehensi
 | | `powerpoint.md`, `quarto.md` | [presentation_prompts.md](presentation_prompts.md) | Unified presentation guide |
 | **`shiny/`** | `shiny_module.md` | [shiny/geyser.md](../shiny/geyser.md) | Module pattern integrated |
 | | `qtlApp.md` | [shiny/qtl2shiny.md](../shiny/qtl2shiny.md) | Unified qtl2 shiny app guide |
-| **`github/`** | `shinylive.md` | [github/embed.md](../github/embed.md) | Shinylive embedding merged |
-| | `quartolive.md` (parent mismatch) | [github/quartolive.md](../github/quartolive.md) | Linked to `Publish GitHub Pages` |
+| **`github/`** | `shinylive.md` | [github/pages/embed.md](../github/pages/embed.md) | Shinylive embedding merged |
+| | `quartolive.md` (parent mismatch) | [github/pages/quartolive.md](../github/pages/quartolive.md) | Linked to `Publish GitHub Pages` |
 | **`R/learn/`** | `background.md`, `Bates.md` | [R/learn/history.md](../R/learn/history.md) | Unified R historical notes |
 | **`R/curate/`** | `string.md` | [R/curate/regex.md](../R/curate/regex.md) | Consolidated regex & strings |
 | **`R/profile/`**| `simulate.md` | [R/profile/profile.md](../R/profile/profile.md) | Profiling & simulation guide |
@@ -193,4 +193,4 @@ When a single topic grows across multiple complementary pages (rather than micro
    - **Flat page**: Best when combined material stays concise (~100–350 lines) and fits a single concern.
    - **Modular subfolder**: When combined material exceeds ~400 lines or spans distinct sub-topics (e.g., [github/move/](../github/move/README.md) splitting checklists, link/redirect scripts, and CI/runtime resilience), create a subfolder `README.md` (`has_children: true`, `permalink:`) with focused child pages (`parent:` + `grand_parent:`), staying within Just-the-Docs' 3-level limit.
 3. **Anchor-Preserving Section Stubs**: When moving a section out of an existing page (such as moving a migration section out of `github/org.md`), leave a 2–3 line summary and cross-link under the original `##` heading so external `#anchor` bookmarks never break.
-4. **Companion-File Sweep & Verification**: Before deleting the old source file, `grep` for all inbound references—including Markdown guides, Quarto slide decks (`quarto/*.qmd`, then re-render), diagram indexes (`github/mermaid.md`), and skill docs (`AI/skills/companion.md`)—then run the local audit script in [Monitor Site Navigation & Links](../github/navigate.md).
+4. **Companion-File Sweep & Verification**: Before deleting the old source file, `grep` for all inbound references—including Markdown guides, Quarto slide decks (`quarto/*.qmd`, then re-render), diagram indexes (`github/pages/mermaid.md`), and skill docs (`AI/skills/companion.md`)—then run the local audit script in [Monitor Site Navigation & Links](../github/pages/navigate.md).

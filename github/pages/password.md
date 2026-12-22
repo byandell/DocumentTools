@@ -3,6 +3,9 @@ title: "Password Protect for GitHub Pages"
 parent: "Publish GitHub Pages"
 grand_parent: "Share Projects with GitHub"
 nav_order: 8
+redirect_from:
+  - /github/password.html
+  - /github/password/
 ---
 
 # Password Protect for GitHub Pages
@@ -16,7 +19,7 @@ or public facing page.
 
 ## Password Protection for Quarto Document
 
-A reusable workflow for rendering a Quarto document (`.qmd`)—including interactive HTML widgets such as Plotly—into a self-contained HTML page, encrypting it with **StatiCrypt** (client-side AES-256), and publishing it to [GitHub Pages](pages.md) via [GitHub Actions](actions.md).
+A reusable workflow for rendering a Quarto document (`.qmd`)—including interactive HTML widgets such as Plotly—into a self-contained HTML page, encrypting it with **StatiCrypt** (client-side AES-256), and publishing it to [GitHub Pages](README.md) via [GitHub Actions](actions.md).
 
 - [1. Prerequisites](#1-prerequisites)
 - [2. One-Time GitHub Repository Setup](#2-one-time-github-repository-setup)

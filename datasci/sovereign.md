@@ -120,4 +120,4 @@ Across projects, Indigenous Data Sovereignty serves as the overarching theme acr
 4. **Never infer identity or fabricate completeness**: Record explicit provenance, missingness, and `unknown`/`withheld` states rather than using code or AI to guess Tribal affiliation or fill data gaps.
 5. **Enforce boundaries in code, not just policy**: Derive tiers from verified manifests rather than filenames, and pair governance agreements with technical guardrails — `.gitignore` allowlists, automated leak scanners, offline no-egress tests, and human-logged AI/release gates.
 
-*See [Data Access](access.md) for how these projects move data on the web, [Deploy a Serverless Interactive Website](../github/serverless.md) for their deployment pipelines, and [byandell/pfGuides](https://github.com/byandell/pfGuides) for detailed notes.*
+*See [Data Access](access.md) for how these projects move data on the web, [Deploy a Serverless Interactive Website](../github/pages/serverless.md) for their deployment pipelines, and [byandell/pfGuides](https://github.com/byandell/pfGuides) for detailed notes.*

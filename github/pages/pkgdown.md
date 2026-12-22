@@ -5,6 +5,7 @@ grand_parent: "Share Projects with GitHub"
 nav_order: 4
 redirect_from:
   - /github/pkgdown.html
+  - /github/pkgdown/
 ---
 
 # Use `pkgdown` to Auto-Build GitHub Website

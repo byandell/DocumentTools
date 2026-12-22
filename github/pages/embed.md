@@ -5,6 +5,7 @@ grand_parent: "Share Projects with GitHub"
 nav_order: 1
 redirect_from:
   - /github/embed.html
+  - /github/embed/
 ---
 
 # Embed Objects in GitHub Pages
@@ -27,20 +28,20 @@ or an HTML
 ## Display an Image
 
 An image stored for GitHub Pages use is displayed using
-`![QR Code](../images/adobe-express-qr-code.png)`
+`![QR Code](../../images/adobe-express-qr-code.png)`
 as shown with
 
-![QR Code](../images/adobe-express-qr-code.png)
+![QR Code](../../images/adobe-express-qr-code.png)
 
 Simply linking to the image file
-`[QR Code](../images/adobe-express-qr-code.png)`
+`[QR Code](../../images/adobe-express-qr-code.png)`
 will display it in another page when clicked.
 
-[QR Code](../images/adobe-express-qr-code.png)
+[QR Code](../../images/adobe-express-qr-code.png)
 
 This is my profile QR Code.
 See
-[QR Codes for Github Pages](pages.md#qr-codes-for-github-pages)
+[QR Codes for Github Pages](README.md#qr-codes-for-github-pages)
 for explanation.
 
 ## Link and Embed PDFs

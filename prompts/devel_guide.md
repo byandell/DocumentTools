@@ -226,7 +226,7 @@ and maintain a `guides.md` file recording initial prompts, implementation plan, 
 ## Case Study: `qtl2shiny` Package Developer Guide
 
 > [!NOTE]
-> This case study illustrates how the R package blueprint was applied to create the developer guide for the [`qtl2shiny`](https://byandell-sysgen.github.io/qtl2shiny/articles/DeveloperGuide.html) package ([source](https://github.com/byandell-sysgen/qtl2shiny/blob/master/vignettes/DeveloperGuide.Rmd)). See also [Use `pkgdown` to Auto-Build GitHub Website](../github/pkgdown.md).
+> This case study illustrates how the R package blueprint was applied to create the developer guide for the [`qtl2shiny`](https://byandell-sysgen.github.io/qtl2shiny/articles/DeveloperGuide.html) package ([source](https://github.com/byandell-sysgen/qtl2shiny/blob/master/vignettes/DeveloperGuide.Rmd)). See also [Use `pkgdown` to Auto-Build GitHub Website](../github/pages/pkgdown.md).
 
 ### Prompts
 

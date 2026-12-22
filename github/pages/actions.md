@@ -5,11 +5,12 @@ grand_parent: "Share Projects with GitHub"
 nav_order: 2
 redirect_from:
   - /github/actions.html
+  - /github/actions/
 ---
 
 # Deploy with GitHub Actions
 
-This guide explains how to set up GitHub Actions workflows to build and deploy Quarto websites and `pkgdown` package documentation directly to [GitHub Pages](pages.md).
+This guide explains how to set up GitHub Actions workflows to build and deploy Quarto websites and `pkgdown` package documentation directly to [GitHub Pages](README.md).
 
 Automating deployment via GitHub Actions keeps your repository clean and lightweight by avoiding tracking generated assets (like `site_libs/`, `.html` pages, or WebAssembly binaries) in your `main` branch.
 

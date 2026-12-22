@@ -98,7 +98,7 @@ When publishing video outlines on a Just-the-Docs GitHub Pages site, readers oft
 
 ### Implementation Pattern
 
-1. **In each outline Markdown file** (see also [Embed Objects in GitHub Pages](../github/embed.md) and the live example at [pfGuides Videos](https://byandell.github.io/pfGuides/video)): add a responsive 16:9 `<iframe>` with `id="yt-player"` and `?enablejsapi=1`:
+1. **In each outline Markdown file** (see also [Embed Objects in GitHub Pages](../github/pages/embed.md) and the live example at [pfGuides Videos](https://byandell.github.io/pfGuides/video)): add a responsive 16:9 `<iframe>` with `id="yt-player"` and `?enablejsapi=1`:
 
 ```html
 <iframe id="yt-player"

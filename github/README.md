@@ -32,70 +32,38 @@ Get started with the
 This walks through setting up an account and creating a special GitHub repo that
 holds your "portfolio", which can be published as a homepage on the Internet.
 With a modest effort, you can learn how to
-[Embed Objects in GitHub Pages](embed.md),
+[Embed Objects in GitHub Pages](pages/embed.md),
 such as images or even dynamic apps.
 
 GitHub provides a flexible platform to
-[Publish GitHub Pages](pages.md) to share projects as websites,
+[Publish GitHub Pages](pages/) to share projects as websites,
 [Access Data](../datasci/access.md),
-and [Deploy with GitHub Actions](actions.md) to automate tasks.
+and [Deploy with GitHub Actions](pages/actions.md) to automate tasks.
 [Collaborate with GitHub Orgs](org.md)
 to coordinate sharing across a collective or federation.
-[Draw Mermaid Diagrams](mermaid.md) to illustrate workflows and process diagrams.
-[Design a GitHub Repository](design/) for simple or complex projects.
-[Use Codespaces within GitHub](codespace.md) to create and share cloud-based development environments.
+[Draw Mermaid Diagrams](pages/mermaid.md) to illustrate workflows and process diagrams.
+[Design a GitHub Repository](design/) for simple or complex projects,
+[Deploy with Posit Connect](connect/) for server-hosted R/Shiny, Python, and Quarto apps,
+and [Use Codespaces within GitHub](codespace.md) to create and share cloud-based development environments.
 
 ## Table of Contents
 
 - [View GitHub Slides](https://byandell.github.io/DocumentTools/quarto/github.html)
-- [Connect with GitHub](#connect-with-github)
 - [Public Preview a GitHub Profile](#public-preview-a-github-profile)
 - [GitHub References](#github-references)
 - Additional Pages
   - [Collaborate with GitHub Orgs](org.md)
   - [Move or Rename a GitHub Repo](move/)
   - [Use Codespaces in GitHub](codespace.md)
-  - [Publish GitHub Pages](pages.md)
+  - [Publish GitHub Pages](pages/)
   - [Version GitHub Docs](version.md)
   - [Design a GitHub Repository](design/)
+  - [Deploy with Posit Connect](connect/)
   - [Prompt Examples](../prompts/)
     - [Create Developer Guides (Blueprint)](../prompts/devel_guide.md)
       - [Create Developer Guide to `qtl2shiny` (Reference Case Study)](../prompts/devel_guide.md#case-study-qtl2shiny-package-developer-guide)
     - [Create Shiny App Gallery](../prompts/gallery.md)
     - [Version GitHub Docs Prompt](../prompts/github.md)
-
-## Connect with GitHub
-
-Posit's Connect is a platform for sharing resources such as R shiny apps, Quarto documents,
-and python apps.
-
-- [Posit Connect](https://posit.co/products/enterprise/connect/)
-
-Deployment of apps using GitHub repos to a Connect server can be tricky, as Connect relies on the
-`renv` package to create reproducible environments for your R projects.
-A message like
-**Deployment error: unknown package source**
-indicates that the `renv` package does not recognize where a package was installed,
-for instance if one uses `devtools::install_github()`.
-`renv` cannot track the source well enough to reproduce it, and it refuses to bundle the app as a result.
-The fix is to reinstall the package using `renv::install()` instead, which records the GitHub source in a way that `renv` can reproduce:
-
-```r
-renv::install("github_user/package_name")
-renv::snapshot()
-```
-
-After running those two lines, retry the deployment. The snapshot validator should pass and the bundle should reach the server cleanly.
-If for any reason that does not work, you can also try explicitly recording the source before deploying:
-
-```r
-renv::record("github_user/package_name")
-```
-
-- [renv](https://rstudio.github.io/renv/)
-- [Manage dependencies with renv](https://www.r-bloggers.com/2021/03/new-on-techguides-manage-dependencies-with-renv/)
-- [Using renv with Posit Connect](https://pkgs.rstudio.com/renv/articles/rsconnect.html)
-- [R Package Management](https://docs.posit.co/connect/admin/r/package-management/)
 
 ## Public Preview a GitHub Profile
 

@@ -10,7 +10,7 @@ redirect_from:
 
 # Private Repos with Public Report
 
-Often a research team has a collection of work in various stages—some ready to share and others still private, pre-publication, or confidential. GitHub repositories must be either **public** or **private**, and on **GitHub Free**, publishing [GitHub Pages](../pages.md) is only available for **public** repositories. (GitHub Pro and Team allow GitHub Pages from private repos, though the published site itself remains publicly accessible; only GitHub Enterprise Cloud supports private access-controlled Pages.)
+Often a research team has a collection of work in various stages—some ready to share and others still private, pre-publication, or confidential. GitHub repositories must be either **public** or **private**, and on **GitHub Free**, publishing [GitHub Pages](../pages/README.md) is only available for **public** repositories. (GitHub Pro and Team allow GitHub Pages from private repos, though the published site itself remains publicly accessible; only GitHub Enterprise Cloud supports private access-controlled Pages.)
 
 This guide compares patterns for keeping working data and drafts private while still publishing interactive reports—especially the **public `metarepo` + private working repo(s)** architecture.
 
@@ -29,7 +29,7 @@ This guide compares patterns for keeping working data and drafts private while s
 
 | Approach | GitHub Backup of Private Work | Visibility of Code & Methods | CI / Setup Complexity | Privacy Strength |
 | :--- | :--- | :--- | :--- | :--- |
-| **Public `metarepo` + Private working repo(s)** | **Yes** (backed up in private repo) | Private code stays in private repo; `metarepo` holds only portal/published outputs | Moderate (two repos, optional deploy token) | **High** for pre-publication work (especially with [StatiCrypt](../password.md)) |
+| **Public `metarepo` + Private working repo(s)** | **Yes** (backed up in private repo) | Private code stays in private repo; `metarepo` holds only portal/published outputs | Moderate (two repos, optional deploy token) | **High** for pre-publication work (especially with [StatiCrypt](../pages/password.md)) |
 | **Single public repo + `.gitignore` exclusions** | **No** (excluded `data/` and `doc/` stay local-only) | Methods/scripts in the repo are public | **Low** (single repo) | Moderate (requires careful `.gitignore` allowlists and leak checks) |
 | **Server-authenticated hosting (Posit Connect / GitHub Enterprise)** | **Yes** (private repo) | Private | Higher (institutional server/plan required) | **Required** for regulated data or human PHI |
 
@@ -41,7 +41,7 @@ One clean way to organize a multi-project research portfolio is to separate **pr
 
 - **Private working repo(s)**: Hold raw or processed data, exploratory scripts, analysis methods, and draft Quarto/R Markdown reports, with full Git history and GitHub backup.
 - **Public `metarepo`**: Acts as the team's publishing portal and report hub, hosting GitHub Pages (`gh-pages` branch or Actions artifact) and coordinating links across one or more underlying projects.
-- **Optional password protection**: Individual reports can be encrypted with [Password Protect for GitHub Pages](../password.md) (`staticrypt`) before publishing so collaborators must enter a passphrase to view them.
+- **Optional password protection**: Individual reports can be encrypted with [Password Protect for GitHub Pages](../pages/password.md) (`staticrypt`) before publishing so collaborators must enter a passphrase to view them.
 
 ```mermaid
 flowchart LR
@@ -69,7 +69,7 @@ When publishing through a public `metarepo`, raw data and private drafts should 
 ### Pattern A (Recommended): Local Render and Encrypt
 
 1. Work inside your **private repo** locally (data, scripts, and `<report-name>.qmd` stay private and backed up to the private GitHub repo).
-2. Render `<report-name>.qmd` (with `embed-resources: true`) and encrypt it locally with `staticrypt` (see [Local Preview & Testing](../password.md#5-local-preview--testing)).
+2. Render `<report-name>.qmd` (with `embed-resources: true`) and encrypt it locally with `staticrypt` (see [Local Preview & Testing](../pages/password.md#5-local-preview--testing)).
 3. Push **only** the encrypted `<report-name>.html` (plus `.nojekyll`) to the public `metarepo`'s publishing branch (`gh-pages` or `docs/`).
 
 **Why this is safest:** Raw data and private source code never touch the public repository or public CI logs—GitHub only ever holds the AES-256 encrypted HTML page, and no cross-repo personal access token (PAT) is required.
@@ -77,7 +77,7 @@ When publishing through a public `metarepo`, raw data and private drafts should 
 ### Pattern B: Private-Repo GitHub Actions Deploy
 
 1. Keep the Quarto source, build workflow, and `SITE_PASSWORD` secret inside the **private repo** (where GitHub Actions logs are private to collaborators).
-2. In the private repo's [GitHub Actions](../actions.md) workflow, render the report, encrypt it with `staticrypt`, and push only the encrypted HTML + `.nojekyll` to the public `metarepo` using a fine-grained PAT or deploy key stored as a private-repo secret.
+2. In the private repo's [GitHub Actions](../pages/actions.md) workflow, render the report, encrypt it with `staticrypt`, and push only the encrypted HTML + `.nojekyll` to the public `metarepo` using a fine-grained PAT or deploy key stored as a private-repo secret.
 
 **Why choose this:** Preserves automated cloud builds on every push while keeping source code, data access, and build logs inside the private repo.
 
@@ -102,11 +102,11 @@ Instead of maintaining separate private and public repositories, you can use a s
 ## Security Boundaries and Related Guides
 
 - **Appropriate for pre-publication research**: Client-side AES-256 encryption (`staticrypt`) on a public `metarepo` works well for sharing work-in-progress interactive reports with collaborators using a strong passphrase.
-- **Not appropriate for regulated data or PHI**: Do **not** host human PHI or legally restricted data on public GitHub Pages even when encrypted. Use server-side authentication (such as Posit Connect or GitHub Enterprise private Pages); see [Security Boundaries](../password.md#7-security-boundaries).
+- **Not appropriate for regulated data or PHI**: Do **not** host human PHI or legally restricted data on public GitHub Pages even when encrypted. Use server-side authentication (such as Posit Connect or GitHub Enterprise private Pages); see [Security Boundaries](../pages/password.md#7-security-boundaries).
 - **Related guides**:
   - [Design a GitHub Repository](README.md)
   - [Metarepos & Synthetic Monorepos](metarepo.md)
   - [Multi-Folder Workspaces for Metarepos](workspace.md)
-  - [Password Protect for GitHub Pages](../password.md)
-  - [Publish GitHub Pages](../pages.md)
-  - [Deploy with GitHub Actions](../actions.md)
+  - [Password Protect for GitHub Pages](../pages/password.md)
+  - [Publish GitHub Pages](../pages/README.md)
+  - [Deploy with GitHub Actions](../pages/actions.md)

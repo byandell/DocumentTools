@@ -46,7 +46,7 @@ They illustrate a few principles along the way.
   - [Render R Markdown to GitHub Pages](./render_rmd.md)
   - [Refactor Documentation & Navigation](./refactor.md)
 - Additional Pages
-  - [Use `pkgdown` to Auto-Build GitHub Website](../github/pkgdown.md)
+  - [Use `pkgdown` to Auto-Build GitHub Website](../github/pages/pkgdown.md)
 
 ## Saving Prompts and Walkthroughs
 

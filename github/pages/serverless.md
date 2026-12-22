@@ -5,6 +5,7 @@ grand_parent: "Share Projects with GitHub"
 nav_order: 5
 redirect_from:
   - /github/serverless.html
+  - /github/serverless/
 ---
 
 # Deploy a Serverless Interactive Website

@@ -46,7 +46,7 @@ Do not download any local images or assets.
 
 - **Typography & Back-Quoted Strings**: Calibrate inline monospace elements (`code:not(pre code)`) to `0.88em` with baseline alignment and inherited line height across paragraphs, list items, tables, and spans to match adjacent sans-serif font size without distorting vertical rhythm.
 - **Figure Asset Sourcing**: Link directly to official CDN or publication URLs for high-resolution figures when available; Quarto dynamically base64-encodes them into the self-contained deck, avoiding large local binary files in version control.
-- **Layout Architecture & Collision Prevention**: For complex conceptual overviews or multi-part hypotheses, use responsive 2×2 callout grids (`::: {.columns}`) or statistical cards (`.stat-card`) rather than tall SVG/Mermaid flowcharts to prevent browser clipping and hidden slide rendering collisions (see [Draw Mermaid Diagrams](../github/mermaid.md) for RevealJS Mermaid sizing and styling hints).
+- **Layout Architecture & Collision Prevention**: For complex conceptual overviews or multi-part hypotheses, use responsive 2×2 callout grids (`::: {.columns}`) or statistical cards (`.stat-card`) rather than tall SVG/Mermaid flowcharts to prevent browser clipping and hidden slide rendering collisions (see [Draw Mermaid Diagrams](../github/pages/mermaid.md) for RevealJS Mermaid sizing and styling hints).
 - **Slide Navigation & Overview**: Configure widescreen slides with progress bars, slide numbers, matrix overview mode (`O` key), `history: false` (so a single browser Back click returns to the parent page), and a clickable `←` back link in `footer:` (see [Quarto RevealJS Slide Navigation](../quarto/README.md#quarto-revealjs-slide-navigation)).
 
 ### Key Configurations & Structure

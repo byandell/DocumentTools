@@ -3,6 +3,7 @@ title: "Publish GitHub Pages"
 parent: "Share Projects with GitHub"
 nav_order: 4
 has_children: true
+permalink: /github/pages/
 redirect_from:
   - /github/pages.html
 ---
@@ -19,7 +20,7 @@ Subpages are built using `[username].github.io/[reponame]`
 where `[reponame]` can is the name of a repo owned by
 `[username]`.
 The `[username]` can also be a
-[GitHub Organization](org.md).
+[GitHub Organization](../org.md).
 
 The resources below cover the basics of GitHub Pages
 and provide links to my published pages and
@@ -38,7 +39,7 @@ more detailed guides and tutorials.
   - [Draw Mermaid Diagrams](mermaid.md)
   - [Monitor Site Navigation & Links](navigate.md)
   - [Password Protect for GitHub Pages](password.md)
-  - [Render Math Symbols with MathJax](../datasci/mathjax.md)
+  - [Render Math Symbols with MathJax](../../datasci/mathjax.md)
 
 ## My GitHub Pages
 
@@ -54,7 +55,7 @@ In addition to my main GitHub Page, I have several subpages
 that are built separately in different GitHub repos.
 Note that the `landmapyr` page is built within
 the `byandell-envsys`
-[GitHub organization](org.md),
+[GitHub organization](../org.md),
 which I created to organize my environment systems research projects.
 
 - [byandell.github.io/DocumentTools](https://byandell.github.io/DocumentTools)
@@ -80,7 +81,7 @@ I developed
 [Document Tools](https://byandell.github.io/DocumentTools)
 to serve as a reference for the Digital Tools I use.
 In the process, I learned how to use
-[Just-the-Docs](../prompts/justthedocs.md)
+[Just-the-Docs](../../prompts/justthedocs.md)
 as the theme, which includes many useful navigation features.
 It interprets `README.md` files in folders
 as top-level pages, with the `README.md` in the top-most
@@ -113,7 +114,7 @@ that points to my profile page
 using
 [Adobe Express](https://www.adobe.com/express/feature/image/qr-code-generator) ⚠️.
 
-![QR Code](../images/adobe-express-qr-code.png)
+![QR Code](../../images/adobe-express-qr-code.png)
 
 **Warning:**
 Be careful generating QR codes. Do you really need more than one?

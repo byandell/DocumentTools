@@ -71,7 +71,7 @@ my-analysis/
 
 When code is meant to be installed, tested, or compiled into a standalone application, follow the standard directory layout for its language ecosystem so tooling, CI, and AI agents immediately understand where everything lives.
 
-**R package** (see [R Language](../../R/README.md) and [Use `pkgdown`](../pkgdown.md)):
+**R package** (see [R Language](../../R/README.md) and [Use `pkgdown`](../pages/pkgdown.md)):
 
 ```text
 myrpkg/
@@ -96,7 +96,7 @@ mypypkg/
 └── AGENTS.md          # Environment (.venv/uv) & test rules
 ```
 
-**Node / npm package or serverless web app** (e.g., [`atniclimate/dynamic-drought-module`](https://github.com/atniclimate/dynamic-drought-module) — see [Deploy a Serverless Interactive Website](../serverless.md)):
+**Node / npm package or serverless web app** (e.g., [`atniclimate/dynamic-drought-module`](https://github.com/atniclimate/dynamic-drought-module) — see [Deploy a Serverless Interactive Website](../pages/serverless.md)):
 
 ```text
 dynamic-drought-module/
@@ -109,7 +109,7 @@ dynamic-drought-module/
 └── .github/workflows/ # Cloud CI build, GitHub Pages deploy & live verification
 ```
 
-For reusable libraries published to npm, replace `public/` and `vite.config.ts` with a `tests/` folder and package exports in `package.json`. For compiled local-only native tools (such as a Rust workspace like `ocr-engine-next` in [serverless.md](../serverless.md#contrast-when-not-to-deploy-to-github-pages-ocr-engine-next)), use `Cargo.toml` + `crates/` with read-only CI and no web deployment.
+For reusable libraries published to npm, replace `public/` and `vite.config.ts` with a `tests/` folder and package exports in `package.json`. For compiled local-only native tools (such as a Rust workspace like `ocr-engine-next` in [serverless.md](../pages/serverless.md#contrast-when-not-to-deploy-to-github-pages-ocr-engine-next)), use `Cargo.toml` + `crates/` with read-only CI and no web deployment.
 
 ---
 
@@ -117,7 +117,7 @@ For reusable libraries published to npm, replace `public/` and `vite.config.ts` 
 
 A documentation repository organizes narrative guides, slides, and reference material—and can double as an **executable toolkit** when paired with `.agents/skills/`.
 
-[`byandell/DocumentTools`](https://github.com/byandell/DocumentTools) is a live example of this pattern, combining Markdown pages published via Just-the-Docs Jekyll ([Publish GitHub Pages](../pages.md)), RevealJS presentations built with Quarto (`quarto/`), and reusable companion skills ([DocumentTools Companion Skills](../../AI/skills/companion.md)):
+[`byandell/DocumentTools`](https://github.com/byandell/DocumentTools) is a live example of this pattern, combining Markdown pages published via Just-the-Docs Jekyll ([Publish GitHub Pages](../pages/README.md)), RevealJS presentations built with Quarto (`quarto/`), and reusable companion skills ([DocumentTools Companion Skills](../../AI/skills/companion.md)):
 
 ```text
 DocumentTools/
@@ -143,7 +143,7 @@ Key conventions for documentation repos:
 
 ### Hybrid Repository
 
-Some projects naturally span multiple languages or runtimes in one repository—such as combining R analysis code, Python utilities, and a Shiny web application ([`byandell/geyser`](https://github.com/byandell/geyser/)), or pairing a static Vite frontend with a serverless Cloudflare Worker edge proxy ([`policy-sentinel`](https://atniclimate.github.io/policy-sentinel/), see [Pattern D in `serverless.md`](../serverless.md#pattern-d-hybrid-static-spa-with-serverless-edge-proxy-policy-sentinel)).
+Some projects naturally span multiple languages or runtimes in one repository—such as combining R analysis code, Python utilities, and a Shiny web application ([`byandell/geyser`](https://github.com/byandell/geyser/)), or pairing a static Vite frontend with a serverless Cloudflare Worker edge proxy ([`policy-sentinel`](https://atniclimate.github.io/policy-sentinel/), see [Pattern D in `serverless.md`](../pages/serverless.md#pattern-d-hybrid-static-spa-with-serverless-edge-proxy-policy-sentinel)).
 
 ```text
 hybrid-project/
@@ -159,8 +159,8 @@ hybrid-project/
 Design tips for hybrid repos:
 
 - **Isolate environments cleanly**: keep `renv.lock` (R), `pyproject.toml`/`.venv` (Python), and `package.json` (Node/npm) clearly documented so contributors know which tool builds which directory.
-- **Automate builds with CI**: use [Deploy with GitHub Actions](../actions.md) to keep generated assets (`site_libs/`, rendered HTML, WebAssembly bundles) out of `main`.
-- **Match hosting to runtime needs**: static/WASM frontends can deploy to GitHub Pages or serverless edge proxies (see [Serverless Deployment](../serverless.md)), while server-backed R/Python apps deploy to Posit Connect (see [Connect with GitHub](../README.md#connect-with-github)).
+- **Automate builds with CI**: use [Deploy with GitHub Actions](../pages/actions.md) to keep generated assets (`site_libs/`, rendered HTML, WebAssembly bundles) out of `main`.
+- **Match hosting to runtime needs**: static/WASM frontends can deploy to GitHub Pages or serverless edge proxies (see [Serverless Deployment](../pages/serverless.md)), while server-backed R/Python apps deploy to Posit Connect (see [Deploy with Posit Connect](../connect/README.md)).
 
 ---
 
@@ -231,17 +231,17 @@ Repository layout and deployment strategy should be designed together so build o
 
 | Deployment Target | Best-Fit Archetypes | Related Guide |
 | :--- | :--- | :--- |
-| **GitHub Pages (Jekyll / Just-the-Docs)** | Documentation repos, simple project sites | [Publish GitHub Pages](../pages.md) |
-| **Zero-Build Static (`docs/` or `site/`)** | Vanilla HTML/JS sites, command decks (`TieredSovereignDataFramework`, `TERRA`) | [Architectural Variations](../serverless.md#7-architectural-variations-across-projects) |
-| **GitHub Actions (Quarto / `pkgdown` / Vite / Shinylive)** | R packages, documentation repos, serverless web apps (`dynamic-drought-module`), hybrid apps | [Deploy with GitHub Actions](../actions.md), [Use `pkgdown`](../pkgdown.md), [Serverless Deployment](../serverless.md) |
-| **Embedded / Edge-Proxied Web Apps** | Static SPAs needing API secrets or iframe embedding (`policy-sentinel`) | [Embed Objects in GitHub Pages](../embed.md), [Pattern D (`serverless.md`)](../serverless.md#pattern-d-hybrid-static-spa-with-serverless-edge-proxy-policy-sentinel) |
-| **Posit Connect (`renv`)** | R/Python/Shiny hybrid apps needing a server | [Connect with GitHub](../README.md#connect-with-github) |
-| **Local-Only Native Binary** | Sensitive workstation tools (`ocr-engine-next`) with read-only CI | [When Not to Deploy (`serverless.md`)](../serverless.md#contrast-when-not-to-deploy-to-github-pages-ocr-engine-next) |
+| **GitHub Pages (Jekyll / Just-the-Docs)** | Documentation repos, simple project sites | [Publish GitHub Pages](../pages/README.md) |
+| **Zero-Build Static (`docs/` or `site/`)** | Vanilla HTML/JS sites, command decks (`TieredSovereignDataFramework`, `TERRA`) | [Architectural Variations](../pages/serverless.md#7-architectural-variations-across-projects) |
+| **GitHub Actions (Quarto / `pkgdown` / Vite / Shinylive)** | R packages, documentation repos, serverless web apps (`dynamic-drought-module`), hybrid apps | [Deploy with GitHub Actions](../pages/actions.md), [Use `pkgdown`](../pages/pkgdown.md), [Serverless Deployment](../pages/serverless.md) |
+| **Embedded / Edge-Proxied Web Apps** | Static SPAs needing API secrets or iframe embedding (`policy-sentinel`) | [Embed Objects in GitHub Pages](../pages/embed.md), [Pattern D (`serverless.md`)](../pages/serverless.md#pattern-d-hybrid-static-spa-with-serverless-edge-proxy-policy-sentinel) |
+| **Posit Connect (`renv`)** | R/Python/Shiny hybrid apps needing a server | [Deploy with Posit Connect](../connect/README.md) |
+| **Local-Only Native Binary** | Sensitive workstation tools (`ocr-engine-next`) with read-only CI | [When Not to Deploy (`serverless.md`)](../pages/serverless.md#contrast-when-not-to-deploy-to-github-pages-ocr-engine-next) |
 | **Repo Moves & URL Continuity** | Any repo graduating to an org or new name | [Move or Rename a GitHub Repo](../move/README.md) |
 
 ### Sovereignty, Boundary Gates & Local-Only Repos
 
-Across the [ATNI Climate](https://github.com/atniclimate) portfolio (documented in `pfGuides` and summarized in [Architectural Variations Across Projects](../serverless.md#7-architectural-variations-across-projects)), several repository-design patterns address **data sovereignty, offline access, and strict public/private separation**:
+Across the [ATNI Climate](https://github.com/atniclimate) portfolio (documented in `pfGuides` and summarized in [Architectural Variations Across Projects](../pages/serverless.md#7-architectural-variations-across-projects)), several repository-design patterns address **data sovereignty, offline access, and strict public/private separation**:
 
 - **Root `.gitignore` allowlists & isolated publish roots (`TERRA`, `atni-task-force`, `climate-action-taskforce`)**: Ignore everything at the repo root except an explicit allowlist (`site/`, `.github/`, `README.md`, `LICENSE*`) and deploy only `site/` (with `site/.nojekyll`), keeping local planning notes, Tier-1 documents, and AI configs out of Git and off public CDNs.
 - **Automated leak & schema gates (`atni-task-force`, `climate-curriculum`, `policy-sentinel`)**: Pair isolated output folders with pre-push or CI scripts (`check_t1_leak.py`, `validate_public.py`, `check-pages-files.mjs`) that block verbatim leaks, enforce file allowlists, and verify zero-network offline constraints before anything ships.
@@ -274,7 +274,7 @@ To document any repository's layout and boundaries consistently against this gui
 - Serverless Node/Vite Web App Example (`atniclimate/dynamic-drought-module`): <https://github.com/atniclimate/dynamic-drought-module> (Live site: <https://atniclimate.github.io/dynamic-drought-module/>)
 - Hybrid Repo Example (`byandell/geyser`): <https://github.com/byandell/geyser/>
 - Monorepo Example (`atniclimate/CAST`): <https://github.com/atniclimate/CAST>
-- ATNI Climate Organization Portfolio (`pfGuides` / serverless & sovereignty patterns): <https://github.com/atniclimate> (see [Architectural Variations Across Projects](../serverless.md#7-architectural-variations-across-projects))
+- ATNI Climate Organization Portfolio (`pfGuides` / serverless & sovereignty patterns): <https://github.com/atniclimate> (see [Architectural Variations Across Projects](../pages/serverless.md#7-architectural-variations-across-projects))
 - Wikipedia, *Monorepo*: <https://en.wikipedia.org/wiki/Monorepo>
 - Monorepo Explained: <https://monorepo.tools/>
 - Nx Documentation, *What is a Monorepo?*: <https://nx.dev/docs/kb/what-is-a-monorepo>

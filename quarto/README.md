@@ -30,7 +30,7 @@ for a range of examples and demos.
 - Additional Pages
   - [Quarto & Presentation Prompts](../prompts/quarto.md)
   - [Preview HTML](preview.md)
-  - [Draw Mermaid Diagrams](../github/mermaid.md)
+  - [Draw Mermaid Diagrams](../github/pages/mermaid.md)
 
 ## Slides using Quarto
 
