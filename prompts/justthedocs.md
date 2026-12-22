@@ -43,7 +43,7 @@ remote_theme: just-the-docs/just-the-docs
 
 # Enable Mermaid diagram support
 mermaid:
-  version: "10.9.1"
+  version: "11.4.1"
 
 # Plugins for remote theme, relative links, and zero-stub redirects
 plugins:
@@ -136,8 +136,10 @@ To render interactive Mermaid diagrams (flowcharts, sequence diagrams, architect
 
 ```yaml
 mermaid:
-  version: "10.9.1"
+  version: "11.4.1"
 ```
+
+To match GitHub.com's `default` Mermaid theme on GitHub Pages, also add `_includes/mermaid_config.js` containing `{ "theme": "default" }`.
 
 Once enabled, standard Markdown ` ```mermaid ` code blocks render automatically as responsive SVG diagrams:
 

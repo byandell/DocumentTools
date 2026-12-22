@@ -42,7 +42,7 @@ flowchart TD
 
 ### Key Configuration Files
 
-- [`_config.yml`](_config.yml): Primary Jekyll configuration file. Specifies the `just-the-docs/just-the-docs` remote theme, enables relative link resolution via `jekyll-relative-links`, configures Mermaid diagram rendering (v10.9.1), and defines default page layout templates.
+- [`_config.yml`](_config.yml): Primary Jekyll configuration file. Specifies the `just-the-docs/just-the-docs` remote theme, enables relative link resolution via `jekyll-relative-links`, configures Mermaid diagram rendering (v11.4.1), and defines default page layout templates.
 - [`_quarto.yml`](_quarto.yml): Configures Quarto website compilation, rendering output directly into the root/target directory.
 - [`.gitignore`](.gitignore): Excludes build artifacts, scratch spaces, and local cache files.
 

@@ -78,7 +78,7 @@ format:
 
 ::: {.column width="50%"}
 ### Mermaid Diagrams ([`mermaid.md`](../github/pages/mermaid/))
-- **Jekyll / Just-the-Docs**: Enable in `_config.yml` (`mermaid: version: "10.9.1"`) to render standard ```` ```mermaid ```` blocks.
+- **Jekyll / Just-the-Docs**: Enable in `_config.yml` (`mermaid: version: "11.4.1"`) to render standard ```` ```mermaid ```` blocks.
 - **Quarto & `pkgdown`**: Native `{mermaid}` chunks in Quarto (styled via `custom.scss`); `pkgdown` requires `in_header` Mermaid JS in `_pkgdown.yml` since `.nojekyll` disables Jekyll.
 - **Local Preview**: VS Code / Antigravity **Markdown Preview Mermaid Support** (`bierner.markdown-mermaid`), `bundle exec jekyll serve`, or [mermaid.live](https://mermaid.live).
 :::

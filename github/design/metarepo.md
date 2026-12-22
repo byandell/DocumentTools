@@ -64,6 +64,7 @@ Before adopting dedicated enterprise tooling, you can create a lightweight metar
 In practice, this forms a bidirectional loop—implemented live across [pfGuides](https://byandell.github.io/pfGuides/) and `DocumentTools`:
 
 ```mermaid
+%%{init: {'theme': 'default'}}%%
 flowchart TB
   subgraph REPOS["Independent Sibling Repos"]
     direction LR

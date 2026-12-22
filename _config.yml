@@ -23,7 +23,7 @@ include:
 remote_theme: just-the-docs/just-the-docs
 
 mermaid:
-  version: "10.9.1"
+  version: "11.4.1"
 
 exclude:
   - "**/*.qmd"

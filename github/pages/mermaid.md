@@ -28,10 +28,10 @@ Enable Mermaid in the root [`_config.yml`](../../_config.yml) (see [Configure Ju
 
 ```yaml
 mermaid:
-  version: "10.9.1"
+  version: "11.4.1"
 ```
 
-Once enabled, standard Markdown ```` ```mermaid ```` code blocks render automatically as responsive SVG diagrams.
+Once enabled, standard Markdown ```` ```mermaid ```` code blocks render automatically as responsive SVG diagrams. To match GitHub.com's `default` Mermaid palette instead of Just-the-Docs' light-scheme overrides, add `_includes/mermaid_config.js` containing `{ "theme": "default" }` (and optionally `%%{init: {'theme': 'default'}}%%` at the top of individual diagrams for local preview parity).
 
 ### Quarto & RevealJS Presentations
 
@@ -103,7 +103,7 @@ The three easiest ways to preview Mermaid diagrams locally:
    - Open a Markdown file (such as [github/pages/serverless.md](serverless.md)) and press `Cmd + K V` / `Ctrl + K V` (side-by-side preview) or `Cmd + Shift + V` / `Ctrl + Shift + V` — Mermaid blocks render live as you edit.
 
 2. **Exact GitHub Pages / Quarto preview (best for checking final width & styling)**
-   - **Jekyll `.md` pages** (uses Mermaid v10.9.1 from [`_config.yml`](../../_config.yml)):
+   - **Jekyll `.md` pages** (uses Mermaid v11.4.1 from [`_config.yml`](../../_config.yml)):
 
      ```bash
      bundle exec jekyll serve
