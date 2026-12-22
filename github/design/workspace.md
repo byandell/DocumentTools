@@ -1,5 +1,5 @@
 ---
-title: "Multi-Folder Workspaces for Metarepos"
+title: "Add Multi-Folder Workspaces to a Metarepo"
 parent: "Design a GitHub Repository"
 grand_parent: "Share Projects with GitHub"
 nav_order: 2
@@ -8,7 +8,7 @@ redirect_from:
   - /github/workspace/
 ---
 
-# Multi-Folder Workspaces for Metarepos
+# Add Multi-Folder Workspaces to a Metarepo
 
 When coordinating a suite of related repositories from a [metarepo](metarepo.md) (for example, `FounderTools` coordinating `FounderData`, `foundr`, `foundrShiny`, and study repositories), you often need to inspect or edit a sibling repository while keeping the metarepo as your primary context. VS Code and Antigravity IDE support this through **multi-root workspaces**.
 

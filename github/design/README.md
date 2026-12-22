@@ -26,8 +26,8 @@ Projects evolve over time. What starts as a handful of analysis scripts often gr
 - [AI & `.agents` Integration Across Repo Types](#ai--agents-integration-across-repo-types)
 - [Design References](#design-references)
 - Additional Pages
-  - [Metarepos & Synthetic Monorepos](metarepo.md)
-  - [Multi-Folder Workspaces for Metarepos](workspace.md)
+  - [Design a Metarepo](metarepo.md)
+  - [Add Multi-Folder Workspaces to a Metarepo](workspace.md)
   - [Private Repos with Public Report](private.md)
 
 ---
@@ -215,8 +215,8 @@ A **metarepo** (*meta-repository*)—or **synthetic monorepo** in AI-assisted en
 
 Because multi-repo coordination has its own workflows and tooling, it is covered across three companion guides in this folder:
 
-- **[Metarepos & Synthetic Monorepos](metarepo.md)**: Lightweight local metarepos (`.agents/` + prompts), tool-backed synthetic monorepos (Polygraph & meta-harnesses), examples (`pfGuides`, `FounderTools`), and path forward.
-- **[Multi-Folder Workspaces for Metarepos](workspace.md)**: Attaching and persisting sibling repositories side-by-side in VS Code and Antigravity IDE (`.code-workspace`).
+- **[Design a Metarepo](metarepo.md)**: Lightweight local metarepos (`.agents/` + prompts), tool-backed synthetic monorepos (Polygraph & meta-harnesses), examples (`pfGuides`, `FounderTools`), and path forward.
+- **[Add Multi-Folder Workspaces to a Metarepos](workspace.md)**: Attaching and persisting sibling repositories side-by-side in VS Code and Antigravity IDE (`.code-workspace`).
 - **[Private Repos with Public Report](private.md)**: Pairing private working repositories with a public publishing `metarepo` and optional password-protected reports.
 
 ---

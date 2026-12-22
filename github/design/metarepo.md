@@ -1,11 +1,11 @@
 ---
-title: "Metarepos & Synthetic Monorepos"
+title: "Design a Metarepo"
 parent: "Design a GitHub Repository"
 grand_parent: "Share Projects with GitHub"
 nav_order: 1
 ---
 
-# Metarepos & Synthetic Monorepos
+# Design a Metarepo
 
 A **metarepo** (*meta-repository*) is an umbrella repository or management layer that coordinates multiple independent repositories, packages, or research artifacts without merging them into a single monorepo. In AI-assisted software engineering, the closely related term **synthetic monorepo** emphasizes giving humans and AI agents monorepo-style visibility, dependency graphs, and coordinated workflows across those separate repositories while preserving their independent Git histories, ownership, and visibility.
 
