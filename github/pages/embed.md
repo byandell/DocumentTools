@@ -100,7 +100,7 @@ The `title` option is useful if for some reason the page does not render.
 **Note:**
 This image will not display properly in `Preview` mode or in the GitHub repo,
 but it will display on the published page
-<https://byandell.github.io/DocumentTools/github/embed.html>
+<https://byandell.github.io/DocumentTools/github/pages/embed/>
 once the edits are committed to GitHub.
 
 ---

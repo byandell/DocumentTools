@@ -245,7 +245,7 @@ Each discovered link is classified against local `DocumentTools` routes (`permal
 - **`BROKEN_PATH`**: Target route does not exist in `DocumentTools`.
 
 **Cross-Repo Deep-Linking Guidelines:**
-- Prefer **extensionless permalinks** (e.g., `https://byandell.github.io/DocumentTools/github/serverless/`) over `.html` paths so links survive if a flat file later becomes a subfolder. (GitHub Pages automatically `301`-redirects missing trailing `/` to `/`, though including `/` avoids the extra hop.)
+- Prefer **extensionless permalinks** (e.g., `https://byandell.github.io/DocumentTools/github/pages/serverless/`) over `.html` paths so links survive if a flat file later becomes a subfolder. (GitHub Pages automatically `301`-redirects missing trailing `/` to `/`, though including `/` avoids the extra hop.)
 - Link to page roots rather than deep `#anchors` unless the heading is stable.
 - Whenever moving or renaming a linked page in `DocumentTools`, add a `redirect_from:` entry in frontmatter and re-run `scripts/check_inbound_links.py`.
 

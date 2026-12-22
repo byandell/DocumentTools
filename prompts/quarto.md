@@ -34,7 +34,7 @@ slide deck ready for a discussion group on that paper:
 develop a comprehensive quarto slide deck for `[document_url]` based on the main sections of that document.
 Embed key figures using their external URLs from the document's web site with `iframe`
 (see
-[Document Tools: Embed Objects in GitHub Pages](https://byandell.github.io/DocumentTools/github/embed/)).
+[Document Tools: Embed Objects in GitHub Pages](https://byandell.github.io/DocumentTools/github/pages/embed/)).
 Do not download any local images or assets.
 
 ### Prompts and Refinements

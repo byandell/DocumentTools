@@ -76,6 +76,14 @@ Always maintain **two separate IAM credential pairs** and never commit secrets o
 1. **Write-capable credential (for maintainers / CI data sync)**: Used locally via `aws` CLI or `rclone` to upload staged outputs (`staging/<StudyPrefix>/`) to `s3://<SHARED_BUCKET>/<StudyPrefix>/`. Stored outside Git in `~/.aws/credentials` (`%USERPROFILE%\.aws\credentials` on Windows) or `~/.config/rclone/rclone.conf` (`%APPDATA%\rclone\rclone.conf` on Windows).
 2. **Read-only prefix-scoped credential (for deployed apps)**: Configured in Posit Connect **Vars** (encrypted) or a gitignored Docker `.env` file, restricted to listing and reading only `<StudyPrefix>/*`.
 
+### Obtaining `AWS_ACCESS_KEY_ID` and `AWS_SECRET_ACCESS_KEY`
+
+Both keys are required together as a pair for any private S3 bucket. Because `AWS_SECRET_ACCESS_KEY` is displayed only once when created (and Posit Connect masks encrypted **Vars** so they cannot be revealed later), store the pair in a password manager immediately:
+
+- **Self-managed bucket (AWS IAM / MinIO / Ceph console)**: Create a dedicated read-only user with the policy below, then open **Security credentials → Access keys → Create access key** (*Application running outside AWS*) to generate the pair.
+- **IT-managed institutional bucket**: Ask your IT admin or bucket owner for (1) the bucket name (no slashes), (2) the S3 endpoint URL (if on-prem S3/MinIO) and region, and (3) a read-only `AWS_ACCESS_KEY_ID` / `AWS_SECRET_ACCESS_KEY` pair scoped to `<StudyPrefix>/*` (or the shared bucket).
+- **Globus access does not provide S3 API keys**: Logging into Globus File Manager uses institutional OAuth/Globus Auth behind the scenes. Apps talking directly to the S3 HTTP API (`paws.storage`, `boto3`, `aws` CLI) still require explicit S3 access keys.
+
 ### Read-Only IAM Policy Template
 
 Replace `<SHARED_BUCKET>` and `<StudyPrefix>` when provisioning app credentials:
@@ -115,8 +123,8 @@ Keep standard `AWS_*` credential variables (recognized by `paws.storage`, `boto3
 | --- | --- | --- | --- |
 | `FOUNDER_DATA_BACKEND` | `local` | No | `s3` for shared bucket, `local` for local staged directory. |
 | `FOUNDER_DATA_ROOT` | `"."` | No | Local staging directory (used **only** when `FOUNDER_DATA_BACKEND=local`). |
-| `FOUNDER_S3_BUCKET` | *(none)* | No | Shared S3 bucket name (required when `FOUNDER_DATA_BACKEND=s3`). |
-| `FOUNDER_S3_PREFIX` | `""` | No | Project/study prefix with trailing slash, e.g., `<StudyPrefix>/`. |
+| `FOUNDER_S3_BUCKET` | *(none)* | No | Shared S3 bucket name (required when `FOUNDER_DATA_BACKEND=s3`). **Must contain no `/`** — anything after a `/` belongs in `FOUNDER_S3_PREFIX`. |
+| `FOUNDER_S3_PREFIX` | `""` | No | Path inside the bucket with no leading `/` and a trailing `/`, e.g., `<StudyPrefix>/` or `subpath/<StudyPrefix>/`. |
 | `FOUNDER_S3_ENDPOINT` | *(AWS default)* | No | Custom HTTPS endpoint URL for MinIO / Ceph / on-prem S3. Omit for standard AWS S3. |
 | `FOUNDER_S3_REGION` | `us-east-1` | No | S3 region (falls back to `AWS_DEFAULT_REGION`). |
 | `FOUNDER_S3_FORCE_PATH_STYLE` | `true` | No | Set `true` for MinIO/Ceph path-style URLs; `false` for virtual-hosted AWS S3 if needed. |
@@ -194,9 +202,9 @@ shiny::runApp("deploy/<AppName>", port = 3838)
 
 ---
 
-## 5. Installing CLI Tools & Syncing Data to S3
+## 5. Syncing Data to S3 (CLI Tools & Globus File Manager)
 
-After building a local staged store (e.g., via `FounderData::foundr_build_fst_store()` into `staging/<StudyPrefix>/`), sync it to S3 using **AWS CLI** or **`rclone`**. Always run a dry-run preview before executing `--delete`.
+After building a local staged store (e.g., via `FounderData::foundr_build_fst_store()` into `staging/<StudyPrefix>/`), sync it to S3 using **AWS CLI**, **`rclone`**, or **Globus File Manager**. When using CLI tools, always run a dry-run preview before executing `--delete`.
 
 ### Option 1: AWS CLI (`aws s3 sync`)
 
@@ -234,6 +242,22 @@ rclone sync staging/<StudyPrefix>/ <rclone_remote>:<SHARED_BUCKET>/<StudyPrefix>
 # 2. Execute sync
 rclone sync staging/<StudyPrefix>/ <rclone_remote>:<SHARED_BUCKET>/<StudyPrefix>/ --progress
 ```
+
+### Option 3: Globus File Manager (Institutional S3 Collections)
+
+If your institution exposes the S3 bucket as a **Globus** collection, you can transfer the staged store without installing `aws` CLI or `rclone`:
+
+- **Two-pane transfer with Globus Connect Personal *(recommended)*** — preserves the nested `datasets/` directory tree and supports sync/delete options:
+  1. **Source pane**: Open your local **Globus Connect Personal** collection and navigate to the repository's `staging/` directory (the parent folder containing `<StudyPrefix>/`).
+  2. **Destination pane**: Open the S3 bucket collection at the **bucket root** (`/`). *(Do not navigate into a `<StudyPrefix>/` subfolder first, or you will create nested `<StudyPrefix>/<StudyPrefix>/` paths.)*
+  3. Select the `<StudyPrefix>` folder in the source pane.
+  4. *(Optional, for re-syncs)* Open **Transfer & Timer Options** and enable **sync — only transfer new or changed files** (checksum or size/modified time) and, when replacing older builds, **delete files on destination that do not exist on source** (equivalent to `--delete`).
+  5. Click **Start** to transfer the folder to the bucket.
+- **Direct browser upload** *(if not using Globus Connect Personal)*: Create `<StudyPrefix>/` at the bucket root, upload the top-level pinned files (`manifest.csv`, `datasets.rds`, `terms_index.rds`, `timetraits_index.rds`, `help.md`) into it, then upload the `datasets/` subfolders (`datasets/<DatasetName>/*.fst`).
+- **Verify after transfer**: Open `<StudyPrefix>/` in the S3 pane and confirm `manifest.csv` and `datasets/` sit directly under `<StudyPrefix>/` (not double-nested).
+- **Mapping Globus `Collection` and `Path` to `.env`**:
+  - **Globus `Collection`** is only a Globus UI gateway label — it does not go into `.env`.
+  - **Globus `Path`**: If your Path starts with the bucket name (`/<bucket-name>/<StudyPrefix>/`), set `FOUNDER_S3_BUCKET=<bucket-name>` and `FOUNDER_S3_PREFIX=<StudyPrefix>/`. If your Collection is already scoped to a single bucket (so Path is `/<StudyPrefix>/` or `/<subpath>/<StudyPrefix>/`), get `FOUNDER_S3_BUCKET` from your S3 console or IT admin and set `FOUNDER_S3_PREFIX` to the Path without a leading `/` (e.g., `<subpath>/<StudyPrefix>/`).
 
 ---
 
