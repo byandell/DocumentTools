@@ -87,10 +87,10 @@ This file defines the universal system instructions, safety boundaries, coding s
 *Applicable Repos*: `qtl2shiny`, `foundr`, `foundrShiny`, `foundrHarmony`, `qtl2pattern`, `rainDrought`, `downr`
 
 ```markdown
-# AGENTS.md — <packagename>
+# AGENTS.md — <package_name>
 
 ## Context
-- **Repository**: <packagename> — <description>
+- **Repository**: <package_name> — <description>
 - **Key Directories**: `R/` (functions and Shiny modules), `man/` (roxygen documentation), `tests/testthat/`, `inst/` (Shiny apps / vignettes / data)
 
 ## Role
@@ -116,10 +116,10 @@ Act as an expert R package developer, bioinformatician, and Shiny systems archit
 *Applicable Repos*: `landmapyr`, `ESIIL`
 
 ```markdown
-# AGENTS.md — <packagename>
+# AGENTS.md — <package_name>
 
 ## Context
-- **Repository**: <packagename> — Python library and workflows for <domain>
+- **Repository**: <package_name> — Python library and workflows for <domain>
 - **Key Directories**: `src/` (or `<pkg>/`), `tests/`, `notebooks/`, `docs/`
 - **Environment**: Active Python virtual environment (`.venv` / `conda` / `uv`)
 
@@ -146,10 +146,10 @@ Act as a scientific Python developer and geospatial data engineer.
 *Applicable Repos*: `geyser`, `hexmap`, `watershed`, `ewing`
 
 ```markdown
-# AGENTS.md — <projectname>
+# AGENTS.md — <project_name>
 
 ## Context
-- **Repository**: <projectname> — Polyglot R and Python project for <domain>
+- **Repository**: <project_name> — Polyglot R and Python project for <domain>
 - **Layout**: `R/` (R functions and Shiny apps), `python/` (Python modules and Shiny for Python), `data/`, `docs/`
 
 ## Role
@@ -175,7 +175,7 @@ Act as a polyglot scientific software engineer proficient in both R and Python d
 *Applicable Repos*: `Documentation`, `byandell.github.io`
 
 ```markdown
-# AGENTS.md — <sitename>
+# AGENTS.md — <site_name>
 
 ## Context
 - **Repository**: Documentation site published via GitHub Pages
@@ -205,10 +205,10 @@ Act as a technical documentation architect and digital tools writer.
 *Applicable Repos*: Research notes, grant proposals, manuscripts (e.g. `mkeller3Projects2`, ESIIL reports)
 
 ```markdown
-# AGENTS.md — <projecttitle>
+# AGENTS.md — <project_title>
 
 ## Context
-- **Repository**: <projecttitle> — Scientific research notes, analysis workflows, and manuscript drafts
+- **Repository**: <project_title> — Scientific research notes, analysis workflows, and manuscript drafts
 - **Key Directories**: `notes/`, `manuscript/`, `figures/`, `data/`
 
 ## Role

@@ -15,11 +15,11 @@ Publishing web-based materials is easy with
 a free service for hosting static websites
 useful for project documentation and personal portfolios.
 The personal portfolio is typically built using a repo
-with the name `<username>.github.io`.
-Subpages are built using `<username>.github.io/<reponame>`
-where `<reponame>` can is the name of a repo owned by
-`<username>`.
-The `<username>` can also be a
+with the name `<user_name>.github.io`.
+Subpages are built using `<user_name>.github.io/<repo_name>`
+where `<repo_name>` can is the name of a repo owned by
+`<user_name>`.
+The `<user_name>` can also be a
 [GitHub Organization](../org.md).
 
 The resources below cover the basics of GitHub Pages

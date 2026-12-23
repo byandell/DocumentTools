@@ -31,7 +31,7 @@ slide deck ready for a discussion group on that paper:
 
 > Using
 [Document Tools: Presentation Automation Prompts](https://byandell.github.io/DocumentTools/prompts/quarto/)
-develop a comprehensive quarto slide deck for `<documenturl>` based on the main sections of that document.
+develop a comprehensive quarto slide deck for `<document_url>` based on the main sections of that document.
 Embed key figures using their external URLs from the document's web site with `iframe`
 (see
 [Document Tools: Embed Objects in GitHub Pages](https://byandell.github.io/DocumentTools/github/pages/embed/)).
@@ -40,7 +40,7 @@ Do not download any local images or assets.
 ### Prompts and Refinements
 
 **Initial Generation Prompt:**
-> "Create a quarto slide deck from `<slidedeck>.md` (or article PDF in `data/`) in light mode and place it in folder `quarto/` as `<slidedeck>.qmd`. Start by developing a staged outline based on the main sections. Adjust slide styling to use a compact layout so that content fits neatly on each slide. Do not use chalkboard features; instead embed all resources (`embed-resources: true`). Calibrate inline backtick code elements so their font size matches the visual height of surrounding text. Update `.gitignore` for quarto documents as needed."
+> "Create a quarto slide deck from `<slide_deck>.md` (or article PDF in `data/`) in light mode and place it in folder `quarto/` as `<slide_deck>.qmd`. Start by developing a staged outline based on the main sections. Adjust slide styling to use a compact layout so that content fits neatly on each slide. Do not use chalkboard features; instead embed all resources (`embed-resources: true`). Calibrate inline backtick code elements so their font size matches the visual height of surrounding text. Update `.gitignore` for quarto documents as needed."
 
 **Production-Grade Refinement Directives:**
 
@@ -51,7 +51,7 @@ Do not download any local images or assets.
 
 ### Key Configurations & Structure
 
-1. **Quarto Slide Deck (`quarto/<slidedeck>.qmd`)**:
+1. **Quarto Slide Deck (`quarto/<slide_deck>.qmd`)**:
    - Web-based **Reveal.js** format with self-contained bundling:
 
      ```yaml
@@ -103,7 +103,7 @@ Do not download any local images or assets.
    - **Card & Compact Slide Utilities**: Includes `.stat-card` for KPI/metric highlights and `.compact-slide` class for high-density slides.
 
 3. **Rendered Output, Verification & PDF Export**:
-   - **Compile HTML**: Compile using `quarto render quarto/<slidedeck>.qmd` (verifying exit code `0` and clean asset embedding).
+   - **Compile HTML**: Compile using `quarto render quarto/<slide_deck>.qmd` (verifying exit code `0` and clean asset embedding).
    - **Presentation Navigation**:
      - `F`: Toggle full screen
      - `O`: Toggle slide overview matrix
@@ -116,8 +116,8 @@ Do not download any local images or assets.
        --headless \
        --run-all-compositor-stages-before-draw \
        --no-pdf-header-footer \
-       --print-to-pdf="quarto/<slidedeck>.pdf" \
-       "file://$(pwd)/quarto/<slidedeck>.html?print-pdf"
+       --print-to-pdf="quarto/<slide_deck>.pdf" \
+       "file://$(pwd)/quarto/<slide_deck>.html?print-pdf"
      ```
 
      ```powershell
@@ -126,12 +126,12 @@ Do not download any local images or assets.
        --headless `
        --run-all-compositor-stages-before-draw `
        --no-pdf-header-footer `
-       --print-to-pdf="quarto\<slidedeck>.pdf" `
-       "file:///$(($PWD.Path -replace '\\','/'))/quarto/<slidedeck>.html?print-pdf"
+       --print-to-pdf="quarto\<slide_deck>.pdf" `
+       "file:///$(($PWD.Path -replace '\\','/'))/quarto/<slide_deck>.html?print-pdf"
      ```
 
    - **Export to PDF (Browser Print Dialog)**:
-     Open `quarto/<slidedeck>.html?print-pdf` in Chrome/Safari/Edge, press `Cmd + P` (macOS) or `Ctrl + P` (Windows/Linux), select *Save as PDF*, Layout: *Landscape*, Margins: *None*, and check *Background graphics*.
+     Open `quarto/<slide_deck>.html?print-pdf` in Chrome/Safari/Edge, press `Cmd + P` (macOS) or `Ctrl + P` (Windows/Linux), select *Save as PDF*, Layout: *Landscape*, Margins: *None*, and check *Background graphics*.
 
 ---
 

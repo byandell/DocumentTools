@@ -72,7 +72,7 @@ If your profile is currently hidden and you want to make it visible to everyone.
 
 - Preview Your Profile as a Visitor
   - Open an Incognito/Private Window. Open a private tab in your browser (`New Incognito Window`) or log out of your GitHub account.
-  - Go to Your Profile URL. Navigate to `https://github.com/<username>`.
+  - Go to Your Profile URL. Navigate to `https://github.com/<user_name>`.
   - Check visible details. Everything displayed on this page—-such as your bio, pinned repositories, profile README, and contribution graph (unless your profile is set to private)--is what the public sees.
 - Change Your Profile from Private to Public (if desired)
   - Open `Settings`. Click your profile picture in the top-right corner of GitHub and select `Settings`.
