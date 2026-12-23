@@ -5,7 +5,7 @@ grand_parent: "AI (Artificial Intelligence)"
 nav_order: 2
 ---
 
-# DocumentSkills: Sister Repo & Prompt-to-Skill Plan
+# DocumentSkills Metarepo Plan
 
 This plan explores turning `DocumentTools` and a lightweight sister repository, **`DocumentSkills`**, into a coordinated [metarepo](../../github/design/metarepo.md), and reorganizing [`prompts/`](../../prompts/README.md) so reusable workflows naturally surface as standalone Agent Skills.
 
@@ -18,6 +18,7 @@ This plan explores turning `DocumentTools` and a lightweight sister repository, 
   - [Proposed Repository Layout](#proposed-repository-layout)
   - [Self-Contained Skills Rule (Canonical Assets in `DocumentSkills`)](#self-contained-skills-rule-canonical-assets-in-documentskills)
   - [How Others Clone, Attach, or Link to `DocumentSkills`](#how-others-clone-attach-or-link-to-documentskills)
+  - [Choosing an Attachment Method: `skills.json` vs. Plugin](#choosing-an-attachment-method-skillsjson-vs-plugin)
   - [Limited Documentation Policy](#limited-documentation-policy)
 - [3. Reorganizing `prompts/` to Reveal Skill Candidates](#3-reorganizing-prompts-to-reveal-skill-candidates)
   - [Why the Current `prompts/` Layout Hides Skill Candidates](#why-the-current-prompts-layout-hides-skill-candidates)
@@ -197,6 +198,18 @@ In `DocumentSkills`, every skill is **self-contained and canonical**: helper scr
 4. **Direct Web Link or Single-Skill Copy**
    Because each skill folder is self-contained and clean, collaborators can link directly to `https://github.com/byandell/DocumentSkills/tree/main/skills/<skill-name>` in their own `README.md`/`AGENTS.md`, or copy a single `skills/<skill-name>/` directory into their project's `.agents/skills/` if they prefer zero external setup.
 
+### Choosing an Attachment Method: `skills.json` vs. Plugin
+
+Because `DocumentSkills` ships both `skills/<name>/SKILL.md` (with `presets/*.json`) **and** plugin manifests (`.antigravity-plugin/plugin.json`, `.claude-plugin/plugin.json`, `.cursor-plugin/plugin.json`), users can choose either mode—just avoid enabling both simultaneously on the same machine to prevent duplicate registrations:
+
+| Dimension | `skills.json` Attachment (Recommended Default) | Plugin Registration / Install |
+| :--- | :--- | :--- |
+| **Setup** | Point `~/.agents/skills.json` (symlinked to `~/.gemini/config/skills.json`) at `.../DocumentSkills/skills` | Register via `~/.gemini/config/plugins.json` or install under `~/.gemini/config/plugins/` |
+| **Live Edits (`git pull`)** | Instant — reads directly from the local Git clone | Instant via `plugins.json`/symlink; requires re-install if copied |
+| **UI Toggle** | No UI toggle (edit JSON) | One-click **Enable / Disable** switch in **Settings → Plugins** |
+| **Selective Subsets** | Supports `include_only`, `exclude`, and `presets/*.json` (`core`, `docs`, `r-dev`) | All-or-nothing toggle for the full bundle |
+| **Best For** | Skill authors (zero cache friction, transparent across all repos) & selective preset users | Teams wanting a single UI toggle or future bundled rules/hooks/MCP servers |
+
 ### Limited Documentation Policy
 
 To keep `DocumentSkills` fast and easy to maintain:
@@ -304,9 +317,10 @@ As `volcano-plot` (sourced from [`datasci/volcano.md`](../../datasci/volcano.md)
    - **Wave 1 skills & canonical assets**: Populate all 7 Wave 1 skills into `DocumentSkills/skills/<name>/SKILL.md`, bundle canonical helper scripts (`skills/check-links/scripts/{check_links.py,check_inbound_links.py,add_glyphs.py}`) and theme (`skills/quarto-slides/assets/custom.scss`), and update each `SKILL.md` to resolve scripts/assets locally and link `Companion guide:` to `https://byandell.github.io/DocumentTools/...`.
    - **Phase 2 verification**: Validate JSON syntax for all manifests/presets, run `py_compile` on bundled Python scripts, confirm valid YAML frontmatter and single `# H1` on every `SKILL.md`, and verify total repo footprint is `< 1 MB` (leaving `DocumentTools/.agents/skills/` intact until Phase 3 cutover).
 
-3. **Phase 3 — Wire Local Attachments & Cut Over Single Source of Truth**
-   - Update `~/.agents/skills.json` (symlinked to `~/.gemini/config/skills.json`) or install as a plugin to point to `DocumentSkills/skills`.
-   - Once verified, remove duplicate skill folders from `DocumentTools/.agents/skills/` and update [DocumentTools Companion Skills](companion.md) and `prompts/*.md` status callouts to link to `DocumentSkills`.
+3. **Phase 3 — Wire Local Attachments & Cut Over Single Source of Truth** *(Completed)*
+   - Updated `~/.agents/skills.json` (symlinked from `~/.gemini/config/skills.json`) to point to `DocumentSkills/skills`.
+   - Removed duplicate skill folders from `DocumentTools/.agents/skills/` so `DocumentSkills` is the single source of truth.
+   - Updated [DocumentTools Companion Skills](companion.md) and `prompts/*.md` status callouts to link to `byandell/DocumentSkills`.
 
 4. **Phase 4 — Verify Standalone Adoption & Graduate Wave 2**
    - Test cloning `DocumentSkills` in isolation and opening an unrelated repo to confirm automatic skill discovery (*"Which custom skills do you have available?"*) and self-contained execution of `check-links` and `quarto-slides` without referencing `DocumentTools`.
@@ -323,6 +337,7 @@ The following decisions are locked in for execution:
 2. **No duplication**: Once `DocumentSkills` is live and verified, remove duplicated skill folders from `DocumentTools/.agents/skills/` so `DocumentSkills` is the single source of truth.
 3. **Canonical assets in `DocumentSkills`**: Move helper scripts and templates (`check_links.py`, `check_inbound_links.py`, `add_glyphs.py`, `custom.scss`, `render_rmd.R`) to live canonically inside `DocumentSkills/skills/<name>/` rather than maintaining snapshots across both repos.
 4. **Unified plugin + presets + multi-agent support**: Ship one unified `DocumentSkills` package with `presets/*.json` (`core.json`, `docs.json`, `r-dev.json`) for selective `skills.json` adoption, along with plugin manifests for Antigravity, Claude Code, and other popular agent ecosystems (following the open `SKILL.md` standard).
+5. **Global attachment mode**: Use `~/.agents/skills.json` globally on the author's machine for transparent, zero-friction live editing across all repos, while keeping plugin manifests ready for collaborators who prefer a one-toggle UI install.
 
 ---
 

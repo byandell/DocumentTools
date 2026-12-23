@@ -9,7 +9,7 @@ redirect_from:
 
 # Version GitHub Docs
 
-> **Skill Status:** `Graduated Skill` (Wave 1 → [`version-r-history`](https://github.com/byandell/DocumentTools/blob/main/.agents/skills/version-r-history/SKILL.md); planned for `byandell/DocumentSkills`)  
+> **Skill Status:** `Graduated Skill` (Wave 1 → [`version-r-history`](https://github.com/byandell/DocumentSkills/blob/main/skills/version-r-history/SKILL.md) in `byandell/DocumentSkills`)  
 > **Trigger:** When the user asks to reconstruct linear Git commit history from legacy versioned R files (`<basename>[ _]v[0-9]+.R`) without overwriting originals.  
 > **Verification:** Confirm `git log --oneline <basename>.R` shows each version in order with original timestamps and all versioned files remain intact.  
 > **Canonical Assets:** None.

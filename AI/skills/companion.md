@@ -10,55 +10,57 @@ redirect_from:
 
 # DocumentTools Companion Skills
 
-This page documents the executable companion skills stored in [`.agents/skills/`](https://github.com/byandell/DocumentTools/tree/main/.agents/skills) and how to attach them across your other repositories. See [Create and Use AI Skills](README.md) for general Agent Skills concepts, authoring guidelines, and [how local skills relate to GitHub](README.md#relation-of-skills-on-your-computer-and-github).
+This page documents the executable companion skills hosted canonically in the lightweight sister repository [**`byandell/DocumentSkills`**](https://github.com/byandell/DocumentSkills/tree/main/skills) and how to attach them across your repositories. See [Create and Use AI Skills](README.md) for general Agent Skills concepts and authoring guidelines, and [DocumentSkills Metarepo Plan](documentskills.md) for the sister-repo architecture and prompt-to-skill roadmap.
 
-- [Using `DocumentTools` as an Executable Toolkit](#using-documenttools-as-an-executable-toolkit)
-- [Inventory of Embedded Workflows](#inventory-of-embedded-workflows)
-  - [Tier 1: High-Reuse Core Skills](#tier-1-high-reuse-core-skills)
-  - [Tier 2: Specialized Skills](#tier-2-specialized-skills)
+- [Using `DocumentTools` + `DocumentSkills` as an Executable Toolkit](#using-documenttools--documentskills-as-an-executable-toolkit)
+- [Inventory of Companion Skills](#inventory-of-companion-skills)
+  - [Wave 1: Active Core Skills (in `DocumentSkills`)](#wave-1-active-core-skills-in-documentskills)
+  - [Wave 2: Planned Candidates](#wave-2-planned-candidates)
 - [Repo Placement: Inside `DocumentTools` vs. Separate Repo](#repo-placement-inside-documenttools-vs-separate-repo)
 - [How to Attach and Employ These Skills in Antigravity IDE](#how-to-attach-and-employ-these-skills-in-antigravity-ide)
+  - [Choosing Between `skills.json` and Plugin Install](#choosing-between-skillsjson-and-plugin-install)
 - [Organize and Scale a Growing Skill Collection](#organize-and-scale-a-growing-skill-collection)
 
 ---
 
-## Using `DocumentTools` as an Executable Toolkit
+## Using `DocumentTools` + `DocumentSkills` as an Executable Toolkit
 
 **Prompt used to generate this plan:**
 
 > "It seems that this repo has a bunch of skills embedded in it. If this is correct, develop a plan to create a collection of skills as a companion to the repo contents. Suggest whether those skills should be part of this repo or belong in another repo. Suggest how those skills can be attached (or however employed) with Antigravity IDE."
 
-A documentation repository like `DocumentTools` does not have to be a passive reference site that you copy-paste prompts from. By pairing the narrative guides in [`prompts/`](../../prompts/) with concise `SKILL.md` runbooks in [`.agents/skills/`](https://github.com/byandell/DocumentTools/tree/main/.agents/skills), `DocumentTools` becomes an **executable toolkit** across all of your repositories:
+A documentation repository like `DocumentTools` does not have to be a passive reference site that you copy-paste prompts from. By pairing the narrative guides in [`prompts/`](../../prompts/) with self-contained `SKILL.md` runbooks in the sister repository [`byandell/DocumentSkills`](https://github.com/byandell/DocumentSkills), the metarepo becomes an **executable toolkit** across all of your repositories:
 
-1. **Single source of truth**: Keep the human-readable rationale, examples, and background in `prompts/*.md`, and keep the crisp step-by-step execution checklist in `.agents/skills/<skill-name>/SKILL.md`.
-2. **Zero duplication across repos**: Instead of copying prompt files into every R package, Python project, or Quarto site you maintain, point Antigravity IDE at your local `DocumentTools/.agents/skills` folder once.
-3. **Lightweight via progressive disclosure**: Even if `DocumentTools` holds a dozen skills, only each skill's `name` and `description` are visible until you ask for a matching task (e.g., *"check broken links"*, *"refactor this R script into a package"*, or *"scaffold an `AGENTS.md`"*).
+1. **Single source of truth**: Keep the human-readable rationale, examples, and teaching slides in `DocumentTools`, and keep the self-contained `SKILL.md` checklists and helper scripts canonically in [`DocumentSkills/skills/`](https://github.com/byandell/DocumentSkills/tree/main/skills).
+2. **Zero duplication across repos**: Instead of copying prompt files into every R package, Python project, or Quarto site you maintain, clone `DocumentSkills` (`< 1 MB`) once and point Antigravity IDE at your local `DocumentSkills/skills` folder.
+3. **Lightweight via progressive disclosure**: Even with a growing catalog of skills, only each skill's `name` and `description` are visible until you ask for a matching task (e.g., *"check broken links"*, *"refactor this R script into a package"*, or *"scaffold an `AGENTS.md`"*).
 
 ---
 
-## Inventory of Embedded Workflows
+## Inventory of Companion Skills
 
-> **Note:** "Tier 1" and "Tier 2" below are documentation labels for prioritization—not subfolders inside `.agents/skills/`. See [Organizing and Scaling a Growing Skill Collection](#organizing-and-scaling-a-growing-skill-collection) for how to expose selective tiers or domain bundles to users.
+> **Note:** "Wave 1" and "Wave 2" below are documentation labels for prioritization—not subfolders inside `skills/`. See [Organize and Scale a Growing Skill Collection](#organize-and-scale-a-growing-skill-collection) for how to expose selective presets or domain bundles.
 
-### Tier 1: High-Reuse Core Skills
+### Wave 1: Active Core Skills (in `DocumentSkills`)
 
-These 7 skills are implemented in `.agents/skills/<skill-name>/SKILL.md`:
+These 7 self-contained skills live in [`DocumentSkills/skills/<skill-name>/SKILL.md`](https://github.com/byandell/DocumentSkills/tree/main/skills):
 
-| Skill Name | Skill File | Source Guide in `DocumentTools` | What It Automates |
+| Skill Name | Skill File (`DocumentSkills`) | Source Guide in `DocumentTools` | What It Automates |
 | :--- | :--- | :--- | :--- |
-| **`check-links`** | [`SKILL.md`](https://github.com/byandell/DocumentTools/blob/main/.agents/skills/check-links/SKILL.md) | [prompts/check_links.md](../../prompts/check_links.md) | Audits internal relative links, external HTTP URLs, and back-traces inbound links before moving/removing files |
-| **`quarto-slides`** | [`SKILL.md`](https://github.com/byandell/DocumentTools/blob/main/.agents/skills/quarto-slides/SKILL.md) | [prompts/quarto.md](../../prompts/quarto.md) | Creates/updates RevealJS decks (`custom.scss`, `embed-resources: true`, `history: false`, Slide 2 TOC anchors, `quarto render`) and R-to-`.pptx` decks |
-| **`agents-craft`** | [`SKILL.md`](https://github.com/byandell/DocumentTools/blob/main/.agents/skills/agents-craft/SKILL.md) | [prompts/agents_craft_templates.md](../../prompts/agents_craft_templates.md), [AI/agents.md](../agents.md) | Scaffolds token-efficient (20–35 line) CRAFT-structured `AGENTS.md` files by repo archetype (R/Shiny, Python, Polyglot, Docs, Academic) |
-| **`refactor-docs`** | [`SKILL.md`](https://github.com/byandell/DocumentTools/blob/main/.agents/skills/refactor-docs/SKILL.md) | [prompts/refactor.md](../../prompts/refactor.md), [prompts/justthedocs.md](../../prompts/justthedocs.md) | Refactors Markdown / Just-the-Docs folders: concise `README.md` indexes, single H1 + TOC hygiene, Jekyll frontmatter, and stub consolidation |
-| **`r-workflow-package`** | [`SKILL.md`](https://github.com/byandell/DocumentTools/blob/main/.agents/skills/r-workflow-package/SKILL.md) | [prompts/workflow.md](../../prompts/workflow.md) | Refactors monolithic R scripts into `R/` package functions (`roxygen2`), a clean `workflow.qmd`, and reproducible outputs |
-| **`version-r-history`** | [`SKILL.md`](https://github.com/byandell/DocumentTools/blob/main/.agents/skills/version-r-history/SKILL.md) | [prompts/github.md](../../prompts/github.md) | Reconstructs clean Git commit history from legacy `*_v1.R`, `*_v2.R` files without overwriting the versioned originals |
-| **`volcano-plot`** | [`SKILL.md`](https://github.com/byandell/DocumentTools/blob/main/.agents/skills/volcano-plot/SKILL.md) | [datasci/volcano.md](../../datasci/volcano.md), [R/visualize/volcano.md](../../R/visualize/volcano.md) | Builds interactive R volcano plots (`plotly` + optional `limma`) from CSV/TSV/XLSX with BH FDR $q$ vs. raw $p$ toggle and optional `bslib` Shiny module/app |
+| **`check-links`** | [`SKILL.md`](https://github.com/byandell/DocumentSkills/blob/main/skills/check-links/SKILL.md) | [prompts/check_links.md](../../prompts/check_links.md) | Audits internal relative links, external HTTP URLs, and back-traces inbound links before moving/removing files (bundles `scripts/`) |
+| **`quarto-slides`** | [`SKILL.md`](https://github.com/byandell/DocumentSkills/blob/main/skills/quarto-slides/SKILL.md) | [prompts/quarto.md](../../prompts/quarto.md) | Creates/updates RevealJS decks (bundles `assets/custom.scss`, `embed-resources: true`, Slide 2 TOC anchors, `quarto render`) and R-to-`.pptx` decks |
+| **`agents-craft`** | [`SKILL.md`](https://github.com/byandell/DocumentSkills/blob/main/skills/agents-craft/SKILL.md) | [prompts/agents_craft_templates.md](../../prompts/agents_craft_templates.md), [AI/agents.md](../agents.md) | Scaffolds token-efficient (20–35 line) CRAFT-structured `AGENTS.md` files by repo archetype (R/Shiny, Python, Polyglot, Docs, Academic) |
+| **`refactor-docs`** | [`SKILL.md`](https://github.com/byandell/DocumentSkills/blob/main/skills/refactor-docs/SKILL.md) | [prompts/refactor.md](../../prompts/refactor.md), [prompts/justthedocs.md](../../prompts/justthedocs.md) | Refactors Markdown / Just-the-Docs folders: concise `README.md` indexes, single H1 + TOC hygiene, Jekyll frontmatter, and stub consolidation |
+| **`r-workflow-package`** | [`SKILL.md`](https://github.com/byandell/DocumentSkills/blob/main/skills/r-workflow-package/SKILL.md) | [prompts/workflow.md](../../prompts/workflow.md) | Refactors monolithic R scripts into `R/` package functions (`roxygen2`), S3 methods, entry scripts, and reproducible outputs |
+| **`version-r-history`** | [`SKILL.md`](https://github.com/byandell/DocumentSkills/blob/main/skills/version-r-history/SKILL.md) | [prompts/github.md](../../prompts/github.md) | Reconstructs clean Git commit history from legacy `*_v1.R`, `*_v2.R` files without overwriting the versioned originals |
+| **`volcano-plot`** | [`SKILL.md`](https://github.com/byandell/DocumentSkills/blob/main/skills/volcano-plot/SKILL.md) | [datasci/volcano.md](../../datasci/volcano.md), [R/visualize/volcano.md](../../R/visualize/volcano.md) | Builds interactive R volcano plots (`plotly` + optional `limma`) from CSV/TSV/XLSX with BH FDR $q$ vs. raw $p$ toggle and optional `bslib` Shiny module/app |
 
-### Tier 2: Specialized Skills
+### Wave 2: Planned Candidates
 
-Candidates to add later as needed:
+Candidates incubating in `DocumentTools` to graduate into `DocumentSkills` as needed:
 
 - **`devel-guide`** ([prompts/devel_guide.md](../../prompts/devel_guide.md)) — Scaffolds a `DEVELOPER.md` architecture blueprint.
+- **`repo-design-audit`** ([github/design/README.md](../../github/design/README.md#reusable-prompt-for-repository-design-audits)) — Audits repository architecture and documentation layout.
 - **`move-github-repo`** ([github/move/README.md](../../github/move/README.md)) — Pre-transfer audit checklist before moving or renaming a GitHub repo.
 - **`shiny-gallery`** ([prompts/gallery.md](../../prompts/gallery.md), [prompts/debouncer.md](../../prompts/debouncer.md)) — Builds a Shinylive/Quarto Shiny gallery and iframe/Plotly debouncer patterns.
 - **`render-rmd-pages`** ([prompts/render_rmd.md](../../prompts/render_rmd.md)) — Renders R Markdown reports for GitHub Pages (`docs/.nojekyll`).
@@ -76,22 +78,29 @@ Candidates to add later as needed:
 | **Jekyll / Site Impact** | Clean — Jekyll ignores dot-folders (`.agents/`) by default | Clean |
 | **Sharing with Others** | Easy for you locally; collaborators clone the whole docs repo | Lightweight clone; ideal for distributing as an installable plugin |
 
-**Suggested evolution**:
+**Completed evolution**:
 
-1. **Phase 1 (Current)**: Author skills directly inside `DocumentTools/.agents/skills/<skill-name>/SKILL.md`. Keep each `SKILL.md` concise (~40–60 lines) and point back to the full narrative in `prompts/*.md`.
-2. **Phase 2 (Optional, once stable)**: If collaborators (e.g., Attie Lab or ESIIL) want to install just the skills without cloning `DocumentTools`'s rendered HTML slides and images, package the stable skills into a lightweight companion plugin repo (`plugin.json` + `skills/`). See the concrete [DocumentSkills Metarepo Plan](documentskills.md) for the sister-repo architecture and prompt-to-skill graduation workflow.
+1. **Phase 1 (Completed)**: Authored the first 7 skills inside `DocumentTools/.agents/skills/<skill-name>/SKILL.md` alongside their companion `prompts/*.md` guides.
+2. **Phases 2–3 (Completed)**: Spun off the self-contained skills and canonical helper assets into [`byandell/DocumentSkills`](https://github.com/byandell/DocumentSkills) (`< 1 MB`), wired `DocumentSuite.code-workspace`, switched global `~/.agents/skills.json` to `DocumentSkills/skills`, and removed the duplicated folders from `DocumentTools/.agents/skills/`. See [DocumentSkills Metarepo Plan](documentskills.md) for the full roadmap.
 
 ---
 
 ## How to Attach and Employ These Skills in Antigravity IDE
 
-Antigravity discovers skills automatically via **progressive disclosure** (only `name` and `description` are loaded upfront; the full `SKILL.md` loads only when triggered). Because `skills.json` reads local filesystem paths (see [Relation of Skills on Your Computer and GitHub](README.md#relation-of-skills-on-your-computer-and-github)), point it at your local clone of `DocumentTools` using one of four patterns:
+Antigravity discovers skills automatically via **progressive disclosure** (only `name` and `description` are loaded upfront; the full `SKILL.md` loads only when triggered). First clone [`byandell/DocumentSkills`](https://github.com/byandell/DocumentSkills) locally (see [Relation of Skills on Your Computer and GitHub](README.md#relation-of-skills-on-your-computer-and-github)), then attach it using one of the options below.
 
-### A. Automatic Inside `DocumentTools`
+### Choosing Between `skills.json` and Plugin Install
 
-Place skills in `DocumentTools/.agents/skills/<skill-name>/SKILL.md`. Antigravity walks up from your current working directory to the repository root and discovers them automatically whenever you open `DocumentTools`.
+`DocumentSkills` supports both models—pick **one** on your machine (not both, to avoid duplicate registrations):
 
-### B. Global Machine-Wide Attachment (Recommended for Daily Use)
+| Dimension | `skills.json` Attachment (Recommended Default) | Plugin Registration / Install |
+| :--- | :--- | :--- |
+| **Live edits (`git pull`)** | Instant — reads directly from your local clone | Instant via `plugins.json`/symlink; requires re-install if copied |
+| **UI toggle** | No UI toggle (edit JSON) | One-click **Enable / Disable** in **Settings → Plugins** |
+| **Selective subsets** | Supports `include_only`, `exclude`, and [`presets/*.json`](https://github.com/byandell/DocumentSkills/tree/main/presets) | All-or-nothing toggle for the full bundle |
+| **Best for** | Transparent daily use across all repos & skill authors | Teams wanting a single UI toggle or Claude Code plugin install |
+
+### A. Global Machine-Wide Attachment via `skills.json` (Recommended for Daily Use)
 
 Add the following entry to `~/.agents/skills.json` (`%USERPROFILE%\.agents\skills.json` on Windows) *(if the file already exists, add the `{ "path": ... }` object to its existing `"entries"` array instead of overwriting it)*:
 
@@ -99,13 +108,13 @@ Add the following entry to `~/.agents/skills.json` (`%USERPROFILE%\.agents\skill
 {
   "entries": [
     {
-      "path": "/Users/<user-name>/Documents/GitHub/DocumentTools/.agents/skills"
+      "path": "/Users/<user-name>/Documents/GitHub/DocumentSkills/skills"
     }
   ]
 }
 ```
 
-**Note:** Use the full absolute path with your personal `<user-name>` instead of `~/` (e.g., `"C:/Users/<user-name>/Documents/GitHub/DocumentTools/.agents/skills"` on Windows).
+**Note:** Use the full absolute path with your personal `<user-name>` instead of `~/` (e.g., `"C:/Users/<user-name>/Documents/GitHub/DocumentSkills/skills"` on Windows).
 The home `~/` requires extra steps to get expanded and will interfere in the discovery of skills.
 
 Because Antigravity IDE's global discovery root is `~/.gemini/config/` (`%USERPROFILE%\.gemini\config\` on Windows — just like your `AGENTS.md` symlink in [Agents and Workspace Rules](../agents.md#user-level-rules-agentsagentsmd)), symlink `skills.json` into it so Antigravity loads it across all repositories:
@@ -122,26 +131,26 @@ New-Item -ItemType Directory -Force "$env:USERPROFILE\.gemini\config"
 New-Item -ItemType SymbolicLink -Force -Path "$env:USERPROFILE\.gemini\config\skills.json" -Target "$env:USERPROFILE\.agents\skills.json"
 ```
 
-Every repository you open in Antigravity IDE (R packages, Python projects, Quarto sites) then has access to your `DocumentTools` skills—no copying or symlinking of individual skills. You can optionally add `"include_only"` or `"exclude"` arrays to filter which skills are active globally, and verify discovery in another repo by asking *"Which custom skills do you have available?"*.
+Every repository you open in Antigravity IDE (R packages, Python projects, Quarto sites, including `DocumentTools`) then has transparent access to `DocumentSkills`—no copying or symlinking of individual skills. You can optionally add `"include_only"` or `"exclude"` arrays (or inherit from [`presets/`](https://github.com/byandell/DocumentSkills/tree/main/presets)) to filter which skills are active globally, and verify discovery in another repo by asking *"Which custom skills do you have available?"*.
 
-### C. Per-Project Opt-In (Selective Attachment)
+### B. Per-Project Opt-In (Selective Attachment)
 
-In any specific repository, add `.agents/skills.json` pointing to your local `DocumentTools` clone with `"include_only"`:
+In any specific repository, add `.agents/skills.json` pointing to your local `DocumentSkills` clone with `"include_only"`:
 
 ```json
 {
   "entries": [
     {
-      "path": "~/Documents/GitHub/DocumentTools/.agents/skills",
+      "path": "/Users/<user-name>/Documents/GitHub/DocumentSkills/skills",
       "include_only": ["r-workflow-package", "agents-craft"]
     }
   ]
 }
 ```
 
-### D. Packaged as an Antigravity Plugin (Team Sharing and Toggle Control)
+### C. Packaged as a Multi-Agent Plugin (Team Sharing and Toggle Control)
 
-Wrap the folder with a `plugin.json` manifest (`plugins/document-tools/plugin.json` + `skills/` + optional `rules/AGENTS.md`) and register via `plugins.json`. This provides a single on/off switch in Antigravity **Settings → Plugins** (or `agy plugin enable` / `disable`) and lets collaborators install the full bundle in one step.
+`DocumentSkills` includes `.antigravity-plugin/plugin.json`, `.claude-plugin/plugin.json`, and `.cursor-plugin/plugin.json` alongside `skills/`. Registering it via `plugins.json` (or installing under `~/.gemini/config/plugins/`) provides a single on/off switch in Antigravity **Settings → Plugins** and lets collaborators install the full bundle in one step.
 
 #### What Is `plugin.json`?
 

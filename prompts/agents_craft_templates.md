@@ -9,7 +9,7 @@ redirect_from:
 
 # AI Agent System Instructions & CRAFT Templates
 
-> **Skill Status:** `Graduated Skill` (Wave 1 → [`agents-craft`](https://github.com/byandell/DocumentTools/blob/main/.agents/skills/agents-craft/SKILL.md); planned for `byandell/DocumentSkills`)  
+> **Skill Status:** `Graduated Skill` (Wave 1 → [`agents-craft`](https://github.com/byandell/DocumentSkills/blob/main/skills/agents-craft/SKILL.md) in `byandell/DocumentSkills`)  
 > **Trigger:** When the user asks to create or update a project `AGENTS.md` file using the CRAFT framework.  
 > **Verification:** Confirm single H1, 20–35 line budget, repo-specific verification commands, and no duplication of `~/.agents/AGENTS.md`.  
 > **Canonical Assets:** None.

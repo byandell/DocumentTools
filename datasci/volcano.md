@@ -9,7 +9,7 @@ math: mathjax
 
 A concise, scientist-focused guide to interpreting volcano plots and generating interactive ones from local `CSV`, `TSV`, or `XLSX` files—with live switching between **Benjamini–Hochberg (BH) FDR $q$-values** and **raw $p$-values**.
 
-- **Executable AI skill**: [`.agents/skills/volcano-plot/SKILL.md`](https://github.com/byandell/DocumentTools/blob/main/.agents/skills/volcano-plot/SKILL.md) (see [DocumentTools Companion Skills](../AI/skills/companion.md))
+- **Executable AI skill**: [`DocumentSkills/skills/volcano-plot/SKILL.md`](https://github.com/byandell/DocumentSkills/blob/main/skills/volcano-plot/SKILL.md) (see [DocumentTools Companion Skills](../AI/skills/companion.md))
 - **R implementation (`plotly`, `limma`, `bslib` Shiny)**: [Interactive Volcano Plots in R](../R/visualize/volcano.md)
 
 - [How Scientists Use This (Skill Workflow)](#how-scientists-use-this-skill-workflow)

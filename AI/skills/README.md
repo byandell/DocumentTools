@@ -161,20 +161,20 @@ The file `skills.json` only accepts **local filesystem paths**
 (absolute `/...`, home-relative `~/...`, or workspace-relative `./...`)
 and does not fetch `SKILL.md` files directly from a symbolic link or URL (such as GitHub) at runtime.
 Suppose your local copy of a repo containing skills is `~/Documents/GitHub/<repo-name>`,
-with `<repo-name>` standing in for your repository name (in this case `DocumentTools`).
+with `<repo-name>` standing in for your repository name (for example, [`DocumentSkills`](https://github.com/byandell/DocumentSkills)).
 Think of the two systems working together:
 
 - **GitHub**
-([`https://github.com/<user-name>/<repo-name>/.agents/skills/`](https://github.com/byandell/DocumentTools/tree/main/.agents/skills))
+([`https://github.com/byandell/DocumentSkills/tree/main/skills`](https://github.com/byandell/DocumentSkills/tree/main/skills))
 is the canonical, versioned source of truth (`git pull` updates your skills on any machine, and lets collaborators copy or clone them).
 - **Your local clone**
-(`~/Documents/GitHub/<repo-name>/.agents/skills`)
+(`~/Documents/GitHub/DocumentSkills/skills` or `<repo-name>/.agents/skills`)
 is what Antigravity reads locally, instantly, and offline.
 
-If you copy [`<repo-name>/.agents/skills/`](https://github.com/byandell/DocumentTools/tree/main/.agents/skills) from your repo or GitHub to your computer folder `~/.agents/skills/`,
-it will not be updated when `<repo-name>` changes in the future.
+If you copy [`DocumentSkills/skills/`](https://github.com/byandell/DocumentSkills/tree/main/skills) from your repo or GitHub to your computer folder `~/.agents/skills/`,
+it will not be updated when `DocumentSkills` changes in the future.
 
-For the active inventory of companion skills in `DocumentTools` and step-by-step global, per-project, and plugin attachment recipes, see [DocumentTools Companion Skills](companion.md#how-to-attach-and-employ-these-skills-in-antigravity-ide).
+For the active inventory of companion skills in `DocumentSkills` and step-by-step global, per-project, and plugin attachment recipes, see [DocumentTools Companion Skills](companion.md#how-to-attach-and-employ-these-skills-in-antigravity-ide).
 
 ---
 

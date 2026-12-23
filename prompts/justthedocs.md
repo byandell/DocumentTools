@@ -9,7 +9,7 @@ redirect_from:
 
 # Configure Just-the-Docs
 
-> **Skill Status:** `Graduated Skill` (Wave 1 → bundled with [`refactor-docs`](https://github.com/byandell/DocumentTools/blob/main/.agents/skills/refactor-docs/SKILL.md); planned for `byandell/DocumentSkills`)  
+> **Skill Status:** `Graduated Skill` (Wave 1 → bundled with [`refactor-docs`](https://github.com/byandell/DocumentSkills/blob/main/skills/refactor-docs/SKILL.md) in `byandell/DocumentSkills`)  
 > **Trigger:** When the user asks to set up or configure a Just-the-Docs Jekyll site (`_config.yml`, frontmatter navigation, SEO, Mermaid).  
 > **Verification:** Confirm valid `_config.yml`, 3-level frontmatter hierarchy, and clean `bundle exec jekyll build`.  
 > **Canonical Assets:** None.

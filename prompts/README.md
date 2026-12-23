@@ -52,22 +52,22 @@ They illustrate a few principles along the way.
 
 ## Prompt-to-Skill Triage Matrix
 
-Prompts in `DocumentTools` follow a four-stage lifecycle (see [DocumentSkills Metarepo Plan](../AI/skills/documentskills.md#3-reorganizing-prompts-to-reveal-skill-candidates)): **Micro-Prompt** (short inline habits below), **Case Study / Log** (project-specific debugging or migration history that stays in `DocumentTools`), **Skill Candidate** (repeatable multi-step workflow ready to spin off), and **Graduated Skill** (active `SKILL.md` scheduled for canonical hosting in `byandell/DocumentSkills`).
+Prompts in `DocumentTools` follow a four-stage lifecycle (see [DocumentSkills Metarepo Plan](../AI/skills/documentskills.md#3-reorganizing-prompts-to-reveal-skill-candidates)): **Micro-Prompt** (short inline habits below), **Case Study / Log** (project-specific debugging or migration history that stays in `DocumentTools`), **Skill Candidate** (repeatable multi-step workflow ready to spin off), and **Graduated Skill** (active `SKILL.md` hosted canonically in [`byandell/DocumentSkills`](https://github.com/byandell/DocumentSkills)).
 
 ### Documentation & Publishing
 
 | Prompt Guide | Status | Skill Name | Canonical Assets (for `DocumentSkills`) |
 | :--- | :--- | :--- | :--- |
-| [Check External Links & Audit Broken References](./check_links.md) | **Graduated Skill** (Wave 1) | [`check-links`](https://github.com/byandell/DocumentTools/blob/main/.agents/skills/check-links/SKILL.md) | `scripts/check_links.py`, `scripts/check_inbound_links.py`, `scripts/add_glyphs.py` |
-| [Quarto & Presentation Prompts](./quarto.md) | **Graduated Skill** (Wave 1) | [`quarto-slides`](https://github.com/byandell/DocumentTools/blob/main/.agents/skills/quarto-slides/SKILL.md) | `quarto/custom.scss` |
-| [Refactor Documentation & Navigation](./refactor.md) & [Configure Just-the-Docs](./justthedocs.md) | **Graduated Skill** (Wave 1) | [`refactor-docs`](https://github.com/byandell/DocumentTools/blob/main/.agents/skills/refactor-docs/SKILL.md) | None |
+| [Check External Links & Audit Broken References](./check_links.md) | **Graduated Skill** (Wave 1) | [`check-links`](https://github.com/byandell/DocumentSkills/blob/main/skills/check-links/SKILL.md) | `scripts/check_links.py`, `scripts/check_inbound_links.py`, `scripts/add_glyphs.py` |
+| [Quarto & Presentation Prompts](./quarto.md) | **Graduated Skill** (Wave 1) | [`quarto-slides`](https://github.com/byandell/DocumentSkills/blob/main/skills/quarto-slides/SKILL.md) | `assets/custom.scss` |
+| [Refactor Documentation & Navigation](./refactor.md) & [Configure Just-the-Docs](./justthedocs.md) | **Graduated Skill** (Wave 1) | [`refactor-docs`](https://github.com/byandell/DocumentSkills/blob/main/skills/refactor-docs/SKILL.md) | None |
 | [Render R Markdown to GitHub Pages](./render_rmd.md) | **Skill Candidate** (Wave 2) | `render-rmd-pages` | `scripts/render_rmd.R` |
 
 ### AI & Repository Architecture
 
 | Prompt Guide | Status | Skill Name | Canonical Assets (for `DocumentSkills`) |
 | :--- | :--- | :--- | :--- |
-| [AI Agent Rules & CRAFT Templates](./agents_craft_templates.md) | **Graduated Skill** (Wave 1) | [`agents-craft`](https://github.com/byandell/DocumentTools/blob/main/.agents/skills/agents-craft/SKILL.md) | None |
+| [AI Agent Rules & CRAFT Templates](./agents_craft_templates.md) | **Graduated Skill** (Wave 1) | [`agents-craft`](https://github.com/byandell/DocumentSkills/blob/main/skills/agents-craft/SKILL.md) | None |
 | [Create Developer Guides (Blueprint & Case Study)](./devel_guide.md) | **Skill Candidate** (Wave 2) | `devel-guide` | None |
 | [Repository Design Audit](../github/design/README.md#reusable-prompt-for-repository-design-audits) *(topic-embedded)* | **Skill Candidate** (Wave 2) | `repo-design-audit` | None |
 | [Move or Rename a GitHub Repo](../github/move/README.md) *(topic-embedded)* | **Skill Candidate** (Wave 2) | `move-github-repo` | None |
@@ -76,9 +76,9 @@ Prompts in `DocumentTools` follow a four-stage lifecycle (see [DocumentSkills Me
 
 | Prompt Guide | Status | Skill Name | Canonical Assets (for `DocumentSkills`) |
 | :--- | :--- | :--- | :--- |
-| [Refactor Workflows](./workflow.md) | **Graduated Skill** (Wave 1) | [`r-workflow-package`](https://github.com/byandell/DocumentTools/blob/main/.agents/skills/r-workflow-package/SKILL.md) | None |
-| [Version GitHub Docs](./github.md) | **Graduated Skill** (Wave 1) | [`version-r-history`](https://github.com/byandell/DocumentTools/blob/main/.agents/skills/version-r-history/SKILL.md) | None |
-| [Volcano Plot Guide](../datasci/volcano.md) & [R Visualization](../R/visualize/volcano.md) *(topic-embedded)* | **Graduated Skill** (Wave 1) | [`volcano-plot`](https://github.com/byandell/DocumentTools/blob/main/.agents/skills/volcano-plot/SKILL.md) | None |
+| [Refactor Workflows](./workflow.md) | **Graduated Skill** (Wave 1) | [`r-workflow-package`](https://github.com/byandell/DocumentSkills/blob/main/skills/r-workflow-package/SKILL.md) | None |
+| [Version GitHub Docs](./github.md) | **Graduated Skill** (Wave 1) | [`version-r-history`](https://github.com/byandell/DocumentSkills/blob/main/skills/version-r-history/SKILL.md) | None |
+| [Volcano Plot Guide](../datasci/volcano.md) & [R Visualization](../R/visualize/volcano.md) *(topic-embedded)* | **Graduated Skill** (Wave 1) | [`volcano-plot`](https://github.com/byandell/DocumentSkills/blob/main/skills/volcano-plot/SKILL.md) | None |
 | [Create Shiny App Gallery](./gallery.md) | **Skill Candidate** (Wave 2) | `shiny-gallery` | Optional `references/debouncer.md` |
 
 ### Case Studies & Historical Logs (Stay in `DocumentTools`)

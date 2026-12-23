@@ -9,7 +9,7 @@ redirect_from:
 
 # Refactor Workflows
 
-> **Skill Status:** `Graduated Skill` (Wave 1 → [`r-workflow-package`](https://github.com/byandell/DocumentTools/blob/main/.agents/skills/r-workflow-package/SKILL.md); planned for `byandell/DocumentSkills`)  
+> **Skill Status:** `Graduated Skill` (Wave 1 → [`r-workflow-package`](https://github.com/byandell/DocumentSkills/blob/main/skills/r-workflow-package/SKILL.md) in `byandell/DocumentSkills`)  
 > **Trigger:** When the user asks to refactor a monolithic R analysis script into a modular R package with `roxygen2` functions, S3 methods, and a reproducible workflow entry script.  
 > **Verification:** Run `devtools::document()` and `devtools::check()` (or `R CMD check`) with zero errors.  
 > **Canonical Assets:** None.

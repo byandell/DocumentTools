@@ -9,7 +9,7 @@ redirect_from:
 
 # Check External Links
 
-> **Skill Status:** `Graduated Skill` (Wave 1 → [`check-links`](https://github.com/byandell/DocumentTools/blob/main/.agents/skills/check-links/SKILL.md); planned for `byandell/DocumentSkills`)  
+> **Skill Status:** `Graduated Skill` (Wave 1 → [`check-links`](https://github.com/byandell/DocumentSkills/blob/main/skills/check-links/SKILL.md) in `byandell/DocumentSkills`)  
 > **Trigger:** When the user asks to audit external URLs, check internal relative Markdown links, or back-trace inbound links before moving/removing files.  
 > **Verification:** Re-run `python3 scripts/check_links.py --file <edited-file>` (or full scan) and confirm resolved links return HTTP `< 400` or exit code `0`.  
 > **Canonical Assets:** `scripts/check_links.py`, `scripts/check_inbound_links.py`, `scripts/add_glyphs.py` (moving to `DocumentSkills/skills/check-links/scripts/`).
