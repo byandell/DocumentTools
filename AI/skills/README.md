@@ -29,6 +29,7 @@ An **Agent Skill** is a reusable, modular package of procedural knowledge and he
 - [Curated Learning Resources](#curated-learning-resources)
 - Additional Pages
   - [DocumentTools Companion Skills](companion.md)
+  - [DocumentSkills Metarepo Plan](documentskills.md)
 
 ---
 

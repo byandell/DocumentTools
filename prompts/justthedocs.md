@@ -9,6 +9,11 @@ redirect_from:
 
 # Configure Just-the-Docs
 
+> **Skill Status:** `Graduated Skill` (Wave 1 → bundled with [`refactor-docs`](https://github.com/byandell/DocumentTools/blob/main/.agents/skills/refactor-docs/SKILL.md); planned for `byandell/DocumentSkills`)  
+> **Trigger:** When the user asks to set up or configure a Just-the-Docs Jekyll site (`_config.yml`, frontmatter navigation, SEO, Mermaid).  
+> **Verification:** Confirm valid `_config.yml`, 3-level frontmatter hierarchy, and clean `bundle exec jekyll build`.  
+> **Canonical Assets:** None.
+
 **Challenge**:
 When setting up a documentation site using GitHub Pages, you want a clean, modern, responsive design with hierarchical navigation (headings, sub-pages) and proper SEO tags (including page names in browser tabs), without having to build a custom site from scratch.
 

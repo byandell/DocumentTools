@@ -9,6 +9,8 @@ redirect_from:
 
 # Migrate Documentation from DSHub
 
+> **Skill Status:** `Historical Log` (stays in `DocumentTools`; one-off migration record, not a standalone skill).
+
 In 2017 I gathered together material on R and other tools that I had been accumulating
 and created
 [R for Teams in the Data Sciences](https://github.com/UW-Madison-DataScience/R_for_data_sciences).

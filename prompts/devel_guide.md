@@ -9,6 +9,11 @@ redirect_from:
 
 # Create Developer Guides (Blueprint)
 
+> **Skill Status:** `Skill Candidate` (Wave 2 → target `devel-guide` in `byandell/DocumentSkills`)  
+> **Trigger:** When the user asks to create or update a `DEVELOPER.md` architecture guide for an R package, Python project, documentation repo, or hybrid app.  
+> **Verification:** Confirm `DEVELOPER.md` covers architecture, module boundaries, data flow, and verification steps without duplicating `README.md` or `AGENTS.md`.  
+> **Canonical Assets:** None.
+
 This document serves as a general blueprint for creating developer guides across different project structures: **R Packages**, **Python Projects**, **Documentation Projects**, and **Hybrid R/Python Projects**.
 
 A developer guide clarifies codebase structure, module boundaries, data routing, reactivity flow, and custom design patterns. It helps human maintainers and AI pair-programming agents understand how to extend and debug the system without introducing architectural drift.

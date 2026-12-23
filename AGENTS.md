@@ -7,6 +7,7 @@ nav_exclude: true
 
 ## Context
 - **Repository**: Personal documentation site published at [byandell.github.io/DocumentTools](https://byandell.github.io/DocumentTools).
+- **Metarepo**: Coordinated with sister repository `../DocumentSkills` via [DocumentSuite.code-workspace](DocumentSuite.code-workspace) (see [AI/skills/documentskills.md](AI/skills/documentskills.md)).
 - **Core Directories**: `R/`, `python/`, `github/`, `envsys/`, `AI/`, `prompts/`, `quarto/`, `datasci/`, `images/`.
 - **Key Files**: `README.md` (site index, sync with `_quarto.yml`), `AI_prompts.md` (prompt catalog), `_config.yml` (Just-the-Docs theme).
 

@@ -9,6 +9,11 @@ redirect_from:
 
 # Render R Markdown to GitHub Pages
 
+> **Skill Status:** `Skill Candidate` (Wave 2 → target `render-rmd-pages` in `byandell/DocumentSkills`)  
+> **Trigger:** When the user asks to pre-render `.Rmd` tutorials into self-contained Jekyll `.md` pages (with base64-encoded plots) for GitHub Pages.  
+> **Verification:** Run `Rscript scripts/render_rmd.R` and confirm rendered `.md` files have valid frontmatter, zero `*_files/` folders, and clean relative links.  
+> **Canonical Assets:** `scripts/render_rmd.R` (planned canonical home: `DocumentSkills/skills/render-rmd-pages/scripts/`).
+
 ## Prompt and Response
 
 **Prompt:**

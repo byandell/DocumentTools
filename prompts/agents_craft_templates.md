@@ -9,6 +9,11 @@ redirect_from:
 
 # AI Agent System Instructions & CRAFT Templates
 
+> **Skill Status:** `Graduated Skill` (Wave 1 → [`agents-craft`](https://github.com/byandell/DocumentTools/blob/main/.agents/skills/agents-craft/SKILL.md); planned for `byandell/DocumentSkills`)  
+> **Trigger:** When the user asks to create or update a project `AGENTS.md` file using the CRAFT framework.  
+> **Verification:** Confirm single H1, 20–35 line budget, repo-specific verification commands, and no duplication of `~/.agents/AGENTS.md`.  
+> **Canonical Assets:** None.
+
 This catalog provides universal system instructions (`~/.agents/AGENTS.md`) and concise, drop-in [CRAFT](https://tyson-swetnam.github.io/intro-gpt/prompts/#the-craft-framework) (**Context, Role, Action, Format, Tone**) templates for repository-level `AGENTS.md` across Brian Yandell's repository ecosystem.
 
 Because universal rules (no automatic git commit/push, empirical local verification, tidyverse/roxygen2, python typing, etc.) live in global System Instructions (`~/.agents/AGENTS.md`), project-level files remain token-efficient (20–35 lines) for small and large models alike.

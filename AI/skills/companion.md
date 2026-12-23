@@ -79,7 +79,7 @@ Candidates to add later as needed:
 **Suggested evolution**:
 
 1. **Phase 1 (Current)**: Author skills directly inside `DocumentTools/.agents/skills/<skill-name>/SKILL.md`. Keep each `SKILL.md` concise (~40–60 lines) and point back to the full narrative in `prompts/*.md`.
-2. **Phase 2 (Optional, once stable)**: If collaborators (e.g., Attie Lab or ESIIL) want to install just the skills without cloning `DocumentTools`'s rendered HTML slides and images, package the stable skills into a lightweight companion plugin repo (`plugin.json` + `skills/`).
+2. **Phase 2 (Optional, once stable)**: If collaborators (e.g., Attie Lab or ESIIL) want to install just the skills without cloning `DocumentTools`'s rendered HTML slides and images, package the stable skills into a lightweight companion plugin repo (`plugin.json` + `skills/`). See the concrete [DocumentSkills Metarepo Plan](documentskills.md) for the sister-repo architecture and prompt-to-skill graduation workflow.
 
 ---
 

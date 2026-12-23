@@ -9,6 +9,11 @@ redirect_from:
 
 # Refactor Documentation & Navigation
 
+> **Skill Status:** `Graduated Skill` (Wave 1 → [`refactor-docs`](https://github.com/byandell/DocumentTools/blob/main/.agents/skills/refactor-docs/SKILL.md); planned for `byandell/DocumentSkills`)  
+> **Trigger:** When the user asks to reorganize, condense, or clean up Markdown / Just-the-Docs navigation, frontmatter, and folder `README.md` indexes.  
+> **Verification:** Confirm 3-level frontmatter hierarchy, no `nav_order` collisions, valid relative links, and clean `bundle exec jekyll build` or `quarto render`.  
+> **Canonical Assets:** None.
+
 A comprehensive guide, prompt blueprint, and architectural pattern for condensing fragmented markdown documentation, standardizing frontmatter hierarchies, and improving sidebar navigation across large documentation repositories without breaking existing links.
 
 ---

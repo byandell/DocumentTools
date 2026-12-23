@@ -28,6 +28,7 @@ mermaid:
 exclude:
   - "**/*.qmd"
   - "site_libs/*"
+  - "*.code-workspace"
 
 defaults:
   - scope:

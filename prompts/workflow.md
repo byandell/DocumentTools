@@ -9,6 +9,11 @@ redirect_from:
 
 # Refactor Workflows
 
+> **Skill Status:** `Graduated Skill` (Wave 1 → [`r-workflow-package`](https://github.com/byandell/DocumentTools/blob/main/.agents/skills/r-workflow-package/SKILL.md); planned for `byandell/DocumentSkills`)  
+> **Trigger:** When the user asks to refactor a monolithic R analysis script into a modular R package with `roxygen2` functions, S3 methods, and a reproducible workflow entry script.  
+> **Verification:** Run `devtools::document()` and `devtools::check()` (or `R CMD check`) with zero errors.  
+> **Canonical Assets:** None.
+
 This was developed as I began using AI agents in creating the R package
 [sysgenAnalysis](https://github.com/AttieLab-Systems-Genetics/sysgenAnalysis)
 based on analysis workflows developed in the

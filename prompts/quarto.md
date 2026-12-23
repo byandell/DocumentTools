@@ -11,6 +11,11 @@ redirect_from:
 
 # Quarto & Presentation Automation Prompts
 
+> **Skill Status:** `Graduated Skill` (Wave 1 → [`quarto-slides`](https://github.com/byandell/DocumentTools/blob/main/.agents/skills/quarto-slides/SKILL.md); planned for `byandell/DocumentSkills`)  
+> **Trigger:** When the user asks to build, revise, style, render, or export Quarto RevealJS or PowerPoint (`.pptx`) slide decks.  
+> **Verification:** Run `quarto render quarto/<deck>.qmd` (exit code `0`) and confirm Slide 2 TOC anchors match rendered `section id` attributes.  
+> **Canonical Assets:** `quarto/custom.scss` (moving to `DocumentSkills/skills/quarto-slides/assets/`).
+
 This guide gathers prompts and workflows for automatically generating presentations from analysis pipelines and documentation, covering both web-based **Reveal.js** slide decks and Microsoft **PowerPoint** (`.pptx`) presentations.
 
 - [1. Web-Based Reveal.js Presentations with Quarto](#1-web-based-revealjs-presentations-with-quarto)

@@ -134,6 +134,7 @@ A **meta-harness** sits above individual harnesses to orchestrate work across mu
 ### Active & Planned Examples
 
 - **[pfGuides](https://byandell.github.io/pfGuides/)** *(active lightweight synthetic monorepo)*: Coordinates per-tool documentation (`design.md`, `deploy.md`, `access.md`, `sovereign.md`) and video outlines across 9 Patrick Freeland / ATNI Climate sibling repos while feeding shared patterns back into `DocumentTools`.
+- **`DocumentTools` + `DocumentSkills`** *(active — Phase 2)*: Pairs `DocumentTools` (narrative guides, slides, and prompt incubator) with the standalone lightweight `DocumentSkills` sister repo via `DocumentSuite.code-workspace` for portable Agent Skills (see [DocumentSkills Metarepo Plan](../../AI/skills/documentskills.md)).
 - `AttieLabData` *(planned)*: Coordinate data documentation and analysis scripts for different data collections (`HeurekaDO`, `sysgenDO1200`, `founder_diet_study`) and code (`mkeller3Projects2`, `sysgenAnalysis`, `FounderTools`).
 - `FounderTools` *(planned)*: Coordinate across packages (`foundr`, `foundrShiny`, `foundrHarmony`) and deployment repos (`FounderDietStudy`, `FounderCalciumStudy`).
 - `qtl2` suite *(planned)*.

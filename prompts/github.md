@@ -9,6 +9,11 @@ redirect_from:
 
 # Version GitHub Docs
 
+> **Skill Status:** `Graduated Skill` (Wave 1 → [`version-r-history`](https://github.com/byandell/DocumentTools/blob/main/.agents/skills/version-r-history/SKILL.md); planned for `byandell/DocumentSkills`)  
+> **Trigger:** When the user asks to reconstruct linear Git commit history from legacy versioned R files (`<basename>[ _]v[0-9]+.R`) without overwriting originals.  
+> **Verification:** Confirm `git log --oneline <basename>.R` shows each version in order with original timestamps and all versioned files remain intact.  
+> **Canonical Assets:** None.
+
 **Challenge**:
 As code (or other documents) evolve, it is too easy to just save another version.
 Here we assume that is done as `<basename>_.R`, `<basename>_v1.R`, `<basename>_v2.R` and so on.
