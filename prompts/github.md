@@ -11,8 +11,8 @@ redirect_from:
 
 **Challenge**:
 As code (or other documents) evolve, it is too easy to just save another version.
-Here we assume that is done as `[basename]_.R`, `[basename]_v1.R`, `[basename]_v2.R` and so on.
-GitHub version control enables one to have just one file, `[basename].R`, and still have the history of all versions.
+Here we assume that is done as `<basename>_.R`, `<basename>_v1.R`, `<basename>_v2.R` and so on.
+GitHub version control enables one to have just one file, `<basename>.R`, and still have the history of all versions.
 
 **Use**:
 Be sure you are working in a folder where you want the new package components to live,
@@ -21,20 +21,20 @@ Type the following prompt into AI; it will find all files with multiple versions
 
 **Prompt**:
 "Run the
-[Version GitHub Docs Prompt](#version-github-docs-prompt) in the current folder. Ask for `[basename]`."
+[Version GitHub Docs Prompt](#version-github-docs-prompt) in the current folder. Ask for `<basename>`."
 
 ## Version GitHub Docs Prompt
 
-"**Reconstruct Git history for versioned R scripts** matching `[basename][ _]v[0-9]+.R`.
+"**Reconstruct Git history for versioned R scripts** matching `<basename>[ _]v[0-9]+.R`.
 
 1. **Make sure to do a `git pull` first.**
 
 For each set of files:
 
-1. **Initialize v1**: If a `v1` file is missing but `[basename].R` exists, copy `[basename].R` to create the `v1` version. If `v1` already exists, overwrite `[basename].R` with its content to start the history.
+1. **Initialize v1**: If a `v1` file is missing but `<basename>.R` exists, copy `<basename>.R` to create the `v1` version. If `v1` already exists, overwrite `<basename>.R` with its content to start the history.
 2. **Commit Sequence**: For each version ($N = 1, 2, 3...$) in order:
-    - Overwrite `[basename].R` with the content of version `vN`.
-    - Commit `[basename].R` with message `vN`, using the file's original creation date as the commit timestamp.
+    - Overwrite `<basename>.R` with the content of version `vN`.
+    - Commit `<basename>.R` with message `vN`, using the file's original creation date as the commit timestamp.
 3. **Safety Rules**:
     - Ignore singleton files (e.g., `source*v2.R`).
     - Keep all original versioned files (`v1`, `v2`, etc.) intact; do not delete them."

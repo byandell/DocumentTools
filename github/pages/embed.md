@@ -12,7 +12,7 @@ redirect_from:
 
 The way to link an object file, such as a image, PDF, or dynamic HTML,
 is to save it in a portfolio repo that is rendered via GitHub pages,
-such as using a `[homepage].github.io`.
+such as using a `<homepage>.github.io`.
 HTML files (ending in `.html`) do not display well in GitHub,
 but will display via GitHub Pages.
 This can be done using the `![ ]( )` markdown syntax

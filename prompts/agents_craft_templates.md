@@ -87,10 +87,10 @@ This file defines the universal system instructions, safety boundaries, coding s
 *Applicable Repos*: `qtl2shiny`, `foundr`, `foundrShiny`, `foundrHarmony`, `qtl2pattern`, `rainDrought`, `downr`
 
 ```markdown
-# AGENTS.md — [PackageName]
+# AGENTS.md — <packagename>
 
 ## Context
-- **Repository**: [PackageName] — [One-line description of package functionality]
+- **Repository**: <packagename> — <description>
 - **Key Directories**: `R/` (functions and Shiny modules), `man/` (roxygen documentation), `tests/testthat/`, `inst/` (Shiny apps / vignettes / data)
 
 ## Role
@@ -116,11 +116,11 @@ Act as an expert R package developer, bioinformatician, and Shiny systems archit
 *Applicable Repos*: `landmapyr`, `ESIIL`
 
 ```markdown
-# AGENTS.md — [PackageName]
+# AGENTS.md — <packagename>
 
 ## Context
-- **Repository**: [PackageName] — Python library and workflows for [geospatial/data science]
-- **Key Directories**: `src/` (or `[pkg]/`), `tests/`, `notebooks/`, `docs/`
+- **Repository**: <packagename> — Python library and workflows for <domain>
+- **Key Directories**: `src/` (or `<pkg>/`), `tests/`, `notebooks/`, `docs/`
 - **Environment**: Active Python virtual environment (`.venv` / `conda` / `uv`)
 
 ## Role
@@ -146,10 +146,10 @@ Act as a scientific Python developer and geospatial data engineer.
 *Applicable Repos*: `geyser`, `hexmap`, `watershed`, `ewing`
 
 ```markdown
-# AGENTS.md — [ProjectName]
+# AGENTS.md — <projectname>
 
 ## Context
-- **Repository**: [ProjectName] — Polyglot R and Python project for [domain]
+- **Repository**: <projectname> — Polyglot R and Python project for <domain>
 - **Layout**: `R/` (R functions and Shiny apps), `python/` (Python modules and Shiny for Python), `data/`, `docs/`
 
 ## Role
@@ -175,7 +175,7 @@ Act as a polyglot scientific software engineer proficient in both R and Python d
 *Applicable Repos*: `Documentation`, `byandell.github.io`
 
 ```markdown
-# AGENTS.md — [Documentation / Site]
+# AGENTS.md — <sitename>
 
 ## Context
 - **Repository**: Documentation site published via GitHub Pages
@@ -205,10 +205,10 @@ Act as a technical documentation architect and digital tools writer.
 *Applicable Repos*: Research notes, grant proposals, manuscripts (e.g. `mkeller3Projects2`, ESIIL reports)
 
 ```markdown
-# AGENTS.md — [Project Title]
+# AGENTS.md — <projecttitle>
 
 ## Context
-- **Repository**: [Project Title] — Scientific research notes, analysis workflows, and manuscript drafts
+- **Repository**: <projecttitle> — Scientific research notes, analysis workflows, and manuscript drafts
 - **Key Directories**: `notes/`, `manuscript/`, `figures/`, `data/`
 
 ## Role
