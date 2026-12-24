@@ -1,7 +1,13 @@
 {
   "folders": [
-    { "path": "." },
-    { "path": "../DocumentSkills" }
+    {
+      "name": "DocumentTools (Metarepo)",
+      "path": "."
+    },
+    {
+      "name": "DocumentSkills",
+      "path": "../DocumentSkills"
+    }
   ],
   "settings": {}
 }
