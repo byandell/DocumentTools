@@ -59,7 +59,7 @@ and [Use Codespaces within GitHub](codespace.md) to create and share cloud-based
   - [Version GitHub Docs](version.md)
   - [Design a GitHub Repository](design/)
   - [Deploy with Posit Connect](connect/)
-  - [Prompt Examples](../prompts/)
+  - [Craft Prompts](../prompts/)
     - [Create Developer Guides (Blueprint)](../prompts/devel_guide.md)
       - [Create Developer Guide to `qtl2shiny` (Reference Case Study)](../prompts/devel_guide.md#case-study-qtl2shiny-package-developer-guide)
     - [Create Shiny App Gallery](../prompts/gallery.md)

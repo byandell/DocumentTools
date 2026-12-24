@@ -1,6 +1,6 @@
 ---
 title: "Migrate Documentation from DSHub"
-parent: "Prompt Examples"
+parent: "Craft Prompts"
 grand_parent: "AI (Artificial Intelligence)"
 nav_order: 8
 redirect_from:

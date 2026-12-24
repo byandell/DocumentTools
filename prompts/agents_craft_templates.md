@@ -1,6 +1,6 @@
 ---
 title: "Agents CRAFT Templates"
-parent: "Prompt Examples"
+parent: "Craft Prompts"
 grand_parent: "AI (Artificial Intelligence)"
 nav_order: 9
 redirect_from:

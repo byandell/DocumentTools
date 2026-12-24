@@ -1,6 +1,6 @@
 ---
 title: "Configure Just-the-Docs"
-parent: "Prompt Examples"
+parent: "Craft Prompts"
 grand_parent: "AI (Artificial Intelligence)"
 nav_order: 4
 redirect_from:
@@ -105,7 +105,7 @@ Link to a parent page by matching its exact title in `parent`.
 
 ```yaml
 ---
-title: "AI Prompt Examples"
+title: "Craft Prompts"
 parent: "AI (Artificial Intelligence)"
 nav_order: 1
 has_children: true
@@ -119,7 +119,7 @@ Link to a parent and grandparent page.
 ```yaml
 ---
 title: "Just the Docs Configuration"
-parent: "AI Prompt Examples"
+parent: "Craft Prompts"
 grand_parent: "AI (Artificial Intelligence)"
 nav_order: 2
 ---

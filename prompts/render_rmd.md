@@ -1,6 +1,6 @@
 ---
 title: "Render R Markdown to GitHub Pages"
-parent: "Prompt Examples"
+parent: "Craft Prompts"
 grand_parent: "AI (Artificial Intelligence)"
 nav_order: 12
 redirect_from:

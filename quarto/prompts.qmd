@@ -1,5 +1,5 @@
 ---
-title: "Prompt Examples"
+title: "Craft Prompts"
 subtitle: "Documenting and Sharing AI Agent Workflows"
 author: "Brian Yandell ([_byandell.github.io_](https://byandell.github.io))"
 date: last-modified
@@ -11,7 +11,7 @@ format:
     show-slide-number: all
     embed-resources: true
     history: false
-    footer: "[← Prompt Examples](../prompts/) | Documenting and Sharing Workflows"
+    footer: "[← Craft Prompts](../prompts/) | Documenting and Sharing Workflows"
     highlight-style: github
 ---
 

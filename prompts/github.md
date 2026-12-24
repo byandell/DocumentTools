@@ -1,6 +1,6 @@
 ---
 title: "Version GitHub Docs Prompt"
-parent: "Prompt Examples"
+parent: "Craft Prompts"
 grand_parent: "AI (Artificial Intelligence)"
 nav_order: 1
 redirect_from:

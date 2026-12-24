@@ -346,6 +346,6 @@ The following decisions are locked in for execution:
 
 - [Create and Use AI Skills](README.md) — Core Agent Skills concepts, progressive disclosure, and authoring tips.
 - [DocumentTools Companion Skills](companion.md) — Current inventory of the 7 embedded skills and Antigravity attachment recipes.
-- [Prompt Examples](../../prompts/README.md) — Prompt catalog and incubation hub for future skills.
+- [Craft Prompts](../../prompts/README.md) — Prompt catalog and incubation hub for future skills.
 - [Design a Metarepo](../../github/design/metarepo.md) — Lightweight local metarepos and synthetic monorepo patterns.
 - [Add Multi-Folder Workspaces to a Metarepo](../../github/design/workspace.md) — Using `.code-workspace` to coordinate sibling repositories.

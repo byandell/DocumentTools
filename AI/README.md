@@ -23,7 +23,7 @@ To learn about (generative) AI, start with the self-paced workshop on
     - [What is an AI Harness?](harness.md)
   - [Team Science Platforms](team.md)
   - [Prompt Engineering](prompt.md)
-    - [Prompt Examples](/prompts/)
+    - [Craft Prompts](../prompts/)
   - [Context Engineering](context.md)
     - [Agents and Workspace Rules](agents.md)
   - [Create and Use AI Skills](skills/README.md)

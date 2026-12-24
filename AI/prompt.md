@@ -17,7 +17,7 @@ Below is a schema I am developing.
 - [Learning about prompts](#learning-about-prompts)
 - [Prompt Engineering References](#prompt-engineering-references)
 - [Sharing Prompts instead of Code](https://byandell.github.io/Gravity-and-Antigravity/#sharing-prompts-instead-of-code)
-- [Prompt Examples](../prompts/)
+- [Craft Prompts](../prompts/)
 - [Reproducible prompts (ESIIL IGNITE Data Analytics)](https://earthdatascience.org/notebooks/15-reproducible-prompts/reproducible-prompts.html)
 
 ## What is Prompt Engineering?
@@ -38,7 +38,7 @@ The next section shows how I used this approach to organize a somewhat complicat
 For some of my examples, see
 [Sharing Prompts instead of Code](https://byandell.github.io/Gravity-and-Antigravity/#sharing-prompts-instead-of-code)
 and
-[Prompt Examples](../prompts/).
+[Craft Prompts](../prompts/).
 
 ### Prompts to Organize Workflows
 
@@ -47,7 +47,7 @@ Often, it is helpful to organize them into human-size chunks to make them easier
 
 I experimented with developing a series of prompts to transform a workflow into its components. The functions do the work but need not be viewed in the workflow. The workflow should be a concise document that shows the steps and the results together. The following steps should begin with a workflow file, e.g. ​`workflow.R`.
 The workflow prompt is included in
-[AI Prompt Examples](../prompts/).
+[Craft Prompts](../prompts/).
 
 - Place the functions in their own R file (`functions.R`). This file should retain the comments that organize them into the workflow steps.
 - Organize the workflow into a Quarto document (`workflow.qmd`). This file should invoke (source) the `functions.R` and have its R code in chunks, with the comments turned into section delimiters and text blocks.

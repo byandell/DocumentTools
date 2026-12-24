@@ -391,7 +391,7 @@ Case study from [ATNI Climate](https://github.com/atniclimate) ([details](../AI/
 
 ::: {.callout-tip}
 ### Core References
-- **[AI Prompt Examples](../prompts/)**
+- **[Craft Prompts](../prompts/)**
 - **[Prompting Guide](https://www.promptingguide.ai/)**
 - **Tyson Swetnam's [Getting Started with Prompts](https://tyson-swetnam.github.io/intro-gpt/prompts/#getting-started-basic-prompt-structure)**
 :::

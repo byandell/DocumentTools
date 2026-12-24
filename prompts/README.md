@@ -1,33 +1,36 @@
 ---
-title: "Prompt Examples"
+title: "Craft Prompts"
 parent: "AI (Artificial Intelligence)"
 nav_order: 7
 has_children: true
 permalink: /prompts/
 ---
 
-# Prompt Examples
+# Craft Prompts
 
-How will you later remember how you used
+Will you remember how you used
 [Artificial Intelligence (AI)](../AI/) to advance your projects?
-And how will you share your learning with others?
+How will you share your learning with others?
 We interact with AI agents through prompts and conversations (or chats): we write a prompt, the agent responds, and we continue the conversation.
 If you just use prompts and don't keep track of them, you are missing an opportunity to easily document your work flow.
-Not only that, saved prompts, plans and walkthroughs can be used to reproduce your work later, or share with others.
-That is how I developed a larger part of this DocumentTools project, and how it is documented.
+Not only that, saved prompts, plans and walkthroughs can be used to reproduce your work later, or share the process with others.
+That is how I developed a large part of this DocumentTools project, and how it is documented.
 
-Here are some examples of prompts that I have used with AI agents to help me,
-and teams in interacting with projects.
-They illustrate a few principles along the way.
+This section includes some examples of saved prompts that I have used with AI agents.
+As the conversation gets more involved, prompts direct agents
+to develop plans and report out walkthroughs of their reasoning
+and results.
+Prompts of broader use suggest skills that may be useful to
+others, and that may be generalized to other projects.
 
 - [View Prompt Slides](https://byandell.github.io/DocumentTools/quarto/prompts.html)
-- [Saving Prompts and Walkthroughs](#saving-prompts-and-walkthroughs)
-- [Prompt-to-Skill Triage Matrix](#prompt-to-skill-triage-matrix)
-- [AI Agent Conversation](#ai-agent-conversation)
-- [Several Prompt Examples](#several-prompt-examples)
-- [Prompts in other parts of this site](#prompts-in-other-parts-of-this-site)
+- [Save Prompts, Plans and Walkthroughs](#save-prompts-plans-and-walkthroughs)
+- [Triage from Prompts to Skills](#triage-from-prompts-to-skills)
+- [Converse with an AI Agent](#converse-with-an-ai-agent)
+- [Explore Prompt Examples](#explore-prompt-examples)
+- [View Prompts across DocumentTools](#view-prompts-across-documenttools)
 
-## Saving Prompts, Plans and Walkthroughs
+## Save Prompts, Plans and Walkthroughs
 
 If you just use prompts and don't keep track of them, you are missing an opportunity to easily document your work flow.
 Not only that, saved prompts and walkthroughs can be used to reproduce your work
@@ -53,7 +56,7 @@ You can also (by hand or by prompt to AI) update or append to these files.
 - [mkeller3Projects2: how I created this file and repo](https://github.com/AttieLab-Systems-Genetics/mkeller3Projects2/tree/master#how-i-created-this-file-and-repo)
 - [sysgenDO1200 prompts](https://github.com/AttieLab-Systems-Genetics/sysgenDO1200/blob/main/prompts.md)
 
-## Prompt-to-Skill Triage Matrix
+## Triage from Prompts to Skills
 
 Prompts in `DocumentTools` follow a four-stage lifecycle (see [DocumentSkills Metarepo Plan](../AI/skills/documentskills.md#3-reorganizing-prompts-to-reveal-skill-candidates)): **Micro-Prompt** (short inline habits below), **Case Study / Log** (project-specific debugging or migration history that stays in `DocumentTools`), **Skill Candidate** (repeatable multi-step workflow ready to spin off), and **Graduated Skill** (active `SKILL.md` hosted canonically in [`byandell/DocumentSkills`](https://github.com/byandell/DocumentSkills)).
 
@@ -90,9 +93,9 @@ Prompts in `DocumentTools` follow a four-stage lifecycle (see [DocumentSkills Me
 | :--- | :--- | :--- |
 | [Plotly Debouncer & Iframe Embedding](./debouncer.md) | **Case Study** | Diagnostic deep dive; optional reference companion for `shiny-gallery` |
 | [Migrate Documentation from DSHub](./migrate.md) | **Historical Log** | One-off repository migration record |
-| [Several Prompt Examples](#several-prompt-examples) & [ResearchDrive](#document-folders-in-researchdrive) | **Micro-Prompts / Log** | Atomic conversational habits and folder inventory notes |
+| [Explore Prompt Examples](#explore-prompt-examples) & [ResearchDrive](#document-folders-in-researchdrive) | **Micro-Prompts / Log** | Atomic conversational habits and folder inventory notes |
 
-## AI Agent Conversation
+## Converse with an AI Agent
 
 A user interacts with an AI agent in a "conversation" or "chat session",
 which involves a chain of prompts, often starting with a system instruction
@@ -172,7 +175,7 @@ will help with later recall of how the project developed.
 
 ---
 
-## Several Prompt Examples
+## Explore Prompt Examples
 
 Here are several prompt examples that are self-contained
 but non-trivial.
@@ -230,7 +233,7 @@ Just as you can create a `README.md` for a folder, you can create a table of con
 **Example:**
 
 - [README for this repo](../)
-- [Table of Contents for this file](#prompt-examples)
+- [Table of Contents for this file](#craft-prompts)
 - [Pipelines in mkeller3Projects2](https://github.com/AttieLab-Systems-Genetics/mkeller3Projects2/blob/master/README.md#pipelines)
 
 Once you have these and establish a "culture" of updating them, the AI will sometimes make the changes on the fly as you evolve your material.
@@ -404,7 +407,7 @@ while still keeping research data secure.
   - Used version control to keep track of multiple versions of the same analysis (see
   [Version GitHub Docs](./github.md))
 
-## Prompts in other parts of this site
+## View Prompts across DocumentTools
 
 The following pages illustrate more complicated prompts
 that are relevent to different parts of this site and beyond.

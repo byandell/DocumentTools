@@ -42,7 +42,7 @@ for a range of examples and demos.
 - [Data Sciences](./datasci.html) ([source](https://github.com/byandell/DocumentTools/blob/main/quarto/datasci.qmd))
 - [Modular Shiny Applications](./ShinyApps.html) ([source](https://github.com/byandell/DocumentTools/blob/main/quarto/ShinyApps.qmd))
 - [AI (Artificial Intelligence)](./AI.html) ([source](https://github.com/byandell/DocumentTools/blob/main/quarto/AI.qmd))
-  - [AI Prompt Examples](./prompts.html) ([source](https://github.com/byandell/DocumentTools/blob/main/quarto/prompts.qmd))
+  - [Craft Prompts](./prompts.html) ([source](https://github.com/byandell/DocumentTools/blob/main/quarto/prompts.qmd))
 - [Geyser Shiny Examples](https://byandell.github.io/geyser)
 
 ## Quarto RevealJS Slide Navigation
