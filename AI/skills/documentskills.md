@@ -154,11 +154,12 @@ DocumentSkills/
 
 Auditing the 7 existing skills in `DocumentTools/.agents/skills/` reveals a critical requirement for standalone cloning:
 
-- **`check-links`** currently instructs the agent to run `scripts/check_links.py` (stored in `DocumentTools/scripts/`).
-- **`quarto-slides`** currently references `quarto/custom.scss` (stored in `DocumentTools/quarto/`).
+- **`agents-craft`** bundles distilled archetype templates in `skills/agents-craft/references/templates.md` (0 baseline tokens) so the agent never asks permission to inspect `DocumentTools` when run in another repo.
+- **`check-links`** bundles `scripts/check_links.py`, `scripts/check_inbound_links.py`, and `scripts/add_glyphs.py` inside `skills/check-links/scripts/`.
+- **`quarto-slides`** bundles `assets/custom.scss` inside `skills/quarto-slides/assets/`.
 - Candidate **`render-rmd-pages`** relies on `scripts/render_rmd.R`.
 
-In `DocumentSkills`, every skill is **self-contained and canonical**: helper scripts (`skills/<name>/scripts/`) and styling templates (`skills/<name>/assets/` or `references/`) live **canonically in `DocumentSkills`** rather than as copied snapshots from `DocumentTools`. Anyone who clones *only* `DocumentSkills` can run every skill immediately, and `DocumentTools` references or invokes them from the sister repo without maintaining duplicate copies.
+In `DocumentSkills`, every skill is **self-contained and canonical**: helper scripts (`skills/<name>/scripts/`), styling templates (`skills/<name>/assets/`), and distilled templates/schemas (`skills/<name>/references/`) live **canonically in `DocumentSkills`**, and every `SKILL.md` includes an `## Execution Scope` guardrail plus a bottom `## Further Reading (Human Reference — Do Not Fetch)` footer so running a skill in any external repo never triggers sibling-repo permission prompts or unnecessary `git log` scans.
 
 ### How Others Clone, Attach, or Link to `DocumentSkills`
 
