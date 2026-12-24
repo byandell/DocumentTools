@@ -1,12 +1,14 @@
 ---
-title: "Prompt Engineering"
-parent: "AI (Artificial Intelligence)"
-nav_order: 4
+title: "Engineer Prompts"
+parent: "Craft Prompts"
+grand_parent: "AI (Artificial Intelligence)"
+nav_order: 1
 redirect_from:
+  - /AI/prompt/
   - /AI/prompt.html
 ---
 
-# Prompt Engineering
+# Engineer Prompts
 
 Prompt engineering is the process of designing prompts that elicit the desired output from an AI model. It is a general approach to using AI tools, and can be applied to a wide range of tasks. So far, my focus has been on prompt engineering of code, or at least GitHub repositories.
 Below is a schema I am developing.
@@ -17,7 +19,7 @@ Below is a schema I am developing.
 - [Learning about prompts](#learning-about-prompts)
 - [Prompt Engineering References](#prompt-engineering-references)
 - [Sharing Prompts instead of Code](https://byandell.github.io/Gravity-and-Antigravity/#sharing-prompts-instead-of-code)
-- [Craft Prompts](../prompts/)
+- [Craft Prompts](./)
 - [Reproducible prompts (ESIIL IGNITE Data Analytics)](https://earthdatascience.org/notebooks/15-reproducible-prompts/reproducible-prompts.html)
 
 ## What is Prompt Engineering?
@@ -38,7 +40,7 @@ The next section shows how I used this approach to organize a somewhat complicat
 For some of my examples, see
 [Sharing Prompts instead of Code](https://byandell.github.io/Gravity-and-Antigravity/#sharing-prompts-instead-of-code)
 and
-[Craft Prompts](../prompts/).
+[Craft Prompts](./).
 
 ### Prompts to Organize Workflows
 
@@ -47,7 +49,7 @@ Often, it is helpful to organize them into human-size chunks to make them easier
 
 I experimented with developing a series of prompts to transform a workflow into its components. The functions do the work but need not be viewed in the workflow. The workflow should be a concise document that shows the steps and the results together. The following steps should begin with a workflow file, e.g. ​`workflow.R`.
 The workflow prompt is included in
-[Craft Prompts](../prompts/).
+[Craft Prompts](./).
 
 - Place the functions in their own R file (`functions.R`). This file should retain the comments that organize them into the workflow steps.
 - Organize the workflow into a Quarto document (`workflow.qmd`). This file should invoke (source) the `functions.R` and have its R code in chunks, with the comments turned into section delimiters and text blocks.

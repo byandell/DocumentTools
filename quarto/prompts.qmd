@@ -11,7 +11,7 @@ format:
     show-slide-number: all
     embed-resources: true
     history: false
-    footer: "[← Craft Prompts](../prompts/) | Documenting and Sharing Workflows"
+    footer: "[← Craft Prompts](../AI/prompts/) | Documenting and Sharing Workflows"
     highlight-style: github
 ---
 
@@ -155,7 +155,7 @@ Establishing a culture of updating these docs enables the AI to update files on 
 :::
 
 ::: {.callout-note}
-See Diana and Alan's evolved prompt versions for [creating PowerPoint slides](../prompts/quarto/#2-automated-powerpoint-deck-generation-from-r-pipelines).
+See Diana and Alan's evolved prompt versions for [creating PowerPoint slides](../AI/prompts/quarto/#2-automated-powerpoint-deck-generation-from-r-pipelines).
 :::
 
 ## GitHub Prompts: Versioning Files
@@ -175,7 +175,7 @@ with matching base name.
 
 ::: {.callout-tip}
 ### Refined Prompts
-Check out [Version GitHub Docs](../prompts/github/) for a streamlined, instruction-optimized version of this prompt.
+Check out [Version GitHub Docs](../AI/prompts/github/) for a streamlined, instruction-optimized version of this prompt.
 :::
 
 ## GitHub Prompts: Git Conflict Resolution

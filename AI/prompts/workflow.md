@@ -2,8 +2,9 @@
 title: "Refactor Workflows"
 parent: "Craft Prompts"
 grand_parent: "AI (Artificial Intelligence)"
-nav_order: 3
+nav_order: 4
 redirect_from:
+  - /prompts/workflow/
   - /prompts/workflow.html
 ---
 

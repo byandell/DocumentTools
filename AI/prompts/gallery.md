@@ -2,8 +2,9 @@
 title: "Create Shiny App Gallery"
 parent: "Craft Prompts"
 grand_parent: "AI (Artificial Intelligence)"
-nav_order: 6
+nav_order: 7
 redirect_from:
+  - /prompts/gallery/
   - /prompts/gallery.html
 ---
 
@@ -19,7 +20,7 @@ This guide explains how to display both a Shiny application and its source code 
 
 We cover two main approaches: using embedded client-side **Shinylive** apps in a Quarto page (highly recommended for hosting on static sites like GitHub Pages without folder clutter), and R's built-in **Showcase Mode** (best for local R console development).
 
-See also [GitHub Actions](../github/pages/actions.md) for information on how to deploy the app.
+See also [GitHub Actions](../../github/pages/actions.md) for information on how to deploy the app.
 
 ---
 

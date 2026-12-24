@@ -255,4 +255,4 @@ In short: the only files you ever need to create or edit are your own `~/.agents
 
 - [Skills vs. Tools](https://thisvsthat.io/skills-vs-tools)
 - [Skill vs. Tool, MCP vs. API](https://taoproductleader.substack.com/p/skill-vs-tool-vs-mcp-vs-api)
-- [Agents and Workspace Rules (`AGENTS.md`)](../agents.md) · [Context Engineering](../context.md) · [What is an AI Harness?](../harness.md)
+- [Agents and Workspace Rules (`AGENTS.md`)](../agents.md) · [Engineer Context](../context.md) · [What is an AI Harness?](../harness.md)

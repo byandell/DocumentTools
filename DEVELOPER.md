@@ -62,7 +62,7 @@ The codebase is organized into topic-focused folders, each backed by a dedicated
 | [`datasci/`](datasci/README.md) | Data science methods, big data handling, statistical significance | [`datasci/README.md`](datasci/README.md), [`datasci/bigdata.md`](datasci/bigdata.md), [`datasci/signif.md`](datasci/signif.md) |
 | [`quarto/`](quarto/README.md) | Quarto presentations, slides, and rendered HTML decks | [`quarto/README.md`](quarto/README.md), [`quarto/AI.qmd`](quarto/AI.qmd), [`quarto/R.qmd`](quarto/R.qmd) |
 | [`shiny/`](shiny/README.md) | Shiny app architecture, modules, and package integration | [`shiny/README.md`](shiny/README.md), [`shiny/foundrShiny.md`](shiny/foundrShiny.md), [`shiny/qtl2shiny.md`](shiny/qtl2shiny.md) |
-| [`prompts/`](prompts/README.md) | Walkthroughs, prompt engineering recipes & developer guides | [`prompts/README.md`](prompts/README.md), [`prompts/devel_guide.md`](prompts/devel_guide.md), [`prompts/agents_craft_templates.md`](prompts/agents_craft_templates.md) |
+| [`AI/prompts/`](AI/prompts/README.md) | Walkthroughs, prompt engineering recipes & developer guides | [`AI/prompts/README.md`](AI/prompts/README.md), [`AI/prompts/devel_guide.md`](AI/prompts/devel_guide.md), [`AI/prompts/agents_craft_templates.md`](AI/prompts/agents_craft_templates.md) |
 | [`scripts/`](scripts/check_links.py) | Python automation utilities for link checking and annotations | [`scripts/check_links.py`](scripts/check_links.py), [`scripts/add_glyphs.py`](scripts/add_glyphs.py) |
 | `images/` | Image assets and diagrams referenced across pages | Static visual assets |
 
@@ -74,7 +74,7 @@ The codebase is organized into topic-focused folders, each backed by a dedicated
 - [`guides/README.md`](guides/README.md): Centralized guide overview linking key topic areas and workflows (including [`guides/video.md`](guides/video.md)).
 - [`todo.md`](todo.md): Active task list and pending documentation fixes.
 - [`link_check_report.md`](link_check_report.md): Automated external link validation audit report.
-- [`prompts/README.md`](prompts/README.md): Living reference index of prompt engineering recipes and workflow examples.
+- [`AI/prompts/README.md`](AI/prompts/README.md): Living reference index of prompt engineering recipes and workflow examples.
 
 ---
 
@@ -97,7 +97,7 @@ Key arguments for [`scripts/check_links.py`](scripts/check_links.py):
 - `--file <path>`: Audit a single file instead of the full workspace.
 - `--update-report`: Generate and write the audit output directly into [`link_check_report.md`](link_check_report.md).
 
-For detailed link auditing practices, see [`prompts/check_links.md`](prompts/check_links.md).
+For detailed link auditing practices, see [`AI/prompts/check_links.md`](AI/prompts/check_links.md).
 
 ### 2. Broken Link Annotation (Glyphs)
 
@@ -137,7 +137,7 @@ When embedding multi-megabyte interactive HTML figures (e.g. Plotly dashboards) 
 
 - **Avoid Local File Iframes**: Referencing `<iframe src="images/widget.html">` causes Pandoc to convert the HTML widget into an inline `data:text/html;base64,...` URI, which modern web browsers block due to length limits and sandboxing policies.
 - **Use Hosted GitHub Pages URLs**: Use the absolute GitHub Pages URL in the iframe `src` (e.g. `https://byandell.github.io/DocumentTools/quarto/images/trajectories.html`) while keeping `resources: ["images/trajectories.html"]` in frontmatter.
-- **Plotly Legend Debouncing**: For multi-trace faceted subplots sharing `legendgroup`, see the cross-repo case study in [`prompts/debouncer.md`](prompts/debouncer.md).
+- **Plotly Legend Debouncing**: For multi-trace faceted subplots sharing `legendgroup`, see the cross-repo case study in [`AI/prompts/debouncer.md`](AI/prompts/debouncer.md).
 
 ---
 
@@ -158,14 +158,14 @@ permalink: /category/page/     # Optional: explicit URI path override
 
 ### Relative Path Hygiene
 
-- **Always use relative paths** for internal document links. Prefer relative markdown links (e.g. `[R Notes](R/README.md)` or `[Developer Blueprint](prompts/devel_guide.md)`) over hardcoded full URLs.
+- **Always use relative paths** for internal document links. Prefer relative markdown links (e.g. `[R Notes](R/README.md)` or `[Developer Blueprint](AI/prompts/devel_guide.md)`) over hardcoded full URLs.
 - Relative links ensure seamless navigation both on local preview environments (`http://localhost:4000/DocumentTools/`) and published GitHub Pages (`byandell.github.io/DocumentTools`).
 - Verify relative link targets using [`scripts/check_links.py`](scripts/check_links.py).
 
 ### Version Control & File History Conventions
 
 - **Never overwrite historical versioned files** (e.g., `script_v1.R`, `analysis_v2.py`) when committing multi-stage work histories.
-- Follow multi-version commit patterns and modular workflow guidelines as detailed in [`prompts/workflow.md`](prompts/workflow.md) and [`AGENTS.md`](AGENTS.md).
+- Follow multi-version commit patterns and modular workflow guidelines as detailed in [`AI/prompts/workflow.md`](AI/prompts/workflow.md) and [`AGENTS.md`](AGENTS.md).
 - Do **not** execute automatic `git commit` or `git push` in AI pair-programming sessions. Leave staging, committing, and pushing for manual review by the user.
 
 ---
@@ -175,8 +175,8 @@ permalink: /category/page/     # Optional: explicit URI path override
 This repository serves as both a reference site and a testbed for AI agent pairing strategies.
 
 - **Developer Guide Blueprints**: When constructing developer documentation for R packages, Python projects, or hybrid systems, refer to the blueprints in:
-  - [`prompts/devel_guide.md`](prompts/devel_guide.md): Universal blueprint for R, Python, and Documentation developer guides.
-  - [`prompts/devel_guide.md#case-study-qtl2shiny-package-developer-guide`](prompts/devel_guide.md#case-study-qtl2shiny-package-developer-guide): Detailed case study for R/Shiny package developer guides (`qtl2shiny`).
+  - [`AI/prompts/devel_guide.md`](AI/prompts/devel_guide.md): Universal blueprint for R, Python, and Documentation developer guides.
+  - [`AI/prompts/devel_guide.md#case-study-qtl2shiny-package-developer-guide`](AI/prompts/devel_guide.md#case-study-qtl2shiny-package-developer-guide): Detailed case study for R/Shiny package developer guides (`qtl2shiny`).
 - **AI Agent Guidance**: Refer to [`AGENTS.md`](AGENTS.md) for vector subsetting rules, package namespacing preferences (`pkg::func()`), and technical writing standards.
 
 ---

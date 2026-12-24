@@ -4,6 +4,7 @@ parent: "Craft Prompts"
 grand_parent: "AI (Artificial Intelligence)"
 nav_order: 13
 redirect_from:
+  - /prompts/refactor/
   - /prompts/refactor.html
 ---
 
@@ -167,18 +168,18 @@ In October 2026, the `byandell/DocumentTools` repository underwent a comprehensi
 | | `devel_guide_qtl2shiny.md` | [devel_guide.md](devel_guide.md) | Folded in as Case Study |
 | | `global_agents_template.md` | [agents_craft_templates.md](agents_craft_templates.md) | Combined CRAFT instructions |
 | | `powerpoint.md`, `quarto.md` | [presentation_prompts.md](presentation_prompts.md) | Unified presentation guide |
-| **`shiny/`** | `shiny_module.md` | [shiny/geyser.md](../shiny/geyser.md) | Module pattern integrated |
-| | `qtlApp.md` | [shiny/qtl2shiny.md](../shiny/qtl2shiny.md) | Unified qtl2 shiny app guide |
-| **`github/`** | `shinylive.md` | [github/pages/embed.md](../github/pages/embed.md) | Shinylive embedding merged |
-| | `quartolive.md` (parent mismatch) | [github/pages/quartolive.md](../github/pages/quartolive.md) | Linked to `Publish GitHub Pages` |
-| **`R/learn/`** | `background.md`, `Bates.md` | [R/learn/history.md](../R/learn/history.md) | Unified R historical notes |
-| **`R/curate/`** | `string.md` | [R/curate/regex.md](../R/curate/regex.md) | Consolidated regex & strings |
-| **`R/profile/`**| `simulate.md` | [R/profile/profile.md](../R/profile/profile.md) | Profiling & simulation guide |
-| **`R/organize/`**| `Rmarkdown.md` | [R/organize/RmarkdownExample.md](../R/organize/RmarkdownExample.md) | Merged Rmd tips & fixed parent |
-| **`R/analyze/`**| `sysgen.md` | [R/analyze/README.md](../R/analyze/README.md) | Overview unified |
-| **`R/visualize/`**| `graphics.md` | [R/visualize/ggplot2.md](../R/visualize/ggplot2.md) | Base graphics vs ggplot2 guide |
+| **`shiny/`** | `shiny_module.md` | [shiny/geyser.md](../../shiny/geyser.md) | Module pattern integrated |
+| | `qtlApp.md` | [shiny/qtl2shiny.md](../../shiny/qtl2shiny.md) | Unified qtl2 shiny app guide |
+| **`github/`** | `shinylive.md` | [github/pages/embed.md](../../github/pages/embed.md) | Shinylive embedding merged |
+| | `quartolive.md` (parent mismatch) | [github/pages/quartolive.md](../../github/pages/quartolive.md) | Linked to `Publish GitHub Pages` |
+| **`R/learn/`** | `background.md`, `Bates.md` | [R/learn/history.md](../../R/learn/history.md) | Unified R historical notes |
+| **`R/curate/`** | `string.md` | [R/curate/regex.md](../../R/curate/regex.md) | Consolidated regex & strings |
+| **`R/profile/`**| `simulate.md` | [R/profile/profile.md](../../R/profile/profile.md) | Profiling & simulation guide |
+| **`R/organize/`**| `Rmarkdown.md` | [R/organize/RmarkdownExample.md](../../R/organize/RmarkdownExample.md) | Merged Rmd tips & fixed parent |
+| **`R/analyze/`**| `sysgen.md` | [R/analyze/README.md](../../R/analyze/README.md) | Overview unified |
+| **`R/visualize/`**| `graphics.md` | [R/visualize/ggplot2.md](../../R/visualize/ggplot2.md) | Base graphics vs ggplot2 guide |
 | | `network/network*.md` (4 files) | `R/visualize/network_*.md` (3 files) | Flattened 4th-level nesting |
-| **`R/connect/`**| 14 micro-stubs (docker, linux, reproducible, writing, latex, software, scaling, beyondR, plan, profSkills, programs, blended, nontrad) | Consolidated into 4 cohesive guides:<br/>1. [dev_environment.md](../R/connect/dev_environment.md)<br/>2. [reproducible_publishing.md](../R/connect/reproducible_publishing.md)<br/>3. [scaling_teams.md](../R/connect/scaling_teams.md)<br/>4. [academic_programs.md](../R/connect/academic_programs.md) | Redirect stubs created for all 14 legacy paths |
+| **`R/connect/`**| 14 micro-stubs (docker, linux, reproducible, writing, latex, software, scaling, beyondR, plan, profSkills, programs, blended, nontrad) | Consolidated into 4 cohesive guides:<br/>1. [dev_environment.md](../../R/connect/dev_environment.md)<br/>2. [reproducible_publishing.md](../../R/connect/reproducible_publishing.md)<br/>3. [scaling_teams.md](../../R/connect/scaling_teams.md)<br/>4. [academic_programs.md](../../R/connect/academic_programs.md) | Redirect stubs created for all 14 legacy paths |
 
 ### Quantitative Impact
 - **Files Condensed**: 28 micro-stubs merged into 8 cohesive guides.
@@ -196,6 +197,6 @@ When a single topic grows across multiple complementary pages (rather than micro
 1. **Overlap Audit Table**: Inventory every page touching the topic (`Location`, `Lines`, `Focus`, `Overlap / Disposition`) so you know which sections merge, which stay as cross-links, and which are distinct.
 2. **Choose Flat Page vs. 3-Level Subfolder**:
    - **Flat page**: Best when combined material stays concise (~100–350 lines) and fits a single concern.
-   - **Modular subfolder**: When combined material exceeds ~400 lines or spans distinct sub-topics (e.g., [github/move/](../github/move/README.md) splitting checklists, link/redirect scripts, and CI/runtime resilience), create a subfolder `README.md` (`has_children: true`, `permalink:`) with focused child pages (`parent:` + `grand_parent:`), staying within Just-the-Docs' 3-level limit.
+   - **Modular subfolder**: When combined material exceeds ~400 lines or spans distinct sub-topics (e.g., [github/move/](../../github/move/README.md) splitting checklists, link/redirect scripts, and CI/runtime resilience), create a subfolder `README.md` (`has_children: true`, `permalink:`) with focused child pages (`parent:` + `grand_parent:`), staying within Just-the-Docs' 3-level limit.
 3. **Anchor-Preserving Section Stubs**: When moving a section out of an existing page (such as moving a migration section out of `github/org.md`), leave a 2–3 line summary and cross-link under the original `##` heading so external `#anchor` bookmarks never break.
-4. **Companion-File Sweep & Verification**: Before deleting the old source file, `grep` for all inbound references—including Markdown guides, Quarto slide decks (`quarto/*.qmd`, then re-render), diagram indexes (`github/pages/mermaid.md`), and skill docs (`AI/skills/companion.md`)—then run the local audit script in [Monitor Site Navigation & Links](../github/pages/navigate.md).
+4. **Companion-File Sweep & Verification**: Before deleting the old source file, `grep` for all inbound references—including Markdown guides, Quarto slide decks (`quarto/*.qmd`, then re-render), diagram indexes (`github/pages/mermaid.md`), and skill docs (`AI/skills/companion.md`)—then run the local audit script in [Monitor Site Navigation & Links](../../github/pages/navigate.md).

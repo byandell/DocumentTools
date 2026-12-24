@@ -12,7 +12,7 @@ permalink: /
 - [Environmental Systems](./envsys/) ([slides](./quarto/envsys.html))
 - [Shiny Apps](./shiny/) ([slides](./quarto/ShinyApps.html))
 - [AI (Artificial Intelligence)](./AI/) ([slides](./quarto/AI.html))
-  - [Craft Prompts](./prompts/) ([slides](./quarto/prompts.html))
+  - [Craft Prompts](./AI/prompts/) ([slides](./quarto/prompts.html))
 - [Create Guides](./guides/)
 - [Data Sciences](./datasci/) ([slides](./quarto/datasci.html))
 - [Quarto Documents](./quarto/)

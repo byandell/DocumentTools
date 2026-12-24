@@ -2,8 +2,9 @@
 title: "Check External Links"
 parent: "Craft Prompts"
 grand_parent: "AI (Artificial Intelligence)"
-nav_order: 10
+nav_order: 11
 redirect_from:
+  - /prompts/check_links/
   - /prompts/check_links.html
 ---
 
@@ -32,7 +33,7 @@ Run the script directly on the terminal to check external links across the repo.
 
 **Prompt**:
 "Use the link checker in
-[scripts/check_links.py](../scripts/check_links.py)
+[scripts/check_links.py](../../scripts/check_links.py)
 to scan all documentation files (`.md`, `.qmd`, `.Rmd`) for broken links, or run `python3 scripts/check_links.py` to identify any broken URLs and check the generated report."
 
 ---
@@ -131,7 +132,7 @@ Many websites reorganize their documentation, causing old paths to break.
 Some servers (e.g., Columbia University's `~gelman` directory) actively block programmatic/headless requests to prevent scraping, returning a `403 Forbidden` status even though the page works perfectly in a browser.
 
 - **Fix**: Verify them manually in a browser. If they work, they do not need to be updated.
-- **Enhancement**: We can update [check_links.py](../scripts/check_links.py) to support an **Allowlist/Ignore List** for specific domains (like `columbia.edu` or `mcmaster.ca`) so they are skipped in future scans.
+- **Enhancement**: We can update [check_links.py](../../scripts/check_links.py) to support an **Allowlist/Ignore List** for specific domains (like `columbia.edu` or `mcmaster.ca`) so they are skipped in future scans.
 
 ### 3. Expired or Misconfigured SSL Certificates
 
@@ -158,7 +159,7 @@ Some tutorial files or academic papers (e.g., `http://www.stat.columbia.edu/~mar
 
 To make broken links visually identifiable to readers of the documentation site, you can append a warning glyph (like `⚠️`) to all broken URLs in the repository.
 
-A utility script [add_glyphs.py](../scripts/add_glyphs.py) is provided to automate this:
+A utility script [add_glyphs.py](../../scripts/add_glyphs.py) is provided to automate this:
 
 ```bash
 python3 scripts/add_glyphs.py
@@ -177,7 +178,7 @@ python3 scripts/add_glyphs.py
 ### How we can proceed
 
 If you want to start updating these, you can instruct me to fix a specific file or folder. For example:
-> *"Help me fix the broken links in [AI/prompt.md](../AI/prompt.md) and [AI/env.md](../AI/env.md)"*
+> *"Help me fix the broken links in [AI/prompt.md](./engineer.md) and [AI/env.md](../env.md)"*
 
 I will then use web search to find the correct active URLs, verify them, and update the markdown files directly.
 
@@ -185,7 +186,7 @@ I will then use web search to find the correct active URLs, verify them, and upd
 
 ## Back-Tracing Inbound Links Across Repositories
 
-While `scripts/check_links.py` checks **outbound** links from this repository, renaming a repository or reorganizing pages (e.g., migrating from `Documentation` to `DocumentTools`—see [Move or Rename a GitHub Repo](../github/move/README.md)) also requires finding **inbound** links in other repositories so you can update stale URLs.
+While `scripts/check_links.py` checks **outbound** links from this repository, renaming a repository or reorganizing pages (e.g., migrating from `Documentation` to `DocumentTools`—see [Move or Rename a GitHub Repo](../../github/move/README.md)) also requires finding **inbound** links in other repositories so you can update stale URLs.
 
 ### 1. GitHub Web Code Search (All Hosted Repos)
 
@@ -226,7 +227,7 @@ gh search code "byandell.github.io/Documentation" --owner byandell --json reposi
 
 Finding inbound URLs is only half the job—you also want to confirm that every deep link from sibling repositories (such as `pfGuides` or `byandell.github.io`) still resolves to a valid route and `#anchor` in `DocumentTools`.
 
-Run [scripts/check_inbound_links.py](../scripts/check_inbound_links.py) (Python 3 stdlib only, no extra packages required) from the `DocumentTools` root:
+Run [scripts/check_inbound_links.py](../../scripts/check_inbound_links.py) (Python 3 stdlib only, no extra packages required) from the `DocumentTools` root:
 
 ```bash
 # macOS / Linux
@@ -287,16 +288,16 @@ Below is the summary of link check results across all documentation files genera
 
 | Folder | File | Unique Broken Links | Total Unique Links | % Broken |
 | :--- | :--- | :---: | :---: | :---: |
-| `(root)/` | [README.md](../README.md) | 2 | 38 | 5.3% |
-| `shiny/` | [README.md](../shiny/README.md) | 103 | 152 | 67.8% |
-| `(root)/` | [link_check_report.md](../link_check_report.md) | 2 | 556 | 0.4% |
-| `AI/` | [LLM.md](../AI/LLM.md) | 1 | 24 | 4.2% |
-| `AI/` | [README.md](../AI/README.md) | 9 | 49 | 18.4% |
-| `AI/` | [context.md](../AI/context.md) | 1 | 35 | 2.9% |
-| `AI/` | [env.md](../AI/env.md) | 10 | 60 | 16.7% |
-| `AI/` | [prompt.md](../AI/prompt.md) | 2 | 22 | 9.1% |
-| `R/analyze/` | [linear_model.md](../R/analyze/linear_model.md) | 4 | 28 | 14.3% |
-| `R/connect/` | [README.md](../R/connect/README.md) | 2 | 11 | 18.2% |
+| `(root)/` | [README.md](../../README.md) | 2 | 38 | 5.3% |
+| `shiny/` | [README.md](../../shiny/README.md) | 103 | 152 | 67.8% |
+| `(root)/` | [link_check_report.md](../../link_check_report.md) | 2 | 556 | 0.4% |
+| `AI/` | [LLM.md](../LLM.md) | 1 | 24 | 4.2% |
+| `AI/` | [README.md](../README.md) | 9 | 49 | 18.4% |
+| `AI/` | [context.md](../context.md) | 1 | 35 | 2.9% |
+| `AI/` | [env.md](../env.md) | 10 | 60 | 16.7% |
+| `AI/` | [prompt.md](./engineer.md) | 2 | 22 | 9.1% |
+| `R/analyze/` | [linear_model.md](../../R/analyze/linear_model.md) | 4 | 28 | 14.3% |
+| `R/connect/` | [README.md](../../R/connect/README.md) | 2 | 11 | 18.2% |
 | `R/connect/` | `beyondR.md` *(consolidated)* | 5 | 24 | 20.8% |
 | `R/connect/` | `blended_online.md` *(consolidated)* | 80 | 184 | 43.5% |
 | `R/connect/` | `docker.md` *(consolidated)* | 3 | 9 | 33.3% |
@@ -308,45 +309,45 @@ Below is the summary of link check results across all documentation files genera
 | `R/connect/` | `reproducible.md` *(consolidated)* | 44 | 104 | 42.3% |
 | `R/connect/` | `scaling_up.md` *(consolidated)* | 5 | 25 | 20.0% |
 | `R/connect/` | `software.md` *(consolidated)* | 8 | 10 | 80.0% |
-| `R/connect/` | [stat692notes.md](../R/connect/stat692notes.md) | 4 | 25 | 16.0% |
+| `R/connect/` | [stat692notes.md](../../R/connect/stat692notes.md) | 4 | 25 | 16.0% |
 | `R/connect/` | `writing.md` *(consolidated)* | 10 | 22 | 45.5% |
-| `R/curate/` | [data_tables.md](../R/curate/data_tables.md) | 9 | 55 | 16.4% |
-| `R/curate/` | [file.md](../R/curate/file.md) | 1 | 3 | 33.3% |
-| `R/curate/` | [intro_dplyr.md](../R/curate/intro_dplyr.md) | 1 | 4 | 25.0% |
-| `R/curate/` | [purrr.md](../R/curate/purrr.md) | 1 | 3 | 33.3% |
-| `R/curate/` | [regex.md](../R/curate/regex.md) | 2 | 7 | 28.6% |
+| `R/curate/` | [data_tables.md](../../R/curate/data_tables.md) | 9 | 55 | 16.4% |
+| `R/curate/` | [file.md](../../R/curate/file.md) | 1 | 3 | 33.3% |
+| `R/curate/` | [intro_dplyr.md](../../R/curate/intro_dplyr.md) | 1 | 4 | 25.0% |
+| `R/curate/` | [purrr.md](../../R/curate/purrr.md) | 1 | 3 | 33.3% |
+| `R/curate/` | [regex.md](../../R/curate/regex.md) | 2 | 7 | 28.6% |
 | `R/curate/` | `string.md` *(consolidated)* | 3 | 6 | 50.0% |
 | `R/learn/` | `Bates.md` *(consolidated)* | 1 | 14 | 7.1% |
-| `R/learn/` | [README.md](../R/learn/README.md) | 2 | 16 | 12.5% |
+| `R/learn/` | [README.md](../../R/learn/README.md) | 2 | 16 | 12.5% |
 | `R/learn/` | `background.md` *(consolidated)* | 1 | 14 | 7.1% |
-| `R/learn/` | [learnR.md](../R/learn/learnR.md) | 15 | 53 | 28.3% |
-| `R/learn/` | [reference.md](../R/learn/reference.md) | 6 | 35 | 17.1% |
-| `R/learn/` | [syllabus.md](../R/learn/syllabus.md) | 2 | 15 | 13.3% |
-| `R/organize/` | [RmarkdownExample.md](../R/organize/RmarkdownExample.md) | 1 | 1 | 100.0% |
-| `R/organize/` | [SQLiteDplyr.md](../R/organize/SQLiteDplyr.md) | 1 | 8 | 12.5% |
-| `R/organize/` | [function.md](../R/organize/function.md) | 3 | 26 | 11.5% |
-| `R/organize/` | [package.md](../R/organize/package.md) | 3 | 23 | 13.0% |
-| `R/profile/` | [README.md](../R/profile/README.md) | 1 | 8 | 12.5% |
-| `R/visualize/` | [README.md](../R/visualize/README.md) | 10 | 30 | 33.3% |
-| `R/visualize/` | [ggplot2.md](../R/visualize/ggplot2.md) | 13 | 41 | 31.7% |
+| `R/learn/` | [learnR.md](../../R/learn/learnR.md) | 15 | 53 | 28.3% |
+| `R/learn/` | [reference.md](../../R/learn/reference.md) | 6 | 35 | 17.1% |
+| `R/learn/` | [syllabus.md](../../R/learn/syllabus.md) | 2 | 15 | 13.3% |
+| `R/organize/` | [RmarkdownExample.md](../../R/organize/RmarkdownExample.md) | 1 | 1 | 100.0% |
+| `R/organize/` | [SQLiteDplyr.md](../../R/organize/SQLiteDplyr.md) | 1 | 8 | 12.5% |
+| `R/organize/` | [function.md](../../R/organize/function.md) | 3 | 26 | 11.5% |
+| `R/organize/` | [package.md](../../R/organize/package.md) | 3 | 23 | 13.0% |
+| `R/profile/` | [README.md](../../R/profile/README.md) | 1 | 8 | 12.5% |
+| `R/visualize/` | [README.md](../../R/visualize/README.md) | 10 | 30 | 33.3% |
+| `R/visualize/` | [ggplot2.md](../../R/visualize/ggplot2.md) | 13 | 41 | 31.7% |
 | `R/visualize/` | `graphics.md` *(consolidated)* | 13 | 40 | 32.5% |
-| `R/visualize/` | [shiny.md](../R/visualize/shiny.md) | 7 | 44 | 15.9% |
+| `R/visualize/` | [shiny.md](../../R/visualize/shiny.md) | 7 | 44 | 15.9% |
 | `R/visualize/network/` | `README.md` *(consolidated)* | 1 | 3 | 33.3% |
-| `datasci/` | [bigdata.md](../datasci/bigdata.md) | 27 | 50 | 54.0% |
-| `datasci/` | [repositories.md](../datasci/repositories.md) | 14 | 42 | 33.3% |
-| `envsys/` | [README.md](../envsys/README.md) | 2 | 48 | 4.2% |
-| `envsys/` | [geospatial.md](../envsys/geospatial.md) | 4 | 60 | 6.7% |
-| `github/` | [pages.md](../github/pages/README.md) | 1 | 32 | 3.1% |
-| `github/` | [version.md](../github/version.md) | 3 | 26 | 11.5% |
-| `prompts/` | [README.md](../prompts/README.md) | 1 | 30 | 3.3% |
-| `prompts/` | [workflow.md](../prompts/workflow.md) | 1 | 3 | 33.3% |
-| `python/` | [README.md](../python/README.md) | 13 | 138 | 9.4% |
-| `python/` | [strategy.md](../python/strategy.md) | 2 | 24 | 8.3% |
-| `quarto/` | [AI.qmd](../quarto/AI.qmd) | 12 | 78 | 15.4% |
-| `quarto/` | [R.qmd](../quarto/R.qmd) | 1 | 16 | 6.2% |
-| `quarto/` | [README.md](../quarto/README.md) | 5 | 22 | 22.7% |
-| `quarto/` | [ShinyApps.qmd](../quarto/ShinyApps.qmd) | 7 | 27 | 25.9% |
-| `quarto/` | [envsys.qmd](../quarto/envsys.qmd) | 5 | 57 | 8.8% |
-| `quarto/` | [python.qmd](../quarto/python.qmd) | 2 | 35 | 5.7% |
+| `datasci/` | [bigdata.md](../../datasci/bigdata.md) | 27 | 50 | 54.0% |
+| `datasci/` | [repositories.md](../../datasci/repositories.md) | 14 | 42 | 33.3% |
+| `envsys/` | [README.md](../../envsys/README.md) | 2 | 48 | 4.2% |
+| `envsys/` | [geospatial.md](../../envsys/geospatial.md) | 4 | 60 | 6.7% |
+| `github/` | [pages.md](../../github/pages/README.md) | 1 | 32 | 3.1% |
+| `github/` | [version.md](../../github/version.md) | 3 | 26 | 11.5% |
+| `prompts/` | [README.md](./README.md) | 1 | 30 | 3.3% |
+| `prompts/` | [workflow.md](./workflow.md) | 1 | 3 | 33.3% |
+| `python/` | [README.md](../../python/README.md) | 13 | 138 | 9.4% |
+| `python/` | [strategy.md](../../python/strategy.md) | 2 | 24 | 8.3% |
+| `quarto/` | [AI.qmd](../../quarto/AI.qmd) | 12 | 78 | 15.4% |
+| `quarto/` | [R.qmd](../../quarto/R.qmd) | 1 | 16 | 6.2% |
+| `quarto/` | [README.md](../../quarto/README.md) | 5 | 22 | 22.7% |
+| `quarto/` | [ShinyApps.qmd](../../quarto/ShinyApps.qmd) | 7 | 27 | 25.9% |
+| `quarto/` | [envsys.qmd](../../quarto/envsys.qmd) | 5 | 57 | 8.8% |
+| `quarto/` | [python.qmd](../../quarto/python.qmd) | 2 | 35 | 5.7% |
 
 Note: The summary lists files that contain at least one broken link.

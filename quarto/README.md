@@ -28,7 +28,7 @@ for a range of examples and demos.
 - [Quarto RevealJS Slide Navigation](#quarto-revealjs-slide-navigation)
 - [Quarto References](#quarto-references)
 - Additional Pages
-  - [Quarto & Presentation Prompts](../prompts/quarto.md)
+  - [Quarto & Presentation Prompts](../AI/prompts/quarto.md)
   - [Preview HTML](preview.md)
   - [Draw Mermaid Diagrams](../github/pages/mermaid.md)
 
@@ -98,4 +98,4 @@ See navigation summary below and in references.
   - [Slidecrafting (Emil Hvitfeldt)](https://slidecrafting-book.com/) — practical book on designing functional, readable Quarto RevealJS decks (theming, SCSS, layout, interactivity, and extensions), with companion [workshop materials on GitHub](https://github.com/EmilHvitfeldt/workshop-slidecrafting).
 - [my quarto repo](https://github.com/byandell/quarto)
 - [quarto examples in geyser repo](https://github.com/byandell/geyser/tree/main/inst/connect_modules/quarto)
-- [Plotly Legend Debouncer & Iframe Embedding](../prompts/debouncer.md) (Cross-repo case study)
+- [Plotly Legend Debouncer & Iframe Embedding](../AI/prompts/debouncer.md) (Cross-repo case study)

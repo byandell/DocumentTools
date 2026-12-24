@@ -4,6 +4,7 @@ parent: "Craft Prompts"
 grand_parent: "AI (Artificial Intelligence)"
 nav_order: 12
 redirect_from:
+  - /prompts/render_rmd/
   - /prompts/render_rmd.html
 ---
 
@@ -20,7 +21,7 @@ redirect_from:
 > Sub-folders of `R/` have several `*.Rmd` files that are not properly rendered via GitHub Pages. Develop a plan to properly render them, noting that some pages have images (using `ggplot2`) while others may be simply calculations. The latter could be rendered "on the fly" as `*.md`, but the former may require rendering to `*.html`. However this is done, each rendered page should be complete and not require external files such as JSON or `*_files` folders.
 
 **Response:**
-I have analyzed the repository structure, developed a complete rendering strategy, and automated the process in [`scripts/render_rmd.R`](../scripts/render_rmd.R).
+I have analyzed the repository structure, developed a complete rendering strategy, and automated the process in [`scripts/render_rmd.R`](../../scripts/render_rmd.R).
 
 ---
 
@@ -43,51 +44,51 @@ The 26 `*.Rmd` documents across `R/` subfolders are organized into the following
 
 ### `R/curate/` (Parent: "Curate R Data")
 
-- [`data_tables.md`](../R/curate/data_tables.md): Working with data tables in R (Calculations)
-- [`applyExample.md`](../R/curate/applyExample.md): Examples using `for` and `apply` (Calculations)
-- [`intro_dplyr.md`](../R/curate/intro_dplyr.md): Intro to R adapted to `dplyr` (Calculations)
-- [`tidyverse.md`](../R/curate/tidyverse.md): Tidyverse split-apply-combine example (Calculations)
-- [`purrr.md`](../R/curate/purrr.md): `purrr` example using `map` and `transpose` (Calculations)
-- [`species.md`](../R/curate/species.md): Species analysis with `dplyr` and `purrr` (Calculations)
-- [`string.md`](../R/curate/string.md): Character and string operations (Calculations)
-- [`regex.md`](../R/curate/regex.md): Regular expressions (Calculations)
-- [`file.md`](../R/curate/file.md): Reading and writing files (2 embedded plots)
+- [`data_tables.md`](../../R/curate/data_tables.md): Working with data tables in R (Calculations)
+- [`applyExample.md`](../../R/curate/applyExample.md): Examples using `for` and `apply` (Calculations)
+- [`intro_dplyr.md`](../../R/curate/intro_dplyr.md): Intro to R adapted to `dplyr` (Calculations)
+- [`tidyverse.md`](../../R/curate/tidyverse.md): Tidyverse split-apply-combine example (Calculations)
+- [`purrr.md`](../../R/curate/purrr.md): `purrr` example using `map` and `transpose` (Calculations)
+- [`species.md`](../../R/curate/species.md): Species analysis with `dplyr` and `purrr` (Calculations)
+- [`string.md`](../../R/curate/string.md): Character and string operations (Calculations)
+- [`regex.md`](../../R/curate/regex.md): Regular expressions (Calculations)
+- [`file.md`](../../R/curate/file.md): Reading and writing files (2 embedded plots)
 
 ### `R/analyze/` (Parent: "Analyze Data")
 
-- [`correlate.md`](../R/analyze/correlate.md): Correlation analysis (5 embedded `ggplot2` plots)
-- [`covary.md`](../R/analyze/covary.md): Covariation analysis (13 embedded `ggplot2` plots)
-- [`linear_model.md`](../R/analyze/linear_model.md): Linear models overview (Calculations)
-- [`Formulas.md`](../R/analyze/Formulas.md): Formulas for linear models (5 embedded lattice/base plots)
+- [`correlate.md`](../../R/analyze/correlate.md): Correlation analysis (5 embedded `ggplot2` plots)
+- [`covary.md`](../../R/analyze/covary.md): Covariation analysis (13 embedded `ggplot2` plots)
+- [`linear_model.md`](../../R/analyze/linear_model.md): Linear models overview (Calculations)
+- [`Formulas.md`](../../R/analyze/Formulas.md): Formulas for linear models (5 embedded lattice/base plots)
 
 ### `R/organize/` (Parent: "Organize Data & Docs")
 
-- [`RmarkdownExample.md`](../R/organize/RmarkdownExample.md): R Markdown syntax and options (3 embedded plots)
-- [`function.md`](../R/organize/function.md): Creating reusable functions (Calculations)
-- [`SQLiteDplyr.md`](../R/organize/SQLiteDplyr.md): SQLite and `dplyr` database workflows (Calculations)
-- [`package.md`](../R/organize/package.md): Building R packages (Calculations)
+- [`RmarkdownExample.md`](../../R/organize/RmarkdownExample.md): R Markdown syntax and options (3 embedded plots)
+- [`function.md`](../../R/organize/function.md): Creating reusable functions (Calculations)
+- [`SQLiteDplyr.md`](../../R/organize/SQLiteDplyr.md): SQLite and `dplyr` database workflows (Calculations)
+- [`package.md`](../../R/organize/package.md): Building R packages (Calculations)
 
 ### `R/profile/` (Parent: "Profile & Simulate")
 
-- [`profile.md`](../R/profile/profile.md): Profiling R code with `Rprof` and `profvis` (Calculations)
-- [`lineprof.md`](../R/profile/lineprof.md): Memory profiling with `lineprof` (Calculations)
-- [`simulate.md`](../R/profile/simulate.md): Simulation studies and speed benchmarks (Calculations)
+- [`profile.md`](../../R/profile/profile.md): Profiling R code with `Rprof` and `profvis` (Calculations)
+- [`lineprof.md`](../../R/profile/lineprof.md): Memory profiling with `lineprof` (Calculations)
+- [`simulate.md`](../../R/profile/simulate.md): Simulation studies and speed benchmarks (Calculations)
 
 ### `R/visualize/` (Parent: "Visualize Data with R")
 
-- [`ggplot2.md`](../R/visualize/ggplot2.md): `ggplot2` reference and links
-- [`shiny.md`](../R/visualize/shiny.md): Shiny applications overview
+- [`ggplot2.md`](../../R/visualize/ggplot2.md): `ggplot2` reference and links
+- [`shiny.md`](../../R/visualize/shiny.md): Shiny applications overview
 - Sub-folder **`network/`** (Parent: "Network Observatins in Connected Graphs"):
-  - [`network_data.md`](../R/visualize/network/network_data.md): Network dataset setup
-  - [`network_igraph.md`](../R/visualize/network/network_igraph.md): `igraph` visualization (19 embedded network plots)
-  - [`network2_igraph.md`](../R/visualize/network/network2_igraph.md): `igraph` bipartite graphs (Calculations)
-  - [`network_visNetwork.md`](../R/visualize/network/network_visNetwork.md): `visNetwork` overview with link to standalone interactive HTML
+  - [`network_data.md`](../../R/visualize/network/network_data.md): Network dataset setup
+  - [`network_igraph.md`](../../R/visualize/network/network_igraph.md): `igraph` visualization (19 embedded network plots)
+  - [`network2_igraph.md`](../../R/visualize/network/network2_igraph.md): `igraph` bipartite graphs (Calculations)
+  - [`network_visNetwork.md`](../../R/visualize/network/network_visNetwork.md): `visNetwork` overview with link to standalone interactive HTML
 
 ---
 
 ## 3. Automation Script (`scripts/render_rmd.R`)
 
-The rendering process is fully automated via [`scripts/render_rmd.R`](../scripts/render_rmd.R).
+The rendering process is fully automated via [`scripts/render_rmd.R`](../../scripts/render_rmd.R).
 
 ### Running the Script
 

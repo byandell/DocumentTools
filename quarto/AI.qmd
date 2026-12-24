@@ -391,7 +391,7 @@ Case study from [ATNI Climate](https://github.com/atniclimate) ([details](../AI/
 
 ::: {.callout-tip}
 ### Core References
-- **[Craft Prompts](../prompts/)**
+- **[Craft Prompts](../AI/prompts/)**
 - **[Prompting Guide](https://www.promptingguide.ai/)**
 - **Tyson Swetnam's [Getting Started with Prompts](https://tyson-swetnam.github.io/intro-gpt/prompts/#getting-started-basic-prompt-structure)**
 :::
@@ -418,7 +418,7 @@ Check out ESIIL's Three Rivers working group [AI Prompt Engineering docs](https:
 
 ::: {.callout-important}
 ### Context Inflation
-Avoid oversized onboarding files. Keep repository rules focused to preserve conversation token budget ([Context Engineering](../AI/context/)).
+Avoid oversized onboarding files. Keep repository rules focused to preserve conversation token budget ([Engineer Context](../AI/context/)).
 :::
 
 ## In-Context Learning (ICL) {.compact-slide}
@@ -457,7 +457,7 @@ AI coding assistants (Claude Code, Antigravity, Cursor) leverage two core standa
 Acts as the onboarding handbook for an AI agent entering a repository ([guide](../AI/agents/)):
 
 - **Cascading Hierarchy**: User-level (`~/.agents/AGENTS.md`) → Project root (`./AGENTS.md`) → Subdirectory rules.
-- **CRAFT Framework**: Structure token-efficient rules (20–35 lines) by **C**ontext, **R**ole, **A**ction & Verification, **F**ormat, and **T**one ([CRAFT Templates](../prompts/agents_craft_templates/)).
+- **CRAFT Framework**: Structure token-efficient rules (20–35 lines) by **C**ontext, **R**ole, **A**ction & Verification, **F**ormat, and **T**one ([CRAFT Templates](../AI/prompts/agents_craft_templates/)).
 - **Document Roles**: `README.md` (users) vs. `DEVELOPER.md` (human devs) vs. `AGENTS.md` (AI constraints).
 
 ### Real-world Examples:

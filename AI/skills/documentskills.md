@@ -7,7 +7,7 @@ nav_order: 2
 
 # DocumentSkills Metarepo Plan
 
-This plan explores turning `DocumentTools` and a lightweight sister repository, **`DocumentSkills`**, into a coordinated [metarepo](../../github/design/metarepo.md), and reorganizing [`prompts/`](../../prompts/README.md) so reusable workflows naturally surface as standalone Agent Skills.
+This plan explores turning `DocumentTools` and a lightweight sister repository, **`DocumentSkills`**, into a coordinated [metarepo](../../github/design/metarepo.md), and reorganizing [`AI/prompts/`](../prompts/README.md) so reusable workflows naturally surface as standalone Agent Skills.
 
 - [Original Prompt](#original-prompt)
 - [1. Metarepo Architecture: `DocumentTools` + `DocumentSkills`](#1-metarepo-architecture-documenttools--documentskills)
@@ -20,12 +20,12 @@ This plan explores turning `DocumentTools` and a lightweight sister repository, 
   - [How Others Clone, Attach, or Link to `DocumentSkills`](#how-others-clone-attach-or-link-to-documentskills)
   - [Choosing an Attachment Method: `skills.json` vs. Plugin](#choosing-an-attachment-method-skillsjson-vs-plugin)
   - [Limited Documentation Policy](#limited-documentation-policy)
-- [3. Reorganizing `prompts/` to Reveal Skill Candidates](#3-reorganizing-prompts-to-reveal-skill-candidates)
-  - [Why the Current `prompts/` Layout Hides Skill Candidates](#why-the-current-prompts-layout-hides-skill-candidates)
+- [3. Reorganizing `AI/prompts/` to Reveal Skill Candidates](#3-reorganizing-prompts-to-reveal-skill-candidates)
+  - [Why the Current `AI/prompts/` Layout Hides Skill Candidates](#why-the-current-prompts-layout-hides-skill-candidates)
   - [Four-Stage Prompt-to-Skill Lifecycle](#four-stage-prompt-to-skill-lifecycle)
-  - [Domain + Readiness Triage Matrix in `prompts/README.md`](#domain--readiness-triage-matrix-in-promptsreadmemd)
+  - [Domain + Readiness Triage Matrix in `AI/prompts/README.md`](#domain--readiness-triage-matrix-in-promptsreadmemd)
   - [Lightweight Skill-Readiness Callout in Each Prompt Guide](#lightweight-skill-readiness-callout-in-each-prompt-guide)
-  - [Surfacing Skills Embedded Outside `prompts/`](#surfacing-skills-embedded-outside-prompts)
+  - [Surfacing Skills Embedded Outside `AI/prompts/`](#surfacing-skills-embedded-outside-prompts)
 - [4. Concrete Inventory: Wave 1 Transfer & Wave 2 Candidates](#4-concrete-inventory-wave-1-transfer--wave-2-candidates)
 - [5. Phased Implementation Plan](#5-phased-implementation-plan)
 - [6. Confirmed Design Decisions](#6-confirmed-design-decisions)
@@ -49,7 +49,7 @@ Splitting the executable skills into a lightweight sister repository (`DocumentS
 
 | Repository | Archetype | Primary Purpose | Size & Audience |
 | :--- | :--- | :--- | :--- |
-| **`DocumentTools`** | Documentation & Prompt Incubator | Narrative guides, conceptual background, Quarto slides, case studies, and exploratory prompts (`prompts/`) | Full website (`byandell.github.io/DocumentTools`) for learners and maintainers |
+| **`DocumentTools`** | Documentation & Prompt Incubator | Narrative guides, conceptual background, Quarto slides, case studies, and exploratory prompts (`AI/prompts/`) | Full website (`byandell.github.io/DocumentTools`) for learners and maintainers |
 | **`DocumentSkills`** | Lightweight Skills-Only Sister Repo | Self-contained `SKILL.md` runbooks, bundled helper scripts/templates, `plugin.json` manifests, and `skills.json` presets | Tiny, fast clone (`< 1 MB`) for AI agents, collaborators, and cross-repo attachment |
 
 ```mermaid
@@ -221,17 +221,17 @@ To keep `DocumentSkills` fast and easy to maintain:
 
 ---
 
-## 3. Reorganizing `prompts/` to Reveal Skill Candidates
+## 3. Reorganizing `AI/prompts/` to Reveal Skill Candidates
 
-### Why the Current `prompts/` Layout Hides Skill Candidates
+### Why the Current `AI/prompts/` Layout Hides Skill Candidates
 
-Today, [`prompts/`](../../prompts/README.md) holds 12 markdown files in a flat chronological list alongside inline micro-prompts in `prompts/README.md`, while additional reusable workflows live outside `prompts/` (e.g., `datasci/volcano.md`, `github/move/README.md`, and `github/design/README.md`).
+Today, [`AI/prompts/`](../prompts/README.md) holds 12 markdown files in a flat chronological list alongside inline micro-prompts in `AI/prompts/README.md`, while additional reusable workflows live outside `AI/prompts/` (e.g., `datasci/volcano.md`, `github/move/README.md`, and `github/design/README.md`).
 
 That flat list mixes **four distinct kinds of artifacts**:
 
 1. **Repeatable procedural workflows** (multi-step, verifiable, cross-repo) — *prime skill candidates*.
-2. **Diagnostic case studies** (deep debugging write-ups like [`prompts/debouncer.md`](../../prompts/debouncer.md)) — valuable as narrative guides or skill `references/`, not standalone skills on their own.
-3. **One-off historical / migration logs** (like [`prompts/migrate.md`](../../prompts/migrate.md) or ResearchDrive folder inventories) — useful institutional memory, not reusable skills.
+2. **Diagnostic case studies** (deep debugging write-ups like [`AI/prompts/debouncer.md`](../prompts/debouncer.md)) — valuable as narrative guides or skill `references/`, not standalone skills on their own.
+3. **One-off historical / migration logs** (like [`AI/prompts/migrate.md`](../prompts/migrate.md) or ResearchDrive folder inventories) — useful institutional memory, not reusable skills.
 4. **Atomic micro-prompts** (one-line habits like *"create TOC for `README.md`"* or *"save prompts to `prompts.md`"*) — too small to justify a standalone skill.
 
 Without explicit categorization, it is hard to tell at a glance which prompts have already graduated into skills, which are ready to spin off, and which should remain prose references.
@@ -242,8 +242,8 @@ Tag every prompt entry in `DocumentTools` with one of four lifecycle statuses:
 
 | Status | Meaning | Home |
 | :--- | :--- | :--- |
-| **Micro-Prompt** | 1–3 line conversational habit; no multi-step verification | Inline section in [`prompts/README.md`](../../prompts/README.md) |
-| **Case Study / Log** | Project-specific debugging story or historical migration record | Dedicated page in `prompts/` (stays in `DocumentTools`) |
+| **Micro-Prompt** | 1–3 line conversational habit; no multi-step verification | Inline section in [`AI/prompts/README.md`](../prompts/README.md) |
+| **Case Study / Log** | Project-specific debugging story or historical migration record | Dedicated page in `AI/prompts/` (stays in `DocumentTools`) |
 | **Skill Candidate** | Repeatable multi-step workflow with clear inputs, outputs, and local verification | Incubates in `DocumentTools` until tested across 2+ repos |
 | **Graduated Skill** | Stable, self-contained `SKILL.md` spun off to `DocumentSkills` | `DocumentSkills/skills/<name>/SKILL.md` + link back to `DocumentTools` |
 
@@ -254,9 +254,9 @@ Tag every prompt entry in `DocumentTools` with one of four lifecycle statuses:
 3. **Deterministic steps** (ordered checklist rather than open-ended brainstorming), and
 4. **Concrete verification** (an empirical command or check confirming success).
 
-### Domain + Readiness Triage Matrix in `prompts/README.md`
+### Domain + Readiness Triage Matrix in `AI/prompts/README.md`
 
-Keep existing `prompts/*.md` file paths stable (so no external links or bookmarks break, preserving 3-level Just-the-Docs navigation), and reorganize the index in [`prompts/README.md`](../../prompts/README.md) into a **Domain + Skill Readiness table**:
+Keep existing `AI/prompts/*.md` file paths stable (so no external links or bookmarks break, preserving 3-level Just-the-Docs navigation), and reorganize the index in [`AI/prompts/README.md`](../prompts/README.md) into a **Domain + Skill Readiness table**:
 
 - **Documentation & Publishing**: `check_links.md`, `refactor.md`, `justthedocs.md`, `quarto.md`, `render_rmd.md`
 - **AI & Repository Architecture**: `agents_craft_templates.md`, `devel_guide.md`, `github/design/README.md` (design audit), `github/move/README.md` (pre-transfer audit)
@@ -267,7 +267,7 @@ Each row shows **Prompt Guide**, **Domain**, **Lifecycle Status**, and **Skill L
 
 ### Lightweight Skill-Readiness Callout in Each Prompt Guide
 
-Add a compact, standardized header block at the top of reusable `prompts/*.md` pages (right under the H1 intro):
+Add a compact, standardized header block at the top of reusable `AI/prompts/*.md` pages (right under the H1 intro):
 
 ```markdown
 > **Skill Status:** `Candidate` (or `Graduated` → [`DocumentSkills/skills/<name>`](https://github.com/byandell/DocumentSkills/tree/main/skills/<name>))  
@@ -278,9 +278,9 @@ Add a compact, standardized header block at the top of reusable `prompts/*.md` p
 
 This turns every prompt page into a living specification: when a `Candidate` has a crisp trigger, verification check, and asset list, drafting its `SKILL.md` in `DocumentSkills` becomes a 5-minute extraction.
 
-### Surfacing Skills Embedded Outside `prompts/`
+### Surfacing Skills Embedded Outside `AI/prompts/`
 
-As `volcano-plot` (sourced from [`datasci/volcano.md`](../../datasci/volcano.md) and [`R/visualize/volcano.md`](../../R/visualize/volcano.md)) demonstrated, high-value workflows often originate in topic folders rather than `prompts/`. Including a **"Topic-Embedded Workflows"** subset in the `prompts/README.md` triage matrix ensures prompts inside `github/design/`, `github/move/`, `datasci/`, `R/`, and `python/` are audited alongside `prompts/`.
+As `volcano-plot` (sourced from [`datasci/volcano.md`](../../datasci/volcano.md) and [`R/visualize/volcano.md`](../../R/visualize/volcano.md)) demonstrated, high-value workflows often originate in topic folders rather than `AI/prompts/`. Including a **"Topic-Embedded Workflows"** subset in the `AI/prompts/README.md` triage matrix ensures prompts inside `github/design/`, `github/move/`, `datasci/`, `R/`, and `python/` are audited alongside `AI/prompts/`.
 
 ---
 
@@ -288,27 +288,27 @@ As `volcano-plot` (sourced from [`datasci/volcano.md`](../../datasci/volcano.md)
 
 | Wave | Skill Name | Source in `DocumentTools` | Bundled Assets Needed in `DocumentSkills` | Status |
 | :--- | :--- | :--- | :--- | :--- |
-| **Wave 1** | `agents-craft` | [`prompts/agents_craft_templates.md`](../../prompts/agents_craft_templates.md), [`AI/agents.md`](../agents.md) | None (optional compact template in `references/`) | Existing — ready to move |
-| **Wave 1** | `check-links` | [`prompts/check_links.md`](../../prompts/check_links.md) | `scripts/check_links.py`, `scripts/check_inbound_links.py`, `scripts/add_glyphs.py` | Existing — bundle scripts |
-| **Wave 1** | `quarto-slides` | [`prompts/quarto.md`](../../prompts/quarto.md) | `assets/custom.scss` | Existing — bundle SCSS |
-| **Wave 1** | `refactor-docs` | [`prompts/refactor.md`](../../prompts/refactor.md), [`prompts/justthedocs.md`](../../prompts/justthedocs.md) | None | Existing — ready to move |
-| **Wave 1** | `r-workflow-package` | [`prompts/workflow.md`](../../prompts/workflow.md) | None | Existing — ready to move |
-| **Wave 1** | `version-r-history` | [`prompts/github.md`](../../prompts/github.md) | None | Existing — ready to move |
+| **Wave 1** | `agents-craft` | [`AI/prompts/agents_craft_templates.md`](../prompts/agents_craft_templates.md), [`AI/agents.md`](../agents.md) | None (optional compact template in `references/`) | Existing — ready to move |
+| **Wave 1** | `check-links` | [`AI/prompts/check_links.md`](../prompts/check_links.md) | `scripts/check_links.py`, `scripts/check_inbound_links.py`, `scripts/add_glyphs.py` | Existing — bundle scripts |
+| **Wave 1** | `quarto-slides` | [`AI/prompts/quarto.md`](../prompts/quarto.md) | `assets/custom.scss` | Existing — bundle SCSS |
+| **Wave 1** | `refactor-docs` | [`AI/prompts/refactor.md`](../prompts/refactor.md), [`AI/prompts/justthedocs.md`](../prompts/justthedocs.md) | None | Existing — ready to move |
+| **Wave 1** | `r-workflow-package` | [`AI/prompts/workflow.md`](../prompts/workflow.md) | None | Existing — ready to move |
+| **Wave 1** | `version-r-history` | [`AI/prompts/github.md`](../prompts/github.md) | None | Existing — ready to move |
 | **Wave 1** | `volcano-plot` | [`datasci/volcano.md`](../../datasci/volcano.md), [`R/visualize/volcano.md`](../../R/visualize/volcano.md) | None | Existing — ready to move |
-| **Wave 2** | `devel-guide` | [`prompts/devel_guide.md`](../../prompts/devel_guide.md) | None | Candidate — clear blueprint |
+| **Wave 2** | `devel-guide` | [`AI/prompts/devel_guide.md`](../prompts/devel_guide.md) | None | Candidate — clear blueprint |
 | **Wave 2** | `repo-design-audit` | [`github/design/README.md`](../../github/design/README.md#reusable-prompt-for-repository-design-audits) | None | Candidate — already used across `pfGuides` |
 | **Wave 2** | `move-github-repo` | [`github/move/README.md`](../../github/move/README.md) | None | Candidate — pre-transfer checklist |
-| **Wave 2** | `render-rmd-pages` | [`prompts/render_rmd.md`](../../prompts/render_rmd.md) | `scripts/render_rmd.R` | Candidate — bundle R script |
-| **Wave 2** | `shiny-gallery` | [`prompts/gallery.md`](../../prompts/gallery.md), [`prompts/debouncer.md`](../../prompts/debouncer.md) | `references/debouncer.md` (optional) | Candidate — pair gallery + debouncer gotchas |
-| **Stay** | *(Not a skill)* | [`prompts/migrate.md`](../../prompts/migrate.md), ResearchDrive notes, 1-line micro-prompts | — | Keep in `DocumentTools` |
+| **Wave 2** | `render-rmd-pages` | [`AI/prompts/render_rmd.md`](../prompts/render_rmd.md) | `scripts/render_rmd.R` | Candidate — bundle R script |
+| **Wave 2** | `shiny-gallery` | [`AI/prompts/gallery.md`](../prompts/gallery.md), [`AI/prompts/debouncer.md`](../prompts/debouncer.md) | `references/debouncer.md` (optional) | Candidate — pair gallery + debouncer gotchas |
+| **Stay** | *(Not a skill)* | [`AI/prompts/migrate.md`](../prompts/migrate.md), ResearchDrive notes, 1-line micro-prompts | — | Keep in `DocumentTools` |
 
 ---
 
 ## 5. Phased Implementation Plan
 
-1. **Phase 1 — Reorganize & Tag `prompts/` in `DocumentTools`** *(Completed)*
-   - Updated [`prompts/README.md`](../../prompts/README.md) with the Domain + Skill Readiness triage matrix (including topic-embedded workflows from `github/design/`, `github/move/`, and `datasci/`).
-   - Added the lightweight `Skill Status` callout block to all 12 prompt guides in `prompts/`.
+1. **Phase 1 — Reorganize & Tag `AI/prompts/` in `DocumentTools`** *(Completed)*
+   - Updated [`AI/prompts/README.md`](../prompts/README.md) with the Domain + Skill Readiness triage matrix (including topic-embedded workflows from `github/design/`, `github/move/`, and `datasci/`).
+   - Added the lightweight `Skill Status` callout block to all 12 prompt guides in `AI/prompts/`.
    - Verified canonical helper script/asset dependencies (`scripts/check_links.py`, `scripts/check_inbound_links.py`, `scripts/add_glyphs.py`, `quarto/custom.scss`, `scripts/render_rmd.R`).
 
 2. **Phase 2 — Bootstrap the `DocumentSkills` Sister Repository** *(Completed)*
@@ -321,7 +321,7 @@ As `volcano-plot` (sourced from [`datasci/volcano.md`](../../datasci/volcano.md)
 3. **Phase 3 — Wire Local Attachments & Cut Over Single Source of Truth** *(Completed)*
    - Updated `~/.agents/skills.json` (symlinked from `~/.gemini/config/skills.json`) to point to `DocumentSkills/skills`.
    - Removed duplicate skill folders from `DocumentTools/.agents/skills/` so `DocumentSkills` is the single source of truth.
-   - Updated [DocumentTools Companion Skills](companion.md) and `prompts/*.md` status callouts to link to `byandell/DocumentSkills`.
+   - Updated [DocumentTools Companion Skills](companion.md) and `AI/prompts/*.md` status callouts to link to `byandell/DocumentSkills`.
 
 4. **Phase 4 — Verify Standalone Adoption & Graduate Wave 2**
    - Test cloning `DocumentSkills` in isolation and opening an unrelated repo to confirm automatic skill discovery (*"Which custom skills do you have available?"*) and self-contained execution of `check-links` and `quarto-slides` without referencing `DocumentTools`.
@@ -346,6 +346,6 @@ The following decisions are locked in for execution:
 
 - [Create and Use AI Skills](README.md) — Core Agent Skills concepts, progressive disclosure, and authoring tips.
 - [DocumentTools Companion Skills](companion.md) — Current inventory of the 7 embedded skills and Antigravity attachment recipes.
-- [Craft Prompts](../../prompts/README.md) — Prompt catalog and incubation hub for future skills.
+- [Craft Prompts](../prompts/README.md) — Prompt catalog and incubation hub for future skills.
 - [Design a Metarepo](../../github/design/metarepo.md) — Lightweight local metarepos and synthetic monorepo patterns.
 - [Add Multi-Folder Workspaces to a Metarepo](../../github/design/workspace.md) — Using `.code-workspace` to coordinate sibling repositories.

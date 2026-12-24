@@ -20,7 +20,7 @@ In addition, `README.md`, `DEVELOPER.md` and `AGENTS.md` files are handy for ove
 - [DocumentTools Repository Developer Architecture](#documenttools-repository-developer-architecture)
 - Additional Pages
   - [Developer Architecture & Maintenance Guide (`DEVELOPER.md`)](../DEVELOPER.md)
-  - [Create Developer Guides (Blueprint & Case Study)](../prompts/devel_guide.md)
+  - [Create Developer Guides (Blueprint & Case Study)](../AI/prompts/devel_guide.md)
   - [Video Outline Capture Workflow](video.md)
 
 ---
@@ -29,7 +29,7 @@ In addition, `README.md`, `DEVELOPER.md` and `AGENTS.md` files are handy for ove
 
 ### Prompts
 
-- [Create Developer Guides (Blueprint & Case Study)](../prompts/devel_guide.md)
+- [Create Developer Guides (Blueprint & Case Study)](../AI/prompts/devel_guide.md)
 - [Use `pkgdown` to Auto-Build GitHub Website](../github/pages/pkgdown.md)
 
 ### Guides and Overviews
@@ -50,6 +50,6 @@ In addition, `README.md`, `DEVELOPER.md` and `AGENTS.md` files are handy for ove
 For full details on this repository's static site generation pipeline, directory map, frontmatter metadata rules, automated link-checking workflows, and AI pair-programming instructions, see:
 
 - **[Developer Architecture & Maintenance Guide (`DEVELOPER.md`)](../DEVELOPER.md)**: Master reference for maintaining and compiling `DocumentTools`.
-- **[Check External Links Guide](../prompts/check_links.md)**: Instructions and audit reports for running `scripts/check_links.py`.
-- **[Create Developer Guides Blueprint](../prompts/devel_guide.md)**: Universal template for authoring developer guides across R, Python, and Documentation projects.
+- **[Check External Links Guide](../AI/prompts/check_links.md)**: Instructions and audit reports for running `scripts/check_links.py`.
+- **[Create Developer Guides Blueprint](../AI/prompts/devel_guide.md)**: Universal template for authoring developer guides across R, Python, and Documentation projects.
 

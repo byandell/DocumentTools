@@ -38,8 +38,8 @@ Run through these checks whenever adding, renaming, or reorganizing a page:
    - Keep the top-level `README.md` list aligned with `nav_order` (1..N), and update the parent folder's `README.md` whenever a child page is added or renamed.
 6. **Proactive cross-linking & stable URLs**:
    - Check related cross-cutting pages in sibling folders and add reciprocal links rather than relying solely on the sidebar tree.
-   - When consolidating overlapping topics into a flat page or 3-level subfolder, follow [Consolidating Overlapping Topics](../../prompts/refactor.md#6-consolidating-overlapping-topics-flat-page-vs-subfolder).
-   - Because `_config.yml` uses `permalink: pretty` and `jekyll-redirect-from`, always add `redirect_from:` in frontmatter when moving or renaming a published page, and validate cross-repo deep links with [Validate Inbound Deep Links](../../prompts/check_links.md#4-validate-inbound-deep-links-automatically-scriptscheck_inbound_linkspy).
+   - When consolidating overlapping topics into a flat page or 3-level subfolder, follow [Consolidating Overlapping Topics](../../AI/prompts/refactor.md#6-consolidating-overlapping-topics-flat-page-vs-subfolder).
+   - Because `_config.yml` uses `permalink: pretty` and `jekyll-redirect-from`, always add `redirect_from:` in frontmatter when moving or renaming a published page, and validate cross-repo deep links with [Validate Inbound Deep Links](../../AI/prompts/check_links.md#4-validate-inbound-deep-links-automatically-scriptscheck_inbound_linkspy).
 
 ---
 
@@ -47,7 +47,7 @@ Run through these checks whenever adding, renaming, or reorganizing a page:
 
 Just-the-Docs uses a **single-parent tree** (each page belongs to exactly one `parent`), even though real-world documentation spans multiple themes:
 
-- **Publishing & Formatting**: [Publish GitHub Pages](README.md), [Draw Mermaid Diagrams](mermaid.md), [Deploy with GitHub Actions](actions.md), [Deploy a Serverless Interactive Website](serverless.md), [Render Math Symbols with MathJax](../../datasci/mathjax.md), and [Configure Just-the-Docs](../../prompts/justthedocs.md).
+- **Publishing & Formatting**: [Publish GitHub Pages](README.md), [Draw Mermaid Diagrams](mermaid.md), [Deploy with GitHub Actions](actions.md), [Deploy a Serverless Interactive Website](serverless.md), [Render Math Symbols with MathJax](../../datasci/mathjax.md), and [Configure Just-the-Docs](../../AI/prompts/justthedocs.md).
 - **AI Workflows & Repo Design**: [Agents and Workspace Rules](../../AI/agents.md), [Create and Use AI Skills](../../AI/skills/README.md), [DocumentTools Companion Skills](../../AI/skills/companion.md), [What is an AI Harness?](../../AI/harness.md), and [Design a GitHub Repository](../design/README.md).
 
 Rather than moving pages (which breaks published URLs), keep each page in its primary home folder and maintain reciprocal links in **Additional Pages** / **Related** sections—enforced via the **Proactive Cross-Linking** rule in `AGENTS.md`.
@@ -149,7 +149,7 @@ end
 '
 ```
 
-For external HTTP/HTTPS link auditing, see [Check External Links](../../prompts/check_links.md).
+For external HTTP/HTTPS link auditing, see [Check External Links](../../AI/prompts/check_links.md).
 
 ---
 
@@ -164,7 +164,7 @@ For external HTTP/HTTPS link auditing, see [Check External Links](../../prompts/
 - [Publish GitHub Pages](README.md)
 - [Design a GitHub Repository](../design/README.md)
 - [Move or Rename a GitHub Repo](../move/README.md)
-- [Configure Just-the-Docs](../../prompts/justthedocs.md)
-- [Check External Links](../../prompts/check_links.md)
-- [Refactor Documentation](../../prompts/refactor.md)
+- [Configure Just-the-Docs](../../AI/prompts/justthedocs.md)
+- [Check External Links](../../AI/prompts/check_links.md)
+- [Refactor Documentation](../../AI/prompts/refactor.md)
 - [Agents and Workspace Rules](../../AI/agents.md)

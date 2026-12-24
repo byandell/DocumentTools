@@ -2,8 +2,9 @@
 title: "Configure Just-the-Docs"
 parent: "Craft Prompts"
 grand_parent: "AI (Artificial Intelligence)"
-nav_order: 4
+nav_order: 5
 redirect_from:
+  - /prompts/justthedocs/
   - /prompts/justthedocs.html
 ---
 
@@ -155,15 +156,15 @@ graph TD
     C --> D[SVG Diagram Output]
 ```
 
-For local previewing, styling tips, and Quarto/`pkgdown` setup, see [Draw Mermaid Diagrams](../github/pages/mermaid.md).
+For local previewing, styling tips, and Quarto/`pkgdown` setup, see [Draw Mermaid Diagrams](../../github/pages/mermaid.md).
 
 ### 5. Enabling MathJax Equations
 
 Unlike Mermaid, Just-the-Docs does not bundle MathJax by default. Add `_includes/head_custom.html` to load MathJax v3 conditionally whenever `math: mathjax` is set in a page's YAML front matter (recommended per page) or in `_config.yml` (site-wide).
 
-For the full `_includes/head_custom.html` snippet, cross-compatible `$...$` / `$$...$$` syntax, and local Antigravity preview tips, see [Render Math Symbols with MathJax](../datasci/mathjax.md#enabling-mathjax-on-github-pages-just-the-docs).
+For the full `_includes/head_custom.html` snippet, cross-compatible `$...$` / `$$...$$` syntax, and local Antigravity preview tips, see [Render Math Symbols with MathJax](../../datasci/mathjax.md#enabling-mathjax-on-github-pages-just-the-docs).
 
 ### 6. Monitoring Navigation & Link Health
 
-To audit `nav_order` collisions, parent/child frontmatter matching, H1 hygiene, and broken internal links across a growing Just-the-Docs site, see [Monitor Site Navigation & Links](../github/pages/navigate.md).
+To audit `nav_order` collisions, parent/child frontmatter matching, H1 hygiene, and broken internal links across a growing Just-the-Docs site, see [Monitor Site Navigation & Links](../../github/pages/navigate.md).
 

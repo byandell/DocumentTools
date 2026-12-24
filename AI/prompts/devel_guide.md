@@ -2,8 +2,9 @@
 title: "Create Developer Guides (Blueprint)"
 parent: "Craft Prompts"
 grand_parent: "AI (Artificial Intelligence)"
-nav_order: 5
+nav_order: 6
 redirect_from:
+  - /prompts/devel_guide/
   - /prompts/devel_guide.html
 ---
 
@@ -26,7 +27,7 @@ complementary files:
 - [Documentation Developer Guide](./documentation_developer_guide.md)
 - [Hybrid R & Python Developer Guide](./hybrid_r_python_developer_guide.md)
 - Additional Pages
-  - [`AGENTS.md`](../AI/agents.md): Repository-level systems instructions and agent skills
+  - [`AGENTS.md`](../agents.md): Repository-level systems instructions and agent skills
   - `README.md`: Repository overview and quick start
   - `DEVELOPER.md`: Developer-facing architecture notes and whole-repo guidance
 
@@ -231,7 +232,7 @@ and maintain a `guides.md` file recording initial prompts, implementation plan, 
 ## Case Study: `qtl2shiny` Package Developer Guide
 
 > [!NOTE]
-> This case study illustrates how the R package blueprint was applied to create the developer guide for the [`qtl2shiny`](https://byandell-sysgen.github.io/qtl2shiny/articles/DeveloperGuide.html) package ([source](https://github.com/byandell-sysgen/qtl2shiny/blob/master/vignettes/DeveloperGuide.Rmd)). See also [Use `pkgdown` to Auto-Build GitHub Website](../github/pages/pkgdown.md).
+> This case study illustrates how the R package blueprint was applied to create the developer guide for the [`qtl2shiny`](https://byandell-sysgen.github.io/qtl2shiny/articles/DeveloperGuide.html) package ([source](https://github.com/byandell-sysgen/qtl2shiny/blob/master/vignettes/DeveloperGuide.Rmd)). See also [Use `pkgdown` to Auto-Build GitHub Website](../../github/pages/pkgdown.md).
 
 ### Prompts
 

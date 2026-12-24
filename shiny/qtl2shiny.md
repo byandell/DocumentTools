@@ -72,7 +72,7 @@ Detailed technical documentation for the package data structures, query function
 
 ## Related References & Scaled QTL Visualizers
 
-- [Developer Process Documentation](https://byandell.github.io/DocumentTools/prompts/devel_guide/)
+- [Developer Process Documentation](https://byandell.github.io/DocumentTools/AI/prompts/devel_guide/)
 - [qtl2shiny Package Repository](https://github.com/byandell-sysgen/qtl2shiny)
 
 ### Scaled Modular Visualization (`qtlApp`)

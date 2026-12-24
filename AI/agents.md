@@ -1,6 +1,6 @@
 ---
 title: "Agents and Workspace Rules"
-parent: "Context Engineering"
+parent: "Engineer Context"
 grand_parent: "AI (Artificial Intelligence)"
 nav_order: 1
 redirect_from:
@@ -20,9 +20,9 @@ redirect_from:
 - [Repository Archetypes](#repository-archetypes)
 - [Real-World `AGENTS.md` Examples](#real-world-agentsmd-examples)
 - Additional Pages
-  - [AGENTS.md CRAFT Templates](../prompts/agents_craft_templates.md)
-  - [Context Engineering](context.md)
-  - [Prompt Engineering](prompt.md)
+  - [AGENTS.md CRAFT Templates](prompts/agents_craft_templates.md)
+  - [Engineer Context](context.md)
+  - [Engineer Prompts](prompts/engineer.md)
 
 ## What is an `AGENTS.md` File?
 
@@ -50,13 +50,13 @@ AI instructions operate under a cascading hierarchy where more specific rules ov
 
 Sets universal developer habits, safety boundaries, and global preferences across all projects on your machine.
 
-- **Single Source of Truth**: Use `~/.agents/AGENTS.md` on macOS/Linux (`%USERPROFILE%\.agents\AGENTS.md` on Windows) — see template in [Global AGENTS.md Template](../prompts/agents_craft_templates.md#1-universal-system-instructions-agentsagentsmd).
+- **Single Source of Truth**: Use `~/.agents/AGENTS.md` on macOS/Linux (`%USERPROFILE%\.agents\AGENTS.md` on Windows) — see template in [Global AGENTS.md Template](prompts/agents_craft_templates.md#1-universal-system-instructions-agentsagentsmd).
 - **Tool Bridging**: Symlink vendor-specific config files back to your canonical standard file:
 
   ```bash
   # macOS / Linux
   mkdir -p ~/.agents ~/.gemini/config ~/.claude
-  # Copy the Universal System Instructions block from prompts/agents_craft_templates.md into ~/.agents/AGENTS.md
+  # Copy the Universal System Instructions block from AI/prompts/agents_craft_templates.md into ~/.agents/AGENTS.md
   ln -sf ~/.agents/AGENTS.md ~/.gemini/config/AGENTS.md
   ln -sf ~/.agents/AGENTS.md ~/.claude/CLAUDE.md
   ```
@@ -64,7 +64,7 @@ Sets universal developer habits, safety boundaries, and global preferences acros
   ```powershell
   # Windows (PowerShell — requires Developer Mode enabled or Run as Administrator)
   New-Item -ItemType Directory -Force "$env:USERPROFILE\.agents", "$env:USERPROFILE\.gemini\config", "$env:USERPROFILE\.claude"
-  # Copy the Universal System Instructions block from prompts/agents_craft_templates.md into $env:USERPROFILE\.agents\AGENTS.md
+  # Copy the Universal System Instructions block from AI/prompts/agents_craft_templates.md into $env:USERPROFILE\.agents\AGENTS.md
   New-Item -ItemType SymbolicLink -Force -Path "$env:USERPROFILE\.gemini\config\AGENTS.md" -Target "$env:USERPROFILE\.agents\AGENTS.md"
   New-Item -ItemType SymbolicLink -Force -Path "$env:USERPROFILE\.claude\CLAUDE.md" -Target "$env:USERPROFILE\.agents\AGENTS.md"
   ```
@@ -119,13 +119,13 @@ To keep project `AGENTS.md` files token-efficient (20–35 lines) and structured
 
 ## Repository Archetypes
 
-Ready-to-use CRAFT templates for each archetype are cataloged in [Agents CRAFT Templates](../prompts/agents_craft_templates.md):
+Ready-to-use CRAFT templates for each archetype are cataloged in [Agents CRAFT Templates](prompts/agents_craft_templates.md):
 
-1. [**Pure R Package / Shiny App**](../prompts/agents_craft_templates.md#2-pure-r-package--shiny-app-template): Context (`R/`, `man/`, `inst/`), Role (*R package developer & Shiny architect*), Action (`devtools::document()`, `devtools::test()`, `devtools::check()`).
-2. [**Pure Python / Data Science**](../prompts/agents_craft_templates.md#3-pure-python--geospatial-package-template): Context (`src/`, `tests/`, virtualenv), Role (*Scientific Python & ML engineer*), Action (`pytest`, `ruff check`, `mypy`).
-3. [**Dual R + Python Polyglot Repos**](../prompts/agents_craft_templates.md#4-dual-r--python-polyglot-repos-template): Context (multi-language layout), Role (*Polyglot software engineer*), Action (separate test suites for R and Python).
-4. [**Documentation & Publishing**](../prompts/agents_craft_templates.md#5-documentation--web-publishing-template): Context (`quarto/`, `_quarto.yml`, Jekyll), Role (*Technical documentation architect*), Action (`quarto render`, `.nojekyll`; see [GitHub-safe MathJax rules](../datasci/mathjax.md#configuring-antigravitys-ai-agent-for-github-safe-math) for math-heavy docs).
-5. [**Technical & Discursive Writing**](../prompts/agents_craft_templates.md#6-technical--discursive--academic-writing-template): Context (`manuscript/`, `notes/`), Role (*Academic co-author & research reviewer*), Action (structural verification, tracked revision diffs, [GitHub-safe MathJax rules](../datasci/mathjax.md#configuring-antigravitys-ai-agent-for-github-safe-math)).
+1. [**Pure R Package / Shiny App**](prompts/agents_craft_templates.md#2-pure-r-package--shiny-app-template): Context (`R/`, `man/`, `inst/`), Role (*R package developer & Shiny architect*), Action (`devtools::document()`, `devtools::test()`, `devtools::check()`).
+2. [**Pure Python / Data Science**](prompts/agents_craft_templates.md#3-pure-python--geospatial-package-template): Context (`src/`, `tests/`, virtualenv), Role (*Scientific Python & ML engineer*), Action (`pytest`, `ruff check`, `mypy`).
+3. [**Dual R + Python Polyglot Repos**](prompts/agents_craft_templates.md#4-dual-r--python-polyglot-repos-template): Context (multi-language layout), Role (*Polyglot software engineer*), Action (separate test suites for R and Python).
+4. [**Documentation & Publishing**](prompts/agents_craft_templates.md#5-documentation--web-publishing-template): Context (`quarto/`, `_quarto.yml`, Jekyll), Role (*Technical documentation architect*), Action (`quarto render`, `.nojekyll`; see [GitHub-safe MathJax rules](../datasci/mathjax.md#configuring-antigravitys-ai-agent-for-github-safe-math) for math-heavy docs).
+5. [**Technical & Discursive Writing**](prompts/agents_craft_templates.md#6-technical--discursive--academic-writing-template): Context (`manuscript/`, `notes/`), Role (*Academic co-author & research reviewer*), Action (structural verification, tracked revision diffs, [GitHub-safe MathJax rules](../datasci/mathjax.md#configuring-antigravitys-ai-agent-for-github-safe-math)).
 
 ## Real-World `AGENTS.md` Examples
 

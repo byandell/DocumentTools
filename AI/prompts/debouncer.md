@@ -2,8 +2,9 @@
 title: "Plotly Debouncer & Iframe Embedding"
 parent: "Craft Prompts"
 grand_parent: "AI (Artificial Intelligence)"
-nav_order: 7
+nav_order: 8
 redirect_from:
+  - /prompts/debouncer/
   - /prompts/debouncer.html
 ---
 

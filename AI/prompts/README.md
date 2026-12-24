@@ -1,15 +1,18 @@
 ---
 title: "Craft Prompts"
 parent: "AI (Artificial Intelligence)"
-nav_order: 7
+nav_order: 4
 has_children: true
-permalink: /prompts/
+permalink: /AI/prompts/
+redirect_from:
+  - /prompts/
+  - /prompts/index.html
 ---
 
 # Craft Prompts
 
 Will you remember how you used
-[Artificial Intelligence (AI)](../AI/) to advance your projects?
+[Artificial Intelligence (AI)](../) to advance your projects?
 How will you share your learning with others?
 We interact with AI agents through prompts and conversations (or chats): we write a prompt, the agent responds, and we continue the conversation.
 If you just use prompts and don't keep track of them, you are missing an opportunity to easily document your work flow.
@@ -58,7 +61,7 @@ You can also (by hand or by prompt to AI) update or append to these files.
 
 ## Triage from Prompts to Skills
 
-Prompts in `DocumentTools` follow a four-stage lifecycle (see [DocumentSkills Metarepo Plan](../AI/skills/documentskills.md#3-reorganizing-prompts-to-reveal-skill-candidates)): **Micro-Prompt** (short inline habits below), **Case Study / Log** (project-specific debugging or migration history that stays in `DocumentTools`), **Skill Candidate** (repeatable multi-step workflow ready to spin off), and **Graduated Skill** (active `SKILL.md` hosted canonically in [`byandell/DocumentSkills`](https://github.com/byandell/DocumentSkills)).
+Prompts in `DocumentTools` follow a four-stage lifecycle (see [DocumentSkills Metarepo Plan](../skills/documentskills.md#3-reorganizing-prompts-to-reveal-skill-candidates)): **Micro-Prompt** (short inline habits below), **Case Study / Log** (project-specific debugging or migration history that stays in `DocumentTools`), **Skill Candidate** (repeatable multi-step workflow ready to spin off), and **Graduated Skill** (active `SKILL.md` hosted canonically in [`byandell/DocumentSkills`](https://github.com/byandell/DocumentSkills)).
 
 ### Documentation & Publishing
 
@@ -75,8 +78,8 @@ Prompts in `DocumentTools` follow a four-stage lifecycle (see [DocumentSkills Me
 | :--- | :--- | :--- | :--- |
 | [AI Agent Rules & CRAFT Templates](./agents_craft_templates.md) | **Graduated Skill** (Wave 1) | [`agents-craft`](https://github.com/byandell/DocumentSkills/blob/main/skills/agents-craft/SKILL.md) | None |
 | [Create Developer Guides (Blueprint & Case Study)](./devel_guide.md) | **Skill Candidate** (Wave 2) | `devel-guide` | None |
-| [Repository Design Audit](../github/design/README.md#reusable-prompt-for-repository-design-audits) *(topic-embedded)* | **Skill Candidate** (Wave 2) | `repo-design-audit` | None |
-| [Move or Rename a GitHub Repo](../github/move/README.md) *(topic-embedded)* | **Skill Candidate** (Wave 2) | `move-github-repo` | None |
+| [Repository Design Audit](../../github/design/README.md#reusable-prompt-for-repository-design-audits) *(topic-embedded)* | **Skill Candidate** (Wave 2) | `repo-design-audit` | None |
+| [Move or Rename a GitHub Repo](../../github/move/README.md) *(topic-embedded)* | **Skill Candidate** (Wave 2) | `move-github-repo` | None |
 
 ### R, Shiny & Data Science
 
@@ -84,7 +87,7 @@ Prompts in `DocumentTools` follow a four-stage lifecycle (see [DocumentSkills Me
 | :--- | :--- | :--- | :--- |
 | [Refactor Workflows](./workflow.md) | **Graduated Skill** (Wave 1) | [`r-workflow-package`](https://github.com/byandell/DocumentSkills/blob/main/skills/r-workflow-package/SKILL.md) | None |
 | [Version GitHub Docs](./github.md) | **Graduated Skill** (Wave 1) | [`version-r-history`](https://github.com/byandell/DocumentSkills/blob/main/skills/version-r-history/SKILL.md) | None |
-| [Volcano Plot Guide](../datasci/volcano.md) & [R Visualization](../R/visualize/volcano.md) *(topic-embedded)* | **Graduated Skill** (Wave 1) | [`volcano-plot`](https://github.com/byandell/DocumentSkills/blob/main/skills/volcano-plot/SKILL.md) | None |
+| [Volcano Plot Guide](../../datasci/volcano.md) & [R Visualization](../../R/visualize/volcano.md) *(topic-embedded)* | **Graduated Skill** (Wave 1) | [`volcano-plot`](https://github.com/byandell/DocumentSkills/blob/main/skills/volcano-plot/SKILL.md) | None |
 | [Create Shiny App Gallery](./gallery.md) | **Skill Candidate** (Wave 2) | `shiny-gallery` | Optional `references/debouncer.md` |
 
 ### Case Studies & Historical Logs (Stay in `DocumentTools`)
@@ -130,7 +133,7 @@ Include `docstrings` (python) or `roxygen2` (R) and type hints in all code.
 
 - [System Instructions Intro](https://docs.cloud.google.com/vertex-ai/generative-ai/docs/learn/prompts/system-instruction-introduction)
 - [System Instructions Use](https://docs.cloud.google.com/vertex-ai/generative-ai/docs/learn/prompts/system-instructions)
-- [Agent Skills](../AI/skills/README.md)
+- [Agent Skills](../skills/README.md)
 
 ### Prompt CRAFTs
 
@@ -208,7 +211,7 @@ file serves as an onboarding handbook and operating contract for AI agents worki
 Pairing a global `~/.agents/AGENTS.md` (System Instructions, see
 [Global Agents Template](agents_craft_templates.md#1-universal-system-instructions-agentsagentsmd))
 with a project-level `AGENTS.md` organized via the
-[CRAFT framework](../AI/agents.md#structuring-project-rules-with-the-craft-framework) keeps token counts low and instructions sharp.
+[CRAFT framework](../agents.md#structuring-project-rules-with-the-craft-framework) keeps token counts low and instructions sharp.
 
 **Prompts:**
 
@@ -218,7 +221,7 @@ with a project-level `AGENTS.md` organized via the
 **Examples:**
 
 - [Document Tools `AGENTS.md`](https://github.com/byandell/DocumentTools/blob/main/AGENTS.md)
-- [Agents and Workspace Rules Guide](../AI/agents.md)
+- [Agents and Workspace Rules Guide](../agents.md)
 - [`byandell.github.io` file `AGENTS.md`](https://github.com/byandell/byandell.github.io/blob/master/AGENTS.md)
 
 ### Create a Table of Contents for a File
@@ -232,7 +235,7 @@ Just as you can create a `README.md` for a folder, you can create a table of con
 
 **Example:**
 
-- [README for this repo](../)
+- [README for this repo](../../)
 - [Table of Contents for this file](#craft-prompts)
 - [Pipelines in mkeller3Projects2](https://github.com/AttieLab-Systems-Genetics/mkeller3Projects2/blob/master/README.md#pipelines)
 
@@ -291,7 +294,7 @@ To use these, a GitHub account and working knowledge of how Git and GitHub work 
 - Additional Pages
   - [Version GitHub Docs](./github.md)
   - [Refactor Workflows](./workflow.md)
-  - [GitHub](../github/)
+  - [GitHub](../../github/)
 
 #### Commit to GitHub multiple versions of an R file
 
@@ -341,7 +344,7 @@ and click on `Blame` (top left) or `History` (top right).
 
 This was used on the Multiple Versions prompt above.
 The first time, I forgot to `git pull` changes I made on `GitHub` before starting. I tried to solve by myself and got lost. AI sorted it out.
-See [Share Projects with GitHub](../github/) for more information.
+See [Share Projects with GitHub](../../github/) for more information.
 
 ### Organize a Workflow
 
@@ -369,7 +372,7 @@ The
 is a refinement of the workflow developed for
 [sysgenAnalysis](https://github.com/AttieLab-Systems-Genetics/sysgenAnalysis/).
 This particular prompt, which is described conceptually in
-[Prompts to Organize Workflows](../AI/prompt.md#prompts-to-organize-workflows),
+[Prompts to Organize Workflows](./engineer.md#prompts-to-organize-workflows),
 transforms an R workflow into functions in an R package,
 including a function to run the workflow and another function to explore the results.
 
@@ -415,7 +418,7 @@ Prompts were used to build a substantial part of
 `DocumentTools`.
 
 - [Sharing Prompts instead of Code](https://byandell.github.io/Gravity-and-Antigravity/#sharing-prompts-instead-of-code)
-- [Prompt Engineering](../AI/prompt.md)
+- [Engineer Prompts](./engineer.md)
 - [Version GitHub Docs](./github.md)
 - [Quarto & Presentation Prompts](./quarto.md)
 - [Refactor Workflows](./workflow.md)
@@ -426,8 +429,8 @@ Prompts were used to build a substantial part of
 - [Migrate Documentation from DSHub](./migrate.md)
 - [AI Agent Rules & CRAFT Templates](./agents_craft_templates.md)
 - [Check External Links & Audit Broken References](./check_links.md)
-- [Move or Rename a GitHub Repo](../github/move/README.md)
+- [Move or Rename a GitHub Repo](../../github/move/README.md)
 - [Render R Markdown to GitHub Pages](./render_rmd.md)
 - [Refactor Documentation & Navigation](./refactor.md)
-- [Use `pkgdown` to Auto-Build GitHub Website](../github/pages/pkgdown.md)
-- [DocumentSkills Metarepo & Prompt-to-Skill Plan](../AI/skills/documentskills.md)
+- [Use `pkgdown` to Auto-Build GitHub Website](../../github/pages/pkgdown.md)
+- [DocumentSkills Metarepo & Prompt-to-Skill Plan](../skills/documentskills.md)

@@ -24,7 +24,7 @@ Mermaid diagrams let you embed flowcharts, sequence diagrams, and architecture t
 
 ### Jekyll / Just-the-Docs (GitHub Pages)
 
-Enable Mermaid in the root [`_config.yml`](../../_config.yml) (see [Configure Just-the-Docs](../../prompts/justthedocs.md#4-enabling-mermaid-diagrams)):
+Enable Mermaid in the root [`_config.yml`](../../_config.yml) (see [Configure Just-the-Docs](../../AI/prompts/justthedocs.md#4-enabling-mermaid-diagrams)):
 
 ```yaml
 mermaid:
@@ -89,7 +89,7 @@ template:
   and on lists inside nodes:
   `<ul style='margin:3px 0 0;padding-left:14px;text-align:left;white-space:nowrap;'><li>...</li></ul>`
 - **Match diagram shape to 16:9 slides**: Use `flowchart LR` for linear pipelines on widescreen RevealJS slides, or `flowchart TD` with wide stadium-pill decision nodes (`(["..."])`) and staggered `-->` / `--->` leaf ranks so wide decision trees do not crowd a single row.
-- **When not to use Mermaid on slides**: For complex conceptual overviews or multi-part hypotheses in RevealJS, prefer responsive 2×2 callout grids (`::: {.columns}`) or `.stat-card` layouts over tall Mermaid flowcharts to prevent browser clipping and hidden-slide SVG rendering collisions (see [Quarto & Presentation Prompts](../../prompts/quarto.md#prompts-and-refinements)).
+- **When not to use Mermaid on slides**: For complex conceptual overviews or multi-part hypotheses in RevealJS, prefer responsive 2×2 callout grids (`::: {.columns}`) or `.stat-card` layouts over tall Mermaid flowcharts to prevent browser clipping and hidden-slide SVG rendering collisions (see [Quarto & Presentation Prompts](../../AI/prompts/quarto.md#prompts-and-refinements)).
 - **Light-mode palette & syntax safety**: Use soft pastel fills (e.g., `#e0f2fe`, `#eef2ff`, `#fef3c7`, `#d1fae5`) with matching strokes and dark slate text (`#0f172a`). Always quote node labels containing parentheses, brackets, or colons (e.g., `id["Label (Extra Info)"]`).
 
 ---
@@ -138,13 +138,13 @@ All 22 Mermaid diagrams currently in this repository, organized by main folder:
 | **`github/`** | [`github/pages/serverless.md`](serverless.md) | [1. High-Level Architecture: How It Works Without a Backend](serverless.md#1-high-level-architecture-how-it-works-without-a-backend) |
 | **`github/`** | [`github/pages/serverless.md`](serverless.md) | [4. How the GitHub Actions Pipeline Deploys to GitHub Pages](serverless.md#4-how-the-github-actions-pipeline-deploys-to-github-pages) |
 | **`github/`** | [`github/pages/serverless.md`](serverless.md) | [7. Architectural Variations Across Projects](serverless.md#7-architectural-variations-across-projects) |
-| **`prompts/`** | [`prompts/debouncer.md`](../../prompts/debouncer.md) | [The Problem: Anatomy of the Plotly Legend Race Condition](../../prompts/debouncer.md#the-problem-anatomy-of-the-plotly-legend-race-condition) |
-| **`prompts/`** | [`prompts/debouncer.md`](../../prompts/debouncer.md) | [What Actually Happened (Plotly Event Stream)](../../prompts/debouncer.md#what-actually-happened-plotly-event-stream) |
-| **`prompts/`** | [`prompts/debouncer.md`](../../prompts/debouncer.md) | [The Complete Solution Architecture](../../prompts/debouncer.md#the-complete-solution-architecture) |
-| **`prompts/`** | [`prompts/justthedocs.md`](../../prompts/justthedocs.md) | [4. Enabling Mermaid Diagrams](../../prompts/justthedocs.md#4-enabling-mermaid-diagrams) |
+| **`AI/prompts/`** | [`AI/prompts/debouncer.md`](../../AI/prompts/debouncer.md) | [The Problem: Anatomy of the Plotly Legend Race Condition](../../AI/prompts/debouncer.md#the-problem-anatomy-of-the-plotly-legend-race-condition) |
+| **`AI/prompts/`** | [`AI/prompts/debouncer.md`](../../AI/prompts/debouncer.md) | [What Actually Happened (Plotly Event Stream)](../../AI/prompts/debouncer.md#what-actually-happened-plotly-event-stream) |
+| **`AI/prompts/`** | [`AI/prompts/debouncer.md`](../../AI/prompts/debouncer.md) | [The Complete Solution Architecture](../../AI/prompts/debouncer.md#the-complete-solution-architecture) |
+| **`AI/prompts/`** | [`AI/prompts/justthedocs.md`](../../AI/prompts/justthedocs.md) | [4. Enabling Mermaid Diagrams](../../AI/prompts/justthedocs.md#4-enabling-mermaid-diagrams) |
 | **`github/move/`** | [`github/move/links_redirects.md`](../move/links_redirects.md) | [Core Architecture: The Single Source of Truth](../move/links_redirects.md#core-architecture-the-single-source-of-truth) |
 | **`github/move/`** | [`github/move/links_redirects.md`](../move/links_redirects.md) | [Preserving Legacy URLs: The Redirect Stub Repository Pattern](../move/links_redirects.md#preserving-legacy-urls-the-redirect-stub-repository-pattern) |
-| **`prompts/`** | [`prompts/refactor.md`](../../prompts/refactor.md) | [3. Phased Implementation Architecture](../../prompts/refactor.md#3-phased-implementation-architecture) |
+| **`AI/prompts/`** | [`AI/prompts/refactor.md`](../../AI/prompts/refactor.md) | [3. Phased Implementation Architecture](../../AI/prompts/refactor.md#3-phased-implementation-architecture) |
 | **`quarto/`** | [`quarto/serverless.qmd`](../../quarto/serverless.qmd) | [High-Level System Architecture](https://byandell.github.io/DocumentTools/quarto/serverless.html#/high-level-system-architecture) |
 | **`quarto/`** | [`quarto/serverless.qmd`](../../quarto/serverless.qmd) | [GitHub Actions Deployment Pipeline](https://byandell.github.io/DocumentTools/quarto/serverless.html#/github-actions-deployment-pipeline) |
 | **`quarto/`** | [`quarto/serverless.qmd`](../../quarto/serverless.qmd) | [Choosing a Serverless Deployment Pattern](https://byandell.github.io/DocumentTools/quarto/serverless.html#/choosing-a-serverless-deployment-pattern) |

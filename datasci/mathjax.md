@@ -87,7 +87,7 @@ Install an extension only if you run into one of these two cases:
 
 ## Enabling MathJax on GitHub Pages (Just-the-Docs)
 
-While **GitHub.com** renders MathJax automatically when you view a `.md` file inside a repository, **GitHub Pages** sites built with Jekyll and the Just-the-Docs theme (see [Configure Just-the-Docs](../prompts/justthedocs.md)) do **not** bundle MathJax by default. Without loading MathJax in the page `<head>`, published HTML shows raw `$...$` and `$$...$$` text.
+While **GitHub.com** renders MathJax automatically when you view a `.md` file inside a repository, **GitHub Pages** sites built with Jekyll and the Just-the-Docs theme (see [Configure Just-the-Docs](../AI/prompts/justthedocs.md)) do **not** bundle MathJax by default. Without loading MathJax in the page `<head>`, published HTML shows raw `$...$` and `$$...$$` text.
 
 To enable MathJax on a Just-the-Docs site:
 

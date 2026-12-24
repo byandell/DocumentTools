@@ -22,7 +22,7 @@ A practical guide and checklist for renaming repositories, transferring ownershi
 - Additional Pages
   - [Links, Sync & Redirect Stubs](links_redirects.md)
   - [Apps & CI/CD Resilience](apps_ci.md)
-  - [Back-Tracing Inbound Links Across Repositories](../../prompts/check_links.md#back-tracing-inbound-links-across-repositories)
+  - [Back-Tracing Inbound Links Across Repositories](../../AI/prompts/check_links.md#back-tracing-inbound-links-across-repositories)
 
 ---
 
@@ -128,7 +128,7 @@ For renaming `owner/old_repo` → `owner/new_repo`:
 
 #### Phase 5: Back-Trace Inbound Links
 
-Search your other repositories and local clones for stale URLs pointing to `<old_repo>` using [Back-Tracing Inbound Links Across Repositories](../../prompts/check_links.md#back-tracing-inbound-links-across-repositories).
+Search your other repositories and local clones for stale URLs pointing to `<old_repo>` using [Back-Tracing Inbound Links Across Repositories](../../AI/prompts/check_links.md#back-tracing-inbound-links-across-repositories).
 
 ---
 

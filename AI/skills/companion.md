@@ -29,7 +29,7 @@ This page documents the executable companion skills hosted canonically in the li
 
 > "It seems that this repo has a bunch of skills embedded in it. If this is correct, develop a plan to create a collection of skills as a companion to the repo contents. Suggest whether those skills should be part of this repo or belong in another repo. Suggest how those skills can be attached (or however employed) with Antigravity IDE."
 
-A documentation repository like `DocumentTools` does not have to be a passive reference site that you copy-paste prompts from. By pairing the narrative guides in [`prompts/`](../../prompts/) with self-contained `SKILL.md` runbooks in the sister repository [`byandell/DocumentSkills`](https://github.com/byandell/DocumentSkills), the metarepo becomes an **executable toolkit** across all of your repositories:
+A documentation repository like `DocumentTools` does not have to be a passive reference site that you copy-paste prompts from. By pairing the narrative guides in [`AI/prompts/`](../prompts/) with self-contained `SKILL.md` runbooks in the sister repository [`byandell/DocumentSkills`](https://github.com/byandell/DocumentSkills), the metarepo becomes an **executable toolkit** across all of your repositories:
 
 1. **Single source of truth**: Keep the human-readable rationale, examples, and teaching slides in `DocumentTools`, and keep the self-contained `SKILL.md` checklists and helper scripts canonically in [`DocumentSkills/skills/`](https://github.com/byandell/DocumentSkills/tree/main/skills).
 2. **Zero duplication across repos**: Instead of copying prompt files into every R package, Python project, or Quarto site you maintain, clone `DocumentSkills` (`< 1 MB`) once and point Antigravity IDE at your local `DocumentSkills/skills` folder.
@@ -47,23 +47,23 @@ These 7 self-contained skills live in [`DocumentSkills/skills/<skill-name>/SKILL
 
 | Skill Name | Skill File (`DocumentSkills`) | Source Guide in `DocumentTools` | What It Automates |
 | :--- | :--- | :--- | :--- |
-| **`check-links`** | [`SKILL.md`](https://github.com/byandell/DocumentSkills/blob/main/skills/check-links/SKILL.md) | [prompts/check_links.md](../../prompts/check_links.md) | Audits internal relative links, external HTTP URLs, and back-traces inbound links before moving/removing files (bundles `scripts/`) |
-| **`quarto-slides`** | [`SKILL.md`](https://github.com/byandell/DocumentSkills/blob/main/skills/quarto-slides/SKILL.md) | [prompts/quarto.md](../../prompts/quarto.md) | Creates/updates RevealJS decks (bundles `assets/custom.scss`, `embed-resources: true`, Slide 2 TOC anchors, `quarto render`) and R-to-`.pptx` decks |
-| **`agents-craft`** | [`SKILL.md`](https://github.com/byandell/DocumentSkills/blob/main/skills/agents-craft/SKILL.md) | [prompts/agents_craft_templates.md](../../prompts/agents_craft_templates.md), [AI/agents.md](../agents.md) | Scaffolds token-efficient (20–35 line) CRAFT-structured `AGENTS.md` files by repo archetype (R/Shiny, Python, Polyglot, Docs, Academic) |
-| **`refactor-docs`** | [`SKILL.md`](https://github.com/byandell/DocumentSkills/blob/main/skills/refactor-docs/SKILL.md) | [prompts/refactor.md](../../prompts/refactor.md), [prompts/justthedocs.md](../../prompts/justthedocs.md) | Refactors Markdown / Just-the-Docs folders: concise `README.md` indexes, single H1 + TOC hygiene, Jekyll frontmatter, and stub consolidation |
-| **`r-workflow-package`** | [`SKILL.md`](https://github.com/byandell/DocumentSkills/blob/main/skills/r-workflow-package/SKILL.md) | [prompts/workflow.md](../../prompts/workflow.md) | Refactors monolithic R scripts into `R/` package functions (`roxygen2`), S3 methods, entry scripts, and reproducible outputs |
-| **`version-r-history`** | [`SKILL.md`](https://github.com/byandell/DocumentSkills/blob/main/skills/version-r-history/SKILL.md) | [prompts/github.md](../../prompts/github.md) | Reconstructs clean Git commit history from legacy `*_v1.R`, `*_v2.R` files without overwriting the versioned originals |
+| **`check-links`** | [`SKILL.md`](https://github.com/byandell/DocumentSkills/blob/main/skills/check-links/SKILL.md) | [prompts/check_links.md](../prompts/check_links.md) | Audits internal relative links, external HTTP URLs, and back-traces inbound links before moving/removing files (bundles `scripts/`) |
+| **`quarto-slides`** | [`SKILL.md`](https://github.com/byandell/DocumentSkills/blob/main/skills/quarto-slides/SKILL.md) | [prompts/quarto.md](../prompts/quarto.md) | Creates/updates RevealJS decks (bundles `assets/custom.scss`, `embed-resources: true`, Slide 2 TOC anchors, `quarto render`) and R-to-`.pptx` decks |
+| **`agents-craft`** | [`SKILL.md`](https://github.com/byandell/DocumentSkills/blob/main/skills/agents-craft/SKILL.md) | [prompts/agents_craft_templates.md](../prompts/agents_craft_templates.md), [AI/agents.md](../agents.md) | Scaffolds token-efficient (20–35 line) CRAFT-structured `AGENTS.md` files by repo archetype (R/Shiny, Python, Polyglot, Docs, Academic) |
+| **`refactor-docs`** | [`SKILL.md`](https://github.com/byandell/DocumentSkills/blob/main/skills/refactor-docs/SKILL.md) | [prompts/refactor.md](../prompts/refactor.md), [prompts/justthedocs.md](../prompts/justthedocs.md) | Refactors Markdown / Just-the-Docs folders: concise `README.md` indexes, single H1 + TOC hygiene, Jekyll frontmatter, and stub consolidation |
+| **`r-workflow-package`** | [`SKILL.md`](https://github.com/byandell/DocumentSkills/blob/main/skills/r-workflow-package/SKILL.md) | [prompts/workflow.md](../prompts/workflow.md) | Refactors monolithic R scripts into `R/` package functions (`roxygen2`), S3 methods, entry scripts, and reproducible outputs |
+| **`version-r-history`** | [`SKILL.md`](https://github.com/byandell/DocumentSkills/blob/main/skills/version-r-history/SKILL.md) | [prompts/github.md](../prompts/github.md) | Reconstructs clean Git commit history from legacy `*_v1.R`, `*_v2.R` files without overwriting the versioned originals |
 | **`volcano-plot`** | [`SKILL.md`](https://github.com/byandell/DocumentSkills/blob/main/skills/volcano-plot/SKILL.md) | [datasci/volcano.md](../../datasci/volcano.md), [R/visualize/volcano.md](../../R/visualize/volcano.md) | Builds interactive R volcano plots (`plotly` + optional `limma`) from CSV/TSV/XLSX with BH FDR $q$ vs. raw $p$ toggle and optional `bslib` Shiny module/app |
 
 ### Wave 2: Planned Candidates
 
 Candidates incubating in `DocumentTools` to graduate into `DocumentSkills` as needed:
 
-- **`devel-guide`** ([prompts/devel_guide.md](../../prompts/devel_guide.md)) — Scaffolds a `DEVELOPER.md` architecture blueprint.
+- **`devel-guide`** ([prompts/devel_guide.md](../prompts/devel_guide.md)) — Scaffolds a `DEVELOPER.md` architecture blueprint.
 - **`repo-design-audit`** ([github/design/README.md](../../github/design/README.md#reusable-prompt-for-repository-design-audits)) — Audits repository architecture and documentation layout.
 - **`move-github-repo`** ([github/move/README.md](../../github/move/README.md)) — Pre-transfer audit checklist before moving or renaming a GitHub repo.
-- **`shiny-gallery`** ([prompts/gallery.md](../../prompts/gallery.md), [prompts/debouncer.md](../../prompts/debouncer.md)) — Builds a Shinylive/Quarto Shiny gallery and iframe/Plotly debouncer patterns.
-- **`render-rmd-pages`** ([prompts/render_rmd.md](../../prompts/render_rmd.md)) — Renders R Markdown reports for GitHub Pages (`docs/.nojekyll`).
+- **`shiny-gallery`** ([prompts/gallery.md](../prompts/gallery.md), [prompts/debouncer.md](../prompts/debouncer.md)) — Builds a Shinylive/Quarto Shiny gallery and iframe/Plotly debouncer patterns.
+- **`render-rmd-pages`** ([prompts/render_rmd.md](../prompts/render_rmd.md)) — Renders R Markdown reports for GitHub Pages (`docs/.nojekyll`).
 
 ---
 
@@ -73,14 +73,14 @@ Candidates incubating in `DocumentTools` to graduate into `DocumentSkills` as ne
 
 | Criterion | Inside `DocumentTools` (`.agents/skills/`) | Separate Repo (e.g., `DocumentTools-skills`) |
 | :--- | :--- | :--- |
-| **Doc-Skill Sync** | **Strong** — each `SKILL.md` evolves in the same commit as its `prompts/*.md` guide | Risk of drift between prose docs and skills |
+| **Doc-Skill Sync** | **Strong** — each `SKILL.md` evolves in the same commit as its `AI/prompts/*.md` guide | Risk of drift between prose docs and skills |
 | **Maintenance Overhead** | Low — single repo, already indexed by GitHub `type=ai_resources` | Extra repo, CI, and release maintenance |
 | **Jekyll / Site Impact** | Clean — Jekyll ignores dot-folders (`.agents/`) by default | Clean |
 | **Sharing with Others** | Easy for you locally; collaborators clone the whole docs repo | Lightweight clone; ideal for distributing as an installable plugin |
 
 **Completed evolution**:
 
-1. **Phase 1 (Completed)**: Authored the first 7 skills inside `DocumentTools/.agents/skills/<skill-name>/SKILL.md` alongside their companion `prompts/*.md` guides.
+1. **Phase 1 (Completed)**: Authored the first 7 skills inside `DocumentTools/.agents/skills/<skill-name>/SKILL.md` alongside their companion `AI/prompts/*.md` guides.
 2. **Phases 2–3 (Completed)**: Spun off the self-contained skills and canonical helper assets into [`byandell/DocumentSkills`](https://github.com/byandell/DocumentSkills) (`< 1 MB`), wired `DocumentSuite.code-workspace`, switched global `~/.agents/skills.json` to `DocumentSkills/skills`, and removed the duplicated folders from `DocumentTools/.agents/skills/`. See [DocumentSkills Metarepo Plan](documentskills.md) for the full roadmap.
 
 ---
@@ -198,6 +198,6 @@ Because Antigravity uses **progressive disclosure**, only each skill's `name`, p
 - **Beyond ~20–40+ active skills**: Three trade-offs emerge:
   1. **Routing ambiguity (main practical risk)**: Overlapping `description` fields across similar skills can cause the agent to pick the wrong skill, miss the right one, or read a skill unnecessarily.
   2. **Baseline context tax**: Dozens of unused skill descriptions accumulate a few thousand tokens on every turn.
-  3. **Maintenance drift**: More `SKILL.md` files require ongoing synchronization with their companion `prompts/*.md` guides.
+  3. **Maintenance drift**: More `SKILL.md` files require ongoing synchronization with their companion `AI/prompts/*.md` guides.
 
 Splitting into domain-based plugins or `skills.json` presets mainly pays off once a collection grows past ~20–30 skills or when collaborators only want a specific subset (e.g., R workflows without documentation tooling).

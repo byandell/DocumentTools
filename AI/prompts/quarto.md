@@ -2,8 +2,9 @@
 title: "Quarto & Presentation Prompts"
 parent: "Craft Prompts"
 grand_parent: "AI (Artificial Intelligence)"
-nav_order: 2
+nav_order: 3
 redirect_from:
+  - /prompts/quarto/
   - /prompts/quarto.html
   - /prompts/powerpoint.html
   - /prompts/presentation_prompts.html
@@ -35,7 +36,7 @@ This document can be a `meta-prompt` to turn a published paper into a
 slide deck ready for a discussion group on that paper:
 
 > Using
-[Document Tools: Presentation Automation Prompts](https://byandell.github.io/DocumentTools/prompts/quarto/)
+[Document Tools: Presentation Automation Prompts](https://byandell.github.io/DocumentTools/AI/prompts/quarto/)
 develop a comprehensive quarto slide deck for `<document_url>` based on the main sections of that document.
 Embed key figures using their external URLs from the document's web site with `iframe`
 (see
@@ -51,8 +52,8 @@ Do not download any local images or assets.
 
 - **Typography & Back-Quoted Strings**: Calibrate inline monospace elements (`code:not(pre code)`) to `0.88em` with baseline alignment and inherited line height across paragraphs, list items, tables, and spans to match adjacent sans-serif font size without distorting vertical rhythm.
 - **Figure Asset Sourcing**: Link directly to official CDN or publication URLs for high-resolution figures when available; Quarto dynamically base64-encodes them into the self-contained deck, avoiding large local binary files in version control.
-- **Layout Architecture & Collision Prevention**: For complex conceptual overviews or multi-part hypotheses, use responsive 2×2 callout grids (`::: {.columns}`) or statistical cards (`.stat-card`) rather than tall SVG/Mermaid flowcharts to prevent browser clipping and hidden slide rendering collisions (see [Draw Mermaid Diagrams](../github/pages/mermaid.md) for RevealJS Mermaid sizing and styling hints).
-- **Slide Navigation & Overview**: Configure widescreen slides with progress bars, slide numbers, matrix overview mode (`O` key), `history: false` (so a single browser Back click returns to the parent page), and a clickable `←` back link in `footer:` (see [Quarto RevealJS Slide Navigation](../quarto/README.md#quarto-revealjs-slide-navigation)).
+- **Layout Architecture & Collision Prevention**: For complex conceptual overviews or multi-part hypotheses, use responsive 2×2 callout grids (`::: {.columns}`) or statistical cards (`.stat-card`) rather than tall SVG/Mermaid flowcharts to prevent browser clipping and hidden slide rendering collisions (see [Draw Mermaid Diagrams](../../github/pages/mermaid.md) for RevealJS Mermaid sizing and styling hints).
+- **Slide Navigation & Overview**: Configure widescreen slides with progress bars, slide numbers, matrix overview mode (`O` key), `history: false` (so a single browser Back click returns to the parent page), and a clickable `←` back link in `footer:` (see [Quarto RevealJS Slide Navigation](../../quarto/README.md#quarto-revealjs-slide-navigation)).
 
 ### Key Configurations & Structure
 
@@ -76,7 +77,7 @@ Do not download any local images or assets.
    - Uses responsive 2×2 card or callout grids for multi-part hypotheses or methods to prevent SVG rendering collisions.
    - Adjusts all relative file links to match the subdirectory structure.
 
-2. **Custom Presentation Styling ([quarto/custom.scss](../quarto/custom.scss))**:
+2. **Custom Presentation Styling ([quarto/custom.scss](../../quarto/custom.scss))**:
    - **Light-Mode Scientific Aesthetic**: Clean Slate-50 background (`#f8fafc`), Slate-900 headings (`#0f172a`), Sky-600 links/accents (`#0284c7`), and subtle slate borders (`#e2e8f0`).
    - **Modern Font Pairing**: Google Fonts pairing with `Outfit` for presentation and slide headings, and `Inter` for body copy, tables, and statistics.
    - **Back-Quoted String Calibration (Inline Code)**: Monospace fonts inherently have taller x-heights and cap-heights than proportional sans-serif fonts. Calibrate inline backtick code elements to match surrounding text:

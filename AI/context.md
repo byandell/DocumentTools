@@ -1,12 +1,13 @@
 ---
-title: "Context Engineering"
+title: "Engineer Context"
 parent: "AI (Artificial Intelligence)"
 nav_order: 5
+has_children: true
 redirect_from:
   - /AI/context.html
 ---
 
-# Context Engineering
+# Engineer Context
 
 - [What is Context Engineering?](#what-is-context-engineering)
 - [In-Context Learning (ICL)](#in-context-learning-icl)

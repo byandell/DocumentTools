@@ -9,14 +9,14 @@ Personal documentation site for Brian Yandell (`byandell`): [byandell.github.io/
 
 ## Structure
 
-- `R/`, `python/`, `github/`, `envsys/`, `shiny/`, `AI/`, `prompts/`, `quarto/`, `datasci/`, `images/`
+- `R/`, `python/`, `github/`, `envsys/`, `shiny/`, `AI/`, `quarto/`, `datasci/`, `images/`
 - `README.md` (Main site index; sync with `_quarto.yml`)
 - `AI_prompts.md` (AI prompts index; update when adding new ones)
-- `prompts/` (Saved prompts, e.g., `workflow.md`)
+- `AI/prompts/` (Saved prompts, e.g., `workflow.md`)
 
 ## Key Rules
 
-- **No Overwriting Versioned Files**: Follow multi-version commit workflow in [prompts/workflow.md](prompts/workflow.md) (e.g., do not overwrite `*_v1.R`).
+- **No Overwriting Versioned Files**: Follow multi-version commit workflow in [AI/prompts/workflow.md](AI/prompts/workflow.md) (e.g., do not overwrite `*_v1.R`).
 - **Prose**: Markdown (`.md`) or Quarto (`.qmd`). Quarto slides render to HTML in `quarto/`.
 - **Sub-folder READMEs**: Concise, high-level summaries with file links.
 

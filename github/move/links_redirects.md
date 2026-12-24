@@ -294,4 +294,4 @@ The redirect becomes active globally within 1–2 minutes.
 
 ## Back-Tracing Inbound Links
 
-After updating internal links and deploying a redirect stub, audit other repositories that link to the old URL using [Back-Tracing Inbound Links Across Repositories](../../prompts/check_links.md#back-tracing-inbound-links-across-repositories).
+After updating internal links and deploying a redirect stub, audit other repositories that link to the old URL using [Back-Tracing Inbound Links Across Repositories](../../AI/prompts/check_links.md#back-tracing-inbound-links-across-repositories).

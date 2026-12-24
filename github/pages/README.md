@@ -81,7 +81,7 @@ I developed
 [Document Tools](https://byandell.github.io/DocumentTools)
 to serve as a reference for the Digital Tools I use.
 In the process, I learned how to use
-[Just-the-Docs](../../prompts/justthedocs.md)
+[Just-the-Docs](../../AI/prompts/justthedocs.md)
 as the theme, which includes many useful navigation features.
 It interprets `README.md` files in folders
 as top-level pages, with the `README.md` in the top-most
