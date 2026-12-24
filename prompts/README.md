@@ -11,44 +11,47 @@ permalink: /prompts/
 How will you later remember how you used
 [Artificial Intelligence (AI)](../AI/) to advance your projects?
 And how will you share your learning with others?
+We interact with AI agents through prompts and conversations (or chats): we write a prompt, the agent responds, and we continue the conversation.
+If you just use prompts and don't keep track of them, you are missing an opportunity to easily document your work flow.
+Not only that, saved prompts, plans and walkthroughs can be used to reproduce your work later, or share with others.
+That is how I developed a larger part of this DocumentTools project, and how it is documented.
+
 Here are some examples of prompts that I have used with AI agents to help me,
 and teams in interacting with projects.
 They illustrate a few principles along the way.
 
 - [View Prompt Slides](https://byandell.github.io/DocumentTools/quarto/prompts.html)
-- [Prompt Engineering](../AI/prompt.md)
-- [Prompt-to-Skill Triage Matrix](#prompt-to-skill-triage-matrix)
 - [Saving Prompts and Walkthroughs](#saving-prompts-and-walkthroughs)
-  - [Sharing Prompts instead of Code](https://byandell.github.io/Gravity-and-Antigravity/#sharing-prompts-instead-of-code)
+- [Prompt-to-Skill Triage Matrix](#prompt-to-skill-triage-matrix)
 - [AI Agent Conversation](#ai-agent-conversation)
-  - [System Instructions](#system-instructions)
-  - [Prompt CRAFTs](#prompt-crafts)
-  - [Conversations and Projects](#conversations-and-projects)
 - [Several Prompt Examples](#several-prompt-examples)
-  - [Create a `README.md` for a Folder](#create-a-readmemd-for-a-folder)
-  - [Create a Table of Contents for a File](#create-a-table-of-contents-for-a-file)
-  - [Convert DOCX files to Markdown](#convert-docx-files-to-markdown)
-  - [Assemble a Powerpoint Presentation](#assemble-a-powerpoint-presentation)
-  - [Use GitHub Effectively](#use-github-effectively)
-  - [Organize a Workflow](#organize-a-workflow)
-  - [Document Folders in ResearchDrive](#document-folders-in-researchdrive)
-- More detailed Prompt examples
-  - [Version GitHub Docs](./github.md)
-  - [Quarto & Presentation Prompts](./quarto.md)
-  - [Refactor Workflows](./workflow.md)
-  - [Configure Just-the-Docs](./justthedocs.md)
-  - [Create Developer Guides (Blueprint & Case Study)](./devel_guide.md)
-  - [Create Shiny App Gallery](./gallery.md)
-  - [Plotly Debouncer & Iframe Embedding](./debouncer.md)
-  - [Migrate Documentation from DSHub](./migrate.md)
-  - [AI Agent Rules & CRAFT Templates](./agents_craft_templates.md)
-  - [Check External Links & Audit Broken References](./check_links.md)
-  - [Move or Rename a GitHub Repo](../github/move/README.md)
-  - [Render R Markdown to GitHub Pages](./render_rmd.md)
-  - [Refactor Documentation & Navigation](./refactor.md)
-- Additional Pages
-  - [Use `pkgdown` to Auto-Build GitHub Website](../github/pages/pkgdown.md)
-  - [DocumentSkills Metarepo & Prompt-to-Skill Plan](../AI/skills/documentskills.md)
+- [Prompts in other parts of this site](#prompts-in-other-parts-of-this-site)
+
+## Saving Prompts, Plans and Walkthroughs
+
+If you just use prompts and don't keep track of them, you are missing an opportunity to easily document your work flow.
+Not only that, saved prompts and walkthroughs can be used to reproduce your work
+(see [Sharing Prompts Instead of Code](https://byandell.github.io/Gravity-and-Antigravity/#sharing-prompts-instead-of-code)).
+A simple way to begin is to ask your AI agent to save your prompts in a file, e.g. `prompts.md`;
+alternatively, or in addition, save the Walkthrough artifact that the AI agent creates into
+a separate `walkthrough.md` file.
+If you do more work within the same conversation, ask the AI agent to update these files.
+Below are examples of prompts I have been developing.
+
+**Prompts:**
+
+- "save the prompts used in this conversation to `prompts.md`"
+- "save the walkthrough to `walkthrough.md`"
+
+You can do this at the beginning or end of a conversation.
+You can do it by clicking the `Save` button in the top right corner of the conversation window, and the `Export` button on a walkthrough panel.
+You can also (by hand or by prompt to AI) update or append to these files.
+
+**Examples:**
+
+- [sysgenAnalysis workflow walkthroughs](https://github.com/AttieLab-Systems-Genetics/sysgenAnalysis/blob/main/inst/doc/walkthrough.md#workflow-walkthroughs)
+- [mkeller3Projects2: how I created this file and repo](https://github.com/AttieLab-Systems-Genetics/mkeller3Projects2/tree/master#how-i-created-this-file-and-repo)
+- [sysgenDO1200 prompts](https://github.com/AttieLab-Systems-Genetics/sysgenDO1200/blob/main/prompts.md)
 
 ## Prompt-to-Skill Triage Matrix
 
@@ -89,32 +92,6 @@ Prompts in `DocumentTools` follow a four-stage lifecycle (see [DocumentSkills Me
 | [Migrate Documentation from DSHub](./migrate.md) | **Historical Log** | One-off repository migration record |
 | [Several Prompt Examples](#several-prompt-examples) & [ResearchDrive](#document-folders-in-researchdrive) | **Micro-Prompts / Log** | Atomic conversational habits and folder inventory notes |
 
-## Saving Prompts and Walkthroughs
-
-If you just use prompts and don't keep track of them, you are missing an opportunity to easily document your work flow.
-Not only that, saved prompts and walkthroughs can be used to reproduce your work
-(see [Sharing Prompts Instead of Code](https://byandell.github.io/Gravity-and-Antigravity/#sharing-prompts-instead-of-code)).
-A simple way to begin is to ask your AI agent to save your prompts in a file, e.g. `prompts.md`;
-alternatively, or in addition, save the Walkthrough artifact that the AI agent creates into
-a separate `walkthrough.md` file.
-If you do more work within the same conversation, ask the AI agent to update these files.
-Below are examples of prompts I have been developing.
-
-**Prompts:**
-
-- "save the prompts used in this conversation to `prompts.md`"
-- "save the walkthrough to `walkthrough.md`"
-
-You can do this at the beginning or end of a conversation.
-You can do it by clicking the `Save` button in the top right corner of the conversation window, and the `Export` button on a walkthrough panel.
-You can also (by hand or by prompt to AI) update or append to these files.
-
-**Examples:**
-
-- [sysgenAnalysis workflow walkthroughs](https://github.com/AttieLab-Systems-Genetics/sysgenAnalysis/blob/main/inst/doc/walkthrough.md#workflow-walkthroughs)
-- [mkeller3Projects2: how I created this file and repo](https://github.com/AttieLab-Systems-Genetics/mkeller3Projects2/tree/master#how-i-created-this-file-and-repo)
-- [sysgenDO1200 prompts](https://github.com/AttieLab-Systems-Genetics/sysgenDO1200/blob/main/prompts.md)
-
 ## AI Agent Conversation
 
 A user interacts with an AI agent in a "conversation" or "chat session",
@@ -123,12 +100,16 @@ and moving from a broad framing prompt to specific refinement prompts.
 See
 [Tyson's Advanced Techniques](https://tyson-swetnam.github.io/intro-gpt/prompts/#advanced-techniques).
 
+- [System Instructions](#system-instructions)
+- [Prompt CRAFTs](#prompt-crafts)
+- [Conversations and Projects](#conversations-and-projects)
+
 ### System Instructions
 
 System instructions are prior prompts, entered before specific prompts.
 They are meant to act as global rule to subsequent prompt chaining
 in an AI conversation.
-Tyson Swetnam has a nice example that I expand below for python _and_ R:
+Tyson Swetnam has a nice example that I expand below for python *and* R:
 
 ```text
 Please set up the following system instruction:
@@ -192,6 +173,17 @@ will help with later recall of how the project developed.
 ---
 
 ## Several Prompt Examples
+
+Here are several prompt examples that are self-contained
+but non-trivial.
+
+- [Create a `README.md` for a Folder](#create-a-readmemd-for-a-folder)
+- [Create a Table of Contents for a File](#create-a-table-of-contents-for-a-file)
+- [Convert DOCX files to Markdown](#convert-docx-files-to-markdown)
+- [Assemble a Powerpoint Presentation](#assemble-a-powerpoint-presentation)
+- [Use GitHub Effectively](#use-github-effectively)
+- [Organize a Workflow](#organize-a-workflow)
+- [Document Folders in ResearchDrive](#document-folders-in-researchdrive)
 
 ### Create a `README.md` for a Folder
 
@@ -411,3 +403,28 @@ while still keeping research data secure.
     [AttieLab-Systems-Genetics/mkeller3Projects2](https://github.com/AttieLab-Systems-Genetics/mkeller3Projects2)
   - Used version control to keep track of multiple versions of the same analysis (see
   [Version GitHub Docs](./github.md))
+
+## Prompts in other parts of this site
+
+The following pages illustrate more complicated prompts
+that are relevent to different parts of this site and beyond.
+Prompts were used to build a substantial part of
+`DocumentTools`.
+
+- [Sharing Prompts instead of Code](https://byandell.github.io/Gravity-and-Antigravity/#sharing-prompts-instead-of-code)
+- [Prompt Engineering](../AI/prompt.md)
+- [Version GitHub Docs](./github.md)
+- [Quarto & Presentation Prompts](./quarto.md)
+- [Refactor Workflows](./workflow.md)
+- [Configure Just-the-Docs](./justthedocs.md)
+- [Create Developer Guides (Blueprint & Case Study)](./devel_guide.md)
+- [Create Shiny App Gallery](./gallery.md)
+- [Plotly Debouncer & Iframe Embedding](./debouncer.md)
+- [Migrate Documentation from DSHub](./migrate.md)
+- [AI Agent Rules & CRAFT Templates](./agents_craft_templates.md)
+- [Check External Links & Audit Broken References](./check_links.md)
+- [Move or Rename a GitHub Repo](../github/move/README.md)
+- [Render R Markdown to GitHub Pages](./render_rmd.md)
+- [Refactor Documentation & Navigation](./refactor.md)
+- [Use `pkgdown` to Auto-Build GitHub Website](../github/pages/pkgdown.md)
+- [DocumentSkills Metarepo & Prompt-to-Skill Plan](../AI/skills/documentskills.md)
