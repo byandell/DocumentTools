@@ -33,7 +33,6 @@ others, and that may be generalized to other projects.
 - [Triage from Prompts to Skills](#triage-from-prompts-to-skills)
 - Additional Pages
   - [Engineer Prompts](./engineer.md)
-  - [View Prompts across DocumentTools](#view-prompts-across-documenttools)
   - [Share Prompts instead of Code](https://byandell.github.io/Gravity-and-Antigravity/#sharing-prompts-instead-of-code)
   - [Use `pkgdown` to Auto-Build GitHub Website](../../github/pages/pkgdown.md)
   - [Plan DocumentSuite Metarepo](../skills/documentskills.md)
@@ -378,29 +377,9 @@ while still keeping research data secure.
   - Used version control to keep track of multiple versions of the same analysis (see
   [Version GitHub Docs](./github.md))
 
-## View Prompts across DocumentTools
-
-The following pages illustrate more complicated prompts
-that are more complex and sometimes act across a repository.
-Prompts were used to build a substantial part of
-`DocumentTools`.
-
-- [Version GitHub Docs](./github.md)
-- [Present with Quarto](./quarto.md)
-- [Refactor Workflows](./workflow.md)
-- [Configure Just-the-Docs](./justthedocs.md)
-- [Develop Guides](./devel_guide.md)
-- [Create Shiny App Gallery](./gallery.md)
-- [Debounce Plotly & Embed Iframe](./debouncer.md)
-- [Migrate from DSHub](./migrate.md)
-- [Craft Agents](./agents_craft_templates.md)
-- [Check Links](./check_links.md)
-- [Render Rmarkdown](./render_rmd.md)
-- [Refactor Docs](./refactor.md)
-
 ## Triage from Prompts to Skills
 
-Prompts in `DocumentTools` follow a four-stage lifecycle (see [Stage Prompt-to-Skills Lifecycle](../skills/lifecycle.md)): **Micro-Prompt** (short inline habits below), **Case Study / Log** (project-specific debugging or migration history that stays in `DocumentTools`), **Skill Candidate** (repeatable multi-step workflow ready to spin off), and **Graduated Skill** (active `SKILL.md` hosted canonically in [`byandell/DocumentSkills`](https://github.com/byandell/DocumentSkills)). When graduating a `Skill Candidate`, follow the step-by-step promotion checklist and automated autonomy checks in [Skills Autonomy & Portability Workflow](../skills/autonomy.md#how-to-prepare--promote-a-skill-candidate-to-documentskills).
+The pages below capture multi-step prompts used across `DocumentTools` and sibling projects. Prompts follow a four-stage lifecycle (see [Stage Prompt-to-Skills Lifecycle](../skills/lifecycle.md)): **Micro-Prompt** (short inline habits above), **Case Study / Log** (project-specific debugging or migration history that stays in `DocumentTools`), **Skill Candidate** (repeatable multi-step workflow ready to spin off), and **Graduated Skill** (active `SKILL.md` hosted canonically in [`byandell/DocumentSkills`](https://github.com/byandell/DocumentSkills)). When graduating a `Skill Candidate`, follow the step-by-step promotion checklist and automated autonomy checks in [Skills Autonomy & Portability Workflow](../skills/autonomy.md#how-to-prepare--promote-a-skill-candidate-to-documentskills).
 
 ### Documentation & Publishing
 

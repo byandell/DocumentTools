@@ -31,6 +31,7 @@ To learn about (generative) AI, start with the self-paced workshop on
     - [Plan DocumentSuite Metarepo](skills/documentskills.md)
     - [Stage Prompt-to-Skills Lifecycle](skills/lifecycle.md)
     - [Skills Autonomy & Portability Workflow](skills/autonomy.md)
+    - [Explore Skills Ecosystem](skills/ecosystem.md)
   - [Modify Editor AI Behavior](editor.md)
   - [Google Gemini & Antigravity](gemini/README.md)
     - [Recover Antigravity Chats](gemini/recover.md)

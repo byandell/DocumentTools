@@ -14,7 +14,7 @@ This guide defines how prompts in [`DocumentTools`](../prompts/README.md) are or
 - [Domain + Readiness Triage Matrix in `AI/prompts/README.md`](#domain--readiness-triage-matrix-in-promptsreadmemd)
 - [Lightweight Skill-Readiness Callout in Each Prompt Guide](#lightweight-skill-readiness-callout-in-each-prompt-guide)
 - [Surfacing Skills Embedded Outside `AI/prompts/`](#surfacing-skills-embedded-outside-prompts)
-- [Concrete Inventory: Wave 1 Graduated & Wave 2 Candidates](#concrete-inventory-wave-1-graduated--wave-2-candidates)
+- [Where Live Inventories Live](#where-live-inventories-live)
 - [Related Pages](#related-pages)
 
 ---
@@ -90,23 +90,12 @@ As `volcano-plot` (sourced from [`datasci/volcano.md`](../../datasci/volcano.md)
 
 ---
 
-## Concrete Inventory: Wave 1 Graduated & Wave 2 Candidates
+## Where Live Inventories Live
 
-| Wave | Skill Name | Source in `DocumentTools` | Canonical Bundled Assets in `DocumentSkills` | Status |
-| :--- | :--- | :--- | :--- | :--- |
-| **Wave 1** | `agents-craft` | [`AI/prompts/agents_craft_templates.md`](../prompts/agents_craft_templates.md), [`AI/agents.md`](../agents.md) | `references/templates.md` | Graduated — live & validated |
-| **Wave 1** | `check-links` | [`AI/prompts/check_links.md`](../prompts/check_links.md) | `scripts/check_links.py`, `scripts/check_inbound_links.py`, `scripts/add_glyphs.py` | Graduated — live & validated |
-| **Wave 1** | `quarto-slides` | [`AI/prompts/quarto.md`](../prompts/quarto.md) | `assets/custom.scss`, `references/deck-template.qmd` | Graduated — live & validated |
-| **Wave 1** | `refactor-docs` | [`AI/prompts/refactor.md`](../prompts/refactor.md), [`AI/prompts/justthedocs.md`](../prompts/justthedocs.md) | `references/just-the-docs.md` | Graduated — live & validated |
-| **Wave 1** | `r-workflow-package` | [`AI/prompts/workflow.md`](../prompts/workflow.md) | `references/templates.md` | Graduated — live & validated |
-| **Wave 1** | `version-r-history` | [`AI/prompts/github.md`](../prompts/github.md) | `references/git-timestamp-pattern.md` | Graduated — live & validated |
-| **Wave 1** | `volcano-plot` | [`datasci/volcano.md`](../../datasci/volcano.md), [`R/visualize/volcano.md`](../../R/visualize/volcano.md) | `references/blueprints.md` | Graduated — live & validated |
-| **Wave 2** | `devel-guide` | [`AI/prompts/devel_guide.md`](../prompts/devel_guide.md) | None | Candidate — clear blueprint |
-| **Wave 2** | `repo-design-audit` | [`github/design/README.md`](../../github/design/README.md#reusable-prompt-for-repository-design-audits) | None | Candidate — already used across `pfGuides` |
-| **Wave 2** | `move-github-repo` | [`github/move/README.md`](../../github/move/README.md) | None | Candidate — pre-transfer checklist |
-| **Wave 2** | `render-rmd-pages` | [`AI/prompts/render_rmd.md`](../prompts/render_rmd.md) | `scripts/render_rmd.R` | Candidate — bundle R script |
-| **Wave 2** | `shiny-gallery` | [`AI/prompts/gallery.md`](../prompts/gallery.md), [`AI/prompts/debouncer.md`](../prompts/debouncer.md) | `references/debouncer.md` (optional) | Candidate — pair gallery + debouncer gotchas |
-| **Stay** | *(Not a skill)* | [`AI/prompts/migrate.md`](../prompts/migrate.md), ResearchDrive notes, 1-line micro-prompts | — | Keep in `DocumentTools` |
+To avoid duplicating status tables across multiple pages, this guide owns the **lifecycle rules and criteria**, while the live inventories live in two single-purpose views:
+
+- **Prompt-centric triage (all prompts, Wave 2 candidates, and non-skill logs)**: [`AI/prompts/README.md#triage-from-prompts-to-skills`](../prompts/README.md#triage-from-prompts-to-skills)
+- **Skill-centric active catalog (graduated skills live in `DocumentSkills` and how to attach them)**: [DocumentTools Companion Skills](companion.md#inventory-of-companion-skills)
 
 ---
 

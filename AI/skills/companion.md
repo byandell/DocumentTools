@@ -87,7 +87,7 @@ Candidates incubating in `DocumentTools` to graduate into `DocumentSkills` as ne
 
 ## How to Attach and Employ These Skills in Antigravity IDE
 
-Antigravity discovers skills automatically via **progressive disclosure** (only `name` and `description` are loaded upfront; the full `SKILL.md` loads only when triggered). First clone [`byandell/DocumentSkills`](https://github.com/byandell/DocumentSkills) locally (see [Relation of Skills on Your Computer and GitHub](README.md#relation-of-skills-on-your-computer-and-github)), then attach it using one of the options below.
+Antigravity discovers skills automatically via **progressive disclosure** (only `name` and `description` are loaded upfront; the full `SKILL.md` loads only when triggered). First clone [`byandell/DocumentSkills`](https://github.com/byandell/DocumentSkills) locally (see [Relation of Skills on Your Computer and GitHub](ecosystem.md#relation-of-skills-on-your-computer-and-github)), then attach it using one of the options below.
 
 ### Choosing Between `skills.json` and Plugin Install
 
