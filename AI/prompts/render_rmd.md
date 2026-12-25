@@ -1,5 +1,5 @@
 ---
-title: "Render R Markdown to GitHub Pages"
+title: "Render Rmarkdown"
 parent: "Craft Prompts"
 grand_parent: "AI (Artificial Intelligence)"
 nav_order: 12
@@ -8,7 +8,7 @@ redirect_from:
   - /prompts/render_rmd.html
 ---
 
-# Render R Markdown to GitHub Pages
+# Render Rmarkdown
 
 > **Skill Status:** `Skill Candidate` (Wave 2 → target `render-rmd-pages` in `byandell/DocumentSkills`)  
 > **Trigger:** When the user asks to pre-render `.Rmd` tutorials into self-contained Jekyll `.md` pages (with base64-encoded plots) for GitHub Pages.  

@@ -1,5 +1,5 @@
 ---
-title: "Check External Links"
+title: "Check Links"
 parent: "Craft Prompts"
 grand_parent: "AI (Artificial Intelligence)"
 nav_order: 11
@@ -8,7 +8,7 @@ redirect_from:
   - /prompts/check_links.html
 ---
 
-# Check External Links
+# Check Links
 
 > **Skill Status:** `Graduated Skill` (Wave 1 → [`check-links`](https://github.com/byandell/DocumentSkills/blob/main/skills/check-links/SKILL.md) in `byandell/DocumentSkills`)  
 > **Trigger:** When the user asks to audit external URLs, check internal relative Markdown links, or back-trace inbound links before moving/removing files.  
@@ -240,17 +240,20 @@ python scripts/check_inbound_links.py --scan-dir "$env:USERPROFILE\Documents\Git
 ```
 
 Useful flags:
+
 - `--show-ok`: Include working (`OK`) links in the Markdown output table.
 - `--report inbound_report.md`: Write the summary table to a file.
 - `--scan-dir ../pfGuides`: Scan a single sibling repository instead of all clones.
 
 Each discovered link is classified against local `DocumentTools` routes (`permalink: pretty`, explicit `permalink:`, `redirect_from:`, static `quarto/*.html`, and Markdown heading `#anchors`):
+
 - **`OK`**: Resolves directly to a canonical route and valid `#anchor`.
 - **`REDIRECT`**: Resolves via `jekyll-redirect-from` (works live in browsers; consider updating the source repo to the canonical extensionless URL).
 - **`BROKEN_ANCHOR`**: Target page exists, but the `#anchor` heading no longer matches.
 - **`BROKEN_PATH`**: Target route does not exist in `DocumentTools`.
 
 **Cross-Repo Deep-Linking Guidelines:**
+
 - Prefer **extensionless permalinks** (e.g., `https://byandell.github.io/DocumentTools/github/pages/serverless/`) over `.html` paths so links survive if a flat file later becomes a subfolder. (GitHub Pages automatically `301`-redirects missing trailing `/` to `/`, though including `/` avoids the extra hop.)
 - Link to page roots rather than deep `#anchors` unless the heading is stable.
 - Whenever moving or renaming a linked page in `DocumentTools`, add a `redirect_from:` entry in frontmatter and re-run `scripts/check_inbound_links.py`.

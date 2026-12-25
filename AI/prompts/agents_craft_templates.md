@@ -1,5 +1,5 @@
 ---
-title: "Agents CRAFT Templates"
+title: "Craft Agents"
 parent: "Craft Prompts"
 grand_parent: "AI (Artificial Intelligence)"
 nav_order: 10
@@ -8,7 +8,7 @@ redirect_from:
   - /prompts/agents_craft_templates.html
 ---
 
-# AI Agent System Instructions & CRAFT Templates
+# Craft Agents
 
 > **Skill Status:** `Graduated Skill` (Wave 1 → [`agents-craft`](https://github.com/byandell/DocumentSkills/blob/main/skills/agents-craft/SKILL.md) in `byandell/DocumentSkills`)  
 > **Trigger:** When the user asks to create or update a project `AGENTS.md` file using the CRAFT framework.  

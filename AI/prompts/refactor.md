@@ -1,5 +1,5 @@
 ---
-title: "Refactor Documentation & Navigation"
+title: "Refactor Docs"
 parent: "Craft Prompts"
 grand_parent: "AI (Artificial Intelligence)"
 nav_order: 13
@@ -8,7 +8,7 @@ redirect_from:
   - /prompts/refactor.html
 ---
 
-# Refactor Documentation & Navigation
+# Refactor Docs
 
 > **Skill Status:** `Graduated Skill` (Wave 1 → [`refactor-docs`](https://github.com/byandell/DocumentSkills/blob/main/skills/refactor-docs/SKILL.md) in `byandell/DocumentSkills`)  
 > **Trigger:** When the user asks to reorganize, condense, or clean up Markdown / Just-the-Docs navigation, frontmatter, and folder `README.md` indexes.  
@@ -104,6 +104,7 @@ flowchart TD
 1. **Strict 3-Level Depth Constraint**:
    - **Level 1 (Top Level)**: Home page (`README.md` with `permalink: /`, `nav_order: 0`).
    - **Level 2 (Section Parent)**: Subfolder `README.md` or major hub page:
+
      ```yaml
      ---
      title: "R Language"
@@ -113,7 +114,9 @@ flowchart TD
      permalink: /R/
      ---
      ```
+
    - **Level 3 (Child / Grandchild)**: Individual guide:
+
      ```yaml
      ---
      title: "Overview of R Material"
@@ -122,7 +125,9 @@ flowchart TD
      has_children: true
      ---
      ```
+
    - If a Level-3 page itself has children (e.g. `R/learn/syllabus.md`), the grandchild must specify both `parent` and `grand_parent`:
+
      ```yaml
      ---
      title: "R Syllabus"
@@ -131,6 +136,7 @@ flowchart TD
      nav_order: 1
      ---
      ```
+
 2. **Flatten 4th-Level Subdirectories**:
    If directories are nested 4 levels deep (e.g., `R/visualize/network/`), flatten the active files up to the 3rd level (e.g., `R/visualize/network_data.md`), leaving redirect notices in the subfolder.
 3. **Enforce Contiguous `nav_order`**:
@@ -140,9 +146,11 @@ flowchart TD
 
 1. **Quarto Build Verification**:
    Render all presentation slide decks and compiled pages to ensure no Pandoc or YAML frontmatter parse errors occurred:
+
    ```bash
    quarto render quarto/
    ```
+
 2. **Internal Relative Link Audit**:
    Verify that all local intra-repository markdown links `[Title](path.md)` resolve to active files on disk. Check for:
    - Obsolete links pointing to deleted or renamed files.
@@ -150,6 +158,7 @@ flowchart TD
    - Unprefixed URLs (e.g. `[R](cran.r-project.org)` missing `https://`).
 3. **External Link Verification**:
    Run the repository link checker to scan all `.md`, `.qmd`, and `.Rmd` files for dead external links:
+
    ```bash
    python3 scripts/check_links.py -t 16 --timeout 5
    ```
@@ -174,14 +183,15 @@ In October 2026, the `byandell/DocumentTools` repository underwent a comprehensi
 | | `quartolive.md` (parent mismatch) | [github/pages/quartolive.md](../../github/pages/quartolive.md) | Linked to `Publish GitHub Pages` |
 | **`R/learn/`** | `background.md`, `Bates.md` | [R/learn/history.md](../../R/learn/history.md) | Unified R historical notes |
 | **`R/curate/`** | `string.md` | [R/curate/regex.md](../../R/curate/regex.md) | Consolidated regex & strings |
-| **`R/profile/`**| `simulate.md` | [R/profile/profile.md](../../R/profile/profile.md) | Profiling & simulation guide |
-| **`R/organize/`**| `Rmarkdown.md` | [R/organize/RmarkdownExample.md](../../R/organize/RmarkdownExample.md) | Merged Rmd tips & fixed parent |
-| **`R/analyze/`**| `sysgen.md` | [R/analyze/README.md](../../R/analyze/README.md) | Overview unified |
-| **`R/visualize/`**| `graphics.md` | [R/visualize/ggplot2.md](../../R/visualize/ggplot2.md) | Base graphics vs ggplot2 guide |
+| **`R/profile/`** | `simulate.md` | [R/profile/profile.md](../../R/profile/profile.md) | Profiling & simulation guide |
+| **`R/organize/`** | `Rmarkdown.md` | [R/organize/RmarkdownExample.md](../../R/organize/RmarkdownExample.md) | Merged Rmd tips & fixed parent |
+| **`R/analyze/`** | `sysgen.md` | [R/analyze/README.md](../../R/analyze/README.md) | Overview unified |
+| **`R/visualize/`** | `graphics.md` | [R/visualize/ggplot2.md](../../R/visualize/ggplot2.md) | Base graphics vs ggplot2 guide |
 | | `network/network*.md` (4 files) | `R/visualize/network_*.md` (3 files) | Flattened 4th-level nesting |
-| **`R/connect/`**| 14 micro-stubs (docker, linux, reproducible, writing, latex, software, scaling, beyondR, plan, profSkills, programs, blended, nontrad) | Consolidated into 4 cohesive guides:<br/>1. [dev_environment.md](../../R/connect/dev_environment.md)<br/>2. [reproducible_publishing.md](../../R/connect/reproducible_publishing.md)<br/>3. [scaling_teams.md](../../R/connect/scaling_teams.md)<br/>4. [academic_programs.md](../../R/connect/academic_programs.md) | Redirect stubs created for all 14 legacy paths |
+| **`R/connect/`** | 14 micro-stubs (docker, linux, reproducible, writing, latex, software, scaling, beyondR, plan, profSkills, programs, blended, nontrad) | Consolidated into 4 cohesive guides:<br/>1. [dev_environment.md](../../R/connect/dev_environment.md)<br/>2. [reproducible_publishing.md](../../R/connect/reproducible_publishing.md)<br/>3. [scaling_teams.md](../../R/connect/scaling_teams.md)<br/>4. [academic_programs.md](../../R/connect/academic_programs.md) | Redirect stubs created for all 14 legacy paths |
 
 ### Quantitative Impact
+
 - **Files Condensed**: 28 micro-stubs merged into 8 cohesive guides.
 - **Lines Removed**: Net reduction of ~2,700 redundant boilerplate lines.
 - **Broken Redirects**: 0 (100% of legacy paths preserved via `nav_exclude: true`).

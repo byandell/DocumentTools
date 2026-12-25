@@ -32,6 +32,12 @@ others, and that may be generalized to other projects.
 - [Explore Prompt Examples](#explore-prompt-examples)
 - [View Prompts across DocumentTools](#view-prompts-across-documenttools)
 - [Triage from Prompts to Skills](#triage-from-prompts-to-skills)
+- Additional Pages
+  - [Engineer Prompts](./engineer.md)
+  - [Share Prompts instead of Code](https://byandell.github.io/Gravity-and-Antigravity/#sharing-prompts-instead-of-code)
+  - [Use `pkgdown` to Auto-Build GitHub Website](../../github/pages/pkgdown.md)
+  - [DocumentSkills Metarepo & Prompt-to-Skill Plan](../skills/documentskills.md)
+  - [Move or Rename a GitHub Repo](../../github/move/)
 
 ## Save Prompts, Plans and Walkthroughs
 
@@ -374,27 +380,22 @@ while still keeping research data secure.
 ## View Prompts across DocumentTools
 
 The following pages illustrate more complicated prompts
-that are relevent to different parts of this site and beyond.
+that are more complex and sometimes act across a repository.
 Prompts were used to build a substantial part of
 `DocumentTools`.
 
-- [Sharing Prompts instead of Code](https://byandell.github.io/Gravity-and-Antigravity/#sharing-prompts-instead-of-code)
-- [Engineer Prompts](./engineer.md)
 - [Version GitHub Docs](./github.md)
-- [Quarto & Presentation Prompts](./quarto.md)
+- [Present with Quarto](./quarto.md)
 - [Refactor Workflows](./workflow.md)
 - [Configure Just-the-Docs](./justthedocs.md)
-- [Create Developer Guides (Blueprint & Case Study)](./devel_guide.md)
+- [Develop Guides](./devel_guide.md)
 - [Create Shiny App Gallery](./gallery.md)
-- [Plotly Debouncer & Iframe Embedding](./debouncer.md)
-- [Migrate Documentation from DSHub](./migrate.md)
-- [AI Agent Rules & CRAFT Templates](./agents_craft_templates.md)
-- [Check External Links & Audit Broken References](./check_links.md)
-- [Move or Rename a GitHub Repo](../../github/move/README.md)
-- [Render R Markdown to GitHub Pages](./render_rmd.md)
-- [Refactor Documentation & Navigation](./refactor.md)
-- [Use `pkgdown` to Auto-Build GitHub Website](../../github/pages/pkgdown.md)
-- [DocumentSkills Metarepo & Prompt-to-Skill Plan](../skills/documentskills.md)
+- [Debounce Plotly & Embed Iframe](./debouncer.md)
+- [Migrate from DSHub](./migrate.md)
+- [Craft Agents](./agents_craft_templates.md)
+- [Check Links](./check_links.md)
+- [Render Rmarkdown](./render_rmd.md)
+- [Refactor Docs](./refactor.md)
 
 ## Triage from Prompts to Skills
 

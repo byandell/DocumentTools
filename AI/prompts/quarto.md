@@ -1,5 +1,5 @@
 ---
-title: "Quarto & Presentation Prompts"
+title: "Present with Quarto"
 parent: "Craft Prompts"
 grand_parent: "AI (Artificial Intelligence)"
 nav_order: 3
@@ -10,7 +10,7 @@ redirect_from:
   - /prompts/presentation_prompts.html
 ---
 
-# Quarto & Presentation Automation Prompts
+# Present with Quarto
 
 > **Skill Status:** `Graduated Skill` (Wave 1 → [`quarto-slides`](https://github.com/byandell/DocumentSkills/blob/main/skills/quarto-slides/SKILL.md) in `byandell/DocumentSkills`)  
 > **Trigger:** When the user asks to build, revise, style, render, or export Quarto RevealJS or PowerPoint (`.pptx`) slide decks.  

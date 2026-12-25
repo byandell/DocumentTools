@@ -1,5 +1,5 @@
 ---
-title: "Plotly Debouncer & Iframe Embedding"
+title: "Debounce Plotly & Embed Iframe"
 parent: "Craft Prompts"
 grand_parent: "AI (Artificial Intelligence)"
 nav_order: 8
@@ -8,7 +8,7 @@ redirect_from:
   - /prompts/debouncer.html
 ---
 
-# Plotly Debouncer & Iframe Embedding
+# Debounce Plotly & Embed Iframe
 
 > **Skill Status:** `Case Study` (stays in `DocumentTools`; optional reference companion for Wave 2 `shiny-gallery` candidate).
 

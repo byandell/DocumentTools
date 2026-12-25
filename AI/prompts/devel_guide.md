@@ -1,5 +1,5 @@
 ---
-title: "Create Developer Guides (Blueprint)"
+title: "Develop Guides"
 parent: "Craft Prompts"
 grand_parent: "AI (Artificial Intelligence)"
 nav_order: 6
@@ -8,7 +8,7 @@ redirect_from:
   - /prompts/devel_guide.html
 ---
 
-# Create Developer Guides (Blueprint)
+# Develop Guides
 
 > **Skill Status:** `Skill Candidate` (Wave 2 → target `devel-guide` in `byandell/DocumentSkills`)  
 > **Trigger:** When the user asks to create or update a `DEVELOPER.md` architecture guide for an R package, Python project, documentation repo, or hybrid app.  
@@ -292,4 +292,3 @@ To maintain a clean separation of concerns, files were categorized based on life
 
 - **Integral Panel Modules**: Highly specific to a particular mathematical analysis (e.g. mediation computations, SDP pattern scans, LOD genome curves). They consume global reactives but do not mutate state consumed by other panels.
 - **Generic/Utility Modules**: Mutate global states (e.g., changing chromosome or peak coordinates via `winPar` / `snpList`) or load large disk-backed data objects (e.g., genotype probabilities via `probs` / `kinship`) consumed globally by all panels.
-

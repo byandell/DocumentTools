@@ -1,5 +1,5 @@
 ---
-title: "Version GitHub Docs Prompt"
+title: "Version GitHub Docs"
 parent: "Craft Prompts"
 grand_parent: "AI (Artificial Intelligence)"
 nav_order: 2

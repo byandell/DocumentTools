@@ -1,5 +1,5 @@
 ---
-title: "Migrate Documentation from DSHub"
+title: "Migrate from DSHub"
 parent: "Craft Prompts"
 grand_parent: "AI (Artificial Intelligence)"
 nav_order: 9
@@ -8,7 +8,7 @@ redirect_from:
   - /prompts/migrate.html
 ---
 
-# Migrate Documentation from DSHub
+# Migrate from DSHub
 
 > **Skill Status:** `Historical Log` (stays in `DocumentTools`; one-off migration record, not a standalone skill).
 

@@ -1,5 +1,5 @@
 ---
-title: "Monitor Site Navigation & Links"
+title: "Navigate Links"
 parent: "Publish GitHub Pages"
 grand_parent: "Share Projects with GitHub"
 nav_order: 7
@@ -8,7 +8,7 @@ redirect_from:
   - /github/navigate/
 ---
 
-# Monitor Site Navigation & Links
+# Navigate Links
 
 As a Just-the-Docs documentation site grows, navigation naturally drifts: `nav_order` numbers collide, renamed headings silently break `#anchor` links, scratch notes leak into the sidebar, and cross-cutting topics lose reciprocal links across folders. This guide provides a checklist and repeatable local audit to keep site navigation clean.
 
