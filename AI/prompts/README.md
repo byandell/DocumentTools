@@ -47,38 +47,35 @@ others, and that may be generalized to other projects.
 Prompts live both in this central hub (`AI/prompts/`) and embedded inside topic folders where they frame individual guides. All standalone and topic-embedded prompts are indexed in [Triage Prompts to Skills](./triage.md); formatting conventions live in [Prompt Overview & Style Guide](./overview.md#prompt-formatting-conventions).
 
 ```mermaid
-%%{init: {'theme': 'default'}}%%
-flowchart LR
-    subgraph EMBED["Topic-Embedded Prompts"]
-        direction TB
-        E1["github/ & guides/<br/>(design, move, navigate, video)"]
-        E2["datasci/ & R/<br/>(volcano, nested GRCBD)"]
-        E3["AI/ & AI/skills/<br/>(editor, harness, autonomy, metarepo)"]
+%%{init: {'theme': 'default', 'themeVariables': {'fontSize': '16px'}, 'flowchart': {'nodeSpacing': 18, 'rankSpacing': 36, 'padding': 10}}}%%
+flowchart TB
+    subgraph EMBED["Topic-Embedded"]
+        direction LR
+        E1["github/ & guides/<br/>design, move, navigate, video"]
+        E2["datasci/ & R/<br/>volcano, nested"]
+        E3["AI/ & AI/skills/<br/>editor, harness, autonomy"]
     end
 
-    subgraph HUB["AI/prompts/ (Central Hub & Incubator)"]
-        direction TB
-        IDX["README.md & triage.md<br/>(Micro-Prompts, Overview & Triage Matrix)"]
-        GUIDES["Dedicated Prompt Guides<br/>(refactor, quarto, workflow, check_links, ...)"]
-        LOGS["Case Studies & Logs<br/>(debouncer, migrate, overview)"]
+    subgraph HUB["AI/prompts/ Hub"]
+        direction LR
+        IDX["README.md & triage.md<br/>Overview & Triage"]
+        GUIDES["Prompt Guides<br/>refactor, quarto, workflow"]
+        LOGS["Case Studies & Logs<br/>debouncer, migrate"]
     end
 
-    subgraph OUT["Outputs & Evolution"]
-        direction TB
-        SITE["DocumentTools Site & Slides<br/>(Jekyll Pages + Quarto RevealJS)"]
-        SKILLS["byandell/DocumentSkills<br/>(Graduated SKILL.md Runbooks)"]
+    subgraph OUT["Outputs"]
+        direction LR
+        SITE["DocumentTools Site<br/>Pages + Quarto Slides"]
+        SKILLS["DocumentSkills Repo<br/>SKILL.md Runbooks"]
     end
 
-    EMBED -->|"indexed with<br/>#anchor links"| IDX
-    IDX --> GUIDES
-    IDX --> LOGS
-    EMBED -->|"frame & build<br/>topic pages"| SITE
-    GUIDES -->|"document patterns<br/>& slide decks"| SITE
-    LOGS -->|"institutional memory"| SITE
-    GUIDES -->|"Rule of 4<br/>graduation"| SKILLS
-    E1 -.->|"candidate<br/>spin-off"| SKILLS
-    E2 -.->|"e.g. volcano-plot"| SKILLS
-    SKILLS -.->|"refinements &<br/>new prompts"| IDX
+    E1 ~~~ E2 ~~~ E3
+    IDX ~~~ GUIDES ~~~ LOGS
+    SITE ~~~ SKILLS
+    EMBED -->|"indexed in triage.md"| HUB
+    HUB -->|"publish & graduate"| OUT
+    EMBED -.->|"frame pages & spawn skills"| OUT
+    OUT -.->|"refinements"| HUB
 ```
 
 ## Save Prompts, Plans and Walkthroughs
