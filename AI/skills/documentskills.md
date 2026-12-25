@@ -99,6 +99,8 @@ To edit both repositories side-by-side in Antigravity IDE or VS Code (see [Add M
 }
 ```
 
+> **Known Antigravity IDE Limitation (Multi-Root Workspaces):** While the Antigravity IDE editor window recognizes the multi-root `.code-workspace` structure, the Antigravity Agent window currently only registers the primary folder (`DocumentTools`) as an active workspace root rather than all folders listed in `DocumentSuite.code-workspace`. See the Google AI Developers Forum reports: [Multi-root workspace is not recognized by agent](https://discuss.ai.google.dev/t/multi-root-workspace-is-not-recognized-by-agent-in-antigravity-visual-studio-code-extension/186701) and [Spurious multi-root workspace `.code-workspace` mismatch warning](https://discuss.ai.google.dev/t/bug-report-spurious-multi-root-workspace-code-workspace-mismatch-warning-folders-0-git-root-catch-22/191479). Because skills are attached globally via `~/.agents/skills.json` (`%USERPROFILE%\.agents\skills.json` on Windows), agent skill discovery still works across repos; when an agent needs to inspect or edit files in `DocumentSkills` directly, either open `DocumentSkills` in its own window or reference its path explicitly.
+
 ### Handling `DocumentTools/.agents/skills/` After Spin-Off
 
 Once `DocumentSkills` is live, `DocumentSkills/skills/` becomes the **single source of truth** (zero duplication):
