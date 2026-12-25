@@ -27,10 +27,11 @@ An **Agent Skill** is a reusable, modular package of procedural knowledge and he
 - [Discovering and Auditing Skills on GitHub (`type=ai_resources`)](#discovering-and-auditing-skills-on-github-typeai_resources)
 - [Built-in Platform Skills (Antigravity and Gemini)](#built-in-platform-skills-antigravity-and-gemini)
 - [Curated Learning Resources](#curated-learning-resources)
-- Additional Pages
-  - [DocumentTools Companion Skills](companion.md)
-  - [DocumentSkills Metarepo Plan](documentskills.md)
-  - [Skills Autonomy & Portability Workflow](autonomy.md)
+- Additional Pages *(narrative progression from active catalog to promotion)*
+  - [DocumentTools Companion Skills](companion.md) — What skills exist and how to attach them
+  - [Plan DocumentSuite Metarepo](documentskills.md) — How `DocumentTools` and `DocumentSkills` fit together
+  - [Stage Prompt-to-Skills Lifecycle](lifecycle.md) — How prompts incubate and qualify as skill candidates
+  - [Skills Autonomy & Portability Workflow](autonomy.md) — How candidates are hardened, validated, and promoted
 
 ---
 

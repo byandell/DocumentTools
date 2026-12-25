@@ -30,13 +30,14 @@ others, and that may be generalized to other projects.
 - [Save Prompts, Plans and Walkthroughs](#save-prompts-plans-and-walkthroughs)
 - [Converse with an AI Agent](#converse-with-an-ai-agent)
 - [Explore Prompt Examples](#explore-prompt-examples)
-- [View Prompts across DocumentTools](#view-prompts-across-documenttools)
 - [Triage from Prompts to Skills](#triage-from-prompts-to-skills)
 - Additional Pages
   - [Engineer Prompts](./engineer.md)
+  - [View Prompts across DocumentTools](#view-prompts-across-documenttools)
   - [Share Prompts instead of Code](https://byandell.github.io/Gravity-and-Antigravity/#sharing-prompts-instead-of-code)
   - [Use `pkgdown` to Auto-Build GitHub Website](../../github/pages/pkgdown.md)
-  - [DocumentSkills Metarepo & Prompt-to-Skill Plan](../skills/documentskills.md)
+  - [Plan DocumentSuite Metarepo](../skills/documentskills.md)
+  - [Stage Prompt-to-Skills Lifecycle](../skills/lifecycle.md)
   - [Move or Rename a GitHub Repo](../../github/move/)
 
 ## Save Prompts, Plans and Walkthroughs
@@ -399,7 +400,7 @@ Prompts were used to build a substantial part of
 
 ## Triage from Prompts to Skills
 
-Prompts in `DocumentTools` follow a four-stage lifecycle (see [DocumentSkills Metarepo Plan](../skills/documentskills.md#3-reorganizing-prompts-to-reveal-skill-candidates)): **Micro-Prompt** (short inline habits below), **Case Study / Log** (project-specific debugging or migration history that stays in `DocumentTools`), **Skill Candidate** (repeatable multi-step workflow ready to spin off), and **Graduated Skill** (active `SKILL.md` hosted canonically in [`byandell/DocumentSkills`](https://github.com/byandell/DocumentSkills)). When graduating a `Skill Candidate`, follow the step-by-step promotion checklist and automated autonomy checks in [Skills Autonomy & Portability Workflow](../skills/autonomy.md#how-to-prepare--promote-a-skill-candidate-to-documentskills).
+Prompts in `DocumentTools` follow a four-stage lifecycle (see [Stage Prompt-to-Skills Lifecycle](../skills/lifecycle.md)): **Micro-Prompt** (short inline habits below), **Case Study / Log** (project-specific debugging or migration history that stays in `DocumentTools`), **Skill Candidate** (repeatable multi-step workflow ready to spin off), and **Graduated Skill** (active `SKILL.md` hosted canonically in [`byandell/DocumentSkills`](https://github.com/byandell/DocumentSkills)). When graduating a `Skill Candidate`, follow the step-by-step promotion checklist and automated autonomy checks in [Skills Autonomy & Portability Workflow](../skills/autonomy.md#how-to-prepare--promote-a-skill-candidate-to-documentskills).
 
 ### Documentation & Publishing
 

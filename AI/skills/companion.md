@@ -10,7 +10,7 @@ redirect_from:
 
 # DocumentTools Companion Skills
 
-This page documents the executable companion skills hosted canonically in the lightweight sister repository [**`byandell/DocumentSkills`**](https://github.com/byandell/DocumentSkills/tree/main/skills) and how to attach them across your repositories. See [Create and Use AI Skills](README.md) for general Agent Skills concepts and authoring guidelines, [DocumentSkills Metarepo Plan](documentskills.md) for the sister-repo architecture and prompt-to-skill roadmap, and [Skills Autonomy & Portability Workflow](autonomy.md) for zero-prompt portability rules and the candidate-to-graduated promotion guide.
+This page documents the executable companion skills hosted canonically in the lightweight sister repository [**`byandell/DocumentSkills`**](https://github.com/byandell/DocumentSkills/tree/main/skills) and how to attach them across your repositories. See [Create and Use AI Skills](README.md) for general Agent Skills concepts and authoring guidelines, [Plan DocumentSuite Metarepo](documentskills.md) for the sister-repo architecture, [Stage Prompt-to-Skills Lifecycle](lifecycle.md) for how prompts incubate into skill candidates, and [Skills Autonomy & Portability Workflow](autonomy.md) for zero-prompt portability rules and the candidate-to-graduated promotion guide.
 
 - [Using `DocumentTools` + `DocumentSkills` as an Executable Toolkit](#using-documenttools--documentskills-as-an-executable-toolkit)
 - [Inventory of Companion Skills](#inventory-of-companion-skills)
@@ -81,7 +81,7 @@ Candidates incubating in `DocumentTools` to graduate into `DocumentSkills` as ne
 **Completed evolution**:
 
 1. **Phase 1 (Completed)**: Authored the first 7 skills inside `DocumentTools/.agents/skills/<skill-name>/SKILL.md` alongside their companion `AI/prompts/*.md` guides.
-2. **Phases 2–3 (Completed)**: Spun off the self-contained skills and canonical helper assets into [`byandell/DocumentSkills`](https://github.com/byandell/DocumentSkills) (`< 1 MB`), wired `DocumentSuite.code-workspace`, switched global `~/.agents/skills.json` to `DocumentSkills/skills`, and removed the duplicated folders from `DocumentTools/.agents/skills/`. See [DocumentSkills Metarepo Plan](documentskills.md) for the full roadmap.
+2. **Phases 2–3 (Completed)**: Spun off the self-contained skills and canonical helper assets into [`byandell/DocumentSkills`](https://github.com/byandell/DocumentSkills) (`< 1 MB`), wired `DocumentSuite.code-workspace`, switched global `~/.agents/skills.json` to `DocumentSkills/skills`, and removed the duplicated folders from `DocumentTools/.agents/skills/`. See [Plan DocumentSuite Metarepo](documentskills.md) for the full roadmap.
 
 ---
 

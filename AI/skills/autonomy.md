@@ -2,7 +2,7 @@
 title: "Skills Autonomy & Portability Workflow"
 parent: "Create and Use AI Skills"
 grand_parent: "AI (Artificial Intelligence)"
-nav_order: 3
+nav_order: 4
 ---
 
 # Skills Autonomy & Portability Workflow
@@ -101,7 +101,7 @@ Follow these six steps whenever graduating a `Skill Candidate` from [`AI/prompts
 
 ### Step 1 — Check Graduation Readiness (Rule of 4)
 
-Confirm the candidate prompt meets all four graduation criteria from [DocumentSkills Metarepo Plan](documentskills.md#four-stage-prompt-to-skill-lifecycle):
+Confirm the candidate prompt meets all four graduation criteria from [Stage Prompt-to-Skills Lifecycle](lifecycle.md#four-stage-prompt-to-skill-lifecycle):
 
 1. **Cross-repo reuse**: Useful in at least 2 repositories (not a one-off case study or migration log).
 2. **Clear trigger**: Unambiguous third-person `description` stating *what* the skill does and *when* to activate it.
@@ -188,7 +188,7 @@ Once validated in `DocumentSkills`, update the companion records in `DocumentToo
 
 1. **Source prompt page** (e.g., `AI/prompts/<guide>.md`): Update the `Skill Status` callout from `Candidate` to `Graduated` with a link to `https://github.com/byandell/DocumentSkills/tree/main/skills/<skill-name>`.
 2. **Triage matrix** ([`AI/prompts/README.md`](../prompts/README.md#triage-from-prompts-to-skills)): Change Status to **Graduated Skill**, link the skill name, and list its canonical bundled assets.
-3. **Companion catalog & plan** ([`AI/skills/companion.md`](companion.md) and [`AI/skills/documentskills.md`](documentskills.md)): Move the skill from Wave 2 candidates into the active graduated catalog with its bundled assets.
+3. **Companion catalog & inventory** ([`AI/skills/companion.md`](companion.md) and [`AI/skills/lifecycle.md`](lifecycle.md)): Move the skill from Wave 2 candidates into the active graduated catalog with its bundled assets.
 
 ### Reusable Promotion Prompt
 
@@ -201,7 +201,7 @@ Promote the skill candidate `<skill-name>` from `DocumentTools` (<source-guide-p
    - Bundle distilled templates/schemas in `references/` (<= 150 lines each) and generalize any `scripts/` or `assets/` so single-skill copy works in any repo.
 2. Update `DocumentSkills/README.md` and the matching `DocumentSkills/presets/*.json`.
 3. Run `python3 scripts/validate_skills.py` in `DocumentSkills` and confirm all checks pass.
-4. Update the `Skill Status` callout and triage/catalog tables in `DocumentTools` (`AI/prompts/`, `AI/skills/companion.md`, `AI/skills/documentskills.md`).
+4. Update the `Skill Status` callout and triage/catalog tables in `DocumentTools` (`AI/prompts/`, `AI/skills/companion.md`, `AI/skills/lifecycle.md`).
 Do not run `git commit` or `git push`.
 ```
 
@@ -211,6 +211,7 @@ Do not run `git commit` or `git push`.
 
 - [Create and Use AI Skills](README.md) — Core Agent Skills concepts, progressive disclosure, and authoring guidelines.
 - [DocumentTools Companion Skills](companion.md) — Active catalog of graduated skills, Wave 2 candidates, and Antigravity attachment recipes.
-- [DocumentSkills Metarepo Plan](documentskills.md) — Sister-repository architecture, prompt-to-skill lifecycle, and phased roadmap.
+- [Plan DocumentSuite Metarepo](documentskills.md) — Sister-repository architecture, `DocumentSuite.code-workspace`, and phased roadmap.
+- [Stage Prompt-to-Skills Lifecycle](lifecycle.md) — Four-stage prompt lifecycle, Rule of 4 graduation criteria, and Wave 1/Wave 2 candidate inventory.
 - [Craft Prompts](../prompts/README.md#triage-from-prompts-to-skills) — Prompt-to-skill triage matrix and candidate incubator.
 - [Agents and Workspace Rules (`AGENTS.md`)](../agents.md) — How repository rules complement portable Agent Skills.
