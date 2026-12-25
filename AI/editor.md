@@ -81,7 +81,8 @@ In the Antigravity desktop application / IDE settings (gear icon → **Settings*
 ## More Detail on Antigravity Agent UI Settings (step 3)
 
 **Prompt:**
-I am confused by the step 3 of `editor.md`. Unclear where to set these.
+
+> I am confused by the step 3 of `editor.md`. Unclear where to set these.
 
 **Response:**
 
@@ -116,7 +117,8 @@ Here is exactly where they live, what they do, and whether you actually need the
 ---
 
 **Prompt:**
-I see "Global Permissions" and under that "Tool Permissions" and other stuff.
+
+> I see "Global Permissions" and under that "Tool Permissions" and other stuff.
 
 **Response:**
 You found the exact right screen! Here is what those settings mean and how to set them depending on how much control you want:

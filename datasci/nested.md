@@ -185,7 +185,7 @@ See also
 
 ## 7. Reusable AI Prompt Templates
 
-Replace bracketed placeholders (`<block>`, `<unit>`, `<treatment>`, `<condition>`, `<response>`) with your study's variable names.
+Replace bracketed placeholders (`<block>`, `<unit>`, `<treatment>`, `<condition>`, `<response>`) with your study's variable names. *(Indexed in [Triage Prompts to Skills](../AI/prompts/triage.md#r-shiny--data-science).)*
 
 ### Prompt A — Single-Measurement GRCBD
 

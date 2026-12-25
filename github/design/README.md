@@ -265,6 +265,8 @@ To document any repository's layout and boundaries consistently against this gui
 
 > Using [Design a GitHub Repository](https://byandell.github.io/DocumentTools/github/design/) as a guide, inspect `../<tool>` and document its repository archetype, annotated folder layout, boundary/build-output design, and AI/`.agents` cross-repo fit in `<tool>/design.md` without duplicating `deploy.md`, `access.md`, or `sovereign.md`.
 
+*Indexed in [Triage Prompts to Skills](../../AI/prompts/triage.md#ai--repository-architecture).*
+
 ---
 
 ## Design References

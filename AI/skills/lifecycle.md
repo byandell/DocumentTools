@@ -9,11 +9,11 @@ nav_order: 3
 
 This guide defines how prompts in [`DocumentTools`](../prompts/README.md) are organized, triaged, and graduated into standalone Agent Skills in [`byandell/DocumentSkills`](https://github.com/byandell/DocumentSkills). For the sister-repository architecture, see [Plan DocumentSuite Metarepo](documentskills.md); for the step-by-step promotion checklist and automated validation rules, see [Skills Autonomy & Portability Workflow](autonomy.md#how-to-prepare--promote-a-skill-candidate-to-documentskills).
 
-- [Why a Flat `AI/prompts/` Layout Hides Skill Candidates](#why-a-flat-prompts-layout-hides-skill-candidates)
+- [Why a Flat `AI/prompts/` Layout Hides Skill Candidates](#why-a-flat-aiprompts-layout-hides-skill-candidates)
 - [Four-Stage Prompt-to-Skill Lifecycle](#four-stage-prompt-to-skill-lifecycle)
-- [Domain + Readiness Triage Matrix in `AI/prompts/README.md`](#domain--readiness-triage-matrix-in-promptsreadmemd)
+- [Domain + Readiness Triage Matrix in `AI/prompts/triage.md`](#domain--readiness-triage-matrix-in-aipromptstriagemd)
 - [Lightweight Skill-Readiness Callout in Each Prompt Guide](#lightweight-skill-readiness-callout-in-each-prompt-guide)
-- [Surfacing Skills Embedded Outside `AI/prompts/`](#surfacing-skills-embedded-outside-prompts)
+- [Surfacing Skills Embedded Outside `AI/prompts/`](#surfacing-skills-embedded-outside-aiprompts)
 - [Where Live Inventories Live](#where-live-inventories-live)
 - [Related Pages](#related-pages)
 
@@ -56,9 +56,9 @@ Once a candidate satisfies the Rule of 4, follow [How-To: Prepare & Promote a Sk
 
 ---
 
-## Domain + Readiness Triage Matrix in `AI/prompts/README.md`
+## Domain + Readiness Triage Matrix in `AI/prompts/triage.md`
 
-Keep existing `AI/prompts/*.md` file paths stable (so no external links or bookmarks break, preserving 3-level Just-the-Docs navigation), and organize the index in [`AI/prompts/README.md`](../prompts/README.md#triage-from-prompts-to-skills) into a **Domain + Skill Readiness table**:
+Keep existing `AI/prompts/*.md` file paths stable (so no external links or bookmarks break, preserving 3-level Just-the-Docs navigation), and organize the index in [`AI/prompts/triage.md`](../prompts/triage.md) into a **Domain + Skill Readiness table** (for the visual prompt-flow diagram, see [How Prompts Connect to DocumentTools](../prompts/README.md#how-prompts-connect-to-documenttools)):
 
 - **Documentation & Publishing**: `check_links.md`, `refactor.md`, `justthedocs.md`, `quarto.md`, `render_rmd.md`
 - **AI & Repository Architecture**: `agents_craft_templates.md`, `devel_guide.md`, `github/design/README.md` (design audit), `github/move/README.md` (pre-transfer audit)
@@ -86,7 +86,7 @@ This turns every prompt page into a living specification: when a `Candidate` has
 
 ## Surfacing Skills Embedded Outside `AI/prompts/`
 
-As `volcano-plot` (sourced from [`datasci/volcano.md`](../../datasci/volcano.md) and [`R/visualize/volcano.md`](../../R/visualize/volcano.md)) demonstrated, high-value workflows often originate in topic folders rather than `AI/prompts/`. Including topic-embedded workflows in the [`AI/prompts/README.md`](../prompts/README.md#triage-from-prompts-to-skills) triage matrix ensures prompts inside `github/design/`, `github/move/`, `datasci/`, `R/`, and `python/` are audited alongside `AI/prompts/`.
+As `volcano-plot` (sourced from [`datasci/volcano.md`](../../datasci/volcano.md) and [`R/visualize/volcano.md`](../../R/visualize/volcano.md)) demonstrated, high-value workflows often originate in topic folders rather than `AI/prompts/`. Including topic-embedded workflows in the [`AI/prompts/triage.md`](../prompts/triage.md) triage matrix ensures prompts inside `github/design/`, `github/move/`, `github/pages/`, `guides/`, `datasci/`, `R/`, and `python/` are audited alongside `AI/prompts/`.
 
 ---
 
@@ -94,7 +94,7 @@ As `volcano-plot` (sourced from [`datasci/volcano.md`](../../datasci/volcano.md)
 
 To avoid duplicating status tables across multiple pages, this guide owns the **lifecycle rules and criteria**, while the live inventories live in two single-purpose views:
 
-- **Prompt-centric triage (all prompts, Wave 2 candidates, and non-skill logs)**: [`AI/prompts/README.md#triage-from-prompts-to-skills`](../prompts/README.md#triage-from-prompts-to-skills)
+- **Prompt-centric triage (all prompts, Wave 2 candidates, and non-skill logs)**: [`AI/prompts/triage.md`](../prompts/triage.md)
 - **Skill-centric active catalog (graduated skills live in `DocumentSkills` and how to attach them)**: [DocumentTools Companion Skills](companion.md#inventory-of-companion-skills)
 
 ---
@@ -105,4 +105,5 @@ To avoid duplicating status tables across multiple pages, this guide owns the **
 - [DocumentTools Companion Skills](companion.md) — Active catalog of graduated skills and Antigravity attachment recipes.
 - [Plan DocumentSuite Metarepo](documentskills.md) — Architecture of the `DocumentTools` + `DocumentSkills` sister repositories.
 - [Skills Autonomy & Portability Workflow](autonomy.md) — Zero-prompt portability guardrails, `validate_skills.py`, and the 6-step candidate promotion guide.
-- [Craft Prompts](../prompts/README.md#triage-from-prompts-to-skills) — Live prompt-to-skill triage matrix and prompt incubator.
+- [Triage Prompts to Skills](../prompts/triage.md) — Live prompt-to-skill triage matrix and topic-embedded prompt inventory.
+- [Prompt Overview & Style Guide](../prompts/overview.md) — Prompt formatting conventions and cross-repo navigation architecture.

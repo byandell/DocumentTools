@@ -75,7 +75,7 @@ He framed the prompt below.
 
 ### Prompt
 
-Let's describe the "harness" that the content analysis process is able to identify important information, make connections across the plans, etc. I am trying to explain our work to a colleague, and need help with a bit more articulation, how we are using subagents, skills, etc. and things Like the OCR core; if possible to create a "slide deck" on a web page
+> Let's describe the "harness" that the content analysis process is able to identify important information, make connections across the plans, etc. I am trying to explain our work to a colleague, and need help with a bit more articulation, how we are using subagents, skills, etc. and things like the OCR core; if possible to create a "slide deck" on a web page.
 
 ### Response
 

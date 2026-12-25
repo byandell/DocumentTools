@@ -25,9 +25,9 @@ Be sure you are working in a folder where you want the new package components to
 and that you have set this up as a git repository.
 Type the following prompt into AI; it will find all files with multiple versions ending in `_v[0-9]+.R` or `v[0-9]+.R`.
 
-**Prompt**:
-"Run the
-[Version GitHub Docs Prompt](#version-github-docs-prompt) in the current folder. Ask for `<basename>`."
+**Prompt:**
+
+> Run the [Version GitHub Docs Prompt](#version-github-docs-prompt) in the current folder. Ask for `<basename>`.
 
 ## Version GitHub Docs Prompt
 

@@ -25,9 +25,9 @@ This page documents the executable companion skills hosted canonically in the li
 
 ## Using `DocumentTools` + `DocumentSkills` as an Executable Toolkit
 
-**Prompt used to generate this plan:**
+### Original Prompt
 
-> "It seems that this repo has a bunch of skills embedded in it. If this is correct, develop a plan to create a collection of skills as a companion to the repo contents. Suggest whether those skills should be part of this repo or belong in another repo. Suggest how those skills can be attached (or however employed) with Antigravity IDE."
+> It seems that this repo has a bunch of skills embedded in it. If this is correct, develop a plan to create a collection of skills as a companion to the repo contents. Suggest whether those skills should be part of this repo or belong in another repo. Suggest how those skills can be attached (or however employed) with Antigravity IDE.
 
 A documentation repository like `DocumentTools` does not have to be a passive reference site that you copy-paste prompts from. By pairing the narrative guides in [`AI/prompts/`](../prompts/) with self-contained `SKILL.md` runbooks in the sister repository [`byandell/DocumentSkills`](https://github.com/byandell/DocumentSkills), the metarepo becomes an **executable toolkit** across all of your repositories:
 

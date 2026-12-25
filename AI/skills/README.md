@@ -45,7 +45,7 @@ Skills documentation is split by single responsibility across `AI/skills/` and `
 | **[Stage Prompt-to-Skills Lifecycle](lifecycle.md)** | **Process & criteria**: 4-stage lifecycle, Rule of 4 graduation gate, and `Skill Status` callout spec |
 | **[Skills Autonomy & Portability Workflow](autonomy.md)** | **Engineering & promotion runbook**: zero-prompt portability, `validate_skills.py`, and 6-step promotion checklist |
 | **[Explore Skills Ecosystem](ecosystem.md)** | **Platform & ecosystem reference**: local vs. GitHub mechanics, `type=ai_resources` discovery, Antigravity built-ins, and learning links |
-| **[Craft Prompts](../prompts/README.md#triage-from-prompts-to-skills)** | **Prompt-centric triage**: domain-grouped index of all prompts, Wave 2 candidates, and non-skill logs |
+| **[Triage Prompts to Skills](../prompts/triage.md)** | **Prompt-centric triage**: domain-grouped index of standalone and topic-embedded prompts, Wave 2 candidates, and non-skill logs |
 
 ---
 

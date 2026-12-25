@@ -31,10 +31,9 @@ for current status.
 **Use**:
 Run the script directly on the terminal to check external links across the repo. If you want an AI agent to check links, improve the tool, or scan specific files, use the prompt below.
 
-**Prompt**:
-"Use the link checker in
-[scripts/check_links.py](../../scripts/check_links.py)
-to scan all documentation files (`.md`, `.qmd`, `.Rmd`) for broken links, or run `python3 scripts/check_links.py` to identify any broken URLs and check the generated report."
+**Prompt:**
+
+> Use the link checker in [scripts/check_links.py](../../scripts/check_links.py) to scan all documentation files (`.md`, `.qmd`, `.Rmd`) for broken links, or run `python3 scripts/check_links.py` to identify any broken URLs and check the generated report.
 
 ---
 
@@ -178,7 +177,8 @@ python3 scripts/add_glyphs.py
 ### How we can proceed
 
 If you want to start updating these, you can instruct me to fix a specific file or folder. For example:
-> *"Help me fix the broken links in [AI/prompt.md](./engineer.md) and [AI/env.md](../env.md)"*
+
+> Help me fix the broken links in [AI/prompt.md](./engineer.md) and [AI/env.md](../env.md).
 
 I will then use web search to find the correct active URLs, verify them, and update the markdown files directly.
 

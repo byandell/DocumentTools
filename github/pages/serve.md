@@ -1,5 +1,6 @@
 **Prompt:**
-Change profile link: Currently `FounderTools` publishes via GitHub Pages to `https://byandell-sysgen.github.io/FounderTools/`. I would like it to publish to `https://byandell.github.io/sysgen/FounderTools/`. How do I set this up?
+
+> Change profile link: Currently `FounderTools` publishes via GitHub Pages to `https://byandell-sysgen.github.io/FounderTools/`. I would like it to publish to `https://byandell.github.io/sysgen/FounderTools/`. How do I set this up?
 
 **Response:**
 GitHub Pages ties URLs directly to the repository owner and name (`https://<owner>.github.io/<repo>/`), so `byandell-sysgen/FounderTools` cannot publish directly to `https://byandell.github.io/sysgen/FounderTools/` from its own **Settings → Pages** panel (and custom domains cannot point to another `*.github.io` host or include a subpath).

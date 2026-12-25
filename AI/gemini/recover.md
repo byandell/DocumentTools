@@ -45,9 +45,9 @@ Below is my conversation with Antigravity IDE 2.0 about recovering those convers
 
 _[byandell.github.io/DocumentTools](https://byandell.github.io/DocumentTools)_  
 
-**Prompt:**
-Use [Method 1: Antigravity History CLI Tool](#method-1-antigravity-history-cli-tool)
-to recover my lost conversations.
+## Prompt
+
+> Use [Method 1: Antigravity History CLI Tool](#method-1-antigravity-history-cli-tool) to recover my lost conversations.
 
 ## Relevant links
 

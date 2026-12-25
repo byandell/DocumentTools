@@ -125,7 +125,7 @@ The three easiest ways to preview Mermaid diagrams locally:
 
 ## Mermaid Diagrams in This Repository
 
-All 22 Mermaid diagrams currently in this repository, organized by main folder:
+All 23 Mermaid diagrams currently in this repository, organized by main folder:
 
 | Section | Document | Diagram / Section |
 | :--- | :--- | :--- |
@@ -138,6 +138,7 @@ All 22 Mermaid diagrams currently in this repository, organized by main folder:
 | **`github/`** | [`github/pages/serverless.md`](serverless.md) | [1. High-Level Architecture: How It Works Without a Backend](serverless.md#1-high-level-architecture-how-it-works-without-a-backend) |
 | **`github/`** | [`github/pages/serverless.md`](serverless.md) | [4. How the GitHub Actions Pipeline Deploys to GitHub Pages](serverless.md#4-how-the-github-actions-pipeline-deploys-to-github-pages) |
 | **`github/`** | [`github/pages/serverless.md`](serverless.md) | [7. Architectural Variations Across Projects](serverless.md#7-architectural-variations-across-projects) |
+| **`AI/prompts/`** | [`AI/prompts/README.md`](../../AI/prompts/README.md) | [How Prompts Connect to DocumentTools](../../AI/prompts/README.md#how-prompts-connect-to-documenttools) |
 | **`AI/prompts/`** | [`AI/prompts/debouncer.md`](../../AI/prompts/debouncer.md) | [The Problem: Anatomy of the Plotly Legend Race Condition](../../AI/prompts/debouncer.md#the-problem-anatomy-of-the-plotly-legend-race-condition) |
 | **`AI/prompts/`** | [`AI/prompts/debouncer.md`](../../AI/prompts/debouncer.md) | [What Actually Happened (Plotly Event Stream)](../../AI/prompts/debouncer.md#what-actually-happened-plotly-event-stream) |
 | **`AI/prompts/`** | [`AI/prompts/debouncer.md`](../../AI/prompts/debouncer.md) | [The Complete Solution Architecture](../../AI/prompts/debouncer.md#the-complete-solution-architecture) |

@@ -157,6 +157,8 @@ For external HTTP/HTTPS link auditing, see [Check External Links](../../AI/promp
 
 > Run the local navigation and link audit script in [github/pages/navigate.md](navigate.md). Report duplicate titles, `nav_order` collisions, unmatched parents, missing `nav_exclude` flags, H1 violations, broken internal links/anchors, orphan pages, and any new macOS-only instructions lacking Windows equivalents. Group findings into a prioritized cleanup plan before editing files.
 
+*Indexed in [Triage Prompts to Skills](../../AI/prompts/triage.md#documentation--publishing).*
+
 ---
 
 ## Navigation References

@@ -46,7 +46,14 @@ Do not download any local images or assets.
 ### Prompts and Refinements
 
 **Initial Generation Prompt:**
-> "Create a quarto slide deck from `<slide_deck>.md` (or article PDF in `data/`) in light mode and place it in folder `quarto/` as `<slide_deck>.qmd`. Start by developing a staged outline based on the main sections. Adjust slide styling to use a compact layout so that content fits neatly on each slide. Do not use chalkboard features; instead embed all resources (`embed-resources: true`). Calibrate inline backtick code elements so their font size matches the visual height of surrounding text. Update `.gitignore` for quarto documents as needed."
+
+> Create a quarto slide deck from `<slide_deck>.md` (or article PDF in `data/`) in light mode and place it in folder `quarto/` as `<slide_deck>.qmd`.
+>
+> - Start by developing a staged outline based on the main sections.
+> - Adjust slide styling to use a compact layout so that content fits neatly on each slide.
+> - Do not use chalkboard features; instead embed all resources (`embed-resources: true`).
+> - Calibrate inline backtick code elements so their font size matches the visual height of surrounding text.
+> - Update `.gitignore` for quarto documents as needed.
 
 **Production-Grade Refinement Directives:**
 
@@ -150,7 +157,8 @@ This workflow automates the assembly of a Microsoft PowerPoint presentation (`.p
 *Date: 2026-03-19* (Updated: 2026-03-25)
 
 **Execution Prompt Used:**
-> "Run the prompt and do all the steps listed in `promptsAlan.md`. Make sure all software needed is installed."
+
+> Run the prompt and do all the steps listed in `promptsAlan.md`. Make sure all software needed is installed.
 
 ### Consolidated Pipeline Instructions
 

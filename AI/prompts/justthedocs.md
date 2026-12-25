@@ -23,8 +23,9 @@ Set up a standard Jekyll repository and apply the following configuration to ena
 [just-the-docs](https://just-the-docs.com/)
 theme, customize navigation hierarchy, and configure site metadata.
 
-**Prompt**:
-"Follow [Configure Just-the-Docs](justthedocs.md) to set up and configure the `just-the-docs` remote theme, establish a site-wide navigation structure, enable page names in browser tabs, and enable Mermaid diagram rendering."
+**Prompt:**
+
+> Follow [Configure Just-the-Docs](justthedocs.md) to set up and configure the `just-the-docs` remote theme, establish a site-wide navigation structure, enable page names in browser tabs, and enable Mermaid diagram rendering.
 
 ---
 

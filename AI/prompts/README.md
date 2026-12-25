@@ -27,17 +27,59 @@ Prompts of broader use suggest skills that may be useful to
 others, and that may be generalized to other projects.
 
 - [View Prompt Slides](https://byandell.github.io/DocumentTools/quarto/prompts.html)
+- [How Prompts Connect to DocumentTools](#how-prompts-connect-to-documenttools)
 - [Save Prompts, Plans and Walkthroughs](#save-prompts-plans-and-walkthroughs)
 - [Converse with an AI Agent](#converse-with-an-ai-agent)
 - [Explore Prompt Examples](#explore-prompt-examples)
 - [Triage from Prompts to Skills](#triage-from-prompts-to-skills)
 - Additional Pages
+  - [Prompt Overview & Style Guide](./overview.md)
+  - [Triage Prompts to Skills](./triage.md)
   - [Engineer Prompts](./engineer.md)
   - [Share Prompts instead of Code](https://byandell.github.io/Gravity-and-Antigravity/#sharing-prompts-instead-of-code)
   - [Use `pkgdown` to Auto-Build GitHub Website](../../github/pages/pkgdown.md)
   - [Plan DocumentSuite Metarepo](../skills/documentskills.md)
   - [Stage Prompt-to-Skills Lifecycle](../skills/lifecycle.md)
   - [Move or Rename a GitHub Repo](../../github/move/)
+
+## How Prompts Connect to DocumentTools
+
+Prompts live both in this central hub (`AI/prompts/`) and embedded inside topic folders where they frame individual guides. All standalone and topic-embedded prompts are indexed in [Triage Prompts to Skills](./triage.md); formatting conventions live in [Prompt Overview & Style Guide](./overview.md#prompt-formatting-conventions).
+
+```mermaid
+%%{init: {'theme': 'default'}}%%
+flowchart LR
+    subgraph EMBED["Topic-Embedded Prompts"]
+        direction TB
+        E1["github/ & guides/<br/>(design, move, navigate, video)"]
+        E2["datasci/ & R/<br/>(volcano, nested GRCBD)"]
+        E3["AI/ & AI/skills/<br/>(editor, harness, autonomy, metarepo)"]
+    end
+
+    subgraph HUB["AI/prompts/ (Central Hub & Incubator)"]
+        direction TB
+        IDX["README.md & triage.md<br/>(Micro-Prompts, Overview & Triage Matrix)"]
+        GUIDES["Dedicated Prompt Guides<br/>(refactor, quarto, workflow, check_links, ...)"]
+        LOGS["Case Studies & Logs<br/>(debouncer, migrate, overview)"]
+    end
+
+    subgraph OUT["Outputs & Evolution"]
+        direction TB
+        SITE["DocumentTools Site & Slides<br/>(Jekyll Pages + Quarto RevealJS)"]
+        SKILLS["byandell/DocumentSkills<br/>(Graduated SKILL.md Runbooks)"]
+    end
+
+    EMBED -->|"indexed with<br/>#anchor links"| IDX
+    IDX --> GUIDES
+    IDX --> LOGS
+    EMBED -->|"frame & build<br/>topic pages"| SITE
+    GUIDES -->|"document patterns<br/>& slide decks"| SITE
+    LOGS -->|"institutional memory"| SITE
+    GUIDES -->|"Rule of 4<br/>graduation"| SKILLS
+    E1 -.->|"candidate<br/>spin-off"| SKILLS
+    E2 -.->|"e.g. volcano-plot"| SKILLS
+    SKILLS -.->|"refinements &<br/>new prompts"| IDX
+```
 
 ## Save Prompts, Plans and Walkthroughs
 
@@ -214,7 +256,9 @@ This prompt use
 [pandoc](https://pandoc.org/) to convert `docx` files to `md` files.
 This app needs to be installed once on a laptop to use.
 
-**Prompt:** "find `docx` files and use pandoc to convert them to `md` versions"
+**Prompt:**
+
+> Find `docx` files and use pandoc to convert them to `md` versions.
 
 **Example:**
 
@@ -222,10 +266,10 @@ This app needs to be installed once on a laptop to use.
 
 ### Assemble a Powerpoint Presentation
 
-**Prompt:**
+**Prompts:**
 
-- "Use Quarto to automatically generate a PowerPoint deck (`.pptx`) embedding all of the outputted PNG figures."
-- "Add a table of contents slide to the presentation."
+- Use Quarto to automatically generate a PowerPoint deck (`.pptx`) embedding all of the outputted PNG figures.
+- Add a table of contents slide to the presentation.
 
 This prompt assumes that you have installed
 [Quarto](https://quarto.org/) (only need to do once)
@@ -266,25 +310,14 @@ To use these, a GitHub account and working knowledge of how Git and GitHub work 
 #### Commit to GitHub multiple versions of an R file
 
 **Prompt:**
-Find files ending in `[ _]v[0-9]+.R$`
-that have the same name before this version.
-If there is more than one set, do the following steps for each set.
-Denote by `<basename>` the part of the filename before the version number.
 
-1. If there is not a `v1` version but there is the `<basename>`
-without a version, copy `<basename>.R` to
-`<basename> v1.R` or `<basename>_v1.R` as appropriate.
-If there is already a `<basename> v1.R` or `<basename>_v1.R`,
-do not overwrite it,
-but instead copy the `v1` version to `<basename>.R` for this set.
-2. Commit `<basename>.R` with message `v1` and the date this file was created.
-(Be careful with files that have implicit `v1`.)
-3. For subsequent versions, copy the next highest version number
-to `<basename>.R` and commit
-with the next version number and the date this file was created.
-Continue until all versions are committed.
-4. Do not include the singleton files such as `source*v2.R`.
-5. Make sure to keep the versioned files intact.
+> Find files ending in `[ _]v[0-9]+.R$` that have the same name before this version. If there is more than one set, do the following steps for each set. Denote by `<basename>` the part of the filename before the version number.
+>
+> 1. If there is not a `v1` version but there is the `<basename>` without a version, copy `<basename>.R` to `<basename> v1.R` or `<basename>_v1.R` as appropriate. If there is already a `<basename> v1.R` or `<basename>_v1.R`, do not overwrite it, but instead copy the `v1` version to `<basename>.R` for this set.
+> 2. Commit `<basename>.R` with message `v1` and the date this file was created. (Be careful with files that have implicit `v1`.)
+> 3. For subsequent versions, copy the next highest version number to `<basename>.R` and commit with the next version number and the date this file was created. Continue until all versions are committed.
+> 4. Do not include the singleton files such as `source*v2.R`.
+> 5. Make sure to keep the versioned files intact.
 
 ---
 
@@ -305,7 +338,9 @@ and click on `Blame` (top left) or `History` (top right).
 
 #### Resolve Git Hell Conflicts
 
-**Prompt:** "i messed up and forgot to do `git pull` before commiting new files. Now I am in git hell. See the message with `git status`. `Walk me through how to fix this.`"
+**Prompt:**
+
+> I messed up and forgot to do `git pull` before committing new files. Now I am in git hell. See the message with `git status`. Walk me through how to fix this.
 
 **Example:**
 
@@ -326,7 +361,9 @@ Installing the standalone app
 gives one a markdown engine that can render markdown files to html, docx, pdf, and other formats.
 Other `R` packages will likely be needed along the way.
 
-**Prompt:** "build a concise prompt that captures the essence of the walkthroughs in `inst/doc/walkthrough.md`"
+**Prompt:**
+
+> Build a concise prompt that captures the essence of the walkthroughs in `inst/doc/walkthrough.md`.
 
 **Examples:**
 
@@ -379,39 +416,8 @@ while still keeping research data secure.
 
 ## Triage from Prompts to Skills
 
-The pages below capture multi-step prompts used across `DocumentTools` and sibling projects. Prompts follow a four-stage lifecycle (see [Stage Prompt-to-Skills Lifecycle](../skills/lifecycle.md)): **Micro-Prompt** (short inline habits above), **Case Study / Log** (project-specific debugging or migration history that stays in `DocumentTools`), **Skill Candidate** (repeatable multi-step workflow ready to spin off), and **Graduated Skill** (active `SKILL.md` hosted canonically in [`byandell/DocumentSkills`](https://github.com/byandell/DocumentSkills)). When graduating a `Skill Candidate`, follow the step-by-step promotion checklist and automated autonomy checks in [Skills Autonomy & Portability Workflow](../skills/autonomy.md#how-to-prepare--promote-a-skill-candidate-to-documentskills).
+Multi-step prompt guides in `AI/prompts/` and reusable prompts embedded in other topic folders are indexed by domain and skill-readiness status in **[Triage Prompts to Skills](./triage.md)**:
 
-### Documentation & Publishing
-
-| Prompt Guide | Status | Skill Name | Canonical Assets (for `DocumentSkills`) |
-| :--- | :--- | :--- | :--- |
-| [Check External Links & Audit Broken References](./check_links.md) | **Graduated Skill** (Wave 1) | [`check-links`](https://github.com/byandell/DocumentSkills/blob/main/skills/check-links/SKILL.md) | `scripts/check_links.py`, `scripts/check_inbound_links.py`, `scripts/add_glyphs.py` |
-| [Quarto & Presentation Prompts](./quarto.md) | **Graduated Skill** (Wave 1) | [`quarto-slides`](https://github.com/byandell/DocumentSkills/blob/main/skills/quarto-slides/SKILL.md) | `assets/custom.scss`, `references/deck-template.qmd` |
-| [Refactor Documentation & Navigation](./refactor.md) & [Configure Just-the-Docs](./justthedocs.md) | **Graduated Skill** (Wave 1) | [`refactor-docs`](https://github.com/byandell/DocumentSkills/blob/main/skills/refactor-docs/SKILL.md) | `references/just-the-docs.md` |
-| [Render R Markdown to GitHub Pages](./render_rmd.md) | **Skill Candidate** (Wave 2) | `render-rmd-pages` | `scripts/render_rmd.R` |
-
-### AI & Repository Architecture
-
-| Prompt Guide | Status | Skill Name | Canonical Assets (for `DocumentSkills`) |
-| :--- | :--- | :--- | :--- |
-| [AI Agent Rules & CRAFT Templates](./agents_craft_templates.md) | **Graduated Skill** (Wave 1) | [`agents-craft`](https://github.com/byandell/DocumentSkills/blob/main/skills/agents-craft/SKILL.md) | `references/templates.md` |
-| [Create Developer Guides (Blueprint & Case Study)](./devel_guide.md) | **Skill Candidate** (Wave 2) | `devel-guide` | None |
-| [Repository Design Audit](../../github/design/README.md#reusable-prompt-for-repository-design-audits) *(topic-embedded)* | **Skill Candidate** (Wave 2) | `repo-design-audit` | None |
-| [Move or Rename a GitHub Repo](../../github/move/README.md) *(topic-embedded)* | **Skill Candidate** (Wave 2) | `move-github-repo` | None |
-
-### R, Shiny & Data Science
-
-| Prompt Guide | Status | Skill Name | Canonical Assets (for `DocumentSkills`) |
-| :--- | :--- | :--- | :--- |
-| [Refactor Workflows](./workflow.md) | **Graduated Skill** (Wave 1) | [`r-workflow-package`](https://github.com/byandell/DocumentSkills/blob/main/skills/r-workflow-package/SKILL.md) | `references/templates.md` |
-| [Version GitHub Docs](./github.md) | **Graduated Skill** (Wave 1) | [`version-r-history`](https://github.com/byandell/DocumentSkills/blob/main/skills/version-r-history/SKILL.md) | `references/git-timestamp-pattern.md` |
-| [Volcano Plot Guide](../../datasci/volcano.md) & [R Visualization](../../R/visualize/volcano.md) *(topic-embedded)* | **Graduated Skill** (Wave 1) | [`volcano-plot`](https://github.com/byandell/DocumentSkills/blob/main/skills/volcano-plot/SKILL.md) | `references/blueprints.md` |
-| [Create Shiny App Gallery](./gallery.md) | **Skill Candidate** (Wave 2) | `shiny-gallery` | Optional `references/debouncer.md` |
-
-### Case Studies & Historical Logs (Stay in `DocumentTools`)
-
-| Prompt Guide | Status | Notes |
-| :--- | :--- | :--- |
-| [Plotly Debouncer & Iframe Embedding](./debouncer.md) | **Case Study** | Diagnostic deep dive; optional reference companion for `shiny-gallery` |
-| [Migrate Documentation from DSHub](./migrate.md) | **Historical Log** | One-off repository migration record |
-| [Explore Prompt Examples](#explore-prompt-examples) & [ResearchDrive](#document-folders-in-researchdrive) | **Micro-Prompts / Log** | Atomic conversational habits and folder inventory notes |
+- **Prompt-to-Skill Triage & Full Inventory**: [Triage Prompts to Skills](./triage.md) (Wave 1 graduated skills, Wave 2 candidates, topic-embedded prompts, and case studies/logs)
+- **Formatting & Organization Conventions**: [Prompt Overview & Style Guide](./overview.md)
+- **Lifecycle Rules & Promotion Checklist**: [Stage Prompt-to-Skills Lifecycle](../skills/lifecycle.md) and [Skills Autonomy & Portability Workflow](../skills/autonomy.md#how-to-prepare--promote-a-skill-candidate-to-documentskills)

@@ -10,10 +10,11 @@ redirect_from:
 
 # Publish Quarto Dashboard
 
-**Prompt**:
-Is there a way to use shinylive to publish demo.qmd (demo.html) as a static file much as we did with the shiny app?
+**Prompt:**
 
-**Response**:
+> Is there a way to use shinylive to publish `demo.qmd` (`demo.html`) as a static file much as we did with the shiny app?
+
+**Response:**
 No, you cannot directly export a standard `server: shiny` Quarto Dashboard (which uses markdown sections for the layout and separates the server code in `#| context: server` blocks) using `shinylive::export`.
 
 Here is why, and how you can achieve a static Shinylive version of the dashboard.

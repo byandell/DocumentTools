@@ -54,7 +54,7 @@ See the [detailed architecture slides](https://byandell.github.io/DocumentTools/
 
 **Prompt:**
 
-Explain how this repo uses `npm` or other tools to launch an interactive website via GitHub Pages. Likely there is useful information in `DEVELOPER.md`, `.nvmrc` and `.github/`. Include information on what is `npm` and other tools for a developer unfamiliar with this approach. Save in `EXPLAIN_NPM.md` in this directory.
+> Explain how this repo uses `npm` or other tools to launch an interactive website via GitHub Pages. Likely there is useful information in `DEVELOPER.md`, `.nvmrc` and `.github/`. Include information on what is `npm` and other tools for a developer unfamiliar with this approach. Save in `EXPLAIN_NPM.md` in this directory.
 
 **Response:**
 
@@ -342,11 +342,9 @@ For details, see
 Below are the prompts for an individual repo and for comparison
 across repos, which led to this section.
 
-**Prompt:**
+**Prompts:**
 
-- Using [DocumentTools/github/pages/serverless/](https://byandell.github.io/DocumentTools/github/pages/serverless/), explain concisely how this repo gets deployed to produce
-`https://atniclimate.github.io/<repo_name>/`.
-Avoid duplication of content. Use mermaid for any flowchart.
+- Using [DocumentTools/github/pages/serverless/](https://byandell.github.io/DocumentTools/github/pages/serverless/), explain concisely how this repo gets deployed to produce `https://atniclimate.github.io/<repo_name>/`. Avoid duplication of content. Use mermaid for any flowchart.
 - The summaries in `deploy/` other than `TERRA.md` show slightly different ways to deploy a serverless website. Suggest changes to `../DocumentTools/github/serverless.md`, which was built from the `dynamic-drought-module` tool, to include these variations.
 
 **Response:**

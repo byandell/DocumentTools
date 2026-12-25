@@ -11,8 +11,7 @@ Personal documentation site for Brian Yandell (`byandell`): [byandell.github.io/
 
 - `R/`, `python/`, `github/`, `envsys/`, `shiny/`, `AI/`, `quarto/`, `datasci/`, `images/`
 - `README.md` (Main site index; sync with `_quarto.yml`)
-- `AI_prompts.md` (AI prompts index; update when adding new ones)
-- `AI/prompts/` (Saved prompts, e.g., `workflow.md`)
+- `AI/prompts/README.md` & `AI/prompts/triage.md` (Prompt hub, formatting guide, and triage index; update when adding new prompts)
 
 ## Key Rules
 
