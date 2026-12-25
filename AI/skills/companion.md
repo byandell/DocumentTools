@@ -10,7 +10,7 @@ redirect_from:
 
 # DocumentTools Companion Skills
 
-This page documents the executable companion skills hosted canonically in the lightweight sister repository [**`byandell/DocumentSkills`**](https://github.com/byandell/DocumentSkills/tree/main/skills) and how to attach them across your repositories. See [Create and Use AI Skills](README.md) for general Agent Skills concepts and authoring guidelines, and [DocumentSkills Metarepo Plan](documentskills.md) for the sister-repo architecture and prompt-to-skill roadmap.
+This page documents the executable companion skills hosted canonically in the lightweight sister repository [**`byandell/DocumentSkills`**](https://github.com/byandell/DocumentSkills/tree/main/skills) and how to attach them across your repositories. See [Create and Use AI Skills](README.md) for general Agent Skills concepts and authoring guidelines, [DocumentSkills Metarepo Plan](documentskills.md) for the sister-repo architecture and prompt-to-skill roadmap, and [Skills Autonomy & Portability Workflow](autonomy.md) for zero-prompt portability rules and the candidate-to-graduated promotion guide.
 
 - [Using `DocumentTools` + `DocumentSkills` as an Executable Toolkit](#using-documenttools--documentskills-as-an-executable-toolkit)
 - [Inventory of Companion Skills](#inventory-of-companion-skills)
@@ -45,19 +45,19 @@ A documentation repository like `DocumentTools` does not have to be a passive re
 
 These 7 self-contained skills live in [`DocumentSkills/skills/<skill-name>/SKILL.md`](https://github.com/byandell/DocumentSkills/tree/main/skills):
 
-| Skill Name | Skill File (`DocumentSkills`) | Source Guide in `DocumentTools` | What It Automates |
+| Skill Name | Skill File (`DocumentSkills`) | Source Guide in `DocumentTools` | What It Automates (with Bundled Assets) |
 | :--- | :--- | :--- | :--- |
-| **`check-links`** | [`SKILL.md`](https://github.com/byandell/DocumentSkills/blob/main/skills/check-links/SKILL.md) | [prompts/check_links.md](../prompts/check_links.md) | Audits internal relative links, external HTTP URLs, and back-traces inbound links before moving/removing files (bundles `scripts/`) |
-| **`quarto-slides`** | [`SKILL.md`](https://github.com/byandell/DocumentSkills/blob/main/skills/quarto-slides/SKILL.md) | [prompts/quarto.md](../prompts/quarto.md) | Creates/updates RevealJS decks (bundles `assets/custom.scss`, `embed-resources: true`, Slide 2 TOC anchors, `quarto render`) and R-to-`.pptx` decks |
-| **`agents-craft`** | [`SKILL.md`](https://github.com/byandell/DocumentSkills/blob/main/skills/agents-craft/SKILL.md) | [prompts/agents_craft_templates.md](../prompts/agents_craft_templates.md), [AI/agents.md](../agents.md) | Scaffolds token-efficient (20–35 line) CRAFT-structured `AGENTS.md` files by repo archetype (R/Shiny, Python, Polyglot, Docs, Academic) |
-| **`refactor-docs`** | [`SKILL.md`](https://github.com/byandell/DocumentSkills/blob/main/skills/refactor-docs/SKILL.md) | [prompts/refactor.md](../prompts/refactor.md), [prompts/justthedocs.md](../prompts/justthedocs.md) | Refactors Markdown / Just-the-Docs folders: concise `README.md` indexes, single H1 + TOC hygiene, Jekyll frontmatter, and stub consolidation |
-| **`r-workflow-package`** | [`SKILL.md`](https://github.com/byandell/DocumentSkills/blob/main/skills/r-workflow-package/SKILL.md) | [prompts/workflow.md](../prompts/workflow.md) | Refactors monolithic R scripts into `R/` package functions (`roxygen2`), S3 methods, entry scripts, and reproducible outputs |
-| **`version-r-history`** | [`SKILL.md`](https://github.com/byandell/DocumentSkills/blob/main/skills/version-r-history/SKILL.md) | [prompts/github.md](../prompts/github.md) | Reconstructs clean Git commit history from legacy `*_v1.R`, `*_v2.R` files without overwriting the versioned originals |
-| **`volcano-plot`** | [`SKILL.md`](https://github.com/byandell/DocumentSkills/blob/main/skills/volcano-plot/SKILL.md) | [datasci/volcano.md](../../datasci/volcano.md), [R/visualize/volcano.md](../../R/visualize/volcano.md) | Builds interactive R volcano plots (`plotly` + optional `limma`) from CSV/TSV/XLSX with BH FDR $q$ vs. raw $p$ toggle and optional `bslib` Shiny module/app |
+| **`check-links`** | [`SKILL.md`](https://github.com/byandell/DocumentSkills/blob/main/skills/check-links/SKILL.md) | [prompts/check_links.md](../prompts/check_links.md) | Audits internal relative links, external HTTP URLs, and back-traces inbound links before moving/removing files (bundles `scripts/check_links.py`, `scripts/check_inbound_links.py`, `scripts/add_glyphs.py`) |
+| **`quarto-slides`** | [`SKILL.md`](https://github.com/byandell/DocumentSkills/blob/main/skills/quarto-slides/SKILL.md) | [prompts/quarto.md](../prompts/quarto.md) | Creates/updates RevealJS decks and R-to-`.pptx` decks (bundles `assets/custom.scss`, `references/deck-template.qmd`) |
+| **`agents-craft`** | [`SKILL.md`](https://github.com/byandell/DocumentSkills/blob/main/skills/agents-craft/SKILL.md) | [prompts/agents_craft_templates.md](../prompts/agents_craft_templates.md), [AI/agents.md](../agents.md) | Scaffolds token-efficient (20–35 line) CRAFT-structured `AGENTS.md` files by repo archetype (bundles `references/templates.md`) |
+| **`refactor-docs`** | [`SKILL.md`](https://github.com/byandell/DocumentSkills/blob/main/skills/refactor-docs/SKILL.md) | [prompts/refactor.md](../prompts/refactor.md), [prompts/justthedocs.md](../prompts/justthedocs.md) | Refactors Markdown / Just-the-Docs folders: concise `README.md` indexes, single H1 + TOC hygiene, Jekyll frontmatter, and stub consolidation (bundles `references/just-the-docs.md`) |
+| **`r-workflow-package`** | [`SKILL.md`](https://github.com/byandell/DocumentSkills/blob/main/skills/r-workflow-package/SKILL.md) | [prompts/workflow.md](../prompts/workflow.md) | Refactors monolithic R scripts into `R/` package functions (`roxygen2`), S3 methods, entry scripts, and reproducible outputs (bundles `references/templates.md`) |
+| **`version-r-history`** | [`SKILL.md`](https://github.com/byandell/DocumentSkills/blob/main/skills/version-r-history/SKILL.md) | [prompts/github.md](../prompts/github.md) | Reconstructs clean Git commit history from legacy `*_v1.R`, `*_v2.R` files without overwriting the versioned originals (bundles `references/git-timestamp-pattern.md`) |
+| **`volcano-plot`** | [`SKILL.md`](https://github.com/byandell/DocumentSkills/blob/main/skills/volcano-plot/SKILL.md) | [datasci/volcano.md](../../datasci/volcano.md), [R/visualize/volcano.md](../../R/visualize/volcano.md) | Builds interactive R volcano plots (`plotly` + optional `limma`) from CSV/TSV/XLSX with BH FDR $q$ vs. raw $p$ toggle and optional `bslib` Shiny module/app (bundles `references/blueprints.md`) |
 
 ### Wave 2: Planned Candidates
 
-Candidates incubating in `DocumentTools` to graduate into `DocumentSkills` as needed:
+Candidates incubating in `DocumentTools` to graduate into `DocumentSkills` as needed (see [How-To: Prepare & Promote a Skill Candidate to `DocumentSkills`](autonomy.md#how-to-prepare--promote-a-skill-candidate-to-documentskills) for the promotion checklist and `validate_skills.py` checks):
 
 - **`devel-guide`** ([prompts/devel_guide.md](../prompts/devel_guide.md)) — Scaffolds a `DEVELOPER.md` architecture blueprint.
 - **`repo-design-audit`** ([github/design/README.md](../../github/design/README.md#reusable-prompt-for-repository-design-audits)) — Audits repository architecture and documentation layout.

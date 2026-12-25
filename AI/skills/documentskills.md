@@ -133,23 +133,31 @@ DocumentSkills/
 │   ├── core.json                   # Everyday cross-repo skills (agents-craft, check-links, refactor-docs)
 │   ├── docs.json                   # Documentation & slides bundle
 │   └── r-dev.json                  # R packaging, git history, & visualization bundle
+├── scripts/
+│   └── validate_skills.py          # Automated autonomy, portability, bloat-budget, & manifest validator
 └── skills/                         # Flat one-level directory (AgentSkills.io standard: Antigravity, Claude, Codex, Copilot, Gemini CLI, Cursor)
     ├── agents-craft/
-    │   └── SKILL.md
+    │   ├── SKILL.md
+    │   └── references/             # Distilled CRAFT templates (templates.md)
     ├── check-links/
     │   ├── SKILL.md
     │   └── scripts/                # Canonical check_links.py, check_inbound_links.py, add_glyphs.py
     ├── quarto-slides/
     │   ├── SKILL.md
-    │   └── assets/                 # Canonical custom.scss template
+    │   ├── assets/                 # Canonical custom.scss template
+    │   └── references/             # RevealJS & .pptx skeleton (deck-template.qmd)
     ├── refactor-docs/
-    │   └── SKILL.md
+    │   ├── SKILL.md
+    │   └── references/             # Just-the-Docs config & frontmatter (just-the-docs.md)
     ├── r-workflow-package/
-    │   └── SKILL.md
+    │   ├── SKILL.md
+    │   └── references/             # R package & S3 templates (templates.md)
     ├── version-r-history/
-    │   └── SKILL.md
+    │   ├── SKILL.md
+    │   └── references/             # Timestamp extraction & Git syntax (git-timestamp-pattern.md)
     └── volcano-plot/
-        └── SKILL.md
+        ├── SKILL.md
+        └── references/             # Plotly + limma + bslib blueprints (blueprints.md)
 ```
 
 ### Self-Contained Skills Rule (Canonical Assets in `DocumentSkills`)
@@ -288,15 +296,15 @@ As `volcano-plot` (sourced from [`datasci/volcano.md`](../../datasci/volcano.md)
 
 ## 4. Concrete Inventory: Wave 1 Transfer & Wave 2 Candidates
 
-| Wave | Skill Name | Source in `DocumentTools` | Bundled Assets Needed in `DocumentSkills` | Status |
+| Wave | Skill Name | Source in `DocumentTools` | Canonical Bundled Assets in `DocumentSkills` | Status |
 | :--- | :--- | :--- | :--- | :--- |
-| **Wave 1** | `agents-craft` | [`AI/prompts/agents_craft_templates.md`](../prompts/agents_craft_templates.md), [`AI/agents.md`](../agents.md) | None (optional compact template in `references/`) | Existing — ready to move |
-| **Wave 1** | `check-links` | [`AI/prompts/check_links.md`](../prompts/check_links.md) | `scripts/check_links.py`, `scripts/check_inbound_links.py`, `scripts/add_glyphs.py` | Existing — bundle scripts |
-| **Wave 1** | `quarto-slides` | [`AI/prompts/quarto.md`](../prompts/quarto.md) | `assets/custom.scss` | Existing — bundle SCSS |
-| **Wave 1** | `refactor-docs` | [`AI/prompts/refactor.md`](../prompts/refactor.md), [`AI/prompts/justthedocs.md`](../prompts/justthedocs.md) | None | Existing — ready to move |
-| **Wave 1** | `r-workflow-package` | [`AI/prompts/workflow.md`](../prompts/workflow.md) | None | Existing — ready to move |
-| **Wave 1** | `version-r-history` | [`AI/prompts/github.md`](../prompts/github.md) | None | Existing — ready to move |
-| **Wave 1** | `volcano-plot` | [`datasci/volcano.md`](../../datasci/volcano.md), [`R/visualize/volcano.md`](../../R/visualize/volcano.md) | None | Existing — ready to move |
+| **Wave 1** | `agents-craft` | [`AI/prompts/agents_craft_templates.md`](../prompts/agents_craft_templates.md), [`AI/agents.md`](../agents.md) | `references/templates.md` | Graduated — live & validated |
+| **Wave 1** | `check-links` | [`AI/prompts/check_links.md`](../prompts/check_links.md) | `scripts/check_links.py`, `scripts/check_inbound_links.py`, `scripts/add_glyphs.py` | Graduated — live & validated |
+| **Wave 1** | `quarto-slides` | [`AI/prompts/quarto.md`](../prompts/quarto.md) | `assets/custom.scss`, `references/deck-template.qmd` | Graduated — live & validated |
+| **Wave 1** | `refactor-docs` | [`AI/prompts/refactor.md`](../prompts/refactor.md), [`AI/prompts/justthedocs.md`](../prompts/justthedocs.md) | `references/just-the-docs.md` | Graduated — live & validated |
+| **Wave 1** | `r-workflow-package` | [`AI/prompts/workflow.md`](../prompts/workflow.md) | `references/templates.md` | Graduated — live & validated |
+| **Wave 1** | `version-r-history` | [`AI/prompts/github.md`](../prompts/github.md) | `references/git-timestamp-pattern.md` | Graduated — live & validated |
+| **Wave 1** | `volcano-plot` | [`datasci/volcano.md`](../../datasci/volcano.md), [`R/visualize/volcano.md`](../../R/visualize/volcano.md) | `references/blueprints.md` | Graduated — live & validated |
 | **Wave 2** | `devel-guide` | [`AI/prompts/devel_guide.md`](../prompts/devel_guide.md) | None | Candidate — clear blueprint |
 | **Wave 2** | `repo-design-audit` | [`github/design/README.md`](../../github/design/README.md#reusable-prompt-for-repository-design-audits) | None | Candidate — already used across `pfGuides` |
 | **Wave 2** | `move-github-repo` | [`github/move/README.md`](../../github/move/README.md) | None | Candidate — pre-transfer checklist |
@@ -320,15 +328,16 @@ As `volcano-plot` (sourced from [`datasci/volcano.md`](../../datasci/volcano.md)
    - **Wave 1 skills & canonical assets**: Populate all 7 Wave 1 skills into `DocumentSkills/skills/<name>/SKILL.md`, bundle canonical helper scripts (`skills/check-links/scripts/{check_links.py,check_inbound_links.py,add_glyphs.py}`) and theme (`skills/quarto-slides/assets/custom.scss`), and update each `SKILL.md` to resolve scripts/assets locally and link `Companion guide:` to `https://byandell.github.io/DocumentTools/...`.
    - **Phase 2 verification**: Validate JSON syntax for all manifests/presets, run `py_compile` on bundled Python scripts, confirm valid YAML frontmatter and single `# H1` on every `SKILL.md`, and verify total repo footprint is `< 1 MB` (leaving `DocumentTools/.agents/skills/` intact until Phase 3 cutover).
 
-3. **Phase 3 — Wire Local Attachments & Cut Over Single Source of Truth** *(Completed)*
+3. **Phase 3 — Wire Local Attachments, Cut Over & Harden Autonomy** *(Completed)*
    - Updated `~/.agents/skills.json` (symlinked from `~/.gemini/config/skills.json`) to point to `DocumentSkills/skills`.
    - Removed duplicate skill folders from `DocumentTools/.agents/skills/` so `DocumentSkills` is the single source of truth.
    - Updated [DocumentTools Companion Skills](companion.md) and `AI/prompts/*.md` status callouts to link to `byandell/DocumentSkills`.
+   - Hardened all 7 Wave 1 skills for zero-prompt portability: generalized `check_inbound_links.py`, bundled distilled `references/` across skills, added `scripts/validate_skills.py`, and codified the rules in `DocumentSkills/AGENTS.md` (see [Skills Autonomy & Portability Workflow](autonomy.md)).
 
 4. **Phase 4 — Verify Standalone Adoption & Graduate Wave 2**
    - Test cloning `DocumentSkills` in isolation and opening an unrelated repo to confirm automatic skill discovery (*"Which custom skills do you have available?"*) and self-contained execution of `check-links` and `quarto-slides` without referencing `DocumentTools`.
    - Validate plugin packaging and presets.
-   - Graduate Wave 2 candidates (`devel-guide`, `repo-design-audit`, `move-github-repo`, `render-rmd-pages`, `shiny-gallery`) one at a time as real project needs arise.
+   - Graduate Wave 2 candidates (`devel-guide`, `repo-design-audit`, `move-github-repo`, `render-rmd-pages`, `shiny-gallery`) one at a time as real project needs arise using the [promotion workflow in `autonomy.md`](autonomy.md#how-to-prepare--promote-a-skill-candidate-to-documentskills).
 
 ---
 
@@ -348,6 +357,7 @@ The following decisions are locked in for execution:
 
 - [Create and Use AI Skills](README.md) — Core Agent Skills concepts, progressive disclosure, and authoring tips.
 - [DocumentTools Companion Skills](companion.md) — Current inventory of the 7 embedded skills and Antigravity attachment recipes.
+- [Skills Autonomy & Portability Workflow](autonomy.md) — Zero-prompt portability guardrails, `validate_skills.py`, and candidate promotion guide.
 - [Craft Prompts](../prompts/README.md) — Prompt catalog and incubation hub for future skills.
 - [Design a Metarepo](../../github/design/metarepo.md) — Lightweight local metarepos and synthetic monorepo patterns.
 - [Add Multi-Folder Workspaces to a Metarepo](../../github/design/workspace.md) — Using `.code-workspace` to coordinate sibling repositories.

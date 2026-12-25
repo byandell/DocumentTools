@@ -30,6 +30,7 @@ An **Agent Skill** is a reusable, modular package of procedural knowledge and he
 - Additional Pages
   - [DocumentTools Companion Skills](companion.md)
   - [DocumentSkills Metarepo Plan](documentskills.md)
+  - [Skills Autonomy & Portability Workflow](autonomy.md)
 
 ---
 
@@ -133,7 +134,7 @@ Skills can be triggered in two ways:
 
 1. **Write clear trigger descriptions**: Use third-person in `description` to state both *what* the skill does and *when* the agent should activate it.
 2. **Control bloat with 3-tier progressive disclosure**: Keep `SKILL.md` to a crisp procedural checklist (~35–55 lines). Put distilled templates, schemas, or helper scripts in sibling subfolders (`references/`, `examples/`, `scripts/`, `assets/`) capped at ~150 lines per reference file—they cost **0 baseline tokens** until the active skill explicitly reads them—while keeping long narrative guides and slides in your documentation repo.
-3. **Add an `## Execution Scope` guardrail to prevent permission prompts**: State explicitly that the skill is self-contained (use only `SKILL.md`, its bundled subfolders, and files in the active repo), bound repository inspection to fast top-level metadata checks (avoiding unnecessary `git log` or sibling-repo scans), and place external documentation links in a bottom `## Further Reading (Human Reference — Do Not Fetch)` footer so the agent never tries to open sibling repos outside the sandbox or fetch URLs mid-run.
+3. **Add an `## Execution Scope` guardrail to prevent permission prompts**: State explicitly that the skill is self-contained (use only `SKILL.md`, its bundled subfolders, and files in the active repo), bound repository inspection to fast top-level metadata checks (avoiding unnecessary `git log` or sibling-repo scans), and place external documentation links in a bottom `## Further Reading (Human Reference — Do Not Fetch)` footer so the agent never tries to open sibling repos outside the sandbox or fetch URLs mid-run. See [Skills Autonomy & Portability Workflow](autonomy.md) for the full candidate promotion checklist and automated `validate_skills.py` checks.
 4. **Include explicit verification steps**: Always tell the agent how to confirm success (e.g., `quarto render`, `pytest`, `devtools::check()`).
 5. **Add anti-rationalization rules where needed**: For critical workflows (like TDD or link verification), state explicitly that steps must not be skipped.
 6. **Avoid duplicating general knowledge**: Focus on *your* project's conventions and edge cases rather than explaining standard R, Python, or Markdown syntax.
