@@ -36,6 +36,7 @@ more detailed guides and tutorials.
   - [Publish Quarto Dashboard](quartolive.md)
   - [Use `pkgdown` to Auto-Build GitHub Website](pkgdown.md)
   - [Deploy a Serverless Interactive Website](serverless.md)
+  - [Quality Gates & Post-Deploy Verification](gates.md)
   - [Draw Mermaid Diagrams](mermaid.md)
   - [Navigate Links](navigate.md)
   - [Password Protect for GitHub Pages](password.md)

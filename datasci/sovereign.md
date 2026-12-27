@@ -112,6 +112,16 @@ Across projects, Indigenous Data Sovereignty serves as the overarching theme acr
 
 ---
 
+## Stewardship Licensing, Citation & Provenance
+
+Data sovereignty does not end at access tiers; it also shapes how repositories declare **reuse rights, citation metadata, and record-level provenance** (see [pfGuides: Licensing & Provenance](https://byandell.github.io/pfGuides/topics/provenance/)):
+
+- **Stewardship & noncommercial licensing**: Public repositories serving communities often use licenses that permit study and community reuse while blocking commercial extraction — such as **CC BY-NC-SA 4.0** (paired with an Indigenous Governance Notice in `TieredSovereignDataFramework`), **PolyForm Noncommercial 1.0.0** (`policy-sentinel`, `ResIST`), or a domain-specific **Community License** (`dynamic-drought-module`, binding deployments to TSDF and mandatory data provenance). Keep standard/framework licenses cleanly separate from individual tool licenses.
+- **Machine-readable citation & attribution**: Ship `CITATION.cff` for academic and policy citation alongside `NOTICE` or generated `THIRD-PARTY-NOTICES.txt` files so downstream users know the exact provenance and license of bundled assets and libraries.
+- **Honest provenance & non-inference (IEEE 2890-2025)**: Rather than silently filling gaps or guessing community affiliation, record explicit provenance states — `known`, `unknown`, `withheld`, or `not_applicable` (`ocr-engine-next`'s observational hash-chained ledger) — stamp source agency/date disclaimers onto exported briefings (`policy-sentinel`, `dynamic-drought-module`), and retain explicit missingness (`climate-action-taskforce`: a public "no-match" never implies a Tribe lacks a plan).
+
+---
+
 ## Five Takeaways for Data Scientists
 
 1. **Default closed, open by explicit decision**: Treat unclassified data as restricted until authorized representatives approve release, carry the strictest tier forward to derived outputs, and remember that public availability does not authorize AI/ML training.

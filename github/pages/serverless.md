@@ -51,6 +51,7 @@ See the [detailed architecture slides](https://byandell.github.io/DocumentTools/
 - [5. Local Developer Workflow: Running and Building Locally](#5-local-developer-workflow-running-and-building-locally)
 - [6. Summary: The Lifecycle at a Glance](#6-summary-the-lifecycle-at-a-glance)
 - [7. Architectural Variations Across Projects](#7-architectural-variations-across-projects)
+  - [Offline-First & Accessible Static UX](#offline-first--accessible-static-ux)
 
 **Prompt:**
 
@@ -486,3 +487,11 @@ See the [detailed architecture slides](https://byandell.github.io/DocumentTools/
 5. **In-Browser Databases & Knowing When Not to Publish**:
    - For searchable public archives without a database server, vendored **SQLite-WASM** (`ResIST`) verifies a static database checksum (`db_sha256`) and runs full-text search entirely in client memory.
    - For private or high-sensitivity local workflows (`ocr-engine-next`), keep execution strictly local as a native binary and restrict GitHub Actions to read-only CI (`permissions: contents: read`) with automated sovereignty guards.
+
+### Offline-First & Accessible Static UX
+
+Serverless static websites are especially well-suited to low-connectivity classrooms, rural offices, and field devices when paired with intentional UX and accessibility engineering (see [pfGuides: Design System & Accessibility](https://byandell.github.io/pfGuides/topics/ui/) and [Quality Gates & Post-Deploy Verification](gates.md)):
+
+- **Self-hosted subset fonts over external CDNs**: Vendoring subset `.woff2` fonts (`atni-task-force`, `climate-curriculum`, `TERRA`, `ResIST`) eliminates third-party font CDN requests, improving both offline resilience and visitor privacy.
+- **Automated accessibility & viewport checks**: Pair static builds with WCAG 2.2 AA / axe audits (`verify-demo-browser.mjs` in `policy-sentinel`, `a11y_check.js` in `atni-task-force`) and multi-viewport / tap-target probes (`probe.js` in `climate-curriculum`, `presenter-fit.mjs` in `climate-action-taskforce`).
+- **Low-power device ergonomics & dual delivery**: Test animations under 4× CPU throttling with SVG/static fallbacks for school Chromebooks (`climate-curriculum`), and pair interactive web pages with printable PDF or DOCX briefings for offline meetings.
