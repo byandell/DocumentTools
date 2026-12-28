@@ -27,23 +27,17 @@ This page provides a ready-to-send email template for sharing a graduated Agent 
 > I put together a reusable AI Agent Skill called **`video-outline`** that turns YouTube videos or webinar series into structured, timestamped Markdown outlines (with speakers, clickable `&t=...s` deep links, Q&A breakdowns, glossary, notable quotes, and optional in-place YouTube player seeking for Just-the-Docs GitHub Pages sites).
 >
 > **1. Workflow Guide & Live Example (`DocumentTools`)**
-> - **Step-by-step narrative guide** (including `yt-dlp`/`jq` commands, embedded player setup, and copyright/transcript hygiene):  
->   https://byandell.github.io/DocumentTools/guides/video/
-> - **Live working example** (embedded players + live speaker/timestamp seeking):  
->   https://byandell.github.io/pfGuides/video
+> - **Step-by-step narrative guide** (including `yt-dlp`/`jq` commands, embedded player setup, and copyright/transcript hygiene): [DocumentTools/guides/video/](https://byandell.github.io/DocumentTools/guides/video/)
+> - **Live working example** (embedded players + live speaker/timestamp seeking): [pfGuides/video](https://byandell.github.io/pfGuides/video)
 >
 > **2. Executable Agent Skill (`DocumentSkills`)**
-> - **`video-outline` skill folder on GitHub** (self-contained `SKILL.md`, WebVTT normalizer script `scripts/normalize_vtt.py`, outline template, and optional `assets/head_custom.html` snippet):  
->   https://github.com/byandell/DocumentSkills/tree/main/skills/video-outline
-> - **Full lightweight skills repo (`< 1 MB`)** — works with Antigravity, Claude Code, Codex, Cursor, Gemini CLI, and GitHub Copilot:  
->   https://github.com/byandell/DocumentSkills
+> - **`video-outline` skill folder on GitHub** (self-contained `SKILL.md`, WebVTT normalizer script `scripts/normalize_vtt.py`, outline template, and optional `assets/head_custom.html` snippet): [DocumentSkills/skills/video-outline](https://github.com/byandell/DocumentSkills/tree/main/skills/video-outline)
+> - **Full lightweight skills repo (`< 1 MB`)** — works with Antigravity, Claude Code, Codex, Cursor, Gemini CLI, and GitHub Copilot: [byandell/DocumentSkills](https://github.com/byandell/DocumentSkills)
 >
 > **3. How to Try It**
 > - **Single skill only**: Copy the `skills/video-outline/` folder into your project's `.agents/skills/` directory.
-> - **Documentation bundle (`docs` preset)**: Clone `DocumentSkills` and attach the `docs` preset (`presets/docs.json`), which includes `video-outline` alongside link-checking and Markdown/Quarto skills:  
->   https://github.com/byandell/DocumentSkills/blob/main/presets/docs.json
-> - **Setup instructions** (macOS/Linux and Windows):  
->   https://byandell.github.io/DocumentTools/AI/skills/companion/
+> - **Documentation bundle (`docs` preset)**: Clone [byandell/DocumentSkills](https://github.com/byandell/DocumentSkills) and attach the `docs` preset ([DocumentSkills/presets/docs.json](https://github.com/byandell/DocumentSkills/blob/main/presets/docs.json)), which includes `video-outline` alongside link-checking and Markdown/Quarto skills.
+> - **Setup instructions** (macOS/Linux and Windows): [DocumentTools/AI/skills/companion/](https://byandell.github.io/DocumentTools/AI/skills/companion/)
 >
 > *(Note: Running the workflow locally requires `yt-dlp` and `jq` to pull captions without downloading video files.)*
 >
@@ -54,15 +48,15 @@ This page provides a ready-to-send email template for sharing a graduated Agent 
 
 ## Quick URL Reference (`video-outline`)
 
-| Purpose | URL |
+| Purpose | Link |
 | :--- | :--- |
-| **`video-outline` skill folder** | https://github.com/byandell/DocumentSkills/tree/main/skills/video-outline |
-| **`video-outline` `SKILL.md` directly** | https://github.com/byandell/DocumentSkills/blob/main/skills/video-outline/SKILL.md |
-| **`docs` preset (`presets/docs.json`)** | https://github.com/byandell/DocumentSkills/blob/main/presets/docs.json |
-| **`DocumentSkills` repo** | https://github.com/byandell/DocumentSkills |
-| **Workflow guide (`DocumentTools`)** | https://byandell.github.io/DocumentTools/guides/video/ |
-| **Skill attachment guide (`DocumentTools`)** | https://byandell.github.io/DocumentTools/AI/skills/companion/ |
-| **Live example (`pfGuides`)** | https://byandell.github.io/pfGuides/video |
+| **`video-outline` skill folder** | [DocumentSkills/skills/video-outline](https://github.com/byandell/DocumentSkills/tree/main/skills/video-outline) |
+| **`video-outline` `SKILL.md` directly** | [DocumentSkills/skills/video-outline/SKILL.md](https://github.com/byandell/DocumentSkills/blob/main/skills/video-outline/SKILL.md) |
+| **`docs` preset (`presets/docs.json`)** | [DocumentSkills/presets/docs.json](https://github.com/byandell/DocumentSkills/blob/main/presets/docs.json) |
+| **`DocumentSkills` repo** | [byandell/DocumentSkills](https://github.com/byandell/DocumentSkills) |
+| **Workflow guide (`DocumentTools`)** | [DocumentTools/guides/video/](https://byandell.github.io/DocumentTools/guides/video/) |
+| **Skill attachment guide (`DocumentTools`)** | [DocumentTools/AI/skills/companion/](https://byandell.github.io/DocumentTools/AI/skills/companion/) |
+| **Live example (`pfGuides`)** | [pfGuides/video](https://byandell.github.io/pfGuides/video) |
 
 ---
 
