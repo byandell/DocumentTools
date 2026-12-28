@@ -29,6 +29,7 @@ exclude:
   - "**/*.qmd"
   - "site_libs/*"
   - "*.code-workspace"
+  - "videos/"
 
 defaults:
   - scope:

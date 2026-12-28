@@ -48,9 +48,9 @@ Access generally requires an educational or institutional account, an allocation
 [**MESA**](https://idss-mesa.github.io/) (*Multidisciplinary Environment for Scientific Advancement*) is an open-source, agentic AI research platform funded by NSF Integrated Data Systems & Services (IDSS Category II Award `#OAC-2632685`, led by the University of New Mexico with RENCI/UNC and the University of Arizona).
 MESA connects national compute, federated scientific data, and AI agents into one cohesive environment:
 
-- **Compute & Infrastructure**: Integrates with **CyVerse**, **NSF ACCESS**, **Jetstream2**, **TACC**, and **NAIRR**.
-- **Data Fabric**: Pairs a federated **iRODS** data mesh (spanning the CyVerse Data Store and partner repositories) with an open-source data lakehouse (**DuckLake** / Apache Iceberg / Parquet with time-travel versioning) over object storage (S3, OSN).
-- **Agentic AI & MCP Layer**: Bridges coding agents and custom clients to curated scientific datasets via Model Context Protocol (MCP) servers (`mesa-mcp`), RAG pipelines, and self-hosted LLMs (via vLLM / [AI Verde](https://chat.cyverse.ai/)).
+- **Compute & Infrastructure**: Integrates with [**CyVerse**](https://cyverse.org/), [**NSF ACCESS**](https://access-ci.org/), [**Jetstream2**](https://jetstream-cloud.org/), [**TACC**](https://tacc.utexas.edu/), and [**NAIRR**](https://nairrpilot.org/).
+- **Data Fabric**: Pairs a federated [**iRODS**](https://irods.org/) data mesh (spanning the CyVerse Data Store and partner repositories) with an open-source data lakehouse ([**DuckLake**](https://ducklake.select/) / [Apache Iceberg](https://iceberg.apache.org/) / [Parquet](https://parquet.apache.org/) with time-travel versioning) over object storage (S3, OSN).
+- **Agentic AI & MCP Layer**: Bridges coding agents and custom clients to curated scientific datasets via Model Context Protocol (MCP) servers ([mesa-mcp](https://idss-mesa.github.io/docs/servers/mesa-mcp/?h=mesa-mcp)), RAG pipelines, and self-hosted LLMs (via [vLLM](https://vllm.ai/) / [AI Verde](https://cyverse.org/ai-verde)).
 - **Workspaces & Training**: Supports container-orchestrated cloud desktops alongside community workshops and tutorials.
 
 - [MESA Portal (`idss-mesa.github.io`)](https://idss-mesa.github.io/)
@@ -60,11 +60,18 @@ MESA connects national compute, federated scientific data, and AI agents into on
 
 ### PegasusAI
 
-[**PegasusAI**](https://pegasus-ai.org/) is an AI-assisted scientific workflow system that uses [Specification.md](https://specification.md/) in collaboration with [HTCondor](https://htcondor.org/) and [PATh](https://path-cc.io/), reported at [High Throughput Computing Week 2026 (HTCondor)](https://agenda.hep.wisc.edu/event/2432/).
+[**PegasusAI**](https://pegasus-ai.org/) is an AI-assisted scientific workflow system developed by the Pegasus Workflow Management System team (USC Information Sciences Institute, with RENCI) in collaboration with [HTCondor](https://htcondor.org/) and [PATh](https://path-cc.io/).
+As presented by Ewa Deelman at [High Throughput Computing Week 2026 (HTCondor)](https://agenda.hep.wisc.edu/event/2432/), PegasusAI combines AI coding agents, reusable agent skills, and specification-driven design ([Specification.md](https://specification.md/)) to bridge the gap between a scientist's high-level intent—whether a napkin sketch, published paper, Nextflow/Snakemake pipeline, or legacy Python script—and a production, reproducible Pegasus/HTCondor workflow.
+Highlighting work by Komal Thareja (RENCI) and Mats Rynge (USC ISI), the approach follows a "human owns the design, AI does the implementation" principle, pairing AI-assisted workflow generation and error analysis with a planned Pegasus Studio workbench.
+
+In practice, reusable agent skills (used in tools such as Claude Code and Codex) encode reference workflow patterns, Docker containerization, validation checklists, and HTCondor/OSPool profile tuning—allowing researchers to iterate on a shareable human-readable specification before generating runnable DAGs and catalogs (in an initial benchmark, 14 workflows were built in 15 days across ~190 prompts for ~$90 in API costs) while keeping scientists accountable for validating the underlying scientific code.
+On the operations side, PegasusAI augments rather than replaces deterministic diagnostics (`pegasus-analyzer`) with AI root-cause explanations and is working toward an integrated **Pegasus Studio** (Jupyter notebooks, workflow-design chatbots, and terminal access).
+Because production AI workflows raise FinOps, GPU provisioning, and IP/cybersecurity concerns, the HTC26 discussion also emphasized sustainable, self-hosted open-model inference (such as OLMo and National Research Platform [NRP] / [NAIRR Pilot](https://nairrpilot.org/) allocable services) as an academic alternative to commercial APIs.
 
 - [PegasusAI](https://pegasus-ai.org/)
   - [Specification.md](https://specification.md/)
-  - [Pegasus and AI: Use a Napkin, Run a Workflow (HTCondor Week 2026)](https://path-cc.io/presentations/2026/06/10/pegasus-and-ai-use/)
+  - [Pegasus and AI: Use a Napkin, Run a Workflow (HTCondor Week 2026 Slides/Abstract)](https://path-cc.io/presentations/2026/06/10/pegasus-and-ai-use/)
+  - [HTC26: Pegasus and AI: Use a Napkin, Run a Workflow (YouTube, 30:12)](https://www.youtube.com/watch?v=3DJyXy0hGbM)
 
 ## Related Pages
 

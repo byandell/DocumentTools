@@ -24,6 +24,9 @@ data/
 # Link checker report
 link_check_report.md
 
+# Local video outlines and transcripts (non-git)
+videos/
+
 # Temporary knitr and download artifacts
 figure/
 **/figure/
