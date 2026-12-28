@@ -10,7 +10,7 @@ redirect_from:
 
 # Debounce Plotly & Embed Iframe
 
-> **Skill Status:** `Case Study` (stays in `DocumentTools`; optional reference companion for Wave 2 `shiny-gallery` candidate).
+> **Skill Status:** `Case Study` (stays in `DocumentTools`; distilled into `references/debouncer.md` for the graduated [`shiny-gallery`](https://github.com/byandell/DocumentSkills/tree/main/skills/shiny-gallery) skill).
 
 This case study documents the diagnosis, iterative debugging, and resolution of two intertwined technical challenges encountered when embedding complex interactive Plotly dashboards across Quarto websites ([`rainDrought`](https://github.com/byandell/rainDrought)) and Quarto Reveal.js presentation slide decks ([`Documentation`](https://github.com/byandell/DocumentTools)):
 

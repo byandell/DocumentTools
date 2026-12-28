@@ -185,7 +185,7 @@ See also
 
 ## 7. Reusable AI Prompt Templates
 
-Replace bracketed placeholders (`<block>`, `<unit>`, `<treatment>`, `<condition>`, `<response>`) with your study's variable names. *(Indexed in [Triage Prompts to Skills](../AI/prompts/triage.md#r-shiny--data-science).)*
+Replace bracketed placeholders (`<block>`, `<unit>`, `<treatment>`, `<condition>`, `<response>`) with your study's variable names. *(Graduated Skill (Wave 2): [`nested-design`](https://github.com/byandell/DocumentSkills/tree/main/skills/nested-design) (`presets/r-dev.json`) · Indexed in [Triage Prompts to Skills](../AI/prompts/triage.md#r-shiny--data-science).)*
 
 ### Prompt A — Single-Measurement GRCBD
 

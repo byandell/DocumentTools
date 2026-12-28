@@ -10,10 +10,10 @@ redirect_from:
 
 # Create Shiny App Gallery
 
-> **Skill Status:** `Skill Candidate` (Wave 2 → target `shiny-gallery` in `byandell/DocumentSkills`)  
+> **Skill Status:** `Graduated` (Wave 2) → [`DocumentSkills/skills/shiny-gallery`](https://github.com/byandell/DocumentSkills/tree/main/skills/shiny-gallery) (`presets/r-dev.json`)  
 > **Trigger:** When the user asks to build a Quarto/Shinylive interactive Shiny app gallery or side-by-side code showcase for GitHub Pages.  
 > **Verification:** Run `quarto render` (confirming roxygen comments are stripped in `{shinylive-r}` chunks, `docs/.nojekyll` exists, and no broken iframe data-URIs).  
-> **Canonical Assets:** Optional `references/debouncer.md` (distilled from [debouncer.md](./debouncer.md)).
+> **Canonical Assets:** `references/shinylive-deploy.md` and `references/debouncer.md` in `DocumentSkills/skills/shiny-gallery/`.
 
 This guide explains how to display both a Shiny application and its source code side-by-side or on the same page, similar to the
 [Posit Shiny Gallery](https://shiny.posit.co/r/gallery/).

@@ -12,6 +12,8 @@ redirect_from:
 
 A practical guide and checklist for renaming repositories, transferring ownership between accounts, or moving personal repositories into a [GitHub Organization](../org.md) without broken links, deployment failures, or 404 errors on GitHub Pages.
 
+> **Graduated Skill (Wave 2):** [`DocumentSkills/skills/move-github-repo`](https://github.com/byandell/DocumentSkills/tree/main/skills/move-github-repo) (`presets/repo.json`) · Indexed in [Triage Prompts to Skills](../../AI/prompts/triage.md#ai--repository-architecture).
+
 - [Overview and Scenarios](#overview-and-scenarios)
   - [Challenges and Failure Modes](#challenges-and-failure-modes)
 - [Migration Checklists](#migration-checklists)

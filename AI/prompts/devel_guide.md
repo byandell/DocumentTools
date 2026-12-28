@@ -10,10 +10,10 @@ redirect_from:
 
 # Develop Guides
 
-> **Skill Status:** `Skill Candidate` (Wave 2 → target `devel-guide` in `byandell/DocumentSkills`)  
+> **Skill Status:** `Graduated` (Wave 2) → [`DocumentSkills/skills/devel-guide`](https://github.com/byandell/DocumentSkills/tree/main/skills/devel-guide) (`presets/repo.json`)  
 > **Trigger:** When the user asks to create or update a `DEVELOPER.md` architecture guide for an R package, Python project, documentation repo, or hybrid app.  
 > **Verification:** Confirm `DEVELOPER.md` covers architecture, module boundaries, data flow, and verification steps without duplicating `README.md` or `AGENTS.md`.  
-> **Canonical Assets:** None.
+> **Canonical Assets:** `references/archetypes.md` in `DocumentSkills/skills/devel-guide/`.
 
 This document serves as a general blueprint for creating developer guides across different project structures: **R Packages**, **Python Projects**, **Documentation Projects**, and **Hybrid R/Python Projects**.
 

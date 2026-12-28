@@ -22,38 +22,44 @@ Prompts follow a four-stage lifecycle (see [Stage Prompt-to-Skills Lifecycle](..
 
 ## Documentation & Publishing
 
+*Selective preset: [`presets/docs.json`](https://github.com/byandell/DocumentSkills/blob/main/presets/docs.json)*
+
 | Prompt Guide | Status | Skill Name | Canonical Assets (for `DocumentSkills`) |
 | :--- | :--- | :--- | :--- |
 | [Check External Links & Audit Broken References](./check_links.md) | **Graduated Skill** (Wave 1) | [`check-links`](https://github.com/byandell/DocumentSkills/blob/main/skills/check-links/SKILL.md) | `scripts/check_links.py`, `scripts/check_inbound_links.py`, `scripts/add_glyphs.py` |
 | [Quarto & Presentation Prompts](./quarto.md) | **Graduated Skill** (Wave 1) | [`quarto-slides`](https://github.com/byandell/DocumentSkills/blob/main/skills/quarto-slides/SKILL.md) | `assets/custom.scss`, `references/deck-template.qmd` |
 | [Refactor Documentation & Navigation](./refactor.md) & [Configure Just-the-Docs](./justthedocs.md) | **Graduated Skill** (Wave 1) | [`refactor-docs`](https://github.com/byandell/DocumentSkills/blob/main/skills/refactor-docs/SKILL.md) | `references/just-the-docs.md` |
 | [Periodic AI Navigation Audits](../../github/pages/navigate.md#prompt-for-periodic-ai-navigation-audits) *(topic-embedded)* | **Reusable Prompt** (`refactor-docs` companion) | `refactor-docs` | Audit script in `github/pages/navigate.md` |
-| [Render R Markdown to GitHub Pages](./render_rmd.md) | **Skill Candidate** (Wave 2) | `render-rmd-pages` | `scripts/render_rmd.R` |
-| [Outline YouTube Videos & Embedded Timestamps](../../guides/video.md#reusable-prompt-template) *(topic-embedded)* | **Skill Candidate** (Wave 2) | `video-outline` | Optional `_includes/head_custom.html` snippet |
+| [Render R Markdown to GitHub Pages](./render_rmd.md) | **Graduated Skill** (Wave 2) | [`render-rmd-pages`](https://github.com/byandell/DocumentSkills/blob/main/skills/render-rmd-pages/SKILL.md) | `scripts/render_rmd.R` (generalized), `references/frontmatter-pattern.md` |
+| [Outline YouTube Videos & Embedded Timestamps](../../guides/video.md#reusable-prompt-template) *(topic-embedded)* | **Graduated Skill** (Wave 2) | [`video-outline`](https://github.com/byandell/DocumentSkills/blob/main/skills/video-outline/SKILL.md) | `scripts/normalize_vtt.py`, `assets/head_custom.html`, `references/outline-template.md` |
 
 ---
 
 ## AI & Repository Architecture
 
+*Selective preset: [`presets/repo.json`](https://github.com/byandell/DocumentSkills/blob/main/presets/repo.json)*
+
 | Prompt Guide | Status | Skill Name | Canonical Assets (for `DocumentSkills`) |
 | :--- | :--- | :--- | :--- |
 | [AI Agent Rules & CRAFT Templates](./agents_craft_templates.md) | **Graduated Skill** (Wave 1) | [`agents-craft`](https://github.com/byandell/DocumentSkills/blob/main/skills/agents-craft/SKILL.md) | `references/templates.md` |
-| [Create Developer Guides (Blueprint & Case Study)](./devel_guide.md) | **Skill Candidate** (Wave 2) | `devel-guide` | None |
-| [Repository Design Audit](../../github/design/README.md#reusable-prompt-for-repository-design-audits) *(topic-embedded)* | **Skill Candidate** (Wave 2) | `repo-design-audit` | None |
-| [Move a Repo](../../github/move/README.md) *(topic-embedded)* | **Skill Candidate** (Wave 2) | `move-github-repo` | None |
+| [Create Developer Guides (Blueprint & Case Study)](./devel_guide.md) | **Graduated Skill** (Wave 2) | [`devel-guide`](https://github.com/byandell/DocumentSkills/blob/main/skills/devel-guide/SKILL.md) | `references/archetypes.md` |
+| [Repository Design Audit](../../github/design/README.md#reusable-prompt-for-repository-design-audits) *(topic-embedded)* | **Graduated Skill** (Wave 2) | [`repo-design-audit`](https://github.com/byandell/DocumentSkills/blob/main/skills/repo-design-audit/SKILL.md) | `references/archetypes-checklist.md` |
+| [Move a Repo](../../github/move/README.md) *(topic-embedded)* | **Graduated Skill** (Wave 2) | [`move-github-repo`](https://github.com/byandell/DocumentSkills/blob/main/skills/move-github-repo/SKILL.md) | `references/move-checklist.md` |
 | [Promote a Skill Candidate to `DocumentSkills`](../skills/autonomy.md#reusable-promotion-prompt) *(topic-embedded)* | **Reusable Prompt** | — | Uses `DocumentSkills/scripts/validate_skills.py` |
 
 ---
 
 ## R, Shiny & Data Science
 
+*Selective preset: [`presets/r-dev.json`](https://github.com/byandell/DocumentSkills/blob/main/presets/r-dev.json)*
+
 | Prompt Guide | Status | Skill Name | Canonical Assets (for `DocumentSkills`) |
 | :--- | :--- | :--- | :--- |
 | [Refactor Workflows](./workflow.md) | **Graduated Skill** (Wave 1) | [`r-workflow-package`](https://github.com/byandell/DocumentSkills/blob/main/skills/r-workflow-package/SKILL.md) | `references/templates.md` |
 | [Version GitHub Docs](./github.md) | **Graduated Skill** (Wave 1) | [`version-r-history`](https://github.com/byandell/DocumentSkills/blob/main/skills/version-r-history/SKILL.md) | `references/git-timestamp-pattern.md` |
 | [Volcano Plot Guide](../../datasci/volcano.md#original-prompt) & [R Visualization](../../R/visualize/volcano.md) *(topic-embedded)* | **Graduated Skill** (Wave 1) | [`volcano-plot`](https://github.com/byandell/DocumentSkills/blob/main/skills/volcano-plot/SKILL.md) | `references/blueprints.md` |
-| [Create Shiny App Gallery](./gallery.md) | **Skill Candidate** (Wave 2) | `shiny-gallery` | Optional `references/debouncer.md` |
-| [GRCBD & Repeated-Measures Analysis Templates](../../datasci/nested.md#7-reusable-ai-prompt-templates) *(topic-embedded)* | **Reusable Prompt** / Candidate | `grcbd-nested` (potential) | None |
+| [Create Shiny App Gallery](./gallery.md) | **Graduated Skill** (Wave 2) | [`shiny-gallery`](https://github.com/byandell/DocumentSkills/blob/main/skills/shiny-gallery/SKILL.md) | `references/shinylive-deploy.md`, `references/debouncer.md` |
+| [GRCBD & Repeated-Measures Analysis Templates](../../datasci/nested.md#7-reusable-ai-prompt-templates) *(topic-embedded)* | **Graduated Skill** (Wave 2) | [`nested-design`](https://github.com/byandell/DocumentSkills/blob/main/skills/nested-design/SKILL.md) | `references/grcbd-models.md` |
 
 ---
 

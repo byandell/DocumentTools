@@ -28,7 +28,7 @@ Start a new video-outlining task with a prompt such as:
 
 > Create a plan to capture outlines of the videos linked in `<path>/README.md` with clickable timestamps and supporting reference features (speakers—with each bold speaker name linked to their first timestamp—Q&A breakdown, mentioned organizations/programs, acronyms glossary, notable quotes, and connections to this repository).
 
-*Indexed in [Triage Prompts to Skills](../AI/prompts/triage.md#documentation--publishing).*
+*Graduated Skill (Wave 2): [`video-outline`](https://github.com/byandell/DocumentSkills/tree/main/skills/video-outline) (`presets/docs.json`) · Indexed in [Triage Prompts to Skills](../AI/prompts/triage.md#documentation--publishing).*
 
 Common decisions to confirm before running:
 

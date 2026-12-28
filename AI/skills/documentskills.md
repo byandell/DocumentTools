@@ -124,8 +124,9 @@ DocumentSkills/
 │   └── plugin.json                 # Cursor plugin manifest (where supported)
 ├── presets/                        # Selective skills.json manifests
 │   ├── core.json                   # Everyday cross-repo skills (agents-craft, check-links, refactor-docs)
-│   ├── docs.json                   # Documentation & slides bundle
-│   └── r-dev.json                  # R packaging, git history, & visualization bundle
+│   ├── docs.json                   # Documentation & Publishing bundle
+│   ├── repo.json                   # AI & Repository Architecture bundle
+│   └── r-dev.json                  # R, Shiny & Data Science bundle
 ├── scripts/
 │   └── validate_skills.py          # Automated autonomy, portability, bloat-budget, & manifest validator
 └── skills/                         # Flat one-level directory (AgentSkills.io standard: Antigravity, Claude, Codex, Copilot, Gemini CLI, Cursor)
@@ -211,7 +212,7 @@ Because `DocumentSkills` ships both `skills/<name>/SKILL.md` (with `presets/*.js
 | **Setup** | Point `~/.agents/skills.json` (symlinked to `~/.gemini/config/skills.json`) at `.../DocumentSkills/skills` | Register via `~/.gemini/config/plugins.json` or install under `~/.gemini/config/plugins/` |
 | **Live Edits (`git pull`)** | Instant — reads directly from the local Git clone | Instant via `plugins.json`/symlink; requires re-install if copied |
 | **UI Toggle** | No UI toggle (edit JSON) | One-click **Enable / Disable** switch in **Settings → Plugins** |
-| **Selective Subsets** | Supports `include_only`, `exclude`, and `presets/*.json` (`core`, `docs`, `r-dev`) | All-or-nothing toggle for the full bundle |
+| **Selective Subsets** | Supports `include_only`, `exclude`, and `presets/*.json` (`core`, `docs`, `repo`, `r-dev`) | All-or-nothing toggle for the full bundle |
 | **Best For** | Skill authors (zero cache friction, transparent across all repos) & selective preset users | Teams wanting a single UI toggle or future bundled rules/hooks/MCP servers |
 
 ### Limited Documentation Policy
@@ -246,10 +247,9 @@ To keep `DocumentSkills` fast and easy to maintain:
    - Updated [DocumentTools Companion Skills](companion.md) and `AI/prompts/*.md` status callouts to link to `byandell/DocumentSkills`.
    - Hardened all 7 Wave 1 skills for zero-prompt portability: generalized `check_inbound_links.py`, bundled distilled `references/` across skills, added `scripts/validate_skills.py`, and codified the rules in `DocumentSkills/AGENTS.md` (see [Skills Autonomy & Portability Workflow](autonomy.md)).
 
-4. **Phase 4 — Verify Standalone Adoption & Graduate Wave 2**
-   - Test cloning `DocumentSkills` in isolation and opening an unrelated repo to confirm automatic skill discovery (*"Which custom skills do you have available?"*) and self-contained execution of `check-links` and `quarto-slides` without referencing `DocumentTools`.
-   - Validate plugin packaging and presets.
-   - Graduate Wave 2 candidates (`devel-guide`, `repo-design-audit`, `move-github-repo`, `render-rmd-pages`, `shiny-gallery`) one at a time as real project needs arise using the [promotion workflow in `autonomy.md`](autonomy.md#how-to-prepare--promote-a-skill-candidate-to-documentskills).
+4. **Phase 4 — Verify Standalone Adoption & Graduate Wave 2** *(Completed)*
+   - Graduated all 7 Wave 2 candidates (`render-rmd-pages`, `video-outline`, `devel-guide`, `move-github-repo`, `repo-design-audit`, `shiny-gallery`, `nested-design`) into `DocumentSkills` (14 total skills), added `presets/repo.json`, generalized `render_rmd.R`, extended `validate_skills.py` to `.R` scripts, and synced backlinks across `DocumentTools` (see [Wave 2 Graduation & Preset Mapping](autonomy.md#wave-2-graduation--preset-mapping)).
+   - Verified all 14 skills, manifests, presets, and Python/R scripts cleanly via `python3 scripts/validate_skills.py`.
 
 ---
 
@@ -260,7 +260,7 @@ The following decisions are locked in for execution:
 1. **Repo owner & name**: `byandell/DocumentSkills` (personal account matching `byandell/DocumentTools`).
 2. **No duplication**: Once `DocumentSkills` is live and verified, remove duplicated skill folders from `DocumentTools/.agents/skills/` so `DocumentSkills` is the single source of truth.
 3. **Canonical assets in `DocumentSkills`**: Move helper scripts and templates (`check_links.py`, `check_inbound_links.py`, `add_glyphs.py`, `custom.scss`, `render_rmd.R`) to live canonically inside `DocumentSkills/skills/<name>/` rather than maintaining snapshots across both repos.
-4. **Unified plugin + presets + multi-agent support**: Ship one unified `DocumentSkills` package with `presets/*.json` (`core.json`, `docs.json`, `r-dev.json`) for selective `skills.json` adoption, along with plugin manifests for Antigravity, Claude Code, and other popular agent ecosystems (following the open `SKILL.md` standard).
+4. **Unified plugin + presets + multi-agent support**: Ship one unified `DocumentSkills` package with `presets/*.json` (`core.json`, `docs.json`, `repo.json`, `r-dev.json`) for selective `skills.json` adoption, along with plugin manifests for Antigravity, Claude Code, and other popular agent ecosystems (following the open `SKILL.md` standard).
 5. **Global attachment mode**: Use `~/.agents/skills.json` globally on the author's machine for transparent, zero-friction live editing across all repos, while keeping plugin manifests ready for collaborators who prefer a one-toggle UI install.
 
 ---

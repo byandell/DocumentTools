@@ -10,10 +10,10 @@ redirect_from:
 
 # Render Rmarkdown
 
-> **Skill Status:** `Skill Candidate` (Wave 2 → target `render-rmd-pages` in `byandell/DocumentSkills`)  
+> **Skill Status:** `Graduated` (Wave 2) → [`DocumentSkills/skills/render-rmd-pages`](https://github.com/byandell/DocumentSkills/tree/main/skills/render-rmd-pages) (`presets/docs.json`)  
 > **Trigger:** When the user asks to pre-render `.Rmd` tutorials into self-contained Jekyll `.md` pages (with base64-encoded plots) for GitHub Pages.  
-> **Verification:** Run `Rscript scripts/render_rmd.R` and confirm rendered `.md` files have valid frontmatter, zero `*_files/` folders, and clean relative links.  
-> **Canonical Assets:** `scripts/render_rmd.R` (planned canonical home: `DocumentSkills/skills/render-rmd-pages/scripts/`).
+> **Verification:** Run `Rscript <skill-dir>/scripts/render_rmd.R ...` (or local `scripts/render_rmd.R`) and confirm rendered `.md` files have valid frontmatter, zero `*_files/` folders, and clean relative links.  
+> **Canonical Assets:** Generalized `scripts/render_rmd.R` and `references/frontmatter-pattern.md` in `DocumentSkills/skills/render-rmd-pages/`.
 
 ## Prompt and Response
 

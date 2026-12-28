@@ -16,6 +16,7 @@ This guide documents how graduated skills in [`byandell/DocumentSkills`](https:/
   - [Phase 2 — Bundle Distilled `references/`](#phase-2--bundle-distilled-references)
   - [Phase 3 — Automated Autonomy Validator](#phase-3--automated-autonomy-validator)
   - [Phase 4 — Updated `DocumentSkills/AGENTS.md`](#phase-4--updated-documentskillsagentsmd)
+- [Wave 2 Graduation & Preset Mapping](#wave-2-graduation--preset-mapping)
 - [How-To: Prepare & Promote a Skill Candidate to `DocumentSkills`](#how-to-prepare--promote-a-skill-candidate-to-documentskills)
   - [Step 1 — Check Graduation Readiness (Rule of 4)](#step-1--check-graduation-readiness-rule-of-4)
   - [Step 2 — Author an Autonomous `SKILL.md`](#step-2--author-an-autonomous-skillmd)
@@ -95,6 +96,21 @@ Codified zero-prompt portability, the provenance citation boundary, single-skill
 
 ---
 
+## Wave 2 Graduation & Preset Mapping
+
+All 7 Wave 2 candidates from [`AI/prompts/triage.md`](../prompts/triage.md) were graduated into `byandell/DocumentSkills` using the 6-step promotion checklist below, expanding the catalog to 14 autonomous skills mapped to 4 selective presets in `DocumentSkills/presets/`:
+
+| Preset (`presets/*.json`) | Triage Section | Wave 2 Graduated Skills & Key Portability Hardening |
+| :--- | :--- | :--- |
+| **`docs.json`** | Documentation & Publishing | **`render-rmd-pages`** (generalized `scripts/render_rmd.R` with `--file`/`--dir`/`--manifest` flags, removing hardcoded `DocumentTools` manifest; `references/frontmatter-pattern.md`), **`video-outline`** (`scripts/normalize_vtt.py`, `assets/head_custom.html`, `references/outline-template.md`, CLI preflight & `.gitignore` copyright guardrails) |
+| **`repo.json`** | AI & Repository Architecture | **`devel-guide`** (`references/archetypes.md`), **`move-github-repo`** (`references/move-checklist.md`), **`repo-design-audit`** (`references/archetypes-checklist.md`, defaults to active workspace rather than `..` scan) — with disjoint trigger descriptions alongside `agents-craft` |
+| **`r-dev.json`** | R, Shiny & Data Science | **`shiny-gallery`** (`references/shinylive-deploy.md`, `references/debouncer.md`), **`nested-design`** (`references/grcbd-models.md`, renamed from `grcbd-nested` for readability) |
+| **`core.json`** | Cross-domain essentials | `agents-craft`, `check-links`, `refactor-docs` |
+
+As part of Wave 2 hardening, `DocumentSkills/scripts/validate_skills.py` was also extended to scan `.R` scripts (in addition to `.py`) for hardcoded `"DocumentTools"` references.
+
+---
+
 ## How-To: Prepare & Promote a Skill Candidate to `DocumentSkills`
 
 Follow these six steps whenever graduating a `Skill Candidate` from [`AI/prompts/triage.md`](../prompts/triage.md) (or a topic guide) into [`byandell/DocumentSkills`](https://github.com/byandell/DocumentSkills).
@@ -159,7 +175,7 @@ Make `skills/<skill-name>/` work even if copied standalone into an unrelated rep
 ### Step 4 — Register in `DocumentSkills`
 
 1. Add a row to the **Skills Catalog** table in `DocumentSkills/README.md` (listing bundled assets and the published `https://byandell.github.io/DocumentTools/...` companion guide URL).
-2. Add `<skill-name>` to the appropriate selective bundle(s) in `DocumentSkills/presets/` (`core.json`, `docs.json`, `r-dev.json`).
+2. Add `<skill-name>` to the appropriate selective bundle(s) in `DocumentSkills/presets/` (`core.json`, `docs.json`, `repo.json`, `r-dev.json`).
 3. Confirm total repository size stays lightweight (`< 1 MB`; no rendered HTML, `site_libs/`, or screenshots).
 
 ### Step 5 — Validate Locally
