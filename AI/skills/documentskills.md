@@ -1,6 +1,6 @@
 ---
 title: "Plan DocumentSuite Metarepo"
-parent: "Create and Use AI Skills"
+parent: "Launch Skills"
 grand_parent: "AI (Artificial Intelligence)"
 nav_order: 2
 ---
@@ -267,7 +267,7 @@ The following decisions are locked in for execution:
 
 ## Related Pages
 
-- [Create and Use AI Skills](README.md) — Core Agent Skills concepts, progressive disclosure, and authoring tips.
+- [Launch Skills](README.md) — Core Agent Skills concepts, progressive disclosure, and authoring tips.
 - [DocumentTools Companion Skills](companion.md) — Active inventory of the 7 graduated skills and Antigravity attachment recipes.
 - [Stage Prompt-to-Skills Lifecycle](lifecycle.md) — Four-stage prompt lifecycle, Rule of 4 graduation criteria, and Wave 1/Wave 2 candidate inventory.
 - [Skills Autonomy & Portability Workflow](autonomy.md) — Zero-prompt portability guardrails, `validate_skills.py`, and candidate promotion guide.

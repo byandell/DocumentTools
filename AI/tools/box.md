@@ -1,6 +1,6 @@
 ---
 title: "Connect Box Drive to AI Workspaces"
-parent: "AI Tools & IDEs"
+parent: "Use AI Tools"
 grand_parent: "AI (Artificial Intelligence)"
 nav_order: 3
 redirect_from:

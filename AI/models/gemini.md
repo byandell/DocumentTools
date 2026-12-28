@@ -1,6 +1,6 @@
 ---
 title: "Google Gemini & Antigravity"
-parent: "AI Models"
+parent: "Explore AI Models"
 grand_parent: "AI (Artificial Intelligence)"
 nav_order: 1
 redirect_from:

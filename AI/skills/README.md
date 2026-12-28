@@ -1,5 +1,5 @@
 ---
-title: "Create and Use AI Skills"
+title: "Launch Skills"
 parent: "AI (Artificial Intelligence)"
 nav_order: 5
 has_children: true
@@ -8,7 +8,7 @@ redirect_from:
   - /AI/skills.html
 ---
 
-# Create and Use AI Skills
+# Launch Skills
 
 An **Agent Skill** is a reusable, modular package of procedural knowledge and helper scripts that teaches an AI agent *how* to execute a specific multi-step workflow reliably. Instead of repeating long instructions in every chat, you save the procedure once in a `SKILL.md` file and let the agent load it on demand.
 
@@ -39,7 +39,7 @@ Skills documentation is split by single responsibility across `AI/skills/` and `
 
 | Page | Single Responsibility |
 | :--- | :--- |
-| **[Create and Use AI Skills](README.md)** *(this page)* | Core Agent Skills concepts, anatomy, progressive disclosure, and authoring basics |
+| **[Launch Skills](README.md)** *(this page)* | Core Agent Skills concepts, anatomy, progressive disclosure, and authoring basics |
 | **[DocumentTools Companion Skills](companion.md)** | **Skill-centric catalog**: active graduated skills in `DocumentSkills` and Antigravity/plugin attachment recipes |
 | **[Plan DocumentSuite Metarepo](documentskills.md)** | **Architecture**: how `DocumentTools` and `DocumentSkills` coordinate via `DocumentSuite.code-workspace` |
 | **[Stage Prompt-to-Skills Lifecycle](lifecycle.md)** | **Process & criteria**: 4-stage lifecycle, Rule of 4 graduation gate, and `Skill Status` callout spec |

@@ -1,6 +1,6 @@
 ---
 title: "Skills Autonomy & Portability Workflow"
-parent: "Create and Use AI Skills"
+parent: "Launch Skills"
 grand_parent: "AI (Artificial Intelligence)"
 nav_order: 4
 ---
@@ -209,7 +209,7 @@ Do not run `git commit` or `git push`.
 
 ## Related Pages
 
-- [Create and Use AI Skills](README.md) — Core Agent Skills concepts, progressive disclosure, and authoring guidelines.
+- [Launch Skills](README.md) — Core Agent Skills concepts, progressive disclosure, and authoring guidelines.
 - [DocumentTools Companion Skills](companion.md) — Active catalog of graduated skills, Wave 2 candidates, and Antigravity attachment recipes.
 - [Plan DocumentSuite Metarepo](documentskills.md) — Sister-repository architecture, `DocumentSuite.code-workspace`, and phased roadmap.
 - [Stage Prompt-to-Skills Lifecycle](lifecycle.md) — Four-stage prompt lifecycle, Rule of 4 graduation criteria, and `Skill Status` callout spec.

@@ -1,5 +1,5 @@
 ---
-title: "AI Models"
+title: "Explore AI Models"
 parent: "AI (Artificial Intelligence)"
 nav_order: 2
 has_children: true
@@ -9,7 +9,10 @@ redirect_from:
   - /AI/LLM.html
 ---
 
-# AI Models
+# Explore AI Models
+
+Large language models (LLMs) are the underlying neural networks that power modern AI assistants, translating text, code, and other media into tokens and embeddings to predict useful responses.
+This section introduces core model concepts—tokens, embeddings, and Mixture of Experts (MoE)—alongside a catalog of open-source models and notes on specific commercial platforms.
 
 - [What are large language models (LLMs)?](#what-are-large-language-models-llms)
 - [What are AI tokens and embeddings?](#what-are-ai-tokens-and-embeddings)

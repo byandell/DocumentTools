@@ -1,6 +1,6 @@
 ---
 title: "DocumentTools Companion Skills"
-parent: "Create and Use AI Skills"
+parent: "Launch Skills"
 grand_parent: "AI (Artificial Intelligence)"
 nav_order: 1
 redirect_from:
@@ -10,7 +10,7 @@ redirect_from:
 
 # DocumentTools Companion Skills
 
-This page documents the executable companion skills hosted canonically in the lightweight sister repository [**`byandell/DocumentSkills`**](https://github.com/byandell/DocumentSkills/tree/main/skills) and how to attach them across your repositories. See [Create and Use AI Skills](README.md) for general Agent Skills concepts and authoring guidelines, [Plan DocumentSuite Metarepo](documentskills.md) for the sister-repo architecture, [Stage Prompt-to-Skills Lifecycle](lifecycle.md) for how prompts incubate into skill candidates, and [Skills Autonomy & Portability Workflow](autonomy.md) for zero-prompt portability rules and the candidate-to-graduated promotion guide.
+This page documents the executable companion skills hosted canonically in the lightweight sister repository [**`byandell/DocumentSkills`**](https://github.com/byandell/DocumentSkills/tree/main/skills) and how to attach them across your repositories. See [Launch Skills](README.md) for general Agent Skills concepts and authoring guidelines, [Plan DocumentSuite Metarepo](documentskills.md) for the sister-repo architecture, [Stage Prompt-to-Skills Lifecycle](lifecycle.md) for how prompts incubate into skill candidates, and [Skills Autonomy & Portability Workflow](autonomy.md) for zero-prompt portability rules and the candidate-to-graduated promotion guide.
 
 - [Using `DocumentTools` + `DocumentSkills` as an Executable Toolkit](#using-documenttools--documentskills-as-an-executable-toolkit)
 - [Inventory of Companion Skills](#inventory-of-companion-skills)

@@ -1,6 +1,6 @@
 ---
 title: "Stage Prompt-to-Skills Lifecycle"
-parent: "Create and Use AI Skills"
+parent: "Launch Skills"
 grand_parent: "AI (Artificial Intelligence)"
 nav_order: 3
 ---
@@ -101,7 +101,7 @@ To avoid duplicating status tables across multiple pages, this guide owns the **
 
 ## Related Pages
 
-- [Create and Use AI Skills](README.md) — Core Agent Skills concepts, progressive disclosure, and authoring tips.
+- [Launch Skills](README.md) — Core Agent Skills concepts, progressive disclosure, and authoring tips.
 - [DocumentTools Companion Skills](companion.md) — Active catalog of graduated skills and Antigravity attachment recipes.
 - [Plan DocumentSuite Metarepo](documentskills.md) — Architecture of the `DocumentTools` + `DocumentSkills` sister repositories.
 - [Skills Autonomy & Portability Workflow](autonomy.md) — Zero-prompt portability guardrails, `validate_skills.py`, and the 6-step candidate promotion guide.

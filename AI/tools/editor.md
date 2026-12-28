@@ -1,6 +1,6 @@
 ---
 title: "Modify Editor AI Behavior"
-parent: "AI Tools & IDEs"
+parent: "Use AI Tools"
 grand_parent: "AI (Artificial Intelligence)"
 nav_order: 2
 redirect_from:

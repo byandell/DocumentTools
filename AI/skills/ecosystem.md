@@ -1,13 +1,13 @@
 ---
 title: "Explore Skills Ecosystem"
-parent: "Create and Use AI Skills"
+parent: "Launch Skills"
 grand_parent: "AI (Artificial Intelligence)"
 nav_order: 5
 ---
 
 # Explore Skills Ecosystem
 
-This reference covers how local skill clones relate to GitHub repositories, how to discover and audit skills across GitHub (`type=ai_resources`), what built-in platform skills ship with Antigravity, and curated external learning resources. For core Agent Skills concepts and authoring basics, see [Create and Use AI Skills](README.md).
+This reference covers how local skill clones relate to GitHub repositories, how to discover and audit skills across GitHub (`type=ai_resources`), what built-in platform skills ship with Antigravity, and curated external learning resources. For core Agent Skills concepts and authoring basics, see [Launch Skills](README.md).
 
 - [Relation of Skills on Your Computer and GitHub](#relation-of-skills-on-your-computer-and-github)
 - [Discovering and Auditing Skills on GitHub (`type=ai_resources`)](#discovering-and-auditing-skills-on-github-typeai_resources)
@@ -128,7 +128,7 @@ In short: the only files you ever need to create or edit are your own `~/.agents
 
 ## Related Pages
 
-- [Create and Use AI Skills](README.md) — Core Agent Skills concepts, anatomy, progressive disclosure, and authoring basics.
+- [Launch Skills](README.md) — Core Agent Skills concepts, anatomy, progressive disclosure, and authoring basics.
 - [DocumentTools Companion Skills](companion.md) — Active catalog of graduated skills and Antigravity/plugin attachment recipes.
 - [Plan DocumentSuite Metarepo](documentskills.md) — Architecture of the `DocumentTools` + `DocumentSkills` sister repositories.
 - [Stage Prompt-to-Skills Lifecycle](lifecycle.md) — Four-stage prompt lifecycle and Rule of 4 graduation criteria.

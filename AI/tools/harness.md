@@ -1,6 +1,6 @@
 ---
 title: "What is an AI Harness?"
-parent: "AI Tools & IDEs"
+parent: "Use AI Tools"
 grand_parent: "AI (Artificial Intelligence)"
 nav_order: 4
 redirect_from:

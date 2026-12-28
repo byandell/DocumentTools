@@ -89,5 +89,5 @@ Volcano plots pair **effect magnitude** ($\log_2\text{FC}$ on the x-axis) with *
   - [Interactive Volcano Plots in R (R/Plotly/`limma`/`bslib` Blueprints)](../R/visualize/volcano.md)
   - [Significance and Importance — Multiple Testing](signif.md#multiple-testing)
   - [Color Blind Safe Palettes](README.md#color-blind-safe-palettes)
-  - [Create and Use AI Skills](../AI/skills/README.md) & [DocumentTools Companion Skills](../AI/skills/companion.md)
+  - [Launch Skills](../AI/skills/README.md) & [DocumentTools Companion Skills](../AI/skills/companion.md)
   - [Shiny Apps](../shiny/README.md)

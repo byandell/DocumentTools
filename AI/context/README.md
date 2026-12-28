@@ -10,12 +10,15 @@ redirect_from:
 
 # Engineer Context
 
+Context engineering is the practice of curating the prompts, files, rules, and examples supplied to an AI agent so that it stays focused within its finite context window.
+This section covers practical context management, how in-context learning (ICL) lets models adapt from prompt examples without retraining, and links to repository rulebooks (`AGENTS.md`) and reusable skills.
+
 - [What is Context Engineering?](#what-is-context-engineering)
 - [In-Context Learning (ICL)](#in-context-learning-icl)
 - [Context References](#context-references)
 - Additional Pages
   - [Agents and Workspace Rules](agents.md)
-  - [Create and Use AI Skills](../skills/README.md)
+  - [Launch Skills](../skills/README.md)
 
 ## What is Context Engineering?
 
@@ -38,7 +41,7 @@ and then perhaps save that summary
 for use in subsequent conversations.
 
 Another trick is to
-[Create and Use AI Skills](../skills/),
+[Launch Skills](../skills/),
 reusable packages of knowledge that extend what an agent
 can do to handle different aspects of a project.
 These are housed in `skills/` subfolders, each containing a `SKILL.md` file.

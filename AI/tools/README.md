@@ -1,5 +1,5 @@
 ---
-title: "AI Tools & IDEs"
+title: "Use AI Tools"
 parent: "AI (Artificial Intelligence)"
 nav_order: 1
 has_children: true
@@ -9,7 +9,7 @@ redirect_from:
   - /AI/env.html
 ---
 
-# AI Tools & IDEs
+# Use AI Tools
 
 We typically work with AI through a **tool** embedded in a local **workspace** (such as a VS Code–family IDE) or a cloud **environment** (such as GitHub Codespaces, CyVerse, MESA, or a multi-agent team platform).
 People use *AI tools*, *workspaces*, and *environments* somewhat interchangeably: *tools* emphasizes the software you operate, *workspaces* emphasizes your local files and project context, and *environments* emphasizes the broader runtime and agent ecosystem where AI interacts with data and users.
@@ -33,7 +33,7 @@ and will add notes here as I learn more.
   - [What is an AI Harness?](harness.md)
   - [Research & NSF AI Platforms](platforms.md)
   - [Team Science Platforms](team.md)
-  - [AI Models](../models/README.md) & [Google Gemini & Antigravity](../models/gemini.md)
+  - [Explore AI Models](../models/README.md) & [Google Gemini & Antigravity](../models/gemini.md)
 
 ## What is an AI Environment?
 
