@@ -48,10 +48,10 @@ Access generally requires an educational or institutional account, an allocation
 [**MESA**](https://idss-mesa.github.io/) (*Multidisciplinary Environment for Scientific Advancement*) is an open-source, agentic AI research platform funded by NSF Integrated Data Systems & Services (IDSS Category II Award `#OAC-2632685`, led by the University of New Mexico with RENCI/UNC and the University of Arizona).
 MESA connects national compute, federated scientific data, and AI agents into one cohesive environment:
 
-- **Compute & Infrastructure**: Integrates with [**CyVerse**](https://cyverse.org/), [**NSF ACCESS**](https://access-ci.org/), [**Jetstream2**](https://jetstream-cloud.org/), [**TACC**](https://tacc.utexas.edu/), and [**NAIRR**](https://nairrpilot.org/).
-- **Data Fabric**: Pairs a federated [**iRODS**](https://irods.org/) data mesh (spanning the CyVerse Data Store and partner repositories) with an open-source data lakehouse ([**DuckLake**](https://ducklake.select/) / [Apache Iceberg](https://iceberg.apache.org/) / [Parquet](https://parquet.apache.org/) with time-travel versioning) over object storage (S3, OSN).
-- **Agentic AI & MCP Layer**: Bridges coding agents and custom clients to curated scientific datasets via Model Context Protocol (MCP) servers ([mesa-mcp](https://idss-mesa.github.io/docs/servers/mesa-mcp/?h=mesa-mcp)), RAG pipelines, and self-hosted LLMs (via [vLLM](https://vllm.ai/) / [AI Verde](https://cyverse.org/ai-verde)).
-- **Workspaces & Training**: Supports container-orchestrated cloud desktops alongside community workshops and tutorials.
+MESA integrates with [**CyVerse**](https://cyverse.org/), [**NSF ACCESS**](https://access-ci.org/), [**Jetstream2**](https://jetstream-cloud.org/), [**TACC**](https://tacc.utexas.edu/), and [**NAIRR**](https://nairrpilot.org/),
+pairing a federated [**iRODS**](https://irods.org/) data mesh (spanning the CyVerse Data Store and partner repositories) with an open-source data lakehouse ([**DuckLake**](https://ducklake.select/) / [Apache Iceberg](https://iceberg.apache.org/) / [Parquet](https://parquet.apache.org/) with time-travel versioning) over object storage (S3, OSN).
+MESA bridges coding agents and custom clients to curated scientific datasets via Model Context Protocol (MCP) servers ([mesa-mcp](https://idss-mesa.github.io/docs/servers/mesa-mcp/?h=mesa-mcp)), RAG pipelines, and self-hosted LLMs (via [vLLM](https://vllm.ai/) / [AI Verde](https://cyverse.org/ai-verde)).
+It supports container-orchestrated cloud desktops alongside community workshops and tutorials.
 
 - [MESA Portal (`idss-mesa.github.io`)](https://idss-mesa.github.io/)
 - [MESA AI Workshop (01-27)](https://idss-mesa.github.io/AI-Workshop-01-27/)
@@ -69,14 +69,6 @@ On the operations side, PegasusAI augments rather than replaces deterministic di
 Because production AI workflows raise FinOps, GPU provisioning, and IP/cybersecurity concerns, the HTC26 discussion also emphasized sustainable, self-hosted open-model inference (such as OLMo and National Research Platform [NRP] / [NAIRR Pilot](https://nairrpilot.org/) allocable services) as an academic alternative to commercial APIs.
 
 - [PegasusAI](https://pegasus-ai.org/)
-  - [Specification.md](https://specification.md/)
-  - [Pegasus and AI: Use a Napkin, Run a Workflow (HTCondor Week 2026 Slides/Abstract)](https://path-cc.io/presentations/2026/06/10/pegasus-and-ai-use/)
-  - [HTC26: Pegasus and AI: Use a Napkin, Run a Workflow (YouTube, 30:12)](https://www.youtube.com/watch?v=3DJyXy0hGbM)
-
-## Related Pages
-
-- [VS Code–Family AI IDEs](IDE.md) — Local AI editors and lightweight cloud workspaces (GitHub Codespaces, Google Colab).
-- [Team Science Platforms](team.md) — Multi-agent collaboration frameworks (agentic repositories, OpenClaw/Hermes/OASIS ScienceClaw, and commercial science platforms).
-- [What is an AI Harness?](harness.md) — Constraining and verifying agentic workflows around scientific tools.
-- [AI Models](../models/README.md#open-source-llms) — Open-source LLM catalog available via AI Verde.
-- [Codespace a Repo](../../github/codespace.md) — Setting up and managing GitHub Codespaces.
+- [Specification.md](https://specification.md/)
+- [Pegasus and AI: Use a Napkin, Run a Workflow (HTCondor Week 2026 Slides/Abstract)](https://path-cc.io/presentations/2026/06/10/pegasus-and-ai-use/)
+- [HTC26: Pegasus and AI: Use a Napkin, Run a Workflow (YouTube, 30:12)](https://www.youtube.com/watch?v=3DJyXy0hGbM)
