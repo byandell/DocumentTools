@@ -152,16 +152,14 @@ Autonomous vehicles, smart homes, virtual assistants, and connected IDEs.
 Rather than copying and pasting code, the AI agent directly reads and modifies local code blocks based on natural conversations.
 :::
 
-## Cloud Educational Environments
+## Cloud & NSF Research Platforms
 
-Enable students and teams to build and test code without complex local setup:
+Enable students and teams to run code, data fabrics, and AI agents without complex local setup ([details](../AI/tools/platforms/)):
 
-- **GitHub Codespaces**: Cloud-hosted container integrated with GitHub and Copilot.
-- **Google Colab**: Interactive Python/R notebooks with Gemini integrations.
-- **CyVerse Discovery Environment**: Advanced biology and geospatial platform.
-  - Integrates AI assistants (Roo / Cline) into its VS Code IDE workspace.
-  - **AI Verde**: API tunnel providing access to high-performance LLMs.
-- **NSF ACCESS**: High-throughput computing via Jetstream2, HTCondor, and PATh.
+- **Lightweight Workspaces**: **GitHub Codespaces** (VS Code + Copilot) and **Google Colab** (Python/R + Gemini).
+- **CyVerse & AI Verde**: Cloud VS Code workspace (Roo/Cline) with open-source LLM API tunneling.
+- **NSF Compute**: **[NSF ACCESS](https://access-ci.org/)** (Jetstream2, HTCondor, PATh) and **[NAIRR Pilot](https://nairrpilot.org/)**.
+- **[MESA](https://idss-mesa.github.io/)** ([AI Workshop](https://idss-mesa.github.io/AI-Workshop-01-27/)): NSF IDSS agentic platform uniting CyVerse/iRODS, DuckLake, MCP, AI Verde, and ACCESS/NAIRR.
 
 ## Google Gemini & Antigravity
 

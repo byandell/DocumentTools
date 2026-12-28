@@ -11,7 +11,7 @@ redirect_from:
 
 # AI Tools & IDEs
 
-We typically work with AI through a **tool** embedded in a local **workspace** (such as a VS Code–family IDE) or a cloud **environment** (such as GitHub Codespaces, CyVerse, or a multi-agent team platform).
+We typically work with AI through a **tool** embedded in a local **workspace** (such as a VS Code–family IDE) or a cloud **environment** (such as GitHub Codespaces, CyVerse, MESA, or a multi-agent team platform).
 People use *AI tools*, *workspaces*, and *environments* somewhat interchangeably: *tools* emphasizes the software you operate, *workspaces* emphasizes your local files and project context, and *environments* emphasizes the broader runtime and agent ecosystem where AI interacts with data and users.
 Most traditional tools are now flavored with AI suggestions,
 including messaging and email apps
@@ -31,6 +31,7 @@ and will add notes here as I learn more.
   - [Modify Editor AI Behavior](editor.md)
   - [Connect Box Drive to AI Workspaces](box.md)
   - [What is an AI Harness?](harness.md)
+  - [Research & NSF AI Platforms](platforms.md)
   - [Team Science Platforms](team.md)
   - [AI Models](../models/README.md) & [Google Gemini & Antigravity](../models/gemini.md)
 
@@ -48,7 +49,7 @@ Common applications include autonomous vehicles, smart homes, and virtual assist
 - [Environment in AI (ScholarHat)](https://www.scholarhat.com/tutorial/artificialintelligence/environment-in-ai)
 - [What is Environment in AI: A Complete Guide (KeyGroup)](https://key-g.com/blog/what-is-environment-in-ai-types-of-environments-in-ai-a-complete-guide)
 
-For practical coding and research workspaces—including local VS Code–family IDEs and cloud research platforms—see [VS Code–Family AI IDEs](IDE.md).
+For practical coding workspaces, see [VS Code–Family AI IDEs](IDE.md); for NSF-funded compute, CyVerse/AI Verde, and MESA, see [Research & NSF AI Platforms](platforms.md).
 
 ## Agentic AI
 

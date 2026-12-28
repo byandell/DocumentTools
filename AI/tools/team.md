@@ -2,7 +2,7 @@
 title: "Team Science Platforms"
 parent: "AI Tools & IDEs"
 grand_parent: "AI (Artificial Intelligence)"
-nav_order: 5
+nav_order: 6
 redirect_from:
   - /AI/team/
   - /AI/team.html
@@ -42,6 +42,7 @@ but may be more stochastic (variable or even hallucinatory in response to prompt
 - [Agentic Repository](#agentic-repository)
 - [Open Source Platforms](#open-source-platforms)
 - [Commercial Platforms](#commercial-platforms)
+- [Research & NSF AI Platforms](platforms.md) (underlying NSF ACCESS, CyVerse/AI Verde, MESA & PegasusAI infrastructure)
 - [Digital twins as a tool for ecosystem research (Trends in Ecol & Evol)](https://doi.org/10.1016/j.tree.2026.04.016)
 
 ## Agentic Repository
@@ -67,32 +68,20 @@ That means defining interfaces, expectations, and boundaries.
 
 ## Open Source Platforms
 
-New open source platforms have emerged, notably
+New open-source multi-agent platforms have emerged, notably
 [OpenClaw](https://www.openclaw.ai/) and
 [Hermes](https://hermes-agent.org/).
-A science version of OpenClaw
-[OASIS ScienceClaw](https://github.com/CU-ESIIL/openclaw_container)
+A science version of OpenClaw,
+[OASIS ScienceClaw](https://github.com/CU-ESIIL/openclaw_container),
 is under development for scientific teams by ESIIL.
 (See also
 [ScienceClaw](https://github.com/beita6969/ScienceClaw).)
-[PegasusAI](https://pegasus-ai.org/)
-is a workflow system that uses
-[Specification.md](https://specification.md/)
-in a collaboration with
-[HTCondor](https://htcondor.org/)
-and
-[PATh](https://path-cc.io/)
-reported upon at
-[High Throughput Computing Week 2026 (HTCondor)](https://agenda.hep.wisc.edu/event/2432/).
+For NSF-backed cyberinfrastructure, data fabrics, and scientific workflow engines (**MESA**, **CyVerse / AI Verde**, **PegasusAI**, **NSF ACCESS**, **Jetstream2**, and **HTCondor / PATh**), see [Research & NSF AI Platforms](platforms.md).
 
 - [OpenClaw](https://www.openclaw.ai/)
 - [Hermes](https://hermes-agent.org/)
 - [ESIIL OASIS ScienceClaw](https://github.com/CU-ESIIL/openclaw_container)
 - [ScienceClaw](https://github.com/beita6969/ScienceClaw)
-- [PegasusAI](https://pegasus-ai.org/)
-  - [Specification.md](https://specification.md/)
-  - [Pegasus and AI:
-Use a Napkin, Run a Workflow (HTCondor Week 2026)](https://agenda.hep.wisc.edu/event/2432/contributions/37654/)
 
 ## Commercial Platforms
 

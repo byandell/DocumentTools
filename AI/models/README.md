@@ -90,7 +90,8 @@ The file
 [verde_models.csv](https://github.com/byandell/DocumentTools/blob/main/verde_models.csv)
 has open-source LLMs
 currently available (10 June 2026) via
-[AI Verde](https://chat.cyverse.ai/),
+[AI Verde](https://chat.cyverse.ai/)
+(see [Research & NSF AI Platforms](../tools/platforms.md)),
 which are cataloged on
 [HuggingFace](https://huggingface.co/models).
 Information includes:

@@ -9,11 +9,12 @@ nav_order: 1
 
 - [Why the VS Code Family Matters](#why-the-vs-code-family-matters)
 - [Local VS Code–Family IDEs & Companion Agents](#local-vs-codefamily-ides--companion-agents)
-- [Cloud-Based Research Environments](#cloud-based-research-environments)
+- [Cloud-Based Coding Workspaces](#cloud-based-coding-workspaces)
 - Additional Pages
   - [Modify Editor AI Behavior](editor.md)
   - [Connect Box Drive to AI Workspaces](box.md)
   - [What is an AI Harness?](harness.md)
+  - [Research & NSF AI Platforms](platforms.md)
   - [Google Gemini & Antigravity](../models/gemini.md)
 
 ## Why the VS Code Family Matters
@@ -55,14 +56,14 @@ Many AI coding tools began as forks of [VS Code](https://code.visualstudio.com/)
 
 See also the caution in [Using R in VS Code with Radian](../../R/radian.md) about `radian` and AI environments.
 
-## Cloud-Based Research Environments
+## Cloud-Based Coding Workspaces
 
-Cloud-based research environments enable researchers,
-including students and instructors,
+Lightweight browser-based workspaces enable researchers,
+students, and instructors
 to develop code, optionally with AI agent interactions,
-without having to set up systems on their own devices.
+without having to configure systems on their own devices:
 
-- [**GitHub Codespaces**](https://github.com/features/codespaces): A cloud-based VS Code IDE optionally integrated with any [GitHub](../../github/) repository, pairing naturally with [GitHub Copilot](https://github.com/features/copilot) and [GitHub Pages](../../github/pages/README.md) for publishing portfolios and documentation.
+- [**GitHub Codespaces**](https://github.com/features/codespaces): A cloud-based VS Code IDE optionally integrated with any [GitHub](../../github/) repository (see [Codespace a Repo](../../github/codespace.md)), pairing naturally with [GitHub Copilot](https://github.com/features/copilot) and [GitHub Pages](../../github/pages/README.md) for publishing portfolios and documentation.
 - [**Google Colab**](https://colab.research.google.com/): A free, browser-based notebook environment for R and Python, with optional AI support via [Google Gemini](https://gemini.google/about/).
-- [**CyVerse Discovery Environment**](https://de.cyverse.org/): A cloud-based environment for data science and bioinformatics used in conjunction with the [Environmental Science and Innovation & Impact Laboratory (ESIIL)](https://esiil.org/) to catalyze instruction, research, and tool development. CyVerse DE integrates VS Code with AI extensions ([Roo and Cline](https://www.openxcell.com/blog/roo-code-vs-cline/), which work best in Chrome) and can tunnel open-source LLMs via [AI Verde](https://chat.cyverse.ai/) ([Manual](https://aiverde-docs.cyverse.ai/), [API](https://aiverde-docs.cyverse.ai/api/)).
-- **NSF Compute Infrastructure**: CyVerse and AI Verde use [Jetstream2](https://jetstream-2.iu.edu) ⚠️ to host computing tools at scale as part of NSF-funded [ACCESS](https://access-ci.org) ⚠️, alongside [HTCondor](https://htcondor.org) and [PATh](https://path-cc.io). ACCESS resources typically require an educational account and benefit from technical guidance.
+
+For institutional compute, shared scientific data fabrics, and NSF-funded research environments (including **CyVerse Discovery Environment**, **AI Verde**, **MESA**, **NSF ACCESS**, **Jetstream2**, and **HTCondor / PATh**), see [Research & NSF AI Platforms](platforms.md).

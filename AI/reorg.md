@@ -13,6 +13,7 @@ This plan reorganizes `DocumentTools/AI/` from a mixed layout (3 subfolders + 7 
 - [Phase 1 — Create Folders, Move Files & Recast Content](#phase-1--create-folders-move-files--recast-content)
 - [Phase 2 — Standardize Frontmatter, Redirects & Folder Indexes](#phase-2--standardize-frontmatter-redirects--folder-indexes)
 - [Phase 3 — Update Cross-Links & Verify Build](#phase-3--update-cross-links--verify-build)
+- [Phase 4 — Consolidate Research & NSF AI Platforms (`platforms.md` & MESA)](#phase-4--consolidate-research--nsf-ai-platforms-platformsmd--mesa)
 
 ---
 
@@ -26,6 +27,7 @@ This plan reorganizes `DocumentTools/AI/` from a mixed layout (3 subfolders + 7 
 3. **Model-neutral recasts for `editor.md` and `box.md`**: Both move to `AI/tools/` and are framed for VS Code–family AI IDEs, keeping Antigravity as a worked example rather than the sole tool.
 4. **Condense & fold `AI/gemini/recover.md` into `AI/models/gemini.md`**: Because Antigravity 1.0 → 2.0 `.pb` recovery is now legacy material (302 lines), condense it into a ~45-line `## Recover Antigravity Chats` section in `AI/models/gemini.md` (workspace-move immutability note + why 1.0→2.0 chats disappeared + `antigravity-history` CLI steps + link to `antigravity-chat-recovery`), preserving `redirect_from:` entries for old URLs and removing the hardcoded local `file:///Users/...` path.
 5. **Placement of this plan (`AI/reorg.md`)**: Kept at `AI/reorg.md` with `nav_exclude: true` because it spans all five subfolders of `AI/` without cluttering the sidebar or `AI/prompts/triage.md`. After execution, it can remain as a hidden architectural record (optionally linked from `AI/prompts/refactor.md` as a worked example) or be removed.
+6. **Three-way split for tools, research platforms, and team platforms (Option A)**: Keep `AI/tools/IDE.md` focused on personal coding IDEs and lightweight browser workspaces (GitHub Codespaces, Google Colab); add a dedicated `AI/tools/platforms.md` (*Research & NSF AI Platforms*) to unify NSF compute infrastructure (ACCESS, Jetstream2, HTCondor/PATh, NAIRR), CyVerse/AI Verde, **MESA**, and PegasusAI; and keep `AI/tools/team.md` focused on multi-agent team collaboration frameworks (agentic repositories, OpenClaw/Hermes/OASIS ScienceClaw, and commercial science platforms).
 
 ---
 
@@ -37,11 +39,12 @@ AI/
 ├── reorg.md               # This plan [nav_exclude: true]
 ├── tools/                 # AI Tools & IDEs [nav_order: 1, permalink: /AI/tools/]
 │   ├── README.md          #   What is an AI Environment?, Agentic AI, subpage index
-│   ├── IDE.md             #   nav_order: 1 — VS Code–Family AI IDEs & Cloud Research IDEs (NEW)
+│   ├── IDE.md             #   nav_order: 1 — VS Code–Family AI IDEs & personal cloud workspaces
 │   ├── editor.md          #   nav_order: 2 — Modify Editor AI Behavior (recast model-neutral)
 │   ├── box.md             #   nav_order: 3 — Connect Box Drive to AI Workspaces (recast)
 │   ├── harness.md         #   nav_order: 4 — What is an AI Harness?
-│   └── team.md            #   nav_order: 5 — Team Science Platforms
+│   ├── platforms.md       #   nav_order: 5 — Research & NSF AI Platforms (ACCESS, CyVerse, MESA, PegasusAI) (NEW)
+│   └── team.md            #   nav_order: 6 — Team Science Platforms
 ├── models/                # AI Models [nav_order: 2, permalink: /AI/models/]
 │   ├── README.md          #   Large Language Models (LLMs), tokens/embeddings, MoE, open-source catalog
 │   └── gemini.md          #   nav_order: 1 — Google Gemini & Antigravity (+ condensed chat recovery)
@@ -118,3 +121,37 @@ AI/
 2. Audit all internal relative Markdown links across the repository for zero broken paths.
 3. Run `quarto render quarto/AI.qmd` (and `bundle exec jekyll build` if Ruby/Bundler is installed) to verify clean builds.
 4. Remove empty `AI/gemini/` directory once all files are migrated.
+
+---
+
+## Phase 4 — Consolidate Research & NSF AI Platforms (`platforms.md` & MESA)
+
+Following the initial `AI/` reorganization, national cyberinfrastructure and cloud research platforms remain split between `AI/tools/IDE.md` (CyVerse DE, AI Verde, and a single bullet for NSF ACCESS/Jetstream2/HTCondor/PATh) and `AI/tools/team.md` (PegasusAI + HTCondor/PATh), without coverage of **MESA**. This phase implements **Option A**: a dedicated `AI/tools/platforms.md` page that organizes national compute, research data fabrics, and agentic research platforms into one coherent stack.
+
+### File-by-File Plan
+
+| Path | `nav_order` | Action |
+| :--- | :--- | :--- |
+| `AI/tools/IDE.md` | `1` | Keep local VS Code–family IDEs & companion agents; narrow *Cloud-Based Research Environments* to lightweight personal/teaching workspaces (**GitHub Codespaces**, **Google Colab**) and link to `platforms.md` for CyVerse, MESA, and NSF compute. |
+| `AI/tools/platforms.md` | `5` *(new)* | Create *Research & NSF AI Platforms* (`parent: "AI Tools & IDEs"`, `grand_parent: "AI (Artificial Intelligence)"`) organized by layer: (1) **Layer Stack Overview** table (Compute → Data & Workspaces → Agentic & Workflow Layer), (2) **NSF Compute & Allocation Infrastructure** (NSF ACCESS, Jetstream2, HTCondor/PATh, NAIRR — clarifying educational account/allocation requirements and resolving `⚠️` link warnings), (3) **Cloud Research Workspaces & Open LLM Gateways** (CyVerse Discovery Environment with VS Code + Roo/Cline, AI Verde open-source LLM tunneling & API), and (4) **Agentic Data & Workflow Platforms** (**MESA** and **PegasusAI** moved from `team.md`). |
+| `AI/tools/team.md` | `6` *(was `5`)* | Focus strictly on multi-agent team collaboration (*Go Big vs. Go Small*, *Digital Twins* for ESIIL Working Groups): *Agentic Repositories* (CU-ESIIL), *Open-Source Multi-Agent Frameworks* (OpenClaw, Hermes, ESIIL OASIS ScienceClaw, ScienceClaw), and *Commercial Science Platforms* (DeepMind Co-Scientist, Anthropic Claude Science, OpenAI Prism). Move PegasusAI/HTCondor/PATh to `platforms.md` and add a cross-link to `platforms.md` for underlying infrastructure. |
+| `AI/tools/README.md` | *(parent)* | Update the intro sentence and *Additional Pages* index to include `Research & NSF AI Platforms` (`platforms.md`) and mention MESA alongside CyVerse and Codespaces. |
+| `AI/models/README.md` & `quarto/AI.qmd` | — | Check and update cross-references to AI Verde, CyVerse, MESA, and `AI/tools/platforms.md` as appropriate. |
+
+### Key Content & Verified Links for `AI/tools/platforms.md`
+
+- **MESA (*Multidisciplinary Environment for Scientific Advancement*)** — NSF IDSS Category II Award `#OAC-2632685` (UNM, RENCI/UNC, University of Arizona): open-source, agentic AI research platform unifying CyVerse Data Store / federated iRODS data mesh, DuckLake/Iceberg/Parquet time-travel lakehouse, MCP servers (`mesa-mcp`), self-hosted LLMs (AI Verde / vLLM), and national compute (ACCESS, Jetstream2, TACC, NAIRR).
+  - [MESA Portal (`idss-mesa.github.io`)](https://idss-mesa.github.io/)
+  - [MESA AI Workshop (01-27)](https://idss-mesa.github.io/AI-Workshop-01-27/)
+  - [MESA on CyVerse (`mesa.cyverse.org`)](https://mesa.cyverse.org)
+  - [MESA GitHub Organization (`idss-mesa`)](https://github.com/idss-mesa)
+- **NSF Compute & Allocation Layer**:
+  - [NSF ACCESS](https://access-ci.org), [Jetstream2](https://jetstream-2.iu.edu), [HTCondor](https://htcondor.org/), [PATh](https://path-cc.io/), and NAIRR (National Artificial Intelligence Research Resource) — verify live URLs and clear `⚠️` markers during implementation.
+- **CyVerse & Workflow Platforms**:
+  - [CyVerse Discovery Environment](https://de.cyverse.org/), [AI Verde](https://chat.cyverse.ai/) ([Manual](https://aiverde-docs.cyverse.ai/), [API](https://aiverde-docs.cyverse.ai/api/)), and [PegasusAI](https://pegasus-ai.org/) ([Specification.md](https://specification.md/)).
+
+### Phase 4 Verification
+
+1. Verify `AI/tools/` child `nav_order` runs `1`–`6` with zero collisions and valid 3-level frontmatter (`parent: "AI Tools & IDEs"`, `grand_parent: "AI (Artificial Intelligence)"`).
+2. Confirm all links in `AI/tools/IDE.md`, `AI/tools/platforms.md`, `AI/tools/team.md`, and `AI/tools/README.md` resolve cleanly (no leftover `⚠️` markers on Jetstream2/ACCESS).
+3. Run `quarto render quarto/AI.qmd` if slides are updated.

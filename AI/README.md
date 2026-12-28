@@ -23,6 +23,7 @@ To learn about (generative) AI, start with the self-paced workshop on
     - [Modify Editor AI Behavior](tools/editor.md)
     - [Connect Box Drive to AI Workspaces](tools/box.md)
     - [What is an AI Harness?](tools/harness.md)
+    - [Research & NSF AI Platforms](tools/platforms.md)
     - [Team Science Platforms](tools/team.md)
   - [AI Models](models/README.md)
     - [Google Gemini & Antigravity](models/gemini.md)
