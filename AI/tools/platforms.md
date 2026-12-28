@@ -64,7 +64,7 @@ MESA connects national compute, federated scientific data, and AI agents into on
 
 - [PegasusAI](https://pegasus-ai.org/)
   - [Specification.md](https://specification.md/)
-  - [Pegasus and AI: Use a Napkin, Run a Workflow (HTCondor Week 2026)](https://agenda.hep.wisc.edu/event/2432/contributions/37654/)
+  - [Pegasus and AI: Use a Napkin, Run a Workflow (HTCondor Week 2026)](https://path-cc.io/presentations/2026/06/10/pegasus-and-ai-use/)
 
 ## Related Pages
 
