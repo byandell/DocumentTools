@@ -1,6 +1,6 @@
 ---
 title: "Version GitHub Docs"
-parent: "Share Projects with GitHub"
+parent: "Share via GitHub"
 author: "Brian S. Yandell"
 date: 2017-07-05
 nav_order: 5

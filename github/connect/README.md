@@ -1,12 +1,12 @@
 ---
-title: "Deploy with Posit Connect"
-parent: "Share Projects with GitHub"
+title: "Connect to Deploy"
+parent: "Share via GitHub"
 nav_order: 7
 has_children: true
 permalink: /github/connect/
 ---
 
-# Deploy with Posit Connect
+# Connect to Deploy
 
 [Posit Connect](https://posit.co/products/enterprise/connect/) is a server platform for hosting and sharing interactive data products—such as R Shiny apps, Python apps (Shiny, Streamlit, Dash, FastAPI), and Quarto documents—directly from GitHub repositories or local deployment bundles.
 

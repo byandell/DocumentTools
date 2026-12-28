@@ -1,12 +1,12 @@
 ---
-title: "Use CodeSpaces in GitHub"
-parent: "Share Projects with GitHub"
+title: "Codespace a Repo"
+parent: "Share via GitHub"
 nav_order: 3
 redirect_from:
   - /github/codespace.html
 ---
 
-# Use CodeSpaces in GitHub
+# Codespace a Repo
 
 GitHub repos can initiate a GitHub Codespace, which is a development environment that runs in the cloud. It is based on Docker and uses Visual Studio Code as the editor.
 These used to be free but now require payment.

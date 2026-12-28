@@ -1,12 +1,12 @@
 ---
-title: "Share Projects with GitHub"
+title: "Share via GitHub"
 parent: "Document Tools"
 nav_order: 3
 has_children: true
 permalink: /github/
 ---
 
-# Share Projects with GitHub
+# Share via GitHub
 
 [GitHub](https://github.com/) is a great tool to organize and share digital projects stored as online repositories.
 While [Git](https://git-scm.com/) and GitHub were originally focused on storing and
@@ -39,12 +39,12 @@ GitHub provides a flexible platform to
 [Publish GitHub Pages](pages/) to share projects as websites,
 [Access Data](../datasci/access.md),
 and [Deploy with GitHub Actions](pages/actions.md) to automate tasks.
-[Collaborate with GitHub Orgs](org.md)
+[Team with Orgs](org.md)
 to coordinate sharing across a collective or federation.
 [Draw Mermaid Diagrams](pages/mermaid.md) to illustrate workflows and process diagrams.
-[Design a GitHub Repository](design/) for simple or complex projects,
-[Deploy with Posit Connect](connect/) for server-hosted R/Shiny, Python, and Quarto apps,
-and [Use Codespaces within GitHub](codespace.md) to create and share cloud-based development environments.
+[Design a Repo](design/) for simple or complex projects,
+[Connect to Deploy](connect/) for server-hosted R/Shiny, Python, and Quarto apps,
+and [Codespace a Repo](codespace.md) to create and share cloud-based development environments.
 
 ## Table of Contents
 
@@ -52,13 +52,13 @@ and [Use Codespaces within GitHub](codespace.md) to create and share cloud-based
 - [Public Preview a GitHub Profile](#public-preview-a-github-profile)
 - [GitHub References](#github-references)
 - Additional Pages
-  - [Collaborate with GitHub Orgs](org.md)
-  - [Move or Rename a GitHub Repo](move/)
-  - [Use Codespaces in GitHub](codespace.md)
+  - [Team with Orgs](org.md)
+  - [Move a Repo](move/)
+  - [Codespace a Repo](codespace.md)
   - [Publish GitHub Pages](pages/)
   - [Version GitHub Docs](version.md)
-  - [Design a GitHub Repository](design/)
-  - [Deploy with Posit Connect](connect/)
+  - [Design a Repo](design/)
+  - [Connect to Deploy](connect/)
   - [Craft Prompts](../AI/prompts/)
     - [Create Developer Guides (Blueprint)](../AI/prompts/devel_guide.md)
       - [Create Developer Guide to `qtl2shiny` (Reference Case Study)](../AI/prompts/devel_guide.md#case-study-qtl2shiny-package-developer-guide)

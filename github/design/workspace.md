@@ -1,7 +1,7 @@
 ---
 title: "Add Multi-Folder Workspaces to a Metarepo"
-parent: "Design a GitHub Repository"
-grand_parent: "Share Projects with GitHub"
+parent: "Design a Repo"
+grand_parent: "Share via GitHub"
 nav_order: 2
 redirect_from:
   - /github/workspace.html
@@ -101,7 +101,7 @@ git -C ../FounderData status -u --short
 
 ## Related Pages
 
-- [Design a GitHub Repository](README.md) — Repository archetypes, deployment boundaries, and `.agents` conventions.
+- [Design a Repo](README.md) — Repository archetypes, deployment boundaries, and `.agents` conventions.
 - [Metarepos & Synthetic Monorepos](metarepo.md) — Lightweight local metarepos, Polygraph, and meta-harnesses.
 - [Private Repos with Public Report](private.md) — Pairing private working repos with a public metarepo.
 - [Recover Antigravity Chats](../../AI/models/gemini.md#recover-antigravity-chats) — Conversation workspace bindings and recovery.

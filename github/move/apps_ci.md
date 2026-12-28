@@ -1,7 +1,7 @@
 ---
 title: "Apps & CI/CD Resilience"
-parent: "Move or Rename a GitHub Repo"
-grand_parent: "Share Projects with GitHub"
+parent: "Move a Repo"
+grand_parent: "Share via GitHub"
 nav_order: 2
 redirect_from:
   - /github/move/apps_ci.html
@@ -9,7 +9,7 @@ redirect_from:
 
 # Apps & CI/CD Resilience
 
-Patterns for keeping Shiny / Shinylive web applications and GitHub Actions workflows resilient when a repository is renamed or transferred to a new owner or organization. See [Move or Rename a GitHub Repo](README.md) for the step-by-step execution checklists.
+Patterns for keeping Shiny / Shinylive web applications and GitHub Actions workflows resilient when a repository is renamed or transferred to a new owner or organization. See [Move a Repo](README.md) for the step-by-step execution checklists.
 
 - [Web Application Runtime Resilience](#web-application-runtime-resilience)
   - [Dynamic Client-Side Path Resolution](#dynamic-client-side-path-resolution)

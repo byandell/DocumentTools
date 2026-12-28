@@ -8,7 +8,7 @@ permalink: /
 
 - [R Language](./R/) ([slides](./quarto/R.html))
 - [Python Language](./python/) ([slides](./quarto/python.html))
-- [Share Projects with GitHub](./github/) ([slides](./quarto/github.html))
+- [Share via GitHub](./github/) ([slides](./quarto/github.html))
 - [Environmental Systems](./envsys/) ([slides](./quarto/envsys.html))
 - [Shiny Apps](./shiny/) ([slides](./quarto/ShinyApps.html))
 - [AI (Artificial Intelligence)](./AI/) ([slides](./quarto/AI.html))

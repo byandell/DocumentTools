@@ -1,7 +1,7 @@
 ---
 title: "Deploy with GitHub Actions"
 parent: "Publish GitHub Pages"
-grand_parent: "Share Projects with GitHub"
+grand_parent: "Share via GitHub"
 nav_order: 2
 redirect_from:
   - /github/actions.html

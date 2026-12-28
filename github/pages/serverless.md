@@ -1,7 +1,7 @@
 ---
 title: "Deploy a Serverless Interactive Website"
 parent: "Publish GitHub Pages"
-grand_parent: "Share Projects with GitHub"
+grand_parent: "Share via GitHub"
 nav_order: 5
 redirect_from:
   - /github/serverless.html

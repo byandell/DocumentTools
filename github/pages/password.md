@@ -1,7 +1,7 @@
 ---
 title: "Password Protect for GitHub Pages"
 parent: "Publish GitHub Pages"
-grand_parent: "Share Projects with GitHub"
+grand_parent: "Share via GitHub"
 nav_order: 8
 redirect_from:
   - /github/password.html

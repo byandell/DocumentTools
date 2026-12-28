@@ -1,7 +1,7 @@
 ---
 title: "Links, Sync & Redirect Stubs"
-parent: "Move or Rename a GitHub Repo"
-grand_parent: "Share Projects with GitHub"
+parent: "Move a Repo"
+grand_parent: "Share via GitHub"
 nav_order: 1
 redirect_from:
   - /github/move/links_redirects.html
@@ -9,7 +9,7 @@ redirect_from:
 
 # Links, Sync & Redirect Stubs
 
-Architectural patterns and scripts for keeping documentation links, configuration files, and legacy GitHub Pages URLs intact when renaming or transferring a repository. See [Move or Rename a GitHub Repo](README.md) for the step-by-step execution checklists.
+Architectural patterns and scripts for keeping documentation links, configuration files, and legacy GitHub Pages URLs intact when renaming or transferring a repository. See [Move a Repo](README.md) for the step-by-step execution checklists.
 
 - [Core Architecture: The Single Source of Truth](#core-architecture-the-single-source-of-truth)
 - [Dual-Link Strategy: Source Viability vs. Rendered Portability](#dual-link-strategy-source-viability-vs-rendered-portability)

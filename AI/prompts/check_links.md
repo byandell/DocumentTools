@@ -186,7 +186,7 @@ I will then use web search to find the correct active URLs, verify them, and upd
 
 ## Back-Tracing Inbound Links Across Repositories
 
-While `scripts/check_links.py` checks **outbound** links from this repository, renaming a repository or reorganizing pages (e.g., migrating from `Documentation` to `DocumentTools`—see [Move or Rename a GitHub Repo](../../github/move/README.md)) also requires finding **inbound** links in other repositories so you can update stale URLs.
+While `scripts/check_links.py` checks **outbound** links from this repository, renaming a repository or reorganizing pages (e.g., migrating from `Documentation` to `DocumentTools`—see [Move a Repo](../../github/move/README.md)) also requires finding **inbound** links in other repositories so you can update stale URLs.
 
 ### 1. GitHub Web Code Search (All Hosted Repos)
 

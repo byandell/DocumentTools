@@ -1,7 +1,7 @@
 ---
 title: "Navigate Links"
 parent: "Publish GitHub Pages"
-grand_parent: "Share Projects with GitHub"
+grand_parent: "Share via GitHub"
 nav_order: 7
 redirect_from:
   - /github/navigate.html
@@ -48,7 +48,7 @@ Run through these checks whenever adding, renaming, or reorganizing a page:
 Just-the-Docs uses a **single-parent tree** (each page belongs to exactly one `parent`), even though real-world documentation spans multiple themes:
 
 - **Publishing & Formatting**: [Publish GitHub Pages](README.md), [Draw Mermaid Diagrams](mermaid.md), [Deploy with GitHub Actions](actions.md), [Deploy a Serverless Interactive Website](serverless.md), [Render Math Symbols with MathJax](../../datasci/mathjax.md), and [Configure Just-the-Docs](../../AI/prompts/justthedocs.md).
-- **AI Workflows & Repo Design**: [Agents and Workspace Rules](../../AI/context/agents.md), [Create and Use AI Skills](../../AI/skills/README.md), [DocumentTools Companion Skills](../../AI/skills/companion.md), [What is an AI Harness?](../../AI/tools/harness.md), and [Design a GitHub Repository](../design/README.md).
+- **AI Workflows & Repo Design**: [Agents and Workspace Rules](../../AI/context/agents.md), [Create and Use AI Skills](../../AI/skills/README.md), [DocumentTools Companion Skills](../../AI/skills/companion.md), [What is an AI Harness?](../../AI/tools/harness.md), and [Design a Repo](../design/README.md).
 
 Rather than moving pages (which breaks published URLs), keep each page in its primary home folder and maintain reciprocal links in **Additional Pages** / **Related** sections—enforced via the **Proactive Cross-Linking** rule in `AGENTS.md`.
 
@@ -164,8 +164,8 @@ For external HTTP/HTTPS link auditing, see [Check External Links](../../AI/promp
 ## Navigation References
 
 - [Publish GitHub Pages](README.md)
-- [Design a GitHub Repository](../design/README.md)
-- [Move or Rename a GitHub Repo](../move/README.md)
+- [Design a Repo](../design/README.md)
+- [Move a Repo](../move/README.md)
 - [Configure Just-the-Docs](../../AI/prompts/justthedocs.md)
 - [Check External Links](../../AI/prompts/check_links.md)
 - [Refactor Documentation](../../AI/prompts/refactor.md)

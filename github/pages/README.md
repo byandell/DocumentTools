@@ -1,6 +1,6 @@
 ---
 title: "Publish GitHub Pages"
-parent: "Share Projects with GitHub"
+parent: "Share via GitHub"
 nav_order: 4
 has_children: true
 permalink: /github/pages/

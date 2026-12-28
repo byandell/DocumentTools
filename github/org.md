@@ -1,12 +1,12 @@
 ---
-title: "Collaborate with GitHub Orgs"
-parent: "Share Projects with GitHub"
+title: "Team with Orgs"
+parent: "Share via GitHub"
 nav_order: 1
 redirect_from:
   - /github/org.html
 ---
 
-# Collaborate with GitHub Orgs
+# Team with Orgs
 
 [GitHub Organizations](https://docs.github.com/organizations)
 allow teams (or an individual like me) to collaborate on related repositories.
@@ -121,7 +121,7 @@ Switching `origin` to SSH `git@github.com:byandell-sysgen/qtlnet.git` bypasses O
 
 ## Move a GitHub User Account to an Organization
 
-GitHub deprecated the direct conversion of personal user accounts into organizations on January 12, 2026, replacing it with the **Move work to an organization** workflow. For the full step-by-step guide (including freeing up your personal username, GHES 3.20 and issue-assignee caveats, and repository rename/transfer checklists), see [Move or Rename a GitHub Repo](move/README.md#scenario-c-move-a-personal-accounts-work-to-an-organization).
+GitHub deprecated the direct conversion of personal user accounts into organizations on January 12, 2026, replacing it with the **Move work to an organization** workflow. For the full step-by-step guide (including freeing up your personal username, GHES 3.20 and issue-assignee caveats, and repository rename/transfer checklists), see [Move a Repo](move/README.md#scenario-c-move-a-personal-accounts-work-to-an-organization).
 
 ## GitHub Organization References
 
@@ -129,4 +129,4 @@ GitHub deprecated the direct conversion of personal user accounts into organizat
 - [What Are GitHub Organizations and Should You Use One? (How-To Geek)](https://www.howtogeek.com/devops/what-are-github-organizations-and-should-you-use-one/)
 - [GitHub Organizations and Teams Documentation (GitHub)](https://docs.github.com/organizations)
 - [Managing an organization (git-scm.com)](https://git-scm.com/book/en/v2/GitHub-Managing-an-organization.html)
-- [Move or Rename a GitHub Repo (Migration References)](move/README.md#references)
+- [Move a Repo (Migration References)](move/README.md#references)

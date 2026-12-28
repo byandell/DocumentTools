@@ -1,7 +1,7 @@
 ---
 title: "Private Repos with Public Report"
-parent: "Design a GitHub Repository"
-grand_parent: "Share Projects with GitHub"
+parent: "Design a Repo"
+grand_parent: "Share via GitHub"
 nav_order: 3
 redirect_from:
   - /github/private.html
@@ -104,7 +104,7 @@ Instead of maintaining separate private and public repositories, you can use a s
 - **Appropriate for pre-publication research**: Client-side AES-256 encryption (`staticrypt`) on a public `metarepo` works well for sharing work-in-progress interactive reports with collaborators using a strong passphrase.
 - **Not appropriate for regulated data or PHI**: Do **not** host human PHI or legally restricted data on public GitHub Pages even when encrypted. Use server-side authentication (such as Posit Connect or GitHub Enterprise private Pages); see [Security Boundaries](../pages/password.md#7-security-boundaries).
 - **Related guides**:
-  - [Design a GitHub Repository](README.md)
+  - [Design a Repo](README.md)
   - [Metarepos & Synthetic Monorepos](metarepo.md)
   - [Multi-Folder Workspaces for Metarepos](workspace.md)
   - [Password Protect for GitHub Pages](../pages/password.md)

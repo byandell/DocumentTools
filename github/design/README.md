@@ -1,6 +1,6 @@
 ---
-title: "Design a GitHub Repository"
-parent: "Share Projects with GitHub"
+title: "Design a Repo"
+parent: "Share via GitHub"
 nav_order: 6
 has_children: true
 permalink: /github/design/
@@ -8,7 +8,7 @@ redirect_from:
   - /github/design.html
 ---
 
-# Design a GitHub Repository
+# Design a Repo
 
 [Data evolve](https://byandell.github.io/Data-Evolve/) over time,
 and that gets reflected in GitHub repository design.
@@ -137,7 +137,7 @@ Key conventions for documentation repos:
 
 - Keep each subfolder `README.md` concise with a Table of Contents and direct relative links.
 - Use consistent Jekyll frontmatter (`title`, `parent`, `nav_order`) and a single `# H1` heading per page.
-- Link back to [Share Projects with GitHub](../README.md) and sibling guides rather than duplicating deployment instructions.
+- Link back to [Share via GitHub](../README.md) and sibling guides rather than duplicating deployment instructions.
 
 ---
 
@@ -160,7 +160,7 @@ Design tips for hybrid repos:
 
 - **Isolate environments cleanly**: keep `renv.lock` (R), `pyproject.toml`/`.venv` (Python), and `package.json` (Node/npm) clearly documented so contributors know which tool builds which directory.
 - **Automate builds with CI**: use [Deploy with GitHub Actions](../pages/actions.md) to keep generated assets (`site_libs/`, rendered HTML, WebAssembly bundles) out of `main`.
-- **Match hosting to runtime needs**: static/WASM frontends can deploy to GitHub Pages or serverless edge proxies (see [Serverless Deployment](../pages/serverless.md)), while server-backed R/Python apps deploy to Posit Connect (see [Deploy with Posit Connect](../connect/README.md)).
+- **Match hosting to runtime needs**: static/WASM frontends can deploy to GitHub Pages or serverless edge proxies (see [Serverless Deployment](../pages/serverless.md)), while server-backed R/Python apps deploy to Posit Connect (see [Connect to Deploy](../connect/README.md)).
 
 ---
 
@@ -235,9 +235,9 @@ Repository layout and deployment strategy should be designed together so build o
 | **Zero-Build Static (`docs/` or `site/`)** | Vanilla HTML/JS sites, command decks (`TieredSovereignDataFramework`, `TERRA`) | [Architectural Variations](../pages/serverless.md#7-architectural-variations-across-projects) |
 | **GitHub Actions (Quarto / `pkgdown` / Vite / Shinylive)** | R packages, documentation repos, serverless web apps (`dynamic-drought-module`), hybrid apps | [Deploy with GitHub Actions](../pages/actions.md), [Use `pkgdown`](../pages/pkgdown.md), [Serverless Deployment](../pages/serverless.md) |
 | **Embedded / Edge-Proxied Web Apps** | Static SPAs needing API secrets or iframe embedding (`policy-sentinel`) | [Embed Objects in GitHub Pages](../pages/embed.md), [Pattern D (`serverless.md`)](../pages/serverless.md#pattern-d-hybrid-static-spa-with-serverless-edge-proxy-policy-sentinel) |
-| **Posit Connect (`renv`)** | R/Python/Shiny hybrid apps needing a server | [Deploy with Posit Connect](../connect/README.md) |
+| **Posit Connect (`renv`)** | R/Python/Shiny hybrid apps needing a server | [Connect to Deploy](../connect/README.md) |
 | **Local-Only Native Binary** | Sensitive workstation tools (`ocr-engine-next`) with read-only CI | [When Not to Deploy (`serverless.md`)](../pages/serverless.md#contrast-when-not-to-deploy-to-github-pages-ocr-engine-next) |
-| **Repo Moves & URL Continuity** | Any repo graduating to an org or new name | [Move or Rename a GitHub Repo](../move/README.md) |
+| **Repo Moves & URL Continuity** | Any repo graduating to an org or new name | [Move a Repo](../move/README.md) |
 
 ### Sovereignty, Boundary Gates & Local-Only Repos
 
@@ -263,7 +263,7 @@ Regardless of which archetype you choose, adding lightweight agent metadata make
 
 To document any repository's layout and boundaries consistently against this guide (as done across the 9 tool hubs in [pfGuides](https://byandell.github.io/pfGuides/)):
 
-> Using [Design a GitHub Repository](https://byandell.github.io/DocumentTools/github/design/) as a guide, inspect `../<tool>` and document its repository archetype, annotated folder layout, boundary/build-output design, and AI/`.agents` cross-repo fit in `<tool>/design.md` without duplicating `deploy.md`, `access.md`, or `sovereign.md`.
+> Using [Design a Repo](https://byandell.github.io/DocumentTools/github/design/) as a guide, inspect `../<tool>` and document its repository archetype, annotated folder layout, boundary/build-output design, and AI/`.agents` cross-repo fit in `<tool>/design.md` without duplicating `deploy.md`, `access.md`, or `sovereign.md`.
 
 *Indexed in [Triage Prompts to Skills](../../AI/prompts/triage.md#ai--repository-architecture).*
 

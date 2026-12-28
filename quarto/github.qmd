@@ -1,5 +1,5 @@
 ---
-title: "Share Projects with GitHub"
+title: "Share via GitHub"
 subtitle: "Portfolios, Serverless Pages, Organizations, Connect & Codespaces"
 author: "Brian Yandell ([_byandell.github.io_](https://byandell.github.io))"
 date: last-modified
@@ -11,7 +11,7 @@ format:
     show-slide-number: all
     embed-resources: true
     history: false
-    footer: "[← Share Projects with GitHub](../github/) | Document Tools"
+    footer: "[← Share via GitHub](../github/) | Document Tools"
     highlight-style: github
 ---
 
@@ -31,8 +31,8 @@ format:
 - [Access Data](../datasci/access/) across serverless web projects
 - [Draw Mermaid Diagrams](../github/pages/mermaid/) directly in Markdown & Quarto
 - [Deploy with GitHub Actions](../github/pages/actions/) to automate builds
-- [Collaborate with GitHub Organizations](../github/org/) across a collective
-- [Use Codespaces within GitHub](../github/codespace/) for cloud dev environments
+- [Team with Orgs](../github/org/) across a collective
+- [Codespace a Repo](../github/codespace/) for cloud dev environments
 :::
 :::
 

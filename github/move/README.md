@@ -1,6 +1,6 @@
 ---
-title: "Move or Rename a GitHub Repo"
-parent: "Share Projects with GitHub"
+title: "Move a Repo"
+parent: "Share via GitHub"
 nav_order: 2
 has_children: true
 permalink: /github/move/
@@ -8,7 +8,7 @@ redirect_from:
   - /prompts/move_repo.html
 ---
 
-# Move or Rename a GitHub Repo
+# Move a Repo
 
 A practical guide and checklist for renaming repositories, transferring ownership between accounts, or moving personal repositories into a [GitHub Organization](../org.md) without broken links, deployment failures, or 404 errors on GitHub Pages.
 

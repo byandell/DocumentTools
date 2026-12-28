@@ -1,7 +1,7 @@
 ---
 title: "Design a Metarepo"
-parent: "Design a GitHub Repository"
-grand_parent: "Share Projects with GitHub"
+parent: "Design a Repo"
+grand_parent: "Share via GitHub"
 nav_order: 1
 ---
 
@@ -9,7 +9,7 @@ nav_order: 1
 
 A **metarepo** (*meta-repository*) is an umbrella repository or management layer that coordinates multiple independent repositories, packages, or research artifacts without merging them into a single monorepo. In AI-assisted software engineering, the closely related term **synthetic monorepo** emphasizes giving humans and AI agents monorepo-style visibility, dependency graphs, and coordinated workflows across those separate repositories while preserving their independent Git histories, ownership, and visibility.
 
-See [Design a GitHub Repository](README.md) for single-repo archetypes and deployment boundaries, [Multi-Folder Workspaces for Metarepos](workspace.md) for attaching sibling repos in VS Code or Antigravity IDE, and [Private Repos with Public Report](private.md) for pairing private working repos with a public publishing `metarepo`.
+See [Design a Repo](README.md) for single-repo archetypes and deployment boundaries, [Multi-Folder Workspaces for Metarepos](workspace.md) for attaching sibling repos in VS Code or Antigravity IDE, and [Private Repos with Public Report](private.md) for pairing private working repos with a public publishing `metarepo`.
 
 - [Forms and Trade-Offs](#forms-and-trade-offs)
 - [Lightweight Local Metarepo (Prompts & `.agents`)](#lightweight-local-metarepo-prompts--agents)

@@ -1,7 +1,7 @@
 ---
 title: "Deploy Data with AWS S3 Bucket"
-parent: "Deploy with Posit Connect"
-grand_parent: "Share Projects with GitHub"
+parent: "Connect to Deploy"
+grand_parent: "Share via GitHub"
 nav_order: 2
 redirect_from:
   - /github/s3bucket.html
@@ -318,5 +318,5 @@ Rscript -e '
 - [FounderTools](https://byandell-sysgen.github.io/FounderTools/) — Suite architecture, S3/FST storage conventions, Posit Connect / Docker deployment templates, and phased migration guides.
 - [dataStore](https://github.com/byandell/dataStore) — Generic R package implementing `datastore_config()`, `local_path()`, per-PID `paws.storage` S3 I/O, `filelock` LRU disk caching, `fst` row-index slicing (`create_fst_rows_index()`, `read_fst_rows()`), and `prewarm_on_boot()`.
 - [foundr](https://github.com/byandell-sysgen/foundr) — Founder-specific `foundr_config()`, `foundrStore()`, dual-mode `get_trait_*()` accessors, and `foundr_build_fst_store()` built on top of `dataStore`.
-- [Deploy with Posit Connect](README.md)
+- [Connect to Deploy](README.md)
 - [Access Control & Secrets on Posit Connect](access.md)

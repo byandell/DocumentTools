@@ -1,7 +1,7 @@
 ---
 title: "Manage Dependencies with renv"
-parent: "Deploy with Posit Connect"
-grand_parent: "Share Projects with GitHub"
+parent: "Connect to Deploy"
+grand_parent: "Share via GitHub"
 nav_order: 1
 ---
 
@@ -55,5 +55,5 @@ An **R package repository** should **not** track `renv.lock` in Git, whereas a *
 - [Manage dependencies with `renv`](https://www.r-bloggers.com/2021/03/new-on-techguides-manage-dependencies-with-renv/)
 - [Using `renv` with Posit Connect](https://pkgs.rstudio.com/renv/articles/rsconnect.html)
 - [R Package Management on Posit Connect](https://docs.posit.co/connect/admin/r/package-management/)
-- [Deploy with Posit Connect](README.md)
+- [Connect to Deploy](README.md)
 - [Deploy Data with AWS S3 Bucket](s3bucket.md)

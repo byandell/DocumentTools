@@ -36,7 +36,7 @@ for a range of examples and demos.
 
 - [R Language](./R.html) ([source](https://github.com/byandell/DocumentTools/blob/main/quarto/R.qmd))
 - [Python Language](./python.html) ([source](https://github.com/byandell/DocumentTools/blob/main/quarto/python.qmd))
-- [Share Projects with GitHub](./github.html) ([source](https://github.com/byandell/DocumentTools/blob/main/quarto/github.qmd))
+- [Share via GitHub](./github.html) ([source](https://github.com/byandell/DocumentTools/blob/main/quarto/github.qmd))
   - [Deploy a Serverless Interactive Website](./serverless.html) ([source](https://github.com/byandell/DocumentTools/blob/main/quarto/serverless.qmd))
 - [Environmental Systems](./envsys.html) ([source](https://github.com/byandell/DocumentTools/blob/main/quarto/envsys.qmd))
 - [Data Sciences](./datasci.html) ([source](https://github.com/byandell/DocumentTools/blob/main/quarto/datasci.qmd))

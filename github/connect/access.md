@@ -1,7 +1,7 @@
 ---
 title: "Access Control & Secrets on Posit Connect"
-parent: "Deploy with Posit Connect"
-grand_parent: "Share Projects with GitHub"
+parent: "Connect to Deploy"
+grand_parent: "Share via GitHub"
 nav_order: 3
 ---
 
@@ -69,7 +69,7 @@ For lightweight static reports when you do not need a Posit Connect server, see 
 
 ## Related Guides
 
-- [Deploy with Posit Connect](README.md)
+- [Connect to Deploy](README.md)
 - [Manage Dependencies with `renv`](renv.md)
 - [Deploy Data with AWS S3 Bucket](s3bucket.md)
 - [Password Protect for GitHub Pages](../pages/password.md)

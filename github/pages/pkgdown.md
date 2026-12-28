@@ -1,7 +1,7 @@
 ---
 title: "Use `pkgdown` to Auto-Build GitHub Website"
 parent: "Publish GitHub Pages"
-grand_parent: "Share Projects with GitHub"
+grand_parent: "Share via GitHub"
 nav_order: 4
 redirect_from:
   - /github/pkgdown.html

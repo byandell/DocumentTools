@@ -40,7 +40,7 @@ others, and that may be generalized to other projects.
   - [Use `pkgdown` to Auto-Build GitHub Website](../../github/pages/pkgdown.md)
   - [Plan DocumentSuite Metarepo](../skills/documentskills.md)
   - [Stage Prompt-to-Skills Lifecycle](../skills/lifecycle.md)
-  - [Move or Rename a GitHub Repo](../../github/move/)
+  - [Move a Repo](../../github/move/)
 
 ## How Prompts Connect to DocumentTools
 
@@ -343,7 +343,7 @@ and click on `Blame` (top left) or `History` (top right).
 
 This was used on the Multiple Versions prompt above.
 The first time, I forgot to `git pull` changes I made on `GitHub` before starting. I tried to solve by myself and got lost. AI sorted it out.
-See [Share Projects with GitHub](../../github/) for more information.
+See [Share via GitHub](../../github/) for more information.
 
 ### Organize a Workflow
 

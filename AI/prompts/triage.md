@@ -40,7 +40,7 @@ Prompts follow a four-stage lifecycle (see [Stage Prompt-to-Skills Lifecycle](..
 | [AI Agent Rules & CRAFT Templates](./agents_craft_templates.md) | **Graduated Skill** (Wave 1) | [`agents-craft`](https://github.com/byandell/DocumentSkills/blob/main/skills/agents-craft/SKILL.md) | `references/templates.md` |
 | [Create Developer Guides (Blueprint & Case Study)](./devel_guide.md) | **Skill Candidate** (Wave 2) | `devel-guide` | None |
 | [Repository Design Audit](../../github/design/README.md#reusable-prompt-for-repository-design-audits) *(topic-embedded)* | **Skill Candidate** (Wave 2) | `repo-design-audit` | None |
-| [Move or Rename a GitHub Repo](../../github/move/README.md) *(topic-embedded)* | **Skill Candidate** (Wave 2) | `move-github-repo` | None |
+| [Move a Repo](../../github/move/README.md) *(topic-embedded)* | **Skill Candidate** (Wave 2) | `move-github-repo` | None |
 | [Promote a Skill Candidate to `DocumentSkills`](../skills/autonomy.md#reusable-promotion-prompt) *(topic-embedded)* | **Reusable Prompt** | — | Uses `DocumentSkills/scripts/validate_skills.py` |
 
 ---
@@ -70,7 +70,7 @@ These prompts live directly inside topic pages to document how each guide was co
 | **`AI/skills/`** | [Skills Autonomy & Portability Workflow](../skills/autonomy.md#original-prompt) | Zero-prompt autonomy for standalone skills |
 | **`AI/skills/`** | [DocumentTools Companion Skills](../skills/companion.md#original-prompt) | Companion skills inventory & IDE attachment |
 | **`AI/skills/`** | [Explore Skills Ecosystem](../skills/ecosystem.md#built-in-platform-skills-antigravity-and-gemini) | Inspecting built-in platform `SKILL.md` files |
-| **`github/`** | [Organize GitHub Repositories](../../github/org.md#organization-authorization-oauth) | Resolving GitHub organization OAuth push permissions |
+| **`github/`** | [Team with Orgs](../../github/org.md#organization-authorization-oauth) | Resolving GitHub organization OAuth push permissions |
 | **`github/pages/`** | [Deploy a Serverless Interactive Website](../../github/pages/serverless.md#1-high-level-architecture-how-it-works-without-a-backend) | Explaining `npm`/Vite GitHub Pages deployments |
 | **`github/pages/`** | [Publish Quarto Dashboard](../../github/pages/quartolive.md#publish-quarto-dashboard) | Using Shinylive with Quarto dashboards |
 | **`github/pages/`** | [GitHub Pages Profile Link (`serve.md`)](../../github/pages/serve.md) | Publishing an org repo under a user profile path |

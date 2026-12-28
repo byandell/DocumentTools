@@ -25,4 +25,4 @@ Modified theme in
 to
 [Just-the-Docs](AI/prompts/justthedocs.md)._
 
-For site architecture, GitHub Pages publishing conventions, and maintenance scripts, see [Developer Architecture & Maintenance Guide](DEVELOPER.md) and [Share Projects with GitHub](github/README.md).
+For site architecture, GitHub Pages publishing conventions, and maintenance scripts, see [Developer Architecture & Maintenance Guide](DEVELOPER.md) and [Share via GitHub](github/README.md).
