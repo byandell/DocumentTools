@@ -30,6 +30,7 @@ An **Agent Skill** is a reusable, modular package of procedural knowledge and he
   - [Stage Prompt-to-Skills Lifecycle](lifecycle.md) — How prompts incubate and qualify as skill candidates
   - [Skills Autonomy & Portability Workflow](autonomy.md) — How candidates are hardened, validated, and promoted
   - [Explore Skills Ecosystem](ecosystem.md) — Local vs. GitHub sync, GitHub `type=ai_resources`, Antigravity built-ins, and learning resources
+  - [Share a Skill by Email](email.md) — Ready-to-send email template and URL reference for sharing skills with colleagues
 
 ---
 
@@ -45,6 +46,7 @@ Skills documentation is split by single responsibility across `AI/skills/` and `
 | **[Stage Prompt-to-Skills Lifecycle](lifecycle.md)** | **Process & criteria**: 4-stage lifecycle, Rule of 4 graduation gate, and `Skill Status` callout spec |
 | **[Skills Autonomy & Portability Workflow](autonomy.md)** | **Engineering & promotion runbook**: zero-prompt portability, `validate_skills.py`, and 6-step promotion checklist |
 | **[Explore Skills Ecosystem](ecosystem.md)** | **Platform & ecosystem reference**: local vs. GitHub mechanics, `type=ai_resources` discovery, Antigravity built-ins, and learning links |
+| **[Share a Skill by Email](email.md)** | **Colleague outreach**: ready-to-send email template and URL reference for sharing a skill (`video-outline` example) |
 | **[Triage Prompts to Skills](../prompts/triage.md)** | **Prompt-centric triage**: domain-grouped index of standalone and topic-embedded prompts, Wave 2 candidates, and non-skill logs |
 
 ---
