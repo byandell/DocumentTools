@@ -86,7 +86,7 @@ A `.code-workspace` file is plain JSON. Using relative paths keeps it portable a
 ## AI Agent Workspace Scope (Antigravity IDE)
 
 - **Start conversations from the multi-root workspace**: When you open a saved `.code-workspace` file and start a new AI conversation, all folders listed in `"folders"` are active workspaces from the beginning of the chat.
-- **Attaching folders mid-conversation**: Adding a folder via **File → Add Folder to Workspace...** *after* a conversation has already started updates Explorer and Source Control immediately, but the existing conversation's workspace binding remains anchored to the original folder (see [Recover Antigravity Chats](../../AI/gemini/recover.md) for how conversation workspace bindings work). In that case, either approve file/terminal access to the sibling folder when prompted, or start a new conversation after opening the saved `.code-workspace` file.
+- **Attaching folders mid-conversation**: Adding a folder via **File → Add Folder to Workspace...** *after* a conversation has already started updates Explorer and Source Control immediately, but the existing conversation's workspace binding remains anchored to the original folder (see [Recover Antigravity Chats](../../AI/models/gemini.md#recover-antigravity-chats) for how conversation workspace bindings work). In that case, either approve file/terminal access to the sibling folder when prompted, or start a new conversation after opening the saved `.code-workspace` file.
 
 ---
 
@@ -104,4 +104,4 @@ git -C ../FounderData status -u --short
 - [Design a GitHub Repository](README.md) — Repository archetypes, deployment boundaries, and `.agents` conventions.
 - [Metarepos & Synthetic Monorepos](metarepo.md) — Lightweight local metarepos, Polygraph, and meta-harnesses.
 - [Private Repos with Public Report](private.md) — Pairing private working repos with a public metarepo.
-- [Recover Antigravity Chats](../../AI/gemini/recover.md) — Conversation workspace bindings and recovery.
+- [Recover Antigravity Chats](../../AI/models/gemini.md#recover-antigravity-chats) — Conversation workspace bindings and recovery.

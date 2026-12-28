@@ -1,8 +1,9 @@
 ---
 title: "Engineer Context"
 parent: "AI (Artificial Intelligence)"
-nav_order: 5
+nav_order: 4
 has_children: true
+permalink: /AI/context/
 redirect_from:
   - /AI/context.html
 ---
@@ -14,7 +15,7 @@ redirect_from:
 - [Context References](#context-references)
 - Additional Pages
   - [Agents and Workspace Rules](agents.md)
-  - [Create and Use AI Skills](skills/README.md)
+  - [Create and Use AI Skills](../skills/README.md)
 
 ## What is Context Engineering?
 
@@ -37,7 +38,7 @@ and then perhaps save that summary
 for use in subsequent conversations.
 
 Another trick is to
-[Create and Use AI Skills](skills/),
+[Create and Use AI Skills](../skills/),
 reusable packages of knowledge that extend what an agent
 can do to handle different aspects of a project.
 These are housed in `skills/` subfolders, each containing a `SKILL.md` file.

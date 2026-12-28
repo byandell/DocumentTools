@@ -119,7 +119,7 @@ To enable MathJax on a Just-the-Docs site:
 
 ## Configuring Antigravity's AI Agent for GitHub-Safe Math
 
-When asking Antigravity's agent to write or edit `.md` files for your repository, add a rule to your workspace `AGENTS.md` or global `~/.agents/AGENTS.md` file (see [Agents and Workspace Rules](../AI/agents.md) for how User-level and Project-level rules cascade):
+When asking Antigravity's agent to write or edit `.md` files for your repository, add a rule to your workspace `AGENTS.md` or global `~/.agents/AGENTS.md` file (see [Agents and Workspace Rules](../AI/context/agents.md) for how User-level and Project-level rules cascade):
 
 > When writing math in Markdown files, always use single `$` (with no inner padding spaces) for inline math and newline-delimited `$$` blocks for display math. Un-escape Pandoc/Google Docs `\$...\$` exports, escape underscores inside inline math only when needed so GitHub's Markdown parser does not treat them as italics, and avoid non-standard LaTeX packages.
 

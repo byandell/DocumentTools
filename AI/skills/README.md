@@ -1,7 +1,7 @@
 ---
 title: "Create and Use AI Skills"
 parent: "AI (Artificial Intelligence)"
-nav_order: 6
+nav_order: 5
 has_children: true
 permalink: /AI/skills/
 redirect_from:
@@ -55,16 +55,16 @@ AI coding assistants (such as Antigravity, Claude Code, Cursor, GitHub Copilot, 
 
 | Layer | Config / Pattern | Role | When Loaded |
 | :--- | :--- | :--- | :--- |
-| **Rules** | [`AGENTS.md`](../agents.md), `GEMINI.md` | Static repository context, coding standards, and safety boundaries | Always loaded automatically |
+| **Rules** | [`AGENTS.md`](../context/agents.md), `GEMINI.md` | Static repository context, coding standards, and safety boundaries | Always loaded automatically |
 | **Skills** | `skills/<name>/SKILL.md` | Portable, multi-step procedural runbooks and workflow recipes | On demand (progressive disclosure) |
 | **Tools / MCP** | `mcp_config.json`, CLIs | Executable instruments and APIs the agent can call | Registered with the environment |
-| **Harnesses** | Execution & assurance layers ([harness.md](../harness.md)) | Governs preflight, deterministic execution, verification, and recovery | Enforced around agent runs |
+| **Harnesses** | Execution & assurance layers ([harness.md](../tools/harness.md)) | Governs preflight, deterministic execution, verification, and recovery | Enforced around agent runs |
 
 Think of **Rules** as *where* and *how carefully* the agent works, **Skills** as *what repeatable workflows* it knows how to run, **Tools/MCP** as the *instruments* it invokes, and **Harnesses** as the *guardrails and test infrastructure* keeping results reliable.
 
 ### Comparison of `AGENTS.md` and Agent Skills
 
-| Feature | [`AGENTS.md`](../agents.md) | Agent Skills ([`SKILL.md`](https://agentskills.io/home)) |
+| Feature | [`AGENTS.md`](../context/agents.md) | Agent Skills ([`SKILL.md`](https://agentskills.io/home)) |
 | :--- | :--- | :--- |
 | **Primary Purpose** | Defines **repository-specific context** (tech stack, coding standards, project layout, architecture rules). | Packages **procedural knowledge** or actionable automation capabilities (how to render, audit, deploy, or test). |
 | **Scope** | Bound to a specific codebase/repository (static local context). | Portable across different repositories and platforms (reusable "recipes"). |
@@ -91,7 +91,7 @@ Each skill lives in its own named subdirectory inside a `skills/` folder:
 
 ### Progressive Disclosure and the Context Window
 
-A common concern is whether adding many skills will bloat the agent's [context window](../context.md). Agent Skills solve this using **progressive disclosure**:
+A common concern is whether adding many skills will bloat the agent's [context window](../context/README.md). Agent Skills solve this using **progressive disclosure**:
 
 1. **Always visible (tiny footprint)**: Only each skill's `name` and `description` from the YAML frontmatter are injected into the agent's prompt so it knows what skills exist.
 2. **Loaded on demand**: The body of `SKILL.md` is read *only* when the agent (or user) activates that skill for a matching task.

@@ -1,9 +1,10 @@
 ---
 title: "What is an AI Harness?"
-parent: "AI Environments"
+parent: "AI Tools & IDEs"
 grand_parent: "AI (Artificial Intelligence)"
-nav_order: 1
+nav_order: 4
 redirect_from:
+  - /AI/harness/
   - /AI/harness.html
 ---
 
@@ -143,11 +144,11 @@ visible as failure or review evidence.
 Across the nine [ATNI Climate](https://github.com/atniclimate) repositories documented in [pfGuides: AI & Execution Harnesses](https://byandell.github.io/pfGuides/topics/harness/), harness engineering shows up in **two complementary layers**:
 
 1. **Agent / LLM Harnesses (Authoring Time)** — constrain and steer AI coding or analysis assistants so mistakes cannot recur:
-   - **Repo instructions & skills**: `AGENTS.md` (multi-agent delegation and single-integrator Git hygiene), `CLAUDE.md` + `.claude/` project skills (repeatable release checks and voice/consent guardrails), and `llms.txt` (machine-readable repo summaries). See [Agents and Workspace Rules](agents.md) and [DocumentTools Companion Skills](skills/companion.md).
+   - **Repo instructions & skills**: `AGENTS.md` (multi-agent delegation and single-integrator Git hygiene), `CLAUDE.md` + `.claude/` project skills (repeatable release checks and voice/consent guardrails), and `llms.txt` (machine-readable repo summaries). See [Agents and Workspace Rules](../context/agents.md) and [DocumentTools Companion Skills](../skills/companion.md).
    - **AI governance guardrails**: Explicit rules that public availability does not authorize AI training, human-reviewed external AI screening with an `AI-PROCESSING-LOG.md`, rejecting AI-generated provenance in authoritative archives (`FORBIDDEN_PROVENANCE`), and keeping AI/model credits out of commit history.
 2. **Deterministic Execution & Assurance Harnesses (Build / Runtime)** — ensure outputs are reproducible and that *material content never silently disappears*:
    - **Preflight & staleness checks**: `ocr-cli doctor`/`preflight`, `rebuild_all.py --check`, and `build.py --check` verify inputs and prove generated outputs match their sources before publishing.
-   - **Offline containment & integrity**: Socket kill-switches (`netguard`), compile-time network crate bans, SHA-256 work keys and receipts, atomic staged publication, and client-side Web Crypto verification (see [Quality Gates & Post-Deploy Verification](../github/pages/gates.md)).
+   - **Offline containment & integrity**: Socket kill-switches (`netguard`), compile-time network crate bans, SHA-256 work keys and receipts, atomic staged publication, and client-side Web Crypto verification (see [Quality Gates & Post-Deploy Verification](../../github/pages/gates.md)).
 
 ## Harness References
 

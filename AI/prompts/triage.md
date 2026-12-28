@@ -63,9 +63,9 @@ These prompts live directly inside topic pages to document how each guide was co
 
 | Folder | Page & Prompt Anchor | Focus |
 | :--- | :--- | :--- |
-| **`AI/`** | [Modify Editor AI Behavior](../editor.md#prompts) | Taming inline autocomplete & Antigravity permissions |
-| **`AI/`** | [What is an AI Harness?](../harness.md#prompt) | Framing a local-first OCR assurance harness |
-| **`AI/gemini/`** | [Recover Antigravity Chats](../gemini/recover.md#prompt) | Recovering lost conversations via CLI |
+| **`AI/tools/`** | [Modify Editor AI Behavior](../tools/editor.md#original-prompts) | Taming inline autocomplete & Antigravity permissions |
+| **`AI/tools/`** | [What is an AI Harness?](../tools/harness.md#prompt) | Framing a local-first OCR assurance harness |
+| **`AI/models/`** | [Recover Antigravity Chats](../models/gemini.md#recover-antigravity-chats) | Recovering lost conversations via CLI |
 | **`AI/skills/`** | [Plan DocumentSuite Metarepo](../skills/documentskills.md#original-prompt) | Designing the `DocumentTools` + `DocumentSkills` split |
 | **`AI/skills/`** | [Skills Autonomy & Portability Workflow](../skills/autonomy.md#original-prompt) | Zero-prompt autonomy for standalone skills |
 | **`AI/skills/`** | [DocumentTools Companion Skills](../skills/companion.md#original-prompt) | Companion skills inventory & IDE attachment |

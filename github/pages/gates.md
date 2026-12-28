@@ -77,4 +77,4 @@ Verification can also run at load time in the visitor's browser or on the operat
 3. Include `.nojekyll` at the root of static GitHub Pages outputs so underscore-prefixed folders are served intact.
 4. For critical public tools, add a lightweight post-deploy check confirming the live URL serves the expected build and passes accessibility checks.
 
-*See [Deploy a Serverless Interactive Website](serverless.md) for deployment patterns, [What is an AI Harness?](../../AI/harness.md) for execution harnesses, and [pfGuides: Quality Gates & Verification](https://byandell.github.io/pfGuides/topics/gates/) for the full 9-repo matrix.*
+*See [Deploy a Serverless Interactive Website](serverless.md) for deployment patterns, [What is an AI Harness?](../../AI/tools/harness.md) for execution harnesses, and [pfGuides: Quality Gates & Verification](https://byandell.github.io/pfGuides/topics/gates/) for the full 9-repo matrix.*

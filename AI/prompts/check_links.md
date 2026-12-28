@@ -178,7 +178,7 @@ python3 scripts/add_glyphs.py
 
 If you want to start updating these, you can instruct me to fix a specific file or folder. For example:
 
-> Help me fix the broken links in [AI/prompt.md](./engineer.md) and [AI/env.md](../env.md).
+> Help me fix the broken links in [AI/prompts/engineer.md](./engineer.md) and [AI/tools/README.md](../tools/README.md).
 
 I will then use web search to find the correct active URLs, verify them, and update the markdown files directly.
 
@@ -294,10 +294,10 @@ Below is the summary of link check results across all documentation files genera
 | `(root)/` | [README.md](../../README.md) | 2 | 38 | 5.3% |
 | `shiny/` | [README.md](../../shiny/README.md) | 103 | 152 | 67.8% |
 | `(root)/` | [link_check_report.md](../../link_check_report.md) | 2 | 556 | 0.4% |
-| `AI/` | [LLM.md](../LLM.md) | 1 | 24 | 4.2% |
+| `AI/models/` | [README.md](../models/README.md) | 1 | 24 | 4.2% |
 | `AI/` | [README.md](../README.md) | 9 | 49 | 18.4% |
-| `AI/` | [context.md](../context.md) | 1 | 35 | 2.9% |
-| `AI/` | [env.md](../env.md) | 10 | 60 | 16.7% |
+| `AI/context/` | [README.md](../context/README.md) | 1 | 35 | 2.9% |
+| `AI/tools/` | [README.md](../tools/README.md) | 10 | 60 | 16.7% |
 | `AI/` | [prompt.md](./engineer.md) | 2 | 22 | 9.1% |
 | `R/analyze/` | [linear_model.md](../../R/analyze/linear_model.md) | 4 | 28 | 14.3% |
 | `R/connect/` | [README.md](../../R/connect/README.md) | 2 | 11 | 18.2% |

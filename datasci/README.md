@@ -132,7 +132,7 @@ Consider color scale alternatives to red/blue.
 
 - [Open Source Program Office](https://dsi.wisc.edu/initiatives/ospo/)
   - [Open Awards](https://ospo.wisc.edu/open-awards/)
-- [Open Source LLMs](/AI/LLM.md#open-source-llms)
+- [Open Source LLMs](../AI/models/README.md#open-source-llms)
 - [Hugging Face](https://huggingface.co/): a repository for models and datasets
 - [Kaggle](https://www.kaggle.com/): a platform for data science competitions and datasets
 - [NASA Open Data Portal](https://data.nasa.gov/dataset/)

@@ -1,20 +1,25 @@
 ---
-title: "Large Language Models (LLMs)"
+title: "AI Models"
 parent: "AI (Artificial Intelligence)"
 nav_order: 2
+has_children: true
+permalink: /AI/models/
 redirect_from:
+  - /AI/LLM/
   - /AI/LLM.html
 ---
 
-# Large Language Models (LLMs)
+# AI Models
 
 - [What are large language models (LLMs)?](#what-are-large-language-models-llms)
 - [What are AI tokens and embeddings?](#what-are-ai-tokens-and-embeddings)
 - [What is a Mixture of Experts (MoE)?](#what-is-a-mixture-of-experts-moe)
 - [Open Source LLMs](#open-source-llms)
   - [verde_models.csv](https://github.com/byandell/DocumentTools/blob/main/verde_models.csv) (Verde Model Spec Catalog)
-- [Team Science Platforms](team.md)
-  - [Geospatial Harmonization with LLMs (CU-ESIIL)](https://cu-esiil.github.io/LLM_lesson_exemplar/)
+- Additional Pages
+  - [Google Gemini & Antigravity](gemini.md)
+  - [Team Science Platforms](../tools/team.md)
+    - [Geospatial Harmonization with LLMs (CU-ESIIL)](https://cu-esiil.github.io/LLM_lesson_exemplar/)
 
 ## What are large language models (LLMs)?
 
@@ -84,7 +89,7 @@ The model can be further trained on specific tasks to improve its performance in
 The file
 [verde_models.csv](https://github.com/byandell/DocumentTools/blob/main/verde_models.csv)
 has open-source LLMs
- currently available (10 June 2026) via
+currently available (10 June 2026) via
 [AI Verde](https://chat.cyverse.ai/),
 which are cataloged on
 [HuggingFace](https://huggingface.co/models).
@@ -95,11 +100,11 @@ Information includes:
   - **Context Window:** maximum number of tokens model can process in a single prompt (e.g., 32k, 128k, 1M). Critical factor for use cases involving long documents.
   - **Training Tokens:** number of tokens model was trained on, correlates with overall knowledge and reasoning capabilities.
 - Operational & Licensing Details
- **Release Date:** how "state-of-the-art" it is relative to newer releases.
+  - **Release Date:** how "state-of-the-art" it is relative to newer releases.
   - **License Type:** open-source (e.g., Apache 2.0, Llama 3 License) or proprietary. Determines how the model can be used commercially.
   - **Quantization Level:** bit-depth (e.g., FP16, INT8, 4-bit). Clarifies the memory requirements.
 - Performance & Capabilities
-  - **Benchmark Scores (e.g., MMLU, GSM8K):** standardized tests  compare the "intelligence" or reasoning ability of different models.
+  - **Benchmark Scores (e.g., MMLU, GSM8K):** standardized tests compare the "intelligence" or reasoning ability of different models.
   - **Primary Modalities:** text-only or multimodal (e.g., can process images, audio, or video).
   - **Supported Languages:** English-centric, bilingual (e.g., English/Chinese), or multilingual.
 

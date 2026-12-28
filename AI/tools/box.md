@@ -1,30 +1,33 @@
 ---
-title: "Connect Box Drive to Antigravity"
-parent: "Google Gemini & Antigravity"
+title: "Connect Box Drive to AI Workspaces"
+parent: "AI Tools & IDEs"
 grand_parent: "AI (Artificial Intelligence)"
-nav_order: 1
+nav_order: 3
+redirect_from:
+  - /AI/gemini/box/
+  - /AI/gemini/box.html
 ---
 
-# Connect Box Drive to Antigravity
+# Connect Box Drive to AI Workspaces
 
-Many people use [Box Drive](https://box.com/drive) to store and share files.
-Connect a Box folder to Antigravity to access your files directly.
+Many research teams use [Box Drive](https://box.com/drive) to store and share files.
+You can connect a synced Box folder to your local AI workspace or VS Code–family IDE (such as VS Code, Antigravity IDE, Positron, Cursor, or Windsurf—see [VS Code–Family AI IDEs](IDE.md)) so that both you and your AI agent can read files directly.
 However, beware that Box Drive may be slow to sync files.
 
-- [Link Box Drive Folder to Antigravity](#link-box-drive-folder-to-antigravity)
+- [Link Box Drive Folder to Your Workspace](#link-box-drive-folder-to-your-workspace)
 - [Troubleshoot Sync Issues](#troubleshoot-sync-issues)
 - [Box Web Preview Limitations (Markdown)](#box-web-preview-limitations-markdown)
 - [Box References](#box-references)
 
-## Link Box Drive Folder to Antigravity
+## Link Box Drive Folder to Your Workspace
 
 A Box web URL (`https://<org>.app.box.com/folder/<folder-id>`) serves an HTML page and cannot be mounted directly as a local folder. Choose the workflow below that matches how you need to access the files.
 
-- [Option 1: Box Drive in Antigravity (Recommended for Local Desktop)](#option-1-box-drive-in-antigravity-recommended-for-local-desktop)
+- [Option 1: Box Drive in VS Code–Family IDEs (Recommended for Local Desktop)](#option-1-box-drive-in-vs-codefamily-ides-recommended-for-local-desktop)
 - [Option 2: Direct Download URL (R or GitHub Actions)](#option-2-direct-download-url-r-or-github-actions)
 - [Option 3: Programmatic Access in R (`boxr`)](#option-3-programmatic-access-in-r-boxr)
 
-### Option 1: Box Drive in Antigravity (Recommended for Local Desktop)
+### Option 1: Box Drive in VS Code–Family IDEs (Recommended for Local Desktop)
 
 Uses the **Box Drive** desktop app:
 
@@ -47,13 +50,13 @@ ls "$HOME/Library/CloudStorage/Box-Box"
 Get-ChildItem "$env:USERPROFILE\Box"
 ```
 
-#### Add the Folder to Your Antigravity Workspace
+#### Add the Folder to Your IDE Workspace
 
-1. In Antigravity, select **File → Add Folder to Workspace...**
+1. In your IDE (VS Code, Antigravity IDE, Positron, Cursor, etc.), select **File → Add Folder to Workspace...**
 2. Navigate to your Box Drive folder:
    - **macOS:** Press `Cmd + Shift + G` and enter `~/Library/CloudStorage/Box-Box`.
    - **Windows:** Enter `%USERPROFILE%\Box` in the address bar.
-3. Select the synced folder (e.g., `<Box-Folder>`) and click **Add**. Antigravity can now read files directly from Box Drive alongside this repository.
+3. Select the synced folder (e.g., `<Box-Folder>`) and click **Add**. Your IDE and AI agent can now read files directly from Box Drive alongside your repository.
 
 #### (Optional) Symlink `data` for Scripts
 
@@ -139,7 +142,7 @@ When you need up-to-date files immediately and Box Drive is lagging:
 
 ## Box Web Preview Limitations (Markdown)
 
-Box's web Markdown preview renders each file in isolation by file ID, so it has two common limitations compared with local editors (Antigravity, VS Code) or GitHub:
+Box's web Markdown preview renders each file in isolation by file ID, so it has two common limitations compared with local editors (VS Code, Antigravity, Positron) or GitHub:
 
 - **Relative images do not render:** Links such as `![alt](figure.png)` cannot resolve sibling files in the same Box folder, and standard Box file/shared links return an HTML viewer page rather than raw image bytes.
 - **LaTeX math is not rendered:** Inline and display math (`$...$`, `$$...$$`) appear as raw text.
@@ -150,4 +153,5 @@ Box's web Markdown preview renders each file in isolation by file ID, so it has 
 
 ## Box References
 
+- [Box Drive](https://box.com/drive)
 - [Connect Box (Google Cloud)](https://cloud.google.com/gemini-enterprise/docs/connect-box) (Gemini Enterprise connector)

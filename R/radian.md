@@ -22,7 +22,7 @@ _[byandell.github.io/DocumentTools](https://byandell.github.io/DocumentTools)_
 While you can use the enhanced R tool
 [radian](https://github.com/randy3k/radian)
 within
-[AI environments](../AI/env.md), they are not as seamless as
+[AI environments](../AI/tools/IDE.md), they are not as seamless as
 [Posit's RStudio](https://posit.co/download/rstudio-desktop/).
 In fact, `radian` can interfere with the "memory" and operation of these tools.
 

@@ -1,8 +1,10 @@
 ---
 title: "Team Science Platforms"
-parent: "AI (Artificial Intelligence)"
-nav_order: 3
+parent: "AI Tools & IDEs"
+grand_parent: "AI (Artificial Intelligence)"
+nav_order: 5
 redirect_from:
+  - /AI/team/
   - /AI/team.html
 ---
 
@@ -57,7 +59,7 @@ that contains:
 
 At the core of this structure is a simple idea: if you want to use AI in science,
 you must constrain it in the same way you constrain any computational system.
-[Large language models (LLMs)](LLM.md)
+[Large language models (LLMs)](../models/README.md)
 enable teams to express intent in natural language and generate working code but they need guidance.
 That means defining interfaces, expectations, and boundaries.
 

@@ -1,7 +1,7 @@
 ---
 title: "Craft Prompts"
 parent: "AI (Artificial Intelligence)"
-nav_order: 4
+nav_order: 3
 has_children: true
 permalink: /AI/prompts/
 redirect_from:
@@ -217,7 +217,7 @@ file serves as an onboarding handbook and operating contract for AI agents worki
 Pairing a global `~/.agents/AGENTS.md` (System Instructions, see
 [Global Agents Template](agents_craft_templates.md#1-universal-system-instructions-agentsagentsmd))
 with a project-level `AGENTS.md` organized via the
-[CRAFT framework](../agents.md#structuring-project-rules-with-the-craft-framework) keeps token counts low and instructions sharp.
+[CRAFT framework](../context/agents.md#structuring-project-rules-with-the-craft-framework) keeps token counts low and instructions sharp.
 
 **Prompts:**
 
@@ -227,7 +227,7 @@ with a project-level `AGENTS.md` organized via the
 **Examples:**
 
 - [Document Tools `AGENTS.md`](https://github.com/byandell/DocumentTools/blob/main/AGENTS.md)
-- [Agents and Workspace Rules Guide](../agents.md)
+- [Agents and Workspace Rules Guide](../context/agents.md)
 - [`byandell.github.io` file `AGENTS.md`](https://github.com/byandell/byandell.github.io/blob/master/AGENTS.md)
 
 ### Create a Table of Contents for a File

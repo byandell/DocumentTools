@@ -27,7 +27,7 @@ complementary files:
 - [Documentation Developer Guide](./documentation_developer_guide.md)
 - [Hybrid R & Python Developer Guide](./hybrid_r_python_developer_guide.md)
 - Additional Pages
-  - [`AGENTS.md`](../agents.md): Repository-level systems instructions and agent skills
+  - [`AGENTS.md`](../context/agents.md): Repository-level systems instructions and agent skills
   - `README.md`: Repository overview and quick start
   - `DEVELOPER.md`: Developer-facing architecture notes and whole-repo guidance
 

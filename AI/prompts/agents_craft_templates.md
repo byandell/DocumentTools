@@ -18,7 +18,7 @@ redirect_from:
 This catalog provides universal system instructions (`~/.agents/AGENTS.md`) and concise, drop-in [CRAFT](https://tyson-swetnam.github.io/intro-gpt/prompts/#the-craft-framework) (**Context, Role, Action, Format, Tone**) templates for repository-level `AGENTS.md` across Brian Yandell's repository ecosystem.
 
 Because universal rules (no automatic git commit/push, empirical local verification, tidyverse/roxygen2, python typing, etc.) live in global System Instructions (`~/.agents/AGENTS.md`), project-level files remain token-efficient (20–35 lines) for small and large models alike.
-See [Agents and Workspace Rules](../agents.md) for a comprehensive overview of agent operating contracts.
+See [Agents and Workspace Rules](../context/agents.md) for a comprehensive overview of agent operating contracts.
 
 ---
 

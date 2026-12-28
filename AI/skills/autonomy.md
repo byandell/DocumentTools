@@ -214,4 +214,4 @@ Do not run `git commit` or `git push`.
 - [Plan DocumentSuite Metarepo](documentskills.md) — Sister-repository architecture, `DocumentSuite.code-workspace`, and phased roadmap.
 - [Stage Prompt-to-Skills Lifecycle](lifecycle.md) — Four-stage prompt lifecycle, Rule of 4 graduation criteria, and `Skill Status` callout spec.
 - [Triage Prompts to Skills](../prompts/triage.md) — Prompt-to-skill triage matrix and candidate incubator.
-- [Agents and Workspace Rules (`AGENTS.md`)](../agents.md) — How repository rules complement portable Agent Skills.
+- [Agents and Workspace Rules (`AGENTS.md`)](../context/agents.md) — How repository rules complement portable Agent Skills.

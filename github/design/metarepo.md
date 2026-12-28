@@ -58,7 +58,7 @@ Before adopting dedicated enterprise tooling, you can create a lightweight metar
 - **Zero migration cost**: Each repo keeps its own Git history, permissions, and [GitHub Organization](../org.md) ownership.
 - **Mixed public/private custody**: Private, strictly offline repos (such as `ocr-engine-next`) stay local with zero web exposure while a documentation hub documents their architectural patterns alongside public sibling repos and distills general practices into a public toolkit repo (see also [Private Repos with Public Report](private.md)).
 - **Multi-root IDE workspaces**: Attach sibling repos side-by-side in VS Code or Antigravity IDE using `.code-workspace` files (see [Multi-Folder Workspaces for Metarepos](workspace.md)).
-- **Shared agent instructions**: Global rules (`~/.agents/AGENTS.md`) and shared skills (see [AI Agents](../../AI/agents.md), [AI Skills](../../AI/skills/README.md), and [DocumentTools Companion Skills](../../AI/skills/companion.md)) give AI agents consistent conventions across every local repo.
+- **Shared agent instructions**: Global rules (`~/.agents/AGENTS.md`) and shared skills (see [AI Agents](../../AI/context/agents.md), [AI Skills](../../AI/skills/README.md), and [DocumentTools Companion Skills](../../AI/skills/companion.md)) give AI agents consistent conventions across every local repo.
 - **Human-in-the-loop coordination**: Prompts reference sibling repo paths or shared conventions to keep docs, packages, and downstream apps aligned.
 
 In practice, this forms a bidirectional loop—implemented live across [pfGuides](https://byandell.github.io/pfGuides/) and `DocumentTools`:
@@ -119,7 +119,7 @@ Within a single repository, tools like Nx provide unified dependency visibility 
 
 ### What Is a Meta-Harness?
 
-A standard agent *harness* (see [What is an AI Harness?](../../AI/harness.md)) runs inside a single folder (usually one repository), where the agent reads code, runs tests, makes changes, and opens a PR. Because a harness is local to a single repo, coordinating work across multiple repositories (such as a frontend and backend, or a core package and downstream apps) normally requires manual stitching.
+A standard agent *harness* (see [What is an AI Harness?](../../AI/tools/harness.md)) runs inside a single folder (usually one repository), where the agent reads code, runs tests, makes changes, and opens a PR. Because a harness is local to a single repo, coordinating work across multiple repositories (such as a frontend and backend, or a core package and downstream apps) normally requires manual stitching.
 
 A **meta-harness** sits above individual harnesses to orchestrate work across multiple repositories. On GitHub, `meta-harness` primarily points to three main projects—one from the original research paper and two CLI/framework implementations:
 

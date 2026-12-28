@@ -254,7 +254,7 @@ Across the [ATNI Climate](https://github.com/atniclimate) portfolio (documented 
 
 Regardless of which archetype you choose, adding lightweight agent metadata makes the repository self-describing for AI assistants:
 
-- **`AGENTS.md` at the repo root**: State the repository archetype, core folders, verification command (`quarto render`, `pytest`, `devtools::check()`, `npm test`), and any safety constraints (see [AI Agents](../../AI/agents.md), e.g., `climate-action-taskforce`, `DocumentTools`).
+- **`AGENTS.md` at the repo root**: State the repository archetype, core folders, verification command (`quarto render`, `pytest`, `devtools::check()`, `npm test`), and any safety constraints (see [AI Agents](../../AI/context/agents.md), e.g., `climate-action-taskforce`, `DocumentTools`).
 - **Multi-agent repo metadata in the wild**: Sibling projects often use companion conventions—such as `CLAUDE.md` and `.claude/` (with `.claude/settings.local.json` gitignored, as in `atni-task-force` and `climate-curriculum`), `llms.txt` for a machine-readable repository overview (`dynamic-drought-module`), or a root `.gitignore` allowlist (`/*` in `TERRA`) that keeps all local agent configs out of Git.
 - **Shared `.agents/skills/`**: Keep reusable multi-step workflows in one central documentation/toolkit repo (like `DocumentTools/.agents/skills/`) and register them globally (e.g., via `~/.gemini/config/skills.json`) instead of copy-pasting prompts across repos (see [DocumentTools Companion Skills](../../AI/skills/companion.md)).
 - **Monorepo & synthetic monorepo rules**: Place shared conventions at the workspace or global (`~/.agents/AGENTS.md`) level, and keep per-repo `AGENTS.md` files short and focused on local build/test specifics.

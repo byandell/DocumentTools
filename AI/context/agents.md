@@ -4,6 +4,7 @@ parent: "Engineer Context"
 grand_parent: "AI (Artificial Intelligence)"
 nav_order: 1
 redirect_from:
+  - /AI/agents/
   - /AI/agents.html
 ---
 
@@ -20,9 +21,9 @@ redirect_from:
 - [Repository Archetypes](#repository-archetypes)
 - [Real-World `AGENTS.md` Examples](#real-world-agentsmd-examples)
 - Additional Pages
-  - [AGENTS.md CRAFT Templates](prompts/agents_craft_templates.md)
-  - [Engineer Context](context.md)
-  - [Engineer Prompts](prompts/engineer.md)
+  - [AGENTS.md CRAFT Templates](../prompts/agents_craft_templates.md)
+  - [Engineer Context](README.md)
+  - [Engineer Prompts](../prompts/engineer.md)
 
 ## What is an `AGENTS.md` File?
 
@@ -50,7 +51,7 @@ AI instructions operate under a cascading hierarchy where more specific rules ov
 
 Sets universal developer habits, safety boundaries, and global preferences across all projects on your machine.
 
-- **Single Source of Truth**: Use `~/.agents/AGENTS.md` on macOS/Linux (`%USERPROFILE%\.agents\AGENTS.md` on Windows) — see template in [Global AGENTS.md Template](prompts/agents_craft_templates.md#1-universal-system-instructions-agentsagentsmd).
+- **Single Source of Truth**: Use `~/.agents/AGENTS.md` on macOS/Linux (`%USERPROFILE%\.agents\AGENTS.md` on Windows) — see template in [Global AGENTS.md Template](../prompts/agents_craft_templates.md#1-universal-system-instructions-agentsagentsmd).
 - **Tool Bridging**: Symlink vendor-specific config files back to your canonical standard file:
 
   ```bash
@@ -96,7 +97,7 @@ without cluttering the top-level project rules.
 - **Git Conventions**: Commit message format, branch naming, no automated push.
 - **Communication Tone**: Concise responses, complete drop-in diffs.
 - **Coding Style Defaults**: Type hinting, docstring conventions.
-- **Markdown & Math Formatting**: Heading hierarchy, relative link hygiene, and GitHub-safe MathJax/KaTeX delimiters (see [Render Math Symbols with MathJax](../datasci/mathjax.md#configuring-antigravitys-ai-agent-for-github-safe-math)).
+- **Markdown & Math Formatting**: Heading hierarchy, relative link hygiene, and GitHub-safe MathJax/KaTeX delimiters (see [Render Math Symbols with MathJax](../../datasci/mathjax.md#configuring-antigravitys-ai-agent-for-github-safe-math)).
 
 ### Project-Level (`./AGENTS.md`)
 
@@ -119,17 +120,17 @@ To keep project `AGENTS.md` files token-efficient (20–35 lines) and structured
 
 ## Repository Archetypes
 
-Ready-to-use CRAFT templates for each archetype are cataloged in [Agents CRAFT Templates](prompts/agents_craft_templates.md):
+Ready-to-use CRAFT templates for each archetype are cataloged in [Agents CRAFT Templates](../prompts/agents_craft_templates.md):
 
-1. [**Pure R Package / Shiny App**](prompts/agents_craft_templates.md#2-pure-r-package--shiny-app-template): Context (`R/`, `man/`, `inst/`), Role (*R package developer & Shiny architect*), Action (`devtools::document()`, `devtools::test()`, `devtools::check()`).
-2. [**Pure Python / Data Science**](prompts/agents_craft_templates.md#3-pure-python--geospatial-package-template): Context (`src/`, `tests/`, virtualenv), Role (*Scientific Python & ML engineer*), Action (`pytest`, `ruff check`, `mypy`).
-3. [**Dual R + Python Polyglot Repos**](prompts/agents_craft_templates.md#4-dual-r--python-polyglot-repos-template): Context (multi-language layout), Role (*Polyglot software engineer*), Action (separate test suites for R and Python).
-4. [**Documentation & Publishing**](prompts/agents_craft_templates.md#5-documentation--web-publishing-template): Context (`quarto/`, `_quarto.yml`, Jekyll), Role (*Technical documentation architect*), Action (`quarto render`, `.nojekyll`; see [GitHub-safe MathJax rules](../datasci/mathjax.md#configuring-antigravitys-ai-agent-for-github-safe-math) for math-heavy docs).
-5. [**Technical & Discursive Writing**](prompts/agents_craft_templates.md#6-technical--discursive--academic-writing-template): Context (`manuscript/`, `notes/`), Role (*Academic co-author & research reviewer*), Action (structural verification, tracked revision diffs, [GitHub-safe MathJax rules](../datasci/mathjax.md#configuring-antigravitys-ai-agent-for-github-safe-math)).
+1. [**Pure R Package / Shiny App**](../prompts/agents_craft_templates.md#2-pure-r-package--shiny-app-template): Context (`R/`, `man/`, `inst/`), Role (*R package developer & Shiny architect*), Action (`devtools::document()`, `devtools::test()`, `devtools::check()`).
+2. [**Pure Python / Data Science**](../prompts/agents_craft_templates.md#3-pure-python--geospatial-package-template): Context (`src/`, `tests/`, virtualenv), Role (*Scientific Python & ML engineer*), Action (`pytest`, `ruff check`, `mypy`).
+3. [**Dual R + Python Polyglot Repos**](../prompts/agents_craft_templates.md#4-dual-r--python-polyglot-repos-template): Context (multi-language layout), Role (*Polyglot software engineer*), Action (separate test suites for R and Python).
+4. [**Documentation & Publishing**](../prompts/agents_craft_templates.md#5-documentation--web-publishing-template): Context (`quarto/`, `_quarto.yml`, Jekyll), Role (*Technical documentation architect*), Action (`quarto render`, `.nojekyll`; see [GitHub-safe MathJax rules](../../datasci/mathjax.md#configuring-antigravitys-ai-agent-for-github-safe-math) for math-heavy docs).
+5. [**Technical & Discursive Writing**](../prompts/agents_craft_templates.md#6-technical--discursive--academic-writing-template): Context (`manuscript/`, `notes/`), Role (*Academic co-author & research reviewer*), Action (structural verification, tracked revision diffs, [GitHub-safe MathJax rules](../../datasci/mathjax.md#configuring-antigravitys-ai-agent-for-github-safe-math)).
 
 ## Real-World `AGENTS.md` Examples
 
-- [Documentation (this repo)](../AGENTS.md): CRAFT example for `R` package.
+- [Documentation (this repo)](../../AGENTS.md): CRAFT example for `DocumentTools`.
 - [qtl2shiny](https://github.com/byandell-sysgen/qtl2shiny/blob/master/AGENTS.md): Customized CRAFT for `R` Shiny modules.
 - [landmapyr](https://github.com/byandell-envsys/landmapyr/blob/main/AGENTS.md): CRAFT example for geospatial hybrid `Python`/`R` package.
 - [Working Group OASIS](https://github.com/CU-ESIIL/Working_group_OASIS/blob/main/AGENTS.md) (CU ESIIL): Guidelines for collaborative research agents.

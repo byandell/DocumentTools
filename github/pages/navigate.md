@@ -48,7 +48,7 @@ Run through these checks whenever adding, renaming, or reorganizing a page:
 Just-the-Docs uses a **single-parent tree** (each page belongs to exactly one `parent`), even though real-world documentation spans multiple themes:
 
 - **Publishing & Formatting**: [Publish GitHub Pages](README.md), [Draw Mermaid Diagrams](mermaid.md), [Deploy with GitHub Actions](actions.md), [Deploy a Serverless Interactive Website](serverless.md), [Render Math Symbols with MathJax](../../datasci/mathjax.md), and [Configure Just-the-Docs](../../AI/prompts/justthedocs.md).
-- **AI Workflows & Repo Design**: [Agents and Workspace Rules](../../AI/agents.md), [Create and Use AI Skills](../../AI/skills/README.md), [DocumentTools Companion Skills](../../AI/skills/companion.md), [What is an AI Harness?](../../AI/harness.md), and [Design a GitHub Repository](../design/README.md).
+- **AI Workflows & Repo Design**: [Agents and Workspace Rules](../../AI/context/agents.md), [Create and Use AI Skills](../../AI/skills/README.md), [DocumentTools Companion Skills](../../AI/skills/companion.md), [What is an AI Harness?](../../AI/tools/harness.md), and [Design a GitHub Repository](../design/README.md).
 
 Rather than moving pages (which breaks published URLs), keep each page in its primary home folder and maintain reciprocal links in **Additional Pages** / **Related** sections—enforced via the **Proactive Cross-Linking** rule in `AGENTS.md`.
 
@@ -56,7 +56,7 @@ Rather than moving pages (which breaks published URLs), keep each page in its pr
 
 ## Cross-Platform Documentation Hygiene (macOS & Windows)
 
-When authoring or auditing setup guides across `DocumentTools`, avoid leaving instructions macOS-only. Follow the dual-platform style used in [Box and Gemini](../../AI/gemini/box.md) and [Render Math Symbols with MathJax](../../datasci/mathjax.md):
+When authoring or auditing setup guides across `DocumentTools`, avoid leaving instructions macOS-only. Follow the dual-platform style used in [Connect Box Drive to AI Workspaces](../../AI/tools/box.md) and [Render Math Symbols with MathJax](../../datasci/mathjax.md):
 
 - **Home & Config Paths**: Pair macOS/Linux paths (`~/`, `~/Library/Application Support/...`, `~/.zshrc`) with Windows equivalents (`%USERPROFILE%`, `%APPDATA%\...`, persistent User environment variables).
 - **Shell Snippets**: Pair `# macOS / Linux` (`bash`) blocks with `# Windows (PowerShell)` (`powershell`) blocks—for example, `New-Item -ItemType SymbolicLink` (noting Developer Mode or Administrator privilege), `Set-Clipboard` instead of `pbcopy`, and `winget` alongside `brew`.
@@ -169,4 +169,4 @@ For external HTTP/HTTPS link auditing, see [Check External Links](../../AI/promp
 - [Configure Just-the-Docs](../../AI/prompts/justthedocs.md)
 - [Check External Links](../../AI/prompts/check_links.md)
 - [Refactor Documentation](../../AI/prompts/refactor.md)
-- [Agents and Workspace Rules](../../AI/agents.md)
+- [Agents and Workspace Rules](../../AI/context/agents.md)
