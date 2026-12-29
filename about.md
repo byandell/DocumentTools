@@ -21,7 +21,7 @@ _Migrated to GitHub Pages on 2026-06-16 with help of
 by
 [Nicolas Vanhoren](https://github.com/nicolas-van).
 Modified theme in
-[_config.yml](_config.yml)
+[_config.yml](https://github.com/byandell/DocumentTools/blob/main/_config.yml)
 to
 [Just-the-Docs](AI/prompts/justthedocs.md)._
 

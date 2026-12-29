@@ -35,10 +35,10 @@ Reread what was just
 ### Several issues of code efficiency come up:
 
 - cautions on using `for` and `while` loops
-    + see [data example](../curate/applyExample.Rmd)
+    + see [data example](../curate/applyExample.md)
 - comparing floating point numbers: `all.equal()` and `1L`
 - R profiling of code with Rprof() (before optimizing)
-    + use `lineprof` package or `Rprof()` (see [lineprof.Rmd](lineprof.Rmd) and example in [Adv-R: Profiling](http://adv-r.had.co.nz/Profiling.html))
+    + use `lineprof` package or `Rprof()` (see [lineprof.md](lineprof.md) and example in [Adv-R: Profiling](http://adv-r.had.co.nz/Profiling.html))
 
 ### Example of system.time
 
@@ -99,7 +99,7 @@ system.time(dmeans <- dplyrmeans(surveys))
 ## ! object 'surveys' not found
 ```
 
-Alternatively, you can use the `proc.time()` function. See [data example](../curate/applyExample.Rmd)
+Alternatively, you can use the `proc.time()` function. See [data example](../curate/applyExample.md)
 for timing using this approach.
 
 It is a good idea to examine results from different approaches.

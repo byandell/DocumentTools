@@ -46,7 +46,7 @@ To do this well, researchers as data scientists need to be skilled with internet
   - [network](../visualize/network_data.md) observations in connected graphs
 - [profile](../profile/) code for efficiency and error checking
   - [profile](../profile/profile.md) code to identify bottlenecks and logic errors
-  - [simulate](../profile/simulate.Rmd) data to study statistical properties
+  - [simulate](https://github.com/byandell/DocumentTools/blob/main/R/profile/simulate.Rmd) data to study statistical properties
   - create graphics to diagnose patterns in raw and derived data
 - [connect](../connect/) with other data science tools beyond R
   - use unix/linux shell to search and modify project

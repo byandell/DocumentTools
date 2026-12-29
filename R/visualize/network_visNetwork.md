@@ -9,7 +9,7 @@ redirect_from:
 
 # visNetwork Interactive Visualization
 
-> **Interactive Widget**: An interactive version of this network visualization is available at [Open Interactive Visualization](network_visNetwork.html).
+> **Interactive Widget**: An interactive version of this network visualization is available at [Open Interactive Visualization](https://byandell.github.io/DocumentTools/R/visualize/network/network_visNetwork.html).
 
 Examples pulled from **Network Visualization with R**, [Polnet 2016](http://www.kateto.net/polnet2016) by Katya Ognyanova.
 

@@ -84,7 +84,7 @@ Do not download any local images or assets.
    - Uses responsive 2×2 card or callout grids for multi-part hypotheses or methods to prevent SVG rendering collisions.
    - Adjusts all relative file links to match the subdirectory structure.
 
-2. **Custom Presentation Styling ([quarto/custom.scss](../../quarto/custom.scss))**:
+2. **Custom Presentation Styling ([quarto/custom.scss](https://github.com/byandell/DocumentTools/blob/main/quarto/custom.scss))**:
    - **Light-Mode Scientific Aesthetic**: Clean Slate-50 background (`#f8fafc`), Slate-900 headings (`#0f172a`), Sky-600 links/accents (`#0284c7`), and subtle slate borders (`#e2e8f0`).
    - **Modern Font Pairing**: Google Fonts pairing with `Outfit` for presentation and slide headings, and `Inter` for body copy, tables, and statistics.
    - **Back-Quoted String Calibration (Inline Code)**: Monospace fonts inherently have taller x-heights and cap-heights than proportional sans-serif fonts. Calibrate inline backtick code elements to match surrounding text:

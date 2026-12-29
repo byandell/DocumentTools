@@ -33,7 +33,7 @@ Run the script directly on the terminal to check external links across the repo.
 
 **Prompt:**
 
-> Use the link checker in [scripts/check_links.py](../../scripts/check_links.py) to scan all documentation files (`.md`, `.qmd`, `.Rmd`) for broken links, or run `python3 scripts/check_links.py` to identify any broken URLs and check the generated report.
+> Use the link checker in [scripts/check_links.py](https://github.com/byandell/DocumentTools/blob/main/scripts/check_links.py) to scan all documentation files (`.md`, `.qmd`, `.Rmd`) for broken links, or run `python3 scripts/check_links.py` to identify any broken URLs and check the generated report.
 
 ---
 
@@ -131,7 +131,7 @@ Many websites reorganize their documentation, causing old paths to break.
 Some servers (e.g., Columbia University's `~gelman` directory) actively block programmatic/headless requests to prevent scraping, returning a `403 Forbidden` status even though the page works perfectly in a browser.
 
 - **Fix**: Verify them manually in a browser. If they work, they do not need to be updated.
-- **Enhancement**: We can update [check_links.py](../../scripts/check_links.py) to support an **Allowlist/Ignore List** for specific domains (like `columbia.edu` or `mcmaster.ca`) so they are skipped in future scans.
+- **Enhancement**: We can update [check_links.py](https://github.com/byandell/DocumentTools/blob/main/scripts/check_links.py) to support an **Allowlist/Ignore List** for specific domains (like `columbia.edu` or `mcmaster.ca`) so they are skipped in future scans.
 
 ### 3. Expired or Misconfigured SSL Certificates
 
@@ -158,7 +158,7 @@ Some tutorial files or academic papers (e.g., `http://www.stat.columbia.edu/~mar
 
 To make broken links visually identifiable to readers of the documentation site, you can append a warning glyph (like `⚠️`) to all broken URLs in the repository.
 
-A utility script [add_glyphs.py](../../scripts/add_glyphs.py) is provided to automate this:
+A utility script [add_glyphs.py](https://github.com/byandell/DocumentTools/blob/main/scripts/add_glyphs.py) is provided to automate this:
 
 ```bash
 python3 scripts/add_glyphs.py
@@ -227,7 +227,7 @@ gh search code "byandell.github.io/Documentation" --owner byandell --json reposi
 
 Finding inbound URLs is only half the job—you also want to confirm that every deep link from sibling repositories (such as `pfGuides` or `byandell.github.io`) still resolves to a valid route and `#anchor` in `DocumentTools`.
 
-Run [scripts/check_inbound_links.py](../../scripts/check_inbound_links.py) (Python 3 stdlib only, no extra packages required) from the `DocumentTools` root:
+Run [scripts/check_inbound_links.py](https://github.com/byandell/DocumentTools/blob/main/scripts/check_inbound_links.py) (Python 3 stdlib only, no extra packages required) from the `DocumentTools` root:
 
 ```bash
 # macOS / Linux
@@ -346,11 +346,11 @@ Below is the summary of link check results across all documentation files genera
 | `prompts/` | [workflow.md](./workflow.md) | 1 | 3 | 33.3% |
 | `python/` | [README.md](../../python/README.md) | 13 | 138 | 9.4% |
 | `python/` | [strategy.md](../../python/strategy.md) | 2 | 24 | 8.3% |
-| `quarto/` | [AI.qmd](../../quarto/AI.qmd) | 12 | 78 | 15.4% |
-| `quarto/` | [R.qmd](../../quarto/R.qmd) | 1 | 16 | 6.2% |
+| `quarto/` | [AI.qmd](https://github.com/byandell/DocumentTools/blob/main/quarto/AI.qmd) | 12 | 78 | 15.4% |
+| `quarto/` | [R.qmd](https://github.com/byandell/DocumentTools/blob/main/quarto/R.qmd) | 1 | 16 | 6.2% |
 | `quarto/` | [README.md](../../quarto/README.md) | 5 | 22 | 22.7% |
-| `quarto/` | [ShinyApps.qmd](../../quarto/ShinyApps.qmd) | 7 | 27 | 25.9% |
-| `quarto/` | [envsys.qmd](../../quarto/envsys.qmd) | 5 | 57 | 8.8% |
-| `quarto/` | [python.qmd](../../quarto/python.qmd) | 2 | 35 | 5.7% |
+| `quarto/` | [ShinyApps.qmd](https://github.com/byandell/DocumentTools/blob/main/quarto/ShinyApps.qmd) | 7 | 27 | 25.9% |
+| `quarto/` | [envsys.qmd](https://github.com/byandell/DocumentTools/blob/main/quarto/envsys.qmd) | 5 | 57 | 8.8% |
+| `quarto/` | [python.qmd](https://github.com/byandell/DocumentTools/blob/main/quarto/python.qmd) | 2 | 35 | 5.7% |
 
 Note: The summary lists files that contain at least one broken link.

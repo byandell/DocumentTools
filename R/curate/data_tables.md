@@ -62,7 +62,7 @@ Here is the basic idea. It might seem best to go a row and column at a time and 
 
 ### base R: `for` vs. `apply`
 
-- [apply examples](applyExample.Rmd)
+- [apply examples](applyExample.md)
 - [Apply and For Loops in R by Elizabeth McDaniel](http://rpubs.com/lizilla93/258391) ([Rmd source](https://github.com/lizilla1993/ComBEE-UW-Madison/blob/master/Spring2017/R/ComBEE-R-Apply-Session.Rmd) ⚠️)
 
 To answer the frequently asked question, 'How can I avoid this loop or make it faster?': Try to use simple vectorized operations; use the family of apply functions if appropriate; initialize objects to full length when using loops; and do not repeat calculations many times if performing them just once is sufficient. Measure execution time before making changes to code, and only make changes if the efficiency gain really matters. It is better to have readable code that is free of bugs than to waste hours optimizing code to gain a fraction of a second. Sometimes, in fact, a loop will provide a clear and efficient solution to a problem (considering both time and memory use). 
@@ -89,7 +89,7 @@ There is a package called [plyr](https://github.com/hadley/plyr), which seems to
 
 The `dplyr` package allows us to filter by rows and select columns, and to do tasks in groups organized by levels of columns. Further, these steps can be strung together using `pipes` as a coherent operation on a table, to create a new table. This new table may be stored, or might be used in another operation without ever being saved as a new object. See notes linked above, and the following.
 
-- [Intro to R Adapted to dplyr](R_intro_dplyr.html)
+- [Intro to R Adapted to dplyr](intro_dplyr.md)
 - [Data Wrangling in R by Elizabeth McDaniel](http://rpubs.com/lizilla93/data-wrangling-dplyr) ([Rmd source](https://github.com/lizilla1993/ComBEE-UW-Madison/blob/master/Spring2017/R/Data-Wrangling.Rmd) ⚠️)
 - [dplyr on tidyverse](http://dplyr.tidyverse.org/)
 - [Data Transformation with dplyr](https://www.rstudio.com/resources/cheatsheets/) (scroll down)

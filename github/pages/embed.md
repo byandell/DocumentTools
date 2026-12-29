@@ -28,16 +28,16 @@ or an HTML
 ## Display an Image
 
 An image stored for GitHub Pages use is displayed using
-`![QR Code](../../images/adobe-express-qr-code.png)`
+`![QR Code](https://byandell.github.io/DocumentTools/images/adobe-express-qr-code.png)`
 as shown with
 
-![QR Code](../../images/adobe-express-qr-code.png)
+![QR Code](https://byandell.github.io/DocumentTools/images/adobe-express-qr-code.png)
 
 Simply linking to the image file
-`[QR Code](../../images/adobe-express-qr-code.png)`
+`[QR Code](https://byandell.github.io/DocumentTools/images/adobe-express-qr-code.png)`
 will display it in another page when clicked.
 
-[QR Code](../../images/adobe-express-qr-code.png)
+[QR Code](https://byandell.github.io/DocumentTools/images/adobe-express-qr-code.png)
 
 This is my profile QR Code.
 See
@@ -69,7 +69,7 @@ to explore access a dynamic HTML object.
 We try to display the remote file,
 then using GitHub Pages rendering the locally stored in this repo.
 The
-[local copy](tasiyagnunpa_migration.html)
+[local copy](https://byandell.github.io/DocumentTools/images/tasiyagnunpa_migration.html)
 does not display well in github, preview mode, or on the portfolio page.
 
 Here are 2 versions of the same HTML file with an explicit link.
@@ -84,16 +84,16 @@ published via GitHub Pages.
 Here we embed the dynamic HTML page in this page using an
 [iframe tag](https://www.w3schools.com/TAGS/tag_iframe.asp):
 
-```
-<iframe src="../../images/tasiyagnunpa_migration.html"
+```html
+<iframe src="https://byandell.github.io/DocumentTools/images/tasiyagnunpa_migration.html"
  title="Tasiyagnunpa Migration"
  width="100%" height="600px"></iframe>
 ```
 
-Note the `width` and `height`, which can be tweeked.
+Note the `width` and `height`, which can be tweaked. Using the full GitHub Pages URL ensures the link works across both GitHub Pages (regardless of `permalink: pretty` folder depth) and the GitHub repository viewer.
 The `title` option is useful if for some reason the page does not render.
 
-<iframe src="../../images/tasiyagnunpa_migration.html"
+<iframe src="https://byandell.github.io/DocumentTools/images/tasiyagnunpa_migration.html"
  title="Tasiyagnunpa Migration"
  width="100%" height="600px"></iframe>
 

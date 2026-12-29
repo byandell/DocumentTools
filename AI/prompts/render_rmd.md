@@ -21,7 +21,7 @@ redirect_from:
 > Sub-folders of `R/` have several `*.Rmd` files that are not properly rendered via GitHub Pages. Develop a plan to properly render them, noting that some pages have images (using `ggplot2`) while others may be simply calculations. The latter could be rendered "on the fly" as `*.md`, but the former may require rendering to `*.html`. However this is done, each rendered page should be complete and not require external files such as JSON or `*_files` folders.
 
 **Response:**
-I have analyzed the repository structure, developed a complete rendering strategy, and automated the process in [`scripts/render_rmd.R`](../../scripts/render_rmd.R).
+I have analyzed the repository structure, developed a complete rendering strategy, and automated the process in [`scripts/render_rmd.R`](https://github.com/byandell/DocumentTools/blob/main/scripts/render_rmd.R).
 
 ---
 
@@ -88,7 +88,7 @@ The 26 `*.Rmd` documents across `R/` subfolders are organized into the following
 
 ## 3. Automation Script (`scripts/render_rmd.R`)
 
-The rendering process is fully automated via [`scripts/render_rmd.R`](../../scripts/render_rmd.R).
+The rendering process is fully automated via [`scripts/render_rmd.R`](https://github.com/byandell/DocumentTools/blob/main/scripts/render_rmd.R).
 
 ### Running the Script
 

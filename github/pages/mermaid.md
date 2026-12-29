@@ -24,7 +24,7 @@ Mermaid diagrams let you embed flowcharts, sequence diagrams, and architecture t
 
 ### Jekyll / Just-the-Docs (GitHub Pages)
 
-Enable Mermaid in the root [`_config.yml`](../../_config.yml) (see [Configure Just-the-Docs](../../AI/prompts/justthedocs.md#4-enabling-mermaid-diagrams)):
+Enable Mermaid in the root [`_config.yml`](https://github.com/byandell/DocumentTools/blob/main/_config.yml) (see [Configure Just-the-Docs](../../AI/prompts/justthedocs.md#4-enabling-mermaid-diagrams)):
 
 ```yaml
 mermaid:
@@ -35,9 +35,9 @@ Once enabled, standard Markdown ```` ```mermaid ```` code blocks render automati
 
 ### Quarto & RevealJS Presentations
 
-Quarto supports Mermaid natively via `{mermaid}` executable chunks (```` ```{mermaid} ````) and frontmatter theme control (e.g., `mermaid: theme: default` in [quarto/serverless.qmd](../../quarto/serverless.qmd)).
+Quarto supports Mermaid natively via `{mermaid}` executable chunks (```` ```{mermaid} ````) and frontmatter theme control (e.g., `mermaid: theme: default` in [quarto/serverless.qmd](https://github.com/byandell/DocumentTools/blob/main/quarto/serverless.qmd)).
 
-When using a custom RevealJS SCSS theme like [`quarto/custom.scss`](../../quarto/custom.scss), add four targeted rules so RevealJS code-block styles do not shrink or clip Mermaid diagrams:
+When using a custom RevealJS SCSS theme like [`quarto/custom.scss`](https://github.com/byandell/DocumentTools/blob/main/quarto/custom.scss), add four targeted rules so RevealJS code-block styles do not shrink or clip Mermaid diagrams:
 
 1. **Exclude Mermaid from `<pre>` code-block styling**: Scope code-block borders/backgrounds to `pre:not(.mermaid)` and reset `pre.mermaid` to `width: 100%; background: transparent; border: none; box-shadow: none; padding: 0;`.
 2. **Scale SVGs to the slide canvas**: Set `.mermaid svg { width: 100% !important; max-width: 100% !important; height: auto !important; max-height: 610px !important; }`.
@@ -103,7 +103,7 @@ The three easiest ways to preview Mermaid diagrams locally:
    - Open a Markdown file (such as [github/pages/serverless.md](serverless.md)) and press `Cmd + K V` / `Ctrl + K V` (side-by-side preview) or `Cmd + Shift + V` / `Ctrl + Shift + V` — Mermaid blocks render live as you edit.
 
 2. **Exact GitHub Pages / Quarto preview (best for checking final width & styling)**
-   - **Jekyll `.md` pages** (uses Mermaid v11.4.1 from [`_config.yml`](../../_config.yml)):
+   - **Jekyll `.md` pages** (uses Mermaid v11.4.1 from [`_config.yml`](https://github.com/byandell/DocumentTools/blob/main/_config.yml)):
 
      ```bash
      bundle exec jekyll serve
@@ -146,9 +146,9 @@ All 23 Mermaid diagrams currently in this repository, organized by main folder:
 | **`github/move/`** | [`github/move/links_redirects.md`](../move/links_redirects.md) | [Core Architecture: The Single Source of Truth](../move/links_redirects.md#core-architecture-the-single-source-of-truth) |
 | **`github/move/`** | [`github/move/links_redirects.md`](../move/links_redirects.md) | [Preserving Legacy URLs: The Redirect Stub Repository Pattern](../move/links_redirects.md#preserving-legacy-urls-the-redirect-stub-repository-pattern) |
 | **`AI/prompts/`** | [`AI/prompts/refactor.md`](../../AI/prompts/refactor.md) | [3. Phased Implementation Architecture](../../AI/prompts/refactor.md#3-phased-implementation-architecture) |
-| **`quarto/`** | [`quarto/serverless.qmd`](../../quarto/serverless.qmd) | [High-Level System Architecture](https://byandell.github.io/DocumentTools/quarto/serverless.html#/high-level-system-architecture) |
-| **`quarto/`** | [`quarto/serverless.qmd`](../../quarto/serverless.qmd) | [GitHub Actions Deployment Pipeline](https://byandell.github.io/DocumentTools/quarto/serverless.html#/github-actions-deployment-pipeline) |
-| **`quarto/`** | [`quarto/serverless.qmd`](../../quarto/serverless.qmd) | [Choosing a Serverless Deployment Pattern](https://byandell.github.io/DocumentTools/quarto/serverless.html#/choosing-a-serverless-deployment-pattern) |
+| **`quarto/`** | [`quarto/serverless.qmd`](https://github.com/byandell/DocumentTools/blob/main/quarto/serverless.qmd) | [High-Level System Architecture](https://byandell.github.io/DocumentTools/quarto/serverless.html#/high-level-system-architecture) |
+| **`quarto/`** | [`quarto/serverless.qmd`](https://github.com/byandell/DocumentTools/blob/main/quarto/serverless.qmd) | [GitHub Actions Deployment Pipeline](https://byandell.github.io/DocumentTools/quarto/serverless.html#/github-actions-deployment-pipeline) |
+| **`quarto/`** | [`quarto/serverless.qmd`](https://github.com/byandell/DocumentTools/blob/main/quarto/serverless.qmd) | [Choosing a Serverless Deployment Pattern](https://byandell.github.io/DocumentTools/quarto/serverless.html#/choosing-a-serverless-deployment-pattern) |
 | **`shiny/`** | [`shiny/foundrShiny.md`](../../shiny/foundrShiny.md) | [High-Level Architecture & Reactivity Flow](../../shiny/foundrShiny.md#high-level-architecture--reactivity-flow) |
 | **`shiny/`** | [`shiny/geyser.md`](../../shiny/geyser.md) | [Progressive Modularization Flow](../../shiny/geyser.md#progressive-modularization-flow) |
 | **`shiny/`** | [`shiny/qtl2shiny.md`](../../shiny/qtl2shiny.md) | [Module Communication & Data Flow](../../shiny/qtl2shiny.md#module-communication--data-flow) |
