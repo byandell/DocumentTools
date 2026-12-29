@@ -51,7 +51,7 @@ AI instructions operate under a cascading hierarchy where more specific rules ov
 
 Sets universal developer habits, safety boundaries, and global preferences across all projects on your machine.
 
-- **Single Source of Truth**: Use `~/.agents/AGENTS.md` on macOS/Linux (`%USERPROFILE%\.agents\AGENTS.md` on Windows) — see template in [Global AGENTS.md Template](../prompts/agents_craft_templates.md#1-universal-system-instructions-agentsagentsmd).
+- **Single Source of Truth**: Use `~/.agents/AGENTS.md` on macOS/Linux (`%USERPROFILE%\.agents\AGENTS.md` on Windows) — see template in [Global AGENTS.md Template](../prompts/agents_craft_templates.md#1-universal-system-instructions-agentsagentsmd). Because agent security boundaries block AI tools from mutating global config directories outside the active workspace, install or update `~/.agents/AGENTS.md` manually from your terminal.
 - **Tool Bridging**: Symlink vendor-specific config files back to your canonical standard file:
 
   ```bash
@@ -94,7 +94,7 @@ without cluttering the top-level project rules.
 ### User-Level (`~/.agents/AGENTS.md`)
 
 - **Safety Boundaries**: No committing secrets/`.env`, ask before destructive edits.
-- **Git Conventions**: Commit message format, branch naming, no automated push.
+- **Git Conventions**: Commit message format, branch naming, and leaving `git commit`/`git push` to the user (improving token efficiency, preserving clean commit granularity, and avoiding unintended CI/GitHub Pages triggers during rapid local iteration).
 - **Communication Tone**: Concise responses, complete drop-in diffs.
 - **Coding Style Defaults**: Type hinting, docstring conventions.
 - **Markdown & Math Formatting**: Heading hierarchy, relative link hygiene, and GitHub-safe MathJax/KaTeX delimiters (see [Render Math Symbols with MathJax](../../datasci/mathjax.md#configuring-antigravitys-ai-agent-for-github-safe-math)).
