@@ -67,10 +67,9 @@ YouTube auto-generated `.vtt` files repeat lines across rolling cues and embed i
 
 For each video, generate a Markdown guide following this top-to-bottom section order:
 
-- **Metadata header** (video link, channel, upload date, duration, caption source, series navigation)
-- **Table of Contents** (anchor links to all `##` sections, placed directly above the body sections)
-- **Executive Summary** (1 concise paragraph)
-- **Embedded Video** *(optional, for Just-the-Docs sites)* — responsive 16:9 YouTube `<iframe>` placed immediately after the Executive Summary and before Speakers & Panelists (see [Embed Videos with In-Place Timestamps (Just-the-Docs)](#embed-videos-with-in-place-timestamps-just-the-docs))
+- **Executive Summary** (1 concise paragraph directly under `# H1`, with no `## Executive Summary` heading)
+- **Table of Contents** (anchor links to all `##` sections, placed directly after the Executive Summary and before `## Embedded Video`)
+- **Embedded Video** *(optional, for Just-the-Docs sites)* — responsive 16:9 YouTube `<iframe>` placed immediately after the Table of Contents and before Speakers & Panelists (see [Embed Videos with In-Place Timestamps (Just-the-Docs)](#embed-videos-with-in-place-timestamps-just-the-docs))
 - **Speakers & Panelists** (roles, affiliations, and auto-caption spelling notes; in the `Speaker` column, link each speaker's bold name to their first timestamped appearance—e.g., `[**Speaker Name**](https://www.youtube.com/watch?v=<id>&t=<seconds>s)`—repeating the first timestamp link from their row while keeping italic qualifiers such as `*(Audience Q&A)*` outside the link)
 - **Timestamped Outline** with clickable YouTube deep links (`https://www.youtube.com/watch?v=<id>&t=<seconds>s`)
 - **Q&A / Interactive Exchanges Breakdown**
@@ -79,6 +78,7 @@ For each video, generate a Markdown guide following this top-to-bottom section o
 - **Acronyms & Terms Glossary**
 - **Notable Quotes** (lightly cleaned from captions, with timestamps and speaker attribution)
 - **Connections to Repository / Project Themes**
+- **Technical Details** (`## Technical Details` — final section before footer navigation: video link, channel, upload date, duration, caption source, series navigation)
 
 ### 4. Verify Before Wrapping Up
 
@@ -96,7 +96,7 @@ When publishing video outlines on a Just-the-Docs GitHub Pages site, readers oft
 
 ### Prompt for Embedded Player & Timestamp Seeking
 
-> Embed each YouTube video (`<iframe id="yt-player" src="https://www.youtube.com/embed/<VIDEO_ID>?enablejsapi=1" ...>`) immediately after the Executive Summary (with a Table of Contents placed above both), add a chronological `speakers:` list (`[seconds, "Speaker Name"]`) to YAML frontmatter, and add a Just-the-Docs `_includes/head_custom.html` script using the YouTube IFrame Player API so clicking any matching `&t=<seconds>s` timestamp link—including linked bold speaker names in `Speakers & Panelists`—seeks the embedded player in place and updates a live `Current speaker:` line underneath the video (while keeping standard Markdown links clean on GitHub, allowing Cmd/Ctrl-click to open YouTube directly, and opening non-matching YouTube links in a named tab).
+> Embed each YouTube video (`<iframe id="yt-player" src="https://www.youtube.com/embed/<VIDEO_ID>?enablejsapi=1" ...>`) immediately after the Table of Contents (with the Executive Summary paragraph directly under the `# H1` title above the TOC, and Technical Details as the final section), add a chronological `speakers:` list (`[seconds, "Speaker Name"]`) to YAML frontmatter, and add a Just-the-Docs `_includes/head_custom.html` script using the YouTube IFrame Player API so clicking any matching `&t=<seconds>s` timestamp link—including linked bold speaker names in `Speakers & Panelists`—seeks the embedded player in place and updates a live `Current speaker:` line underneath the video (while keeping standard Markdown links clean on GitHub, allowing Cmd/Ctrl-click to open YouTube directly, and opening non-matching YouTube links in a named tab).
 
 ### Implementation Pattern
 
