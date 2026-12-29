@@ -85,7 +85,7 @@ Here we embed the dynamic HTML page in this page using an
 [iframe tag](https://www.w3schools.com/TAGS/tag_iframe.asp):
 
 ```
-<iframe src="../images/tasiyagnunpa_migration.html"
+<iframe src="/images/tasiyagnunpa_migration.html"
  title="Tasiyagnunpa Migration"
  width="100%" height="600px"></iframe>
 ```
@@ -93,7 +93,7 @@ Here we embed the dynamic HTML page in this page using an
 Note the `width` and `height`, which can be tweeked.
 The `title` option is useful if for some reason the page does not render.
 
-<iframe src="../images/tasiyagnunpa_migration.html"
+<iframe src="/images/tasiyagnunpa_migration.html"
  title="Tasiyagnunpa Migration"
  width="100%" height="600px"></iframe>
 
