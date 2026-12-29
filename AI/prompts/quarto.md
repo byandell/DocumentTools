@@ -13,16 +13,20 @@ redirect_from:
 # Present with Quarto
 
 > **Skill Status:** `Graduated Skill` (Wave 1 → [`quarto-slides`](https://github.com/byandell/DocumentSkills/blob/main/skills/quarto-slides/SKILL.md) in `byandell/DocumentSkills`)  
-> **Trigger:** When the user asks to build, revise, style, render, or export Quarto RevealJS or PowerPoint (`.pptx`) slide decks.  
-> **Verification:** Run `quarto render quarto/<deck>.qmd` (exit code `0`) and confirm Slide 2 TOC anchors match rendered `section id` attributes.  
-> **Canonical Assets:** `quarto/custom.scss` (moving to `DocumentSkills/skills/quarto-slides/assets/`).
+> **Trigger:** When the user asks to build, revise, style, render, or export Quarto RevealJS or PowerPoint (`.pptx`) slide decks, or distill a source PDF into a staged slide deck with cropped figures.  
+> **Verification:** Run `quarto render quarto/<deck>.qmd` (exit code `0`), confirm Slide 2 TOC anchors match rendered `section id` attributes, and visually inspect cropped figures / exported PDF pages.  
+> **Canonical Assets:** `assets/custom.scss`, `references/deck-template.qmd`, `references/pdf-to-slides.md` (in `DocumentSkills/skills/quarto-slides/`).
 
-This guide gathers prompts and workflows for automatically generating presentations from analysis pipelines and documentation, covering both web-based **Reveal.js** slide decks and Microsoft **PowerPoint** (`.pptx`) presentations.
+This guide gathers prompts and workflows for automatically generating presentations from documentation, source PDFs, and R analysis pipelines—covering both web-based **Reveal.js** slide decks and Microsoft **PowerPoint** (`.pptx`) presentations.
 
 - [1. Web-Based Reveal.js Presentations with Quarto](#1-web-based-revealjs-presentations-with-quarto)
   - [Prompts and Refinements](#prompts-and-refinements)
   - [Key Configurations & Structure](#key-configurations--structure)
-- [2. Automated PowerPoint Deck Generation from R Pipelines](#2-automated-powerpoint-deck-generation-from-r-pipelines)
+- [2. Distilling a Source PDF into a Quarto RevealJS Deck](#2-distilling-a-source-pdf-into-a-quarto-revealjs-deck)
+  - [Staged-Plan Prompt for a Local PDF](#staged-plan-prompt-for-a-local-pdf)
+  - [Recommended Output Layout](#recommended-output-layout)
+  - [6-Step PDF-to-Slides Workflow](#6-step-pdf-to-slides-workflow)
+- [3. Automated PowerPoint Deck Generation from R Pipelines](#3-automated-powerpoint-deck-generation-from-r-pipelines)
   - [Case Study: Glucose Tolerance Test (GTT) Analysis Pipeline](#case-study-glucose-tolerance-test-gtt-analysis-pipeline)
   - [Consolidated Pipeline Instructions](#consolidated-pipeline-instructions)
 
@@ -126,20 +130,22 @@ Do not download any local images or assets.
      ```bash
      # macOS
      "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome" \
-       --headless \
-       --run-all-compositor-stages-before-draw \
+       --headless=new \
+       --disable-gpu \
        --no-pdf-header-footer \
-       --print-to-pdf="quarto/<slide_deck>.pdf" \
+       --virtual-time-budget=10000 \
+       --print-to-pdf="$(pwd)/quarto/<slide_deck>.pdf" \
        "file://$(pwd)/quarto/<slide_deck>.html?print-pdf"
      ```
 
      ```powershell
      # Windows (PowerShell)
      & "C:\Program Files\Google\Chrome\Application\chrome.exe" `
-       --headless `
-       --run-all-compositor-stages-before-draw `
+       --headless=new `
+       --disable-gpu `
        --no-pdf-header-footer `
-       --print-to-pdf="quarto\<slide_deck>.pdf" `
+       --virtual-time-budget=10000 `
+       --print-to-pdf="$($PWD.Path)\quarto\<slide_deck>.pdf" `
        "file:///$(($PWD.Path -replace '\\','/'))/quarto/<slide_deck>.html?print-pdf"
      ```
 
@@ -148,7 +154,81 @@ Do not download any local images or assets.
 
 ---
 
-## 2. Automated PowerPoint Deck Generation from R Pipelines
+## 2. Distilling a Source PDF into a Quarto RevealJS Deck
+
+When starting from a long-form PDF (such as a research paper, technical report, or monograph), add a **source extraction and figure-harvesting front end** ahead of the standard Reveal.js workflow above. All styling (`custom.scss`), Slide 2 TOC (`#outline`), `.compact-slide`/`.columns` layouts, `quarto render`, and headless Chrome export rules carry over unchanged.
+
+### Staged-Plan Prompt for a Local PDF
+
+> Using `https://byandell.github.io/DocumentTools/AI/prompts/quarto/` develop a comprehensive quarto slide deck for the PDF in folder `data/`. Start by developing a plan broken into stages based on the main sections of this PDF.
+
+### Recommended Output Layout
+
+Keep each generated deck self-contained in its own directory:
+
+```text
+<output-dir>/
+├── custom.scss          # Bundled RevealJS theme from quarto-slides
+├── <deck>.qmd           # Quarto RevealJS source
+├── <deck>.html          # Standalone HTML (embed-resources: true)
+├── <deck>.pdf           # Landscape PDF exported from RevealJS
+└── images/              # Cropped high-DPI PNG figures extracted from the PDF
+    ├── fig01_<slug>.png
+    └── ...
+```
+
+### 6-Step PDF-to-Slides Workflow
+
+1. **Extract Text, Outline & Figure Index**:
+   Extract page-indexed text and PDF bookmarks into a temporary scratch file before drafting so all numbers, claims, and citations are grounded in the source PDF:
+   - **Cross-platform CLI (Poppler)**: `pdfinfo data/<source>.pdf` and `pdftotext -layout data/<source>.pdf scratch/source_text.txt`.
+   - **Large or OCR'd PDFs on macOS**: Use a lightweight Swift script with native `PDFKit` (`PDFDocument`) to dump page counts, PDF outlines, and per-page text with `=== PAGE N ===` markers without external dependencies (or Python `pypdf` / `pymupdf` cross-platform).
+   - **Prioritize high-signal sections**: Table of Contents, List of Figures/Tables, Abstract/Summary, key quantitative tables, and Synthesis/Conclusions.
+2. **Propose a Staged Outline Plan**:
+   Break the work into stages matching the PDF's main sections before writing `<deck>.qmd`. Aim for a concise synthesis (**12–20 slides** across **4–5 top-level `# Section` dividers**) with a clickable Slide 2 `## Outline {#outline}` matching every `# Section` anchor, plus `.compact-slide`, `.columns`, `.stat-card`, compact tables, and Mermaid diagrams.
+3. **Capture & Crop Key Figures into `images/`**:
+   - Search page-indexed text for `Fig.` / `Figure` captions to map each figure to its exact PDF page index (accounting for front-matter page offset).
+   - Render selected pages at **180–200 DPI** into a scratch directory (`pdftoppm -png -r 200 -f <N> -l <N> data/<source>.pdf scratch/page` cross-platform, or macOS `PDFKit`/`CoreGraphics` at `scale = 2.5`).
+   - Check orientation (rotate sideways landscape figures 90° if needed) and crop tight bounding boxes excluding running headers, page numbers, wide margins, and printed book captions into `<output-dir>/images/fig<NN>_<slug>.png`:
+
+     ```bash
+     # macOS (native sips)
+     sips --cropOffset <y> <x> --cropToHeightWidth <height> <width> \
+       scratch/page-<N>.png --out <output-dir>/images/fig<NN>_<slug>.png
+     ```
+
+     ```powershell
+     # Windows / Linux (ImageMagick)
+     magick scratch/page-<N>.png -crop <width>x<height>+<x>+<y> +repage `
+       <output-dir>/images/fig<NN>_<slug>.png
+     ```
+
+   - Visually inspect every cropped PNG to confirm no axis labels, legends, or borders were clipped.
+4. **Embed Cropped Figures in Two-Column `.compact-slide` Layouts**:
+   Constrain image height (`max-height: 360px` to `450px`) so figures and captions never collide with the slide footer; add `background: #ffffff;` for line-art diagrams with transparent or light backgrounds:
+
+   ```markdown
+   ## Section Slide Title {.compact-slide}
+
+   ::: {.columns}
+   ::: {.column width="52%"}
+   - Concise key point 1
+   - Concise key point 2
+   :::
+   ::: {.column width="48%"}
+   ![Concise figure caption (Author Year, Fig. N).](images/fig01_example.png){style="max-height: 430px; width: 100%; object-fit: contain; border-radius: 6px; border: 1px solid #cbd5e1;"}
+   :::
+   :::
+   ```
+
+5. **Render Standalone HTML & Verify Anchors**:
+   Copy `custom.scss` into `<output-dir>/`, run `quarto render <output-dir>/<deck>.qmd` (exit code `0`), and confirm `<deck>.html` embeds all cropped PNGs and every Slide 2 `#anchor` matches a rendered `<section id="...">`.
+6. **Export to Landscape PDF & Visually Inspect**:
+   Run the headless Chrome export command from Section 1 (`--headless=new --disable-gpu --no-pdf-header-footer --virtual-time-budget=10000` so RevealJS layouts and Mermaid diagrams finish rendering before print capture), then visually inspect every PDF page for footer overlap, clipped figures/legends, or table/diagram overflow.
+
+---
+
+## 3. Automated PowerPoint Deck Generation from R Pipelines
 
 This workflow automates the assembly of a Microsoft PowerPoint presentation (`.pptx`) directly from an R data analysis pipeline, embedding generated PNG figures, titles, tables of contents, and biological narrative slides.
 

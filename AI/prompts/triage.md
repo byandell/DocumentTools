@@ -27,7 +27,7 @@ Prompts follow a four-stage lifecycle (see [Stage Prompt-to-Skills Lifecycle](..
 | Prompt Guide | Status | Skill Name | Canonical Assets (for `DocumentSkills`) |
 | :--- | :--- | :--- | :--- |
 | [Check External Links & Audit Broken References](./check_links.md) | **Graduated Skill** (Wave 1) | [`check-links`](https://github.com/byandell/DocumentSkills/blob/main/skills/check-links/SKILL.md) | `scripts/check_links.py`, `scripts/check_inbound_links.py`, `scripts/add_glyphs.py` |
-| [Quarto & Presentation Prompts](./quarto.md) | **Graduated Skill** (Wave 1) | [`quarto-slides`](https://github.com/byandell/DocumentSkills/blob/main/skills/quarto-slides/SKILL.md) | `assets/custom.scss`, `references/deck-template.qmd` |
+| [Quarto & Presentation Prompts](./quarto.md) | **Graduated Skill** (Wave 1) | [`quarto-slides`](https://github.com/byandell/DocumentSkills/blob/main/skills/quarto-slides/SKILL.md) | `assets/custom.scss`, `references/deck-template.qmd`, `references/pdf-to-slides.md` |
 | [Refactor Documentation & Navigation](./refactor.md) & [Configure Just-the-Docs](./justthedocs.md) | **Graduated Skill** (Wave 1) | [`refactor-docs`](https://github.com/byandell/DocumentSkills/blob/main/skills/refactor-docs/SKILL.md) | `references/just-the-docs.md` |
 | [Periodic AI Navigation Audits](../../github/pages/navigate.md#prompt-for-periodic-ai-navigation-audits) *(topic-embedded)* | **Reusable Prompt** (`refactor-docs` companion) | `refactor-docs` | Audit script in `github/pages/navigate.md` |
 | [Render R Markdown to GitHub Pages](./render_rmd.md) | **Graduated Skill** (Wave 2) | [`render-rmd-pages`](https://github.com/byandell/DocumentSkills/blob/main/skills/render-rmd-pages/SKILL.md) | `scripts/render_rmd.R` (generalized), `references/frontmatter-pattern.md` |

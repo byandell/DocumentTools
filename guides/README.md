@@ -30,6 +30,7 @@ In addition, `README.md`, `DEVELOPER.md` and `AGENTS.md` files are handy for ove
 ### Prompts
 
 - [Create Developer Guides (Blueprint & Case Study)](../AI/prompts/devel_guide.md)
+- [Present with Quarto (RevealJS, PDF-to-Slides & PowerPoint)](../AI/prompts/quarto.md)
 - [Use `pkgdown` to Auto-Build GitHub Website](../github/pages/pkgdown.md)
 
 ### Guides and Overviews
