@@ -27,14 +27,14 @@ or an HTML
 
 ## Display an Image
 
-An image stored for GitHub Pages use is displayed using
-`![QR Code](https://byandell.github.io/DocumentTools/images/adobe-express-qr-code.png)`
+An image stored for GitHub Pages use is displayed using  
+`![QR Code](https://byandell.github.io/DocumentTools/images/adobe-express-qr-code.png)`  
 as shown with
 
 ![QR Code](https://byandell.github.io/DocumentTools/images/adobe-express-qr-code.png)
 
-Simply linking to the image file
-`[QR Code](https://byandell.github.io/DocumentTools/images/adobe-express-qr-code.png)`
+Simply linking to the image file  
+`[QR Code](https://byandell.github.io/DocumentTools/images/adobe-express-qr-code.png)`  
 will display it in another page when clicked.
 
 [QR Code](https://byandell.github.io/DocumentTools/images/adobe-express-qr-code.png)
