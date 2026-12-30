@@ -43,10 +43,8 @@ Moving a repository typically involves one or more of three scenarios:
 **Scenario B: Transfer Repository Ownership**
 
 - Transfer repository to another personal account or organization.
-- repo: [byandell/MafADiscovery](https://github.com/byandell/MafADiscovery) →
-[Chalab2022/MafADiscovery](https://github.com/Chalab2022/MafADiscovery)
-- profile: [byandell.github.io/MafADiscovery](https://byandell.github.io/MafADiscovery) →
-[chalab2022.github.io/MafADiscovery](https://chalab2022.github.io/MafADiscovery).
+- External transfer example: [byandell/MafADiscovery](https://github.com/byandell/MafADiscovery) → [Chalab2022/MafADiscovery](https://github.com/Chalab2022/MafADiscovery) (`byandell.github.io/MafADiscovery` → `chalab2022.github.io/MafADiscovery`).
+- Managed-org transfer example: [byandell/ewing](https://github.com/byandell/ewing) → [byandell-syseth/ewing](https://github.com/byandell-syseth/ewing) (`byandell.github.io/ewing` → `byandell-syseth.github.io/ewing`).
 
 **Scenario C: Move Personal Account to an Organization**
 
@@ -124,7 +122,7 @@ For renaming `owner/old_repo` → `owner/new_repo`:
 #### Phase 4: Deploy Legacy Redirect Stub Repository (Prevent 404s)
 
 1. Create a new public repository on GitHub named `<old_repo>`.
-2. Commit `index.html` and `404.html` as detailed in [Preserving Legacy URLs: The Redirect Stub Repository Pattern](links_redirects.md#preserving-legacy-urls-the-redirect-stub-repository-pattern).
+2. Commit `index.html` and `404.html` as detailed in [Option A: The Redirect Stub Repository Pattern](links_redirects.md#option-a-the-redirect-stub-repository-pattern).
 3. Enable GitHub Pages on the stub repository (**Settings → Pages** → Deploy from branch `main` / `/ (root)`).
 4. Visit `https://<owner>.github.io/<old_repo>/` to confirm instant redirection to `https://<owner>.github.io/<new_repo>/`.
 
@@ -139,7 +137,7 @@ Search your other repositories and local clones for stale URLs pointing to `<old
 For transferring `old_owner/repo` → `new_owner/repo`:
 
 1. **Pre-Transfer Configuration & Rebuild**:
-   - Update `config.R` (`owner = "<new_owner>"`) or `_config.yml`, and run `sync_markdown_links()` (or the Python sync script in [Links, Sync & Redirect Stubs](links_redirects.md#automated-markdown-link-synchronization)).
+   - Update `config.R` (`owner = "<new_owner>"`), `_config.yml`, or for R packages `DESCRIPTION` (`URL`, `BugReports`) and `_pkgdown.yml` (`url`), and run `sync_markdown_links()` (or the Python sync script in [Links, Sync & Redirect Stubs](links_redirects.md#automated-markdown-link-synchronization)).
    - Check `SHINY_APP/app.R` and `render_docs.R` for any hardcoded fallback `GITHUB_CONFIG` blocks, and confirm `config.R` is listed under `on.push.paths:` in `.github/workflows/*.yaml`.
    - If `docs/*.html` is tracked in Git, re-run `Rscript render_docs.R` (or `quarto render`) so compiled navbars and body links pick up the new owner.
    - Run the **mandatory stale-reference `grep` gate** (scoped to `<old_owner>` + `<repo>` so links to other repos like `byandell.github.io/DocumentTools/` are not falsely flagged):
@@ -160,7 +158,12 @@ For transferring `old_owner/repo` → `new_owner/repo`:
      git remote set-url origin https://github.com/<new_owner>/<repo>.git
      ```
 
-   - If pushing via an IDE to a GitHub Organization reports permission errors, switch the remote to SSH or approve the OAuth app (see [Organization Authorization (OAuth)](../org.md#organization-authorization-oauth)).
+   - If pushing over HTTPS via an IDE to a GitHub Organization reports OAuth/permission errors, either:
+     - **Personal Settings**: Profile avatar → **Settings → Applications → Authorized OAuth Apps** → select your IDE/Git app → **Organization access → Grant** next to `<new_owner>`;
+     - **Org Settings**: `https://github.com/organizations/<new_owner>/settings/oauth_application_policy` (**Third-party Access → OAuth application policy**) → approve pending apps or **Remove restrictions**; or
+     - **SSH Remote**: `git remote set-url origin git@github.com:<new_owner>/<repo>.git` (see [Organization Authorization (OAuth)](../org.md#organization-authorization-oauth)).
+5. **Preserve Legacy GitHub Pages URLs**:
+   - GitHub Pages does **not** auto-redirect `https://<old_owner_lower>.github.io/<repo>/` after a transfer. Choose **Option A** (Redirect Stub Repo at `<old_owner>/<repo>` — best when moving outside your domain, e.g., `MafADiscovery`) or **Option B** (User/Org Root Site redirect via `<old_owner>/<old_owner>.github.io` — best when moving to an org you manage, e.g., `ewing`, preserving GitHub's native code/git redirect). See [Preserving Legacy URLs](links_redirects.md#preserving-legacy-urls-redirect-options-a-vs-b).
 
 ---
 

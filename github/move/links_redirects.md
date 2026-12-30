@@ -14,7 +14,7 @@ Architectural patterns and scripts for keeping documentation links, configuratio
 - [Core Architecture: The Single Source of Truth](#core-architecture-the-single-source-of-truth)
 - [Dual-Link Strategy: Source Viability vs. Rendered Portability](#dual-link-strategy-source-viability-vs-rendered-portability)
 - [Automated Markdown Link Synchronization](#automated-markdown-link-synchronization)
-- [Preserving Legacy URLs: The Redirect Stub Repository Pattern](#preserving-legacy-urls-the-redirect-stub-repository-pattern)
+- [Preserving Legacy URLs: Redirect Options A vs. B](#preserving-legacy-urls-redirect-options-a-vs-b)
 - [Back-Tracing Inbound Links](#back-tracing-inbound-links)
 
 ---
@@ -216,23 +216,28 @@ def sync_links(
 
 ---
 
-## Preserving Legacy URLs: The Redirect Stub Repository Pattern
+## Preserving Legacy URLs: Redirect Options A vs. B
 
-While GitHub automatically issues HTTP 301 redirects for git operations and web code views (`github.com/owner/old_repo` → `github.com/owner/new_repo`), **GitHub Pages does not forward traffic from obsolete URLs**. As soon as a repository is renamed, visiting `https://<owner>.github.io/<old_repo>/` throws an HTTP 404 error, breaking external bookmarks, paper citations, and search engine links.
+While GitHub automatically issues HTTP 301 redirects for git operations and web code views (`github.com/old_owner/old_repo` → `github.com/new_owner/new_repo`), **GitHub Pages does not forward traffic from obsolete URLs**. As soon as a repository is renamed or transferred to another owner/org, visiting `https://<old_owner>.github.io/<old_repo>/` throws an HTTP 404 error, breaking external bookmarks, paper citations, and search engine links.
 
-Deploy a lightweight **Redirect Stub Repository** at the old repository name to forward both root visits and deep links:
+Choose the redirect strategy that matches your migration scope:
+
+| Option | Best For | Preserves `github.com/<old_owner>/<old_repo>` Git/Code Redirect? |
+| :--- | :--- | :--- |
+| **Option A: Redirect Stub Repo** (`<old_owner>/<old_repo>`) | Repository **renames** (e.g., `Documentation` → `DocumentTools`) or transfers **outside** your GitHub domain (e.g., `byandell/MafADiscovery` → `Chalab2022/MafADiscovery`) | **No** — creating a new repo at `<old_owner>/<old_repo>` overrides GitHub's native redirect (include a `README.md` pointing to the new repo) |
+| **Option B: User/Org Root Site** (`<old_owner>/<old_owner>.github.io`) | Transfers to an **organization still managed by you** when you already host `<old_owner>.github.io` (e.g., `byandell/ewing` → `byandell-syseth/ewing`) | **Yes** — do **not** create `<old_owner>/<old_repo>`; GitHub keeps `git clone` and `pak::pak("<old_owner>/<old_repo>")` forwarding intact |
 
 ```mermaid
 flowchart LR
-    A["Visitor / External Bookmark<br/>(owner.github.io/old_repo/page.html)"] -->|404 Handler| B["Stub Repo: old_repo<br/>(404.html)"]
-    C["Visitor / Root URL<br/>(owner.github.io/old_repo/)"] -->|Meta Refresh| D["Stub Repo: old_repo<br/>(index.html)"]
-    B -->|Path-Preserving Redirect| E["Active Pages Site<br/>(owner.github.io/new_repo/page.html)"]
-    D -->|Root Redirect| F["Active Pages Site<br/>(owner.github.io/new_repo/)"]
+    A["Visitor / External Bookmark<br/>(old_owner.github.io/old_repo/page.html)"] -->|404 Handler| B["404.html / 404.md<br/>(Option A Stub or Option B Root Site)"]
+    C["Visitor / Root URL<br/>(old_owner.github.io/old_repo/)"] -->|Meta Refresh| D["index.html<br/>(Option A Stub or Option B old_repo/index.html)"]
+    B -->|Path-Preserving Redirect| E["Active Pages Site<br/>(new_owner.github.io/new_repo/page.html)"]
+    D -->|Root Redirect| F["Active Pages Site<br/>(new_owner.github.io/new_repo/)"]
 ```
 
-### Reference Implementation
+### Option A: The Redirect Stub Repository Pattern
 
-In a new public repository named `<old_repo>`, place two HTML files in the root:
+Use Option A for renames or transfers outside your domain (such as `byandell/MafADiscovery` → `Chalab2022/MafADiscovery`). In a new public repository named `<old_repo>` under `<old_owner>`, place `index.html`, `404.html`, and a short `README.md` pointing to `https://github.com/<new_owner>/<new_repo>`:
 
 #### 1. Root Forwarder (`index.html`)
 
@@ -289,6 +294,23 @@ Under the stub repository's **Settings → Pages**:
 - Click **Save**.
 
 The redirect becomes active globally within 1–2 minutes.
+
+### Option B: User/Org Root Site Redirect (`<old_owner>.github.io`)
+
+Use Option B when transferring a repository into an organization you still manage (such as `byandell/ewing` → `byandell-syseth/ewing`) and you already maintain a user/org Pages repo at `<old_owner>/<old_owner>.github.io`.
+
+1. Do **not** create a new `<old_owner>/<old_repo>` repository (this preserves GitHub's native code/git redirect on `github.com/<old_owner>/<old_repo>`).
+2. Add `<old_repo>/index.html` to `<old_owner>/<old_owner>.github.io` using the same root forwarder HTML as Option A (Jekyll copies static `.html` files without frontmatter verbatim).
+3. Add a path-guarded redirect block to root `404.md` (Jekyll) or `404.html` so deep links under `/<old_repo>/*` forward cleanly while other 404s remain untouched:
+
+```html
+<script>
+  if (window.location.pathname === "/ewing" || window.location.pathname.startsWith("/ewing/")) {
+    const path = window.location.pathname.slice("/ewing".length);
+    window.location.replace("https://byandell-syseth.github.io/ewing" + (path || "/") + window.location.search + window.location.hash);
+  }
+</script>
+```
 
 ---
 
