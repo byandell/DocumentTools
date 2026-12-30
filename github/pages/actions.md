@@ -22,7 +22,7 @@ Automating deployment via GitHub Actions keeps your repository clean and lightwe
 - [Key Architecture Decisions & Gotchas](#key-architecture-decisions--gotchas)
   - [Subfolder Project Roots & Extension Paths](#subfolder-project-roots--extension-paths)
   - [Shinylive WebAssembly Execution Requirements](#shinylive-webassembly-execution-requirements)
-  - [WebAssembly `libcurl` Network Limitations](#webassembly-libcurl-network-limitations)
+  - [WebAssembly `libcurl` Network Limitations & WebR Pitfalls](#webassembly-libcurl-network-limitations--webr-pitfalls)
   - [Jekyll Disablement (`.nojekyll`) & Missing Pages](#jekyll-disablement-nojekyll--missing-pages)
   - [Jupyter/Python Kernel Fallbacks](#jupyterpython-kernel-fallbacks)
   - [Clean Git Repository & `.gitignore`](#clean-git-repository--gitignore)
@@ -179,9 +179,12 @@ jobs:
           quarto render
         shell: bash
 
-      # Step 4: Disable Jekyll processing to preserve _extensions and site_libs
-      - name: Disable Jekyll for GitHub Pages
-        run: touch docs/.nojekyll
+      # Step 4: Add optional Guides alias redirect & disable Jekyll
+      - name: Add Guides Redirect & Disable Jekyll for GitHub Pages
+        run: |
+          mkdir -p docs/guides
+          printf '<!doctype html><meta http-equiv="refresh" content="0; url=../articles/index.html"><title>Guides</title>\n' > docs/guides/index.html
+          touch docs/.nojekyll
         shell: bash
 
       # Step 5: Publish compiled docs/ folder to gh-pages branch
@@ -223,10 +226,11 @@ Shinylive executes browser WebAssembly (`webR`) workers and service workers (`sh
       self-contained: false
   ```
 
-### WebAssembly `libcurl` Network Limitations
+### WebAssembly `libcurl` Network Limitations & WebR Pitfalls
 
 - **Issue**: Functions like `bslib::font_google()` attempt network calls using R's native `libcurl` C library bindings. Inside browser WebAssembly (`webR`), R system-level networking is unavailable, causing application launch failures.
 - **Fix**: Load Google Fonts using standard HTML/CSS `<link>` imports inside `shiny::tags$head` instead of `bslib::font_google()`.
+- **Related WebR Pitfalls**: For pixel-only plot heights (`"400px"`), un-naming numeric inputs (`as.numeric(x)[1]`), safe roxygen stripping, and offline `dput()` bundling via `shinylive_helpers.R`, see [Use `pkgdown` to Auto-Build GitHub Website](pkgdown.md#a-webassembly-package-installation-webrinstall).
 
 ### Jekyll Disablement (`.nojekyll`) & Missing Pages
 
@@ -291,7 +295,9 @@ Rscript -e "pkgdown::build_site_github_pages(new_process = FALSE, install = FALS
 mkdir -p docs/demos
 cd demos && quarto render && cd ..
 
-# 3. Disable Jekyll
+# 3. Add optional Guides redirect & disable Jekyll
+mkdir -p docs/guides
+printf '<!doctype html><meta http-equiv="refresh" content="0; url=../articles/index.html"><title>Guides</title>\n' > docs/guides/index.html
 touch docs/.nojekyll
 
 # 4. Preview locally over HTTP

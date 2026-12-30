@@ -84,12 +84,16 @@ myAppLauncher()
 
 This 5-line standard architecture enables `webR` to load the installed package namespace directly, ensuring 100% parity with package code without requiring build-time string splicing or file duplication.
 
-Unfortunately, if the `repository` is large or has
-multiple dependencies, this approach will be too
-burdensome. An alternative is to use some type of
-shinylive_helpers.R script to bundle only the
-needed routines, such as is done with the
-[Shinylive Demos Guide for ewing Package](https://github.com/byandell/ewing/blob/master/inst/doc/demo_guide.md).
+Unfortunately, if the `repository` is large or has heavy compiled dependencies (such as `sf`, `leaflet`, or `readxl`), `webr::install()` will be slow or fail in WebAssembly. An alternative is a targeted pure-R bundler script (`demos/shinylive_helpers.R`), as documented in the [ewing Publishing, CI/CD & Shinylive Demos Guide](https://byandell.github.io/ewing/articles/devel_guide/publish.html):
+
+- **Pure-R Bundling**: Read only the R source files required by each demo app and rely on pre-installed webR packages (`shiny`, `bslib`, `ggplot2`, `splines`, `stats`, `graphics`).
+- **Strip Roxygen Comments Safely**: Remove `#'` docstrings before emitting `{shinylive-r}` blocks to avoid Pandoc JSON serialization errors (`lines <- lines[!grepl("^\\s*#'", lines)]`; never use `!grep(...)`).
+- **Embed Default Data Offline**: Serialize small default tables via `dput()` directly into `.GlobalEnv` so demos run offline without `readxl` or network fetches.
+- **WebR Graphics & Input Pitfalls**:
+  - Specify `shiny::plotOutput()` heights in CSS pixels (`"400px"`), not inches (`"4in"`), to avoid webR graphics device errors.
+  - Un-name numeric vectors (`as.numeric(x)[1]`) before calling `updateNumericInput()` so `jsonlite` does not serialize named vectors as `[object Object]`.
+  - Load Google Fonts via CSS `<link>` tags in `shiny::tags$head()` rather than `bslib::font_google()` (which requires native `libcurl`).
+- **Dynamic Path Resolution**: Resolve `R/` and `data/` relative to either the repository root or `demos/` so `quarto render` works from either working directory.
 
 On a broken page, it is possible to check the DevTools Console: Press `F12` (or `Cmd + Option + I` on macOS / `Ctrl + Shift + I` on Windows/Linux) in your browser and check the **Console** tab:
 
@@ -102,18 +106,35 @@ On a broken page, it is possible to check the DevTools Console: Press `F12` (or 
 To connect `pkgdown` and Quarto Shinylive galleries seamlessly:
 
 1. **Main Site Navbar (`_pkgdown.yml`)**:
-   Add a top-level **Demos** tab in your main package navbar:
+   Add a top-level **Demos** tab alongside a consolidated **Guides** dropdown (folding *Get started* and *Reference* under **Guides** keeps the top bar uncluttered):
 
    ```yaml
    navbar:
      structure:
-       left: [intro, reference, demos, articles, news]
+       left: [demos, guides, news]
        right: [search, github]
      components:
        demos:
          text: Demos
          href: demos/index.html
+       guides:
+         text: Guides
+         menu:
+           - text: "Get started"
+             href: articles/myPackage.html
+           - text: "Reference"
+             href: reference/index.html
+           - text: "-------"
+           - text: "Developer Guide"
+             href: articles/devel_guide/index.html
+           - text: "Technical Guide"
+             href: articles/tech_guide/index.html
+           - text: "-------"
+           - text: "All Guides"
+             href: articles/index.html
    ```
+
+   *Note on `articles/` vs. `guides/`*: `pkgdown` (v2.2+) hardcodes `docs/articles/` across `package_vignettes()`, `build_articles_index()`, `search.json`, `sitemap.xml`, and `llms.txt`. Rather than rewriting `docs/articles/` post-build, keep `docs/articles/` natively, rename the navbar component key to `guides:`, and add a lightweight `docs/guides/index.html` meta-refresh redirect to `../articles/index.html` in CI (see [Deploy with GitHub Actions](actions.md#combined-pkgdown--quarto-shinylive-workflow)).
 
 1. **Demos Site Return Navigation (`demos/_quarto.yml`)**:
    Point the **Home** link in Quarto's navbar back to `../index.html`:
@@ -158,9 +179,10 @@ Key setup tasks for `pgkdown` include:
    ^\.github$
    ^docs$
    ^vignettes/devel_guide$
+   ^vignettes/tech_guide$
    ```
 
-   *Note*: Anchoring patterns with `^` and `$` is critical to prevent `R CMD check` from accidentally ignoring internal package paths (such as `inst/doc/`).
+   *Note*: Anchoring patterns with `^` and `$` prevents `R CMD check` from accidentally ignoring internal package paths. Keep published guides under `vignettes/` (with sub-guide folders excluded from R package tarballs via `.Rbuildignore`) and keep repo-only case studies or historical AI chat logs in `inst/doc/chats/` rather than inside `vignettes/`.
 3. **Updated `.gitignore`**: Added `docs` to keep local compiled HTML assets out of Git commits.
 4. **Created `.github/workflows/pkgdown.yaml`**: Set up automated `pkgdown` + `quarto render demos` deployment pipeline.
 5. **Configured `Remotes` in `DESCRIPTION`**: Specified non-CRAN GitHub dependencies so CI runners can resolve and install them automatically.
@@ -243,6 +265,10 @@ When grouping vignettes in subdirectories (e.g. `vignettes/devel_guide/`) under 
 ### Relative Links Between Vignettes
 
 In source `.Rmd` or `.qmd` files within subdirectories, format relative links to point to final `.html` destinations (e.g. `[Architecture](./architecture.html)`), not `.Rmd` or `.md`.
+
+### Verbatim R Markdown Chunks Inside Vignettes
+
+When documenting `{r, ...}` or `{shinylive-r}` syntax inside a `.Rmd` vignette, wrapping the example inside a 4-backtick block (` ````markdown `) does **not** stop `knitr` from parsing and executing the inner `{r}` chunk. Use a plain ` ```r ` code fence (without curly braces) or add `eval=FALSE` to prevent build-time execution errors.
 
 ### Mermaid Diagrams Not Displaying in `vignettes/`
 

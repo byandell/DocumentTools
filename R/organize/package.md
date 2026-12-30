@@ -180,6 +180,13 @@ R installed package contents
 
 - takes source and moves to another place
 
+## Decoupling Heavy Dependencies & Offline `extdata` Resolvers
+
+When an R package mixes core modeling or analysis routines with heavy interactive or live-API dependencies (such as `leaflet`, `osmdata`, or `nhdplusTools`), CI/CD and WebAssembly (`webR`) builds can become slow or brittle. A clean architecture splits the ecosystem in two:
+
+- **Decouple interactive/API utilities** into a companion package (for example, extracting live USGS watershed lookup and Leaflet mapping from [`ewing`](https://byandell.github.io/ewing/) into [`hexmap`](https://github.com/byandell/hexmap)).
+- **Store pre-computed site assets** (`.rds`, `.txt`, `.csv`) under `inst/extdata/<site>/` and resolve them with a small dual-path helper that checks both installed package paths (`system.file("extdata", site, file, package = "myPkg")`) and local source trees (`file.path("inst", "extdata", site, file)`). This keeps the core package lightweight, reproducible, and 100% offline-capable.
+
 ##  R package references
 
 - Karl Broman: [R Package Primer](http://kbroman.org/pkg_primer/)

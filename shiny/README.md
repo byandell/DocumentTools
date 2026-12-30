@@ -42,6 +42,7 @@ Yandell's key working repos that inform this document are
 - [geyser: modular concepts and construction](geyser.md)
 - [foundrShiny: pragmatic code reuse driven by collaborators](foundrShiny.md)
 - [qtl2shiny: localized QTL analysis and visualization](qtl2shiny.md)
+- [Shiny Engineering Patterns](patterns.md)
 
 ## Shiny App Examples
 
@@ -51,3 +52,4 @@ Yandell's key working repos that inform this document are
 - [Learning about Shiny Modules](https://github.com/byandell/shiny_module)
 - [Helper Apps](https://github.com/byandell/helperApps)
 - [Scaled QTL Visualizers (qtlApp)](https://github.com/AttieLab-Systems-Genetics/qtlApp)
+- [Systems Ethology (ewing): Developer Guide](https://byandell.github.io/ewing/articles/devel_guide/) & [Shinylive Demos](https://byandell.github.io/ewing/demos/)
