@@ -104,12 +104,14 @@ For renaming `owner/old_repo` → `owner/new_repo`:
 
 #### Phase 3: Post-Rename Local Alignment
 
-1. **Update Local Git Remote**:
+1. **Update Local Git Remote (Prefer SSH)**:
 
    ```bash
-   git remote set-url origin https://github.com/<owner>/<new_repo>.git
+   git remote set-url origin git@github.com:<owner>/<new_repo>.git
    git remote -v
    ```
+
+   *(Use `https://github.com/<owner>/<new_repo>.git` only if SSH is unavailable.)*
 
 2. **(Optional) Rename Local Clone Directory**:
 
@@ -152,16 +154,16 @@ For transferring `old_owner/repo` → `new_owner/repo`:
 4. **Post-Transfer Verification**:
    - Verify GitHub Pages settings (**Settings → Pages**).
    - Trigger deployment workflow under the **Actions** tab.
-   - Update local git remote:
+   - Update local git remote (**prefer SSH** to avoid GitHub Organization HTTPS `403` / OAuth restrictions):
 
      ```bash
-     git remote set-url origin https://github.com/<new_owner>/<repo>.git
+     git remote set-url origin git@github.com:<new_owner>/<repo>.git
+     git remote -v
      ```
 
-   - If pushing over HTTPS via an IDE to a GitHub Organization reports OAuth/permission errors, either:
-     - **Personal Settings**: Profile avatar → **Settings → Applications → Authorized OAuth Apps** → select your IDE/Git app → **Organization access → Grant** next to `<new_owner>`;
-     - **Org Settings**: `https://github.com/organizations/<new_owner>/settings/oauth_application_policy` (**Third-party Access → OAuth application policy**) → approve pending apps or **Remove restrictions**; or
-     - **SSH Remote**: `git remote set-url origin git@github.com:<new_owner>/<repo>.git` (see [Organization Authorization (OAuth)](../org.md#organization-authorization-oauth)).
+   - *(Optional HTTPS fallback)* If SSH is unavailable and pushing over HTTPS (`https://github.com/<new_owner>/<repo>.git`) via an IDE to a GitHub Organization reports `403` / OAuth permission errors, either:
+     - **Personal Settings**: Profile avatar → **Settings → Applications → Authorized OAuth Apps** → select your IDE/Git app → **Organization access → Grant** next to `<new_owner>`; or
+     - **Org Settings**: `https://github.com/organizations/<new_owner>/settings/oauth_application_policy` (**Third-party Access → OAuth application policy**) → approve pending apps or **Remove restrictions** (see [Organization Authorization (OAuth)](../org.md#organization-authorization-oauth)).
 5. **Preserve Legacy GitHub Pages URLs**:
    - GitHub Pages does **not** auto-redirect `https://<old_owner_lower>.github.io/<repo>/` after a transfer. Choose **Option A** (Redirect Stub Repo at `<old_owner>/<repo>` — best when moving outside your domain, e.g., `MafADiscovery`) or **Option B** (User/Org Root Site redirect via `<old_owner>/<old_owner>.github.io` — best when moving to an org you manage, e.g., `ewing`, preserving GitHub's native code/git redirect). See [Preserving Legacy URLs](links_redirects.md#preserving-legacy-urls-redirect-options-a-vs-b).
 
@@ -194,7 +196,7 @@ Use the built-in migration tool on GitHub.com to create the organization and tra
 
 - **GitHub Enterprise Server (GHES) Users**: On self-hosted Enterprise Server (such as GHES 3.20), the *Move work* feature is unavailable. Use the legacy **Turn USERNAME into an organization** option under **Settings → Organizations** after creating a secondary personal account to act as the organization owner.
 - **Issue Assignees**: When migrating team repositories, invite collaborators to the new organization *before* transferring the repositories, or their issue assignments will be cleared.
-- **Post-Transfer Cleanup**: Update local remotes (`git remote set-url origin ...`), verify GitHub Pages URLs, and check IDE OAuth/SSH settings ([Organization Authorization (OAuth)](../org.md#organization-authorization-oauth)).
+- **Post-Transfer Cleanup**: Update local remotes preferentially to SSH (`git remote set-url origin git@github.com:<new_owner>/<repo>.git`) to avoid Org OAuth `403` errors, verify GitHub Pages URLs, and check IDE OAuth settings if using HTTPS ([Organization Authorization (OAuth)](../org.md#organization-authorization-oauth)).
 
 ---
 
