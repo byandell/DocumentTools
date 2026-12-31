@@ -164,6 +164,7 @@ For transferring `old_owner/repo` → `new_owner/repo`:
    - *(Optional HTTPS fallback)* If SSH is unavailable and pushing over HTTPS (`https://github.com/<new_owner>/<repo>.git`) via an IDE to a GitHub Organization reports `403` / OAuth permission errors, either:
      - **Personal Settings**: Profile avatar → **Settings → Applications → Authorized OAuth Apps** → select your IDE/Git app → **Organization access → Grant** next to `<new_owner>`; or
      - **Org Settings**: `https://github.com/organizations/<new_owner>/settings/oauth_application_policy` (**Third-party Access → OAuth application policy**) → approve pending apps or **Remove restrictions** (see [Organization Authorization (OAuth)](../org.md#organization-authorization-oauth)).
+   - *(Legacy repos)* If the repository still uses `master` as its default branch, see [Rename default branch (`master` to `main`)](../version.md#rename-default-branch-master-to-main).
 5. **Preserve Legacy GitHub Pages URLs**:
    - GitHub Pages does **not** auto-redirect `https://<old_owner_lower>.github.io/<repo>/` after a transfer. Choose **Option A** (Redirect Stub Repo at `<old_owner>/<repo>` — best when moving outside your domain, e.g., `MafADiscovery`) or **Option B** (User/Org Root Site redirect via `<old_owner>/<old_owner>.github.io` — best when moving to an org you manage, e.g., `ewing`, preserving GitHub's native code/git redirect). See [Preserving Legacy URLs](links_redirects.md#preserving-legacy-urls-redirect-options-a-vs-b).
 

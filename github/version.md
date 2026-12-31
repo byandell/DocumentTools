@@ -18,6 +18,7 @@ While GitHub can be used for any type of documents, the `RStudio` folks have mad
 - [Github for Course Organization](#github-for-course-organization)
 - [Using Github for Pull Requests](#using-github-for-pull-requests)
 - [Merge `branch` into `main`](#merge-branch-into-main)
+- [Rename default branch (`master` to `main`)](#rename-default-branch-master-to-main)
 - [Reset main](#reset-main)
 
 ---
@@ -77,6 +78,27 @@ git merge main
 
 - [Create new branch with git and manage branches](https://github.com/Kunena/Kunena-Forum/wiki/Create-a-new-branch-with-git-and-manage-branches)
 - [Git Branching Basic Branching and Merging](https://git-scm.com/book/en/v2/Git-Branching-Basic-Branching-and-Merging)
+
+## Rename default branch (`master` to `main`)
+
+1. **Rename on GitHub** (automatically updates the default branch, open PRs, branch protection rules, and GitHub Pages branch settings):
+   - **Web UI**: Go to repository **Settings → Branches** (or the **Branches** list), click the rename (pencil) icon next to `master`, and rename it to `main`.
+   - **Or via `gh` CLI** (prints the JSON branch object on success):
+
+     ```bash
+     gh api -X POST repos/<owner>/<repo>/branches/master/rename -f new_name=main
+     ```
+
+2. **Sync your local clone**:
+
+   ```bash
+   git branch -m master main
+   git fetch origin
+   git branch -u origin/main main
+   git remote set-head origin -a
+   ```
+
+3. **Check for hardcoded `master` references**: Scan `.github/workflows/*.yml`, `config.R`, or raw/blob URLs in `README.md` and update them to `main` if needed.
 
 ## Reset main
 
