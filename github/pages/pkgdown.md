@@ -16,6 +16,7 @@ When combined with Quarto WebAssembly Shinylive applications (e.g. in `demos/`),
 
 - [Directory & Repository Layout](#directory--repository-layout)
 - [What pkgdown Generates](#what-pkgdown-generates)
+- [Site Architecture: Quarto Top-Level + `pkgdown` vs. Pure Quarto](#site-architecture-quarto-top-level--pkgdown-vs-pure-quarto)
 - [Engineering Design Patterns for Interactive Demos](#engineering-design-patterns-for-interactive-demos)
 - [GitHub Actions & Deployment](#github-actions--deployment)
 - [Gotchas & Troubleshooting](#gotchas--troubleshooting)
@@ -59,6 +60,26 @@ my-r-package/
 3. **Articles & Vignettes**: Compiles R Markdown (`.Rmd`) and Quarto (`.qmd`) files in `vignettes/` into hosted articles.
 4. **News**: Parses `NEWS.md` to present a chronological changelog.
 5. **Interactive Demos (Optional)**: Integrates custom Quarto Shinylive apps rendered into `docs/demos/`.
+
+---
+
+## Site Architecture: Quarto Top-Level + `pkgdown` vs. Pure Quarto
+
+When an R package site grows beyond simple vignettes—adding themed Shinylive demo galleries, conceptual guides, Mermaid diagrams, or a companion Python port—`pkgdown` as the top-level site can feel rigid (hardcoded `docs/articles/`, separate theme for `demos/`, limited listing/category layouts). Two Quarto-first architectures solve this:
+
+| Criterion | Hybrid: Quarto Top-Level + `pkgdown` Reference | Pure Quarto (`altdoc` / `rd2markdown` / `quartodoc`) |
+| :--- | :--- | :--- |
+| **Visual & Navigation Cohesion** | Unified across Home, Concepts, Guides, and Demos; minor seam entering `reference/` (mitigated by matching Bootstrap 5 theme and mirroring the navbar in `_pkgdown.yml`). | 100% unified theme, navbar, sidebar, and dark/light mode across every page including API docs. |
+| **Site-Wide Search** | Split: Quarto indexes site pages/demos; `pkgdown` maintains its own search index inside `reference/`. | Single unified search index across prose, demos, and API reference. |
+| **R API Reference Quality** | **Gold standard**: runs `@examples` with rendered plots, auto-links cross-package calls via `downlit`, formats S3 methods, and supports grouped `_pkgdown.yml` `reference:` indices out of the box. | **Lower fidelity for complex `.Rd`**: `altdoc` / `rd2markdown` lack `downlit` auto-linking and can struggle with `\Sexpr{}`, complex Rd tables, or plotted examples. |
+| **R + Python Multi-Language** | Quarto hosts shared concepts/guides/demos; `pkgdown` builds R `reference/` while `quartodoc` can build Python `reference-py/` alongside it. | Native `quartodoc` for Python; R requires maintaining an `altdoc` or `rd2markdown` conversion bridge. |
+| **CI/CD & Maintenance** | Low–moderate: two standard, well-supported steps (`quarto render` + `pkgdown::build_reference()`). | Single `quarto render` step, but higher upkeep for `.Rd` → `.qmd` conversion edge cases as R/`roxygen2` evolve. |
+| **Themed Demos & Listings** | Native Quarto `listing:` grids (`categories: true`), callouts, Mermaid, and `{shinylive-r}` / `{shinylive-python}`. | Identical (native Quarto). |
+
+### When to Choose Which
+
+- **Choose Hybrid (Quarto Top-Level + `pkgdown` Reference)** for active **R packages or dual R + Python packages** with a substantial exported API (20+ functions, S3 methods, runnable `@examples` with figures). Keep `pkgdown` scoped strictly to `docs/reference/` (`pkgdown::build_reference()`), match the Bootstrap 5 theme (`cosmo`, `flatly`, etc.) between `_quarto.yml` and `_pkgdown.yml`, and mirror top-level navbar links in `_pkgdown.yml` so moving between guides and API docs feels seamless.
+- **Choose Pure Quarto** for **Python-first packages** (`quartodoc`), **documentation/narrative sites**, or **small R packages** (< 15–20 exported functions with minimal `.Rd` examples) where unified search and zero visual seam outweigh `downlit`/example-plot fidelity. For R packages taking this route, `altdoc` (`tool = "quarto_website"`) is the most mature bridge to avoid writing a custom `.Rd` parser.
 
 ---
 
