@@ -76,7 +76,7 @@ These prompts live directly inside topic pages to document how each guide was co
 | **`AI/skills/`** | [Skills Autonomy & Portability Workflow](../skills/autonomy.md#original-prompt) | Zero-prompt autonomy for standalone skills |
 | **`AI/skills/`** | [DocumentTools Companion Skills](../skills/companion.md#original-prompt) | Companion skills inventory & IDE attachment |
 | **`AI/skills/`** | [Explore Skills Ecosystem](../skills/ecosystem.md#built-in-platform-skills-antigravity-and-gemini) | Inspecting built-in platform `SKILL.md` files |
-| **`github/`** | [Team with Orgs](../../github/org.md#organization-authorization-oauth) | Resolving GitHub organization OAuth push permissions |
+| **`github/org/`** | [Org OAuth & Push Access](../../github/org/oauth.md) | Resolving GitHub organization OAuth push permissions |
 | **`github/pages/`** | [Deploy a Serverless Interactive Website](../../github/pages/serverless.md#1-high-level-architecture-how-it-works-without-a-backend) | Explaining `npm`/Vite GitHub Pages deployments |
 | **`github/pages/`** | [Publish Quarto Dashboard](../../github/pages/quartolive.md#publish-quarto-dashboard) | Using Shinylive with Quarto dashboards |
 | **`github/pages/`** | [GitHub Pages Profile Link (`serve.md`)](../../github/pages/serve.md) | Publishing an org repo under a user profile path |

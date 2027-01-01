@@ -20,7 +20,7 @@ Subpages are built using `<user_name>.github.io/<repo_name>`
 where `<repo_name>` can is the name of a repo owned by
 `<user_name>`.
 The `<user_name>` can also be a
-[GitHub Organization](../org.md).
+[GitHub Organization](../org/README.md).
 
 The resources below cover the basics of GitHub Pages
 and provide links to my published pages and
@@ -56,7 +56,7 @@ In addition to my main GitHub Page, I have several subpages
 that are built separately in different GitHub repos.
 Note that the `landmapyr` page is built within
 the `byandell-envsys`
-[GitHub organization](../org.md),
+[GitHub organization](../org/README.md),
 which I created to organize my environment systems research projects.
 
 - [byandell.github.io/DocumentTools](https://byandell.github.io/DocumentTools)

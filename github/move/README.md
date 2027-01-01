@@ -10,7 +10,7 @@ redirect_from:
 
 # Move a Repo
 
-A practical guide and checklist for renaming repositories, transferring ownership between accounts, or moving personal repositories into a [GitHub Organization](../org.md) without broken links, deployment failures, or 404 errors on GitHub Pages.
+A practical guide and checklist for renaming repositories, transferring ownership between accounts, or moving personal repositories into a [GitHub Organization](../org/README.md) without broken links, deployment failures, or 404 errors on GitHub Pages.
 
 > **Graduated Skill (Wave 2):** [`DocumentSkills/skills/move-github-repo`](https://github.com/byandell/DocumentSkills/tree/main/skills/move-github-repo) (`presets/repo.json`) · Indexed in [Triage Prompts to Skills](../../AI/prompts/triage.md#ai--repository-architecture).
 
@@ -163,7 +163,7 @@ For transferring `old_owner/repo` → `new_owner/repo`:
 
    - *(Optional HTTPS fallback)* If SSH is unavailable and pushing over HTTPS (`https://github.com/<new_owner>/<repo>.git`) via an IDE to a GitHub Organization reports `403` / OAuth permission errors, either:
      - **Personal Settings**: Profile avatar → **Settings → Applications → Authorized OAuth Apps** → select your IDE/Git app → **Organization access → Grant** next to `<new_owner>`; or
-     - **Org Settings**: `https://github.com/organizations/<new_owner>/settings/oauth_application_policy` (**Third-party Access → OAuth application policy**) → approve pending apps or **Remove restrictions** (see [Organization Authorization (OAuth)](../org.md#organization-authorization-oauth)).
+     - **Org Settings**: `https://github.com/organizations/<new_owner>/settings/oauth_application_policy` (**Third-party Access → OAuth application policy**) → approve pending apps or **Remove restrictions** (see [Organization Authorization (OAuth)](../org/oauth.md)).
    - *(Legacy repos)* If the repository still uses `master` as its default branch, see [Rename default branch (`master` to `main`)](../version.md#rename-default-branch-master-to-main).
 5. **Preserve Legacy GitHub Pages URLs**:
    - GitHub Pages does **not** auto-redirect `https://<old_owner_lower>.github.io/<repo>/` after a transfer. Choose **Option A** (Redirect Stub Repo at `<old_owner>/<repo>` — best when moving outside your domain, e.g., `MafADiscovery`) or **Option B** (User/Org Root Site redirect via `<old_owner>/<old_owner>.github.io` — best when moving to an org you manage, e.g., `ewing`, preserving GitHub's native code/git redirect). See [Preserving Legacy URLs](links_redirects.md#preserving-legacy-urls-redirect-options-a-vs-b).
@@ -172,7 +172,7 @@ For transferring `old_owner/repo` → `new_owner/repo`:
 
 ### Scenario C: Move a Personal Account's Work to an Organization
 
-GitHub deprecated the direct conversion of personal user accounts into organizations on January 12, 2026. Instead, keep your personal account and use [GitHub's **Move work** flow](../org.md#move-a-github-user-account-to-an-organization)
+GitHub deprecated the direct conversion of personal user accounts into organizations on January 12, 2026. Instead, keep your personal account and use [GitHub's **Move work** flow](../org/README.md#move-a-github-user-account-to-an-organization)
 to migrate repositories into a new or existing organization.
 
 #### 1. Keep Your Original Username (Optional)
@@ -197,7 +197,7 @@ Use the built-in migration tool on GitHub.com to create the organization and tra
 
 - **GitHub Enterprise Server (GHES) Users**: On self-hosted Enterprise Server (such as GHES 3.20), the *Move work* feature is unavailable. Use the legacy **Turn USERNAME into an organization** option under **Settings → Organizations** after creating a secondary personal account to act as the organization owner.
 - **Issue Assignees**: When migrating team repositories, invite collaborators to the new organization *before* transferring the repositories, or their issue assignments will be cleared.
-- **Post-Transfer Cleanup**: Update local remotes preferentially to SSH (`git remote set-url origin git@github.com:<new_owner>/<repo>.git`) to avoid Org OAuth `403` errors, verify GitHub Pages URLs, and check IDE OAuth settings if using HTTPS ([Organization Authorization (OAuth)](../org.md#organization-authorization-oauth)).
+- **Post-Transfer Cleanup**: Update local remotes preferentially to SSH (`git remote set-url origin git@github.com:<new_owner>/<repo>.git`) to avoid Org OAuth `403` errors, verify GitHub Pages URLs, and check IDE OAuth settings if using HTTPS ([Organization Authorization (OAuth)](../org/oauth.md)).
 
 ---
 

@@ -39,7 +39,7 @@ GitHub provides a flexible platform to
 [Publish GitHub Pages](pages/) to share projects as websites,
 [Access Data](../datasci/access.md),
 and [Deploy with GitHub Actions](pages/actions.md) to automate tasks.
-[Team with Orgs](org.md)
+[Team with Orgs](org/)
 to coordinate sharing across a collective or federation.
 [Draw Mermaid Diagrams](pages/mermaid.md) to illustrate workflows and process diagrams.
 [Design a Repo](design/) for simple or complex projects,
@@ -52,7 +52,7 @@ and [Codespace a Repo](codespace.md) to create and share cloud-based development
 - [Public Preview a GitHub Profile](#public-preview-a-github-profile)
 - [GitHub References](#github-references)
 - Additional Pages
-  - [Team with Orgs](org.md)
+  - [Team with Orgs](org/)
   - [Move a Repo](move/)
   - [Codespace a Repo](codespace.md)
   - [Publish GitHub Pages](pages/)
